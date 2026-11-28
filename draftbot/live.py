@@ -71,7 +71,8 @@ def load_engine(con, set_code: str, fmt: str) -> Engine:
     from .enginecli import _projector
     from .engine.extras import load_extras, signal_baseline
     proj = _projector(con, set_code, fmt)
-    eng = Engine(set_code, fmt, proj, Builder(proj.book, proj.model, proj.synergy), db.arena_names(con, set_code))
+    eng = Engine(set_code, fmt, proj, Builder(proj.book, proj.model, proj.synergy, connections=proj.connections),
+                 db.arena_names(con, set_code))
     ex = load_extras(fmt)
     from .engine.imitation import load as load_imitation
     eng.imitation = load_imitation(fmt)
@@ -208,6 +209,13 @@ class LiveSession:
             for c, w in zip(pack, eng.wheel.survival(pack, fmt_cfg, eng.pop)):
                 wheel_probs[c.name] = float(w)
         info = getattr(eng.projector, "synergy_info", None)
+        cx = getattr(eng.projector, "connections", None)
+        pool_names = [c.name for c in pool]
+        if cx is not None:
+            from .synergy.connections import card_notes
+            links = {c.name: card_notes(cx.conn, c.name, pool_names) for c in pack}
+        else:
+            links = {}
         return {
             "type": "pick", "draft_id": d.draft_id, "set": eng.set_code, "format": eng.format,
             "pack": last.pack + 1, "pick": last.pick + 1, "pool_size": len(pool),
@@ -216,7 +224,8 @@ class LiveSession:
                          "wheel_bonus": o.wheel_bonus, "explain": o.explain(), "p_strong": o.p_strong,
                          "themes": {n: info.roles(n) for n in o.names} if info else {}} for o in opts],
             "pack_cards": [{"name": c.name, "q": c.q, "colors": c.colors, "mv": c.mv, "rarity": c.rarity,
-                            "wheel": wheel_probs.get(c.name)} for c in sorted(pack, key=lambda c: -c.q)],
+                            "wheel": wheel_probs.get(c.name), "links": links.get(c.name, [])}
+                           for c in sorted(pack, key=lambda c: -c.q)],
             "archetypes": dict(sorted(probs.items(), key=lambda kv: -kv[1])),
             "signals": sig_summary,
             "pool": [c.name for c in pool],
@@ -231,6 +240,7 @@ class LiveSession:
                 "builds": [{"label": b.label, "expected_wr": b.expected_wr, "score": b.score,
                             "lands": b.n_lands, "basics": b.basics, "nonbasic_lands": [l.name for l in b.lands],
                             "curve": b.curve(), "notes": b.notes,
+                            "two_drops": sum(c.mv == 2 for c in b.spells),
                             "spells": [{"name": c.name, "q": c.q, "mv": c.mv} for c in b.spells]}
                            for b in builds],
                 "unknown_ids": missing}

@@ -94,8 +94,9 @@ def _land_ok(c: Card, colors: str) -> bool:
 
 
 class Builder:
-    def __init__(self, book: CardBook, model: DeckModel, synergy=None, player_wr: float = 0.55):
+    def __init__(self, book: CardBook, model: DeckModel, synergy=None, player_wr: float = 0.55, connections=None):
         self.book, self.model, self.synergy, self.player_wr = book, model, synergy, player_wr
+        self.connections = connections   # ConnectionsRuntime (Fase 11)
 
     # -- punteggio -----------------------------------------------------------------------------
     def evaluate(self, spells: Sequence[Card], lands: Sequence[Card], basics: dict[str, int], main: str,
@@ -109,6 +110,13 @@ class Builder:
         missing = sum(k for n, k in basics.items() if n not in self.book.cards)
         x["lands"] = x.get("lands", 0.0) + missing
         syn = self.synergy.value(list(spells) + list(lands)) if self.synergy is not None else 0.0
+        cx = self.connections
+        if cx is not None and spells:
+            if len(main) == 2 and cx.use_pair:
+                # qualita' per coppia: sposta la qualita' media delle magie (coefficiente del valutatore)
+                syn += self.model.coef.get("mean_q", 0.0) * sum(cx.dev(c.name, main) for c in spells) / len(spells)
+            # payoff ed enabler: nel mazzo finale contano tutte le magie scelte
+            syn += cx.payoff_value(spells, main, castable_only=False)
         return self.model.score(x) + syn, syn, x
 
     def _basics(self, spells: Sequence[Card], lands: Sequence[Card], n_lands: int, main: str, splash: str
@@ -191,6 +199,12 @@ class Builder:
         if splash:
             sc = [c.name for c in chosen if not c.castable_in(main)]
             notes.append(f"splash {splash}: {', '.join(sc)}")
+        if self.connections is not None:
+            _, rows = self.connections.payoff_value(chosen, main, detail=True, castable_only=False)
+            for p, theme, e, e0, v in rows:
+                if abs(v) >= 0.0005:
+                    notes.append(f"{p}: {e:.0f} enabler ({theme.split(':')[-1]}; in media {e0:.0f}), "
+                                 f"{v * 100:+.1f} punti")
         return Build(main, splash, sorted(chosen, key=lambda c: (c.mv, c.name)), lands, basics, best, syn, wr, x,
                      notes)
 

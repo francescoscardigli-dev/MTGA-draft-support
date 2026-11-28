@@ -5,6 +5,9 @@ Regressione lineare pesata (pesi = partite) della win rate del mazzo su:
   top3     qualita' media delle 3 magie migliori
   arch     win rate dell'archetipo (coppia di colori principali) rispetto alla media
   n_le2    carte non terra di costo <= 2;   n_ge5  carte non terra di costo >= 5
+  short2   giocate da 2 mana mancanti sotto SHORT2_MIN (max(0, SHORT2_MIN - magie di costo 2)): effetto soglia
+           misurato in docs/curve_report.md (Pick Two circa -0,5 punti per giocata mancante; sopra 7 la curva
+           e' piatta; conta il totale delle magie da 2, non solo le creature)
   lands    terre - 17;   splash  1 se il mazzo ha uno splash;   extra_colors  colori principali oltre 2
   fix_2c, fix_splash, fix_3c   terre di fixing (non base, producono almeno 2 colori del mazzo, fino a 4)
            nei mazzi a 2 colori, con splash, a 3 colori (Fase 10: su 8 set e formati valgono +0,1/+1 punti
@@ -39,8 +42,9 @@ from ..paths import raw_dir
 from ..stats.prior import PRIORS_DIR
 from .book import CardBook
 
-FEATURES = ["mean_q", "top3", "arch", "n_le2", "n_ge5", "lands", "splash", "extra_colors",
+FEATURES = ["mean_q", "top3", "arch", "n_le2", "n_ge5", "short2", "lands", "splash", "extra_colors",
             "fix_2c", "fix_splash", "fix_3c", "splash_cards", "splash_two_pips"]
+SHORT2_MIN = 6
 FIX_CAP = 4
 CONTROL = "player"
 DECK_SLOTS = 23
@@ -144,6 +148,7 @@ def deck_matrix_features(D: np.ndarray, ca: CardArrays, main_colors: pd.Series, 
     f["arch"] = [book.arch_delta.get(m, 0.0) for m in mc]
     f["n_le2"] = D[:, ca.spell & (ca.mv <= 2)].sum(1)
     f["n_ge5"] = D[:, ca.spell & (ca.mv >= 5)].sum(1)
+    f["short2"] = np.clip(SHORT2_MIN - D[:, ca.spell & (ca.mv == 2)].sum(1), 0, None)
     f["lands"] = D[:, ~ca.spell].sum(1) - 17
     f["splash"] = splash.fillna("").astype(str).str.len().gt(0).astype(float).to_numpy()
     f["extra_colors"] = np.clip(np.array([len(m) for m in mc]) - 2, 0, None)

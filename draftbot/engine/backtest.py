@@ -360,10 +360,13 @@ class BacktestResult:
     mix: list[float] | None = None
     agreement_syn: list[Agreement] | None = None
     synergy_summary: str = ""
+    agreement_conn: dict[str, Agreement] | None = None     # Fase 11: varianti con le connessioni
+    connections_summary: str = ""
 
 
 def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], *,
-        n_drafts: int = 300, n_fit_drafts: int = 1500, synergy: bool = True, log=print) -> BacktestResult:
+        n_drafts: int = 300, n_fit_drafts: int = 1500, synergy: bool = True, connections: bool = False,
+        log=print) -> BacktestResult:
     from datetime import date, timedelta
 
     from ..stats.calibrate import estimate_drift
@@ -413,9 +416,23 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
             projector.synergy = rt
             agreement_syn = pick_agreement(projector, test, ata)
             projector.synergy = None
+    agreement_conn, conn_summary = None, ""
+    if connections:
+        # Fase 11: connessioni stimate con i dati fino al taglio (Premier dello stesso set)
+        from ..synergy.connections import ConnectionsRuntime, build_connections
+        conn = build_connections(con, set_code, as_of=cutoff)
+        conn_summary = "; ".join(conn.notes)
+        log("connessioni: " + conn_summary)
+        agreement_conn = {}
+        for label, up, uo in (("coppia", True, False), ("payoff", False, True), ("entrambe", True, True)):
+            projector.connections = ConnectionsRuntime(conn, book, up, uo)
+            a = pick_agreement(projector, test, ata)
+            agreement_conn[label] = next(x for x in a if x.label == "motore")
+            log(f"  {label}: top-1 {agreement_conn[label].top1:.1%}, top-3 {agreement_conn[label].top3:.1%}")
+        projector.connections = None
     return BacktestResult(set_code, fmt, cutoff, prior_sets, len(fit_drafts), agreement, deck, model,
                           projector.arch.lambdas, projector.arch.tiebreak, projector.arch.mix, agreement_syn,
-                          syn_summary)
+                          syn_summary, agreement_conn, conn_summary)
 
 
 def format_result(r: BacktestResult) -> str:
@@ -433,6 +450,11 @@ def format_result(r: BacktestResult) -> str:
         a = next(x for x in r.agreement_syn if x.label == "motore")
         ov = f", carte in comune {a.overlap:.1%}" if a.overlap is not None else ""
         out.append(f"motore + sinergie: top-1 {a.top1:.1%}, top-3 {a.top3:.1%}{ov}")
+    if r.agreement_conn:
+        out.append(f"Connessioni (Fase 11): {r.connections_summary}")
+        for k, a in r.agreement_conn.items():
+            ov = f", carte in comune {a.overlap:.1%}" if a.overlap is not None else ""
+            out.append(f"motore + connessioni ({k}): top-1 {a.top1:.1%}, top-3 {a.top3:.1%}{ov}")
     eng = next((a for a in r.agreement if a.label == "motore"), None)
     if eng and eng.diff_ci:
         out.append("Differenza di top-1 del motore (intervallo al 95%, bootstrap sui draft): " + "; ".join(

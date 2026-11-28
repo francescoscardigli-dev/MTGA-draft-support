@@ -47,6 +47,8 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bc.add_argument("--cutoff", required=True)
     bc.add_argument("--prior-sets", nargs="+", required=True)
     bc.add_argument("--drafts", type=int, default=300)
+    bc.add_argument("--connections", choices=["coppia", "payoff", "entrambe"],
+                    help="usa le connessioni della Fase 11 nel costruttore")
     bc.add_argument("--out", type=Path)
 
     fx = sub.add_parser("fit-extras", help="stima wheel e segnali (Fase 7) su un set con game data")
@@ -101,10 +103,15 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bt.add_argument("--prior-sets", nargs="+", required=True)
     bt.add_argument("--drafts", type=int, default=300, help="draft di verifica")
     bt.add_argument("--fit-drafts", type=int, default=1500, help="draft per stimare lambda")
+    bt.add_argument("--connections", action="store_true",
+                    help="confronta anche le varianti con le connessioni della Fase 11 (coppia, payoff, entrambe)")
     bt.add_argument("--out", type=Path, help="scrive il report anche in questo file")
 
 
-def _projector(con, code: str, fmt: str, synergy: bool = False) -> Projector:
+CONNECTIONS_DEFAULT = False  # Fase 11: da attivare dopo le verifiche (backtest e build-check in corso)
+
+
+def _projector(con, code: str, fmt: str, synergy: bool = False, connections: bool | None = None) -> Projector:
     prior = load_prior(fmt)
     model = load_deck_model(fmt)
     if model is None:
@@ -118,6 +125,10 @@ def _projector(con, code: str, fmt: str, synergy: bool = False) -> Projector:
     from .synergy.tags import load_tags
     sm, tags = load_synergy(code, fmt), load_tags(code)
     proj.synergy_info = SynergyRuntime.build(sm, tags, book) if sm is not None and tags is not None else None
+    # connessioni (Fase 11): qualita' per coppia e payoff/enabler dal file priors/<SET>_connections.yaml
+    if CONNECTIONS_DEFAULT if connections is None else connections:
+        from .synergy.connections import runtime_for
+        proj.connections = runtime_for(con, book, code)
     # nel punteggio solo su richiesta: nel backtest su FRA le sinergie peggiorano l'accordo (Fase 5)
     if synergy:
         proj.synergy = proj.synergy_info
@@ -194,7 +205,7 @@ def run(args: argparse.Namespace) -> int:
         from .engine import backtest as bt
         code = load_set(args.code).code
         r = bt.run(con, code, args.fmt, args.cutoff, [load_set(s).code for s in args.prior_sets],
-                   n_drafts=args.drafts, n_fit_drafts=args.fit_drafts)
+                   n_drafts=args.drafts, n_fit_drafts=args.fit_drafts, connections=args.connections)
         text = bt.format_result(r)
         print(text)
         if args.out:
@@ -301,7 +312,8 @@ def run(args: argparse.Namespace) -> int:
     if args.command == "build-check":
         from .engine import buildcheck as bc
         code = load_set(args.code).code
-        c = bc.run(con, code, args.fmt, args.cutoff, [load_set(x).code for x in args.prior_sets], args.drafts)
+        c = bc.run(con, code, args.fmt, args.cutoff, [load_set(x).code for x in args.prior_sets], args.drafts,
+                   connections=args.connections or "")
         text = bc.format_check(code, args.fmt, args.cutoff, c)
         print(text)
         if args.out:
@@ -320,7 +332,7 @@ def run(args: argparse.Namespace) -> int:
             print(f"Dal log: pool del draft {where}")
         else:
             pool = _resolve(proj.book, [x.strip() for x in args.pool.split(";") if x.strip()])
-        builds = Builder(proj.book, proj.model, proj.synergy).best_builds(pool, k=args.k)
+        builds = Builder(proj.book, proj.model, proj.synergy, connections=proj.connections).best_builds(pool, k=args.k)
         if not builds:
             print("Nessuna build possibile: servono almeno 22 carte giocabili in 2-3 colori.")
             return 1

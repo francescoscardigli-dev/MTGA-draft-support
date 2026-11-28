@@ -100,6 +100,14 @@ dell'evento, usa `--set TRK --format premier`.
 - **Scelta dei forti**: le opzioni sono ordinate per probabilità che un giocatore forte le scelga (strato di
   imitazione, Fase 10), che combina il valore del motore con la popolarità della carta e i colori probabili.
 - Le **terre doppie** nei propri colori valgono circa quanto una buona magia giocabile (Fase 10).
+- **Connessioni** (Fase 11), sotto il nome delle carte della busta:
+  - "payoff ...: N enabler nel pool": la carta rende di piu' con piu' enabler. Il motore la valuta di piu' se ne
+    hai (o ne arriveranno) piu' della media, di meno se ne hai pochi;
+  - "fa girare X": la carta e' un enabler di un payoff che hai gia';
+  - "rende di piu' in BR": la carta va meglio in quella coppia di colori (misurato sul Premier dello stesso set;
+    vale anche per il Pick Two).
+- Nei **mazzi proposti** compaiono le giocate da 2 mana, con un avviso sotto 6: sotto quella soglia i dati
+  mostrano circa mezzo punto di win rate perso per ogni giocata mancante (`docs/curve_report.md`).
 
 ### Limiti da tenere a mente
 
@@ -143,7 +151,11 @@ Entrambi sono anche nella UI: il riquadro "Mazzi proposti" e la scheda "Revision
    in `name_aliases` nella config.
 3. `python -m draftbot update-data <CODICE>`.
 4. `python -m draftbot tag-set <CODICE>`, poi rivedi a mano `sets/<CODICE>.tags.yaml`.
-5. Se ci sono game data: `python -m draftbot synergy <CODICE> --format <f>`.
+5. Se ci sono game data: `python -m draftbot synergy <CODICE> --format <f>` e
+   `python -m draftbot connections <CODICE>` (qualita' per coppia di colori e payoff/enabler, dal Premier).
+   Senza game data `connections` usa le pendenze medie dei temi dei set precedenti
+   (`priors/connections_prior.yaml`, rigenerabile con `connections FRA HOB MSH --fit-prior`): conviene
+   rivedere a mano i payoff in `sets/<CODICE>.tags.yaml`, come fatto per TRK.
 6. `python -m draftbot status <CODICE>` per controllare.
 
 Nessun passo richiede di modificare il codice: tutto ciò che dipende dal set sta in

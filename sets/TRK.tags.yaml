@@ -1,11 +1,14 @@
-# Tag dei temi di sinergia, generati da 'python -m draftbot tag-set' con regole sul testo.
-# RIVEDERE A MANO: togliere i falsi positivi, aggiungere quelli mancanti, poi reviewed: true.
-# Questo file non viene mai sovrascritto da add-set o tag-set.
+# Tag dei temi di TRK: generati a regole e rivisti a mano il 2026-11-28 (vedi notes).
 set_code: TRK
 generated: '2026-11-28'
-reviewed: false
+reviewed: true
 notes:
 - generato con regole sul testo Oracle (tags/themes.yaml) e temi automatici del set
+- '2026-11-28 revisione a mano (Fase 11): dilemmi = modalita'' scelte (enabler: carte
+  modali; payoff: ''whenever you face a dilemma''); Federation con enabler = creature
+  non Borg (tema di tipo); payoff dei contatori solo per +1/+1 e ''con segnalini'';
+  payoff di Officer e artefatti da testo. Cimitero e token non rivisti (pendenza 0
+  nei set con dati).'
 themes:
   artifacts:
     enablers:
@@ -87,11 +90,9 @@ themes:
     - Warp Core
     - Zero, Incorporeal Sensate
     payoffs:
+    - Assault Drone
     - Conquest Mission
-    - Isolinear Processor
-    - Lt. Cmdr. Geordi La Forge
-    - Miles O'Brien, Transporter Ops
-    - Zefram Cochrane, Warp Pioneer
+    - Locutus, the One Who Speaks
   counters:
     enablers:
     - Battle-Scarred Survivalist
@@ -101,6 +102,7 @@ themes:
     - Cold-Blooded Crew
     - Culber and Stamets, Star-Crossed
     - Data, New Life
+    - Deanna Troi, Psychic Counsel
     - Dominion Supervisor
     - Dr. Beverly Crusher
     - Dr. McCoy, Surly Surgeon
@@ -134,40 +136,14 @@ themes:
     - Worf, Honor-Bound Warrior
     - Xindi Surveyors
     payoffs:
-    - Anthropological Mission
     - Bristly Bill, Spine Sower
-    - Captain Jean-Luc Picard
-    - Conquest Mission
-    - Consider the Prime Directive
-    - Constable Odo
-    - Deanna Troi, Psychic Counsel
-    - Dominion Saboteur
-    - Dominion Supervisor
     - Dr. Joseph M'Benga
     - Dr. Leonard "Bones" McCoy
     - Dr. McCoy, Surly Surgeon
-    - Enterprise NX-01
-    - Exploratory Mission
     - Federation Field Medic
-    - Mikaeus, the Lunarch
-    - Overflow Submatrix
-    - Peace in Our Time
     - Phlox, Unorthodox Doctor
     - Rishkar, Peema Renegade
-    - Romulan Bird-of-Prey
-    - Sarcophagus, Ship of the Dead
-    - Sarek, Federation Ambassador
-    - Set Phasers to . . .
-    - Shields Up!
-    - Storied Veteran
-    - Subcommander T'Pol
-    - Support Mission
-    - Test of Conviction
     - The Doctor, EMH
-    - The Naked Time
-    - Type-2 Phaser
-    - U.S.S. Reliant, From Hell's Heart
-    - Zefram Cochrane, Warp Pioneer
   enchantments:
     enablers:
     - All Good Things...
@@ -284,7 +260,47 @@ themes:
     - Scotty, Miracle Worker
   kw:Face a dilemma:
     enablers:
-    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Command Decision
+    - Commander Raffi Musiker
+    - Consider the Prime Directive
+    - Constable Odo
+    - Culber and Stamets, Star-Crossed
+    - D'Ghor Bloodletter
+    - Dathon and Picard at El-Adrel
+    - Dominion Assault Force
+    - Dr. Leonard "Bones" McCoy
+    - Emergency Holographic Crew
+    - Encounter the Unknown
+    - Ertai Resurrected
+    - Federation Field Medic
+    - Federation Outpost
+    - Federation Probe
+    - Hull Breach
+    - Impossible Choice
+    - Lore, Positronic Provocateur
+    - Make It So
+    - Ni'Var Science Academy
+    - Perils of the Past
+    - Q Continuum
+    - Quark's Bar
+    - Resistance Is Futile
+    - Rogue Artificial Intelligence
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Stray from History
+    - Subcommander T'Pol
+    - Tal Shiar Operative
+    - Tea, Earl Grey, Hot
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Unicomplex
+    - V'Ger, the Intruder
+    - Wesley Crusher, Starfleet Cadet
+    payoffs:
     - Elim Garak, Simple Tailor
     - Gabriel Lorca, Mirror Menace
     - Jett Reno, Problem Solver
@@ -293,16 +309,194 @@ themes:
     - Seven of Nine
     - Tell Me What You See
     - The Caretaker
-    payoffs: []
+    kind: kw
   kw:Federation:
     enablers:
+    - Academy Instructor
+    - Andromedan Automatons
+    - Arcum Dagsson
+    - Armus, Skin of Evil
+    - Astute Terraformer
+    - Automated Warfare System
+    - Battle-Scarred Survivalist
+    - Beckett Mariner, Impetuous Ensign
+    - Blastoneuron
+    - Brad Boimler, Eager Ensign
+    - Bristly Bill, Spine Sower
+    - Bruvac the Grandiloquent
+    - Cantankerous Captain
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Captain Kathryn Janeway
+    - Captain Michael Burnham
+    - Captain Pike, Fullness of Time
+    - Captain Sisay
+    - Cetacean Ops
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloistered Telepath
+    - Cold-Blooded Crew
+    - Commander Raffi Musiker
+    - Constable Odo
+    - Crystalline Entity
+    - Culber and Stamets, Star-Crossed
+    - Cybernetic Specialist
+    - D'Ghor Bloodletter
+    - D'Vana Tendi, Optimistic Ensign
+    - DOT-7 Repair Squad
+    - Dahar Master
+    - Dal R'El, Augment Orphan
+    - Daniels, Temporal Agent
+    - Data, New Life
+    - Dathon, His Heart Open
+    - David and Carol Marcus, Creators
+    - Deanna Troi, Psychic Counsel
+    - Dominion Assault Force
+    - Dominion Saboteur
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. Joseph M'Benga
+    - Dr. Leonard "Bones" McCoy
+    - Dr. McCoy, Surly Surgeon
+    - Drivnod, Carnage Dominus
+    - Elim Garak, Simple Tailor
+    - Emergency Holographic Crew
+    - Emergency Medical Hologram
+    - Empress Galina
+    - Ensign Pavel Chekov
+    - Erica Ortegas, Plucky Pilot
+    - Ertai Resurrected
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - Federation Probe
+    - Fugitive Listener
+    - Gabriel Lorca, Mirror Menace
+    - General Chang, Cold Warrior
+    - Georgiou, Terran Emperor
+    - Ghost of Illyria
+    - Gowron, Eager for Battle
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gul Dukat, Colonial Prefect
+    - Gwyndala, the Progeny
+    - Hemmer, Fixing What Is Broken
+    - Holo-Engineer
+    - Hologram Janeway
+    - Hologram Stalker
+    - Horta
+    - Hoshi Sato, Exolinguist
+    - Humpback Whales
+    - Interstellar Effigy
+    - Isshin, Two Heavens as One
+    - Jadzia Dax, Living Legacy
+    - Jake Sisko, War Correspondent
+    - Jett Reno, Problem Solver
+    - Jhoira, Weatherlight Captain
+    - Kai Winn, Faithless Leader
+    - Kenrith, the Returned King
+    - Khan, Despot by Design
+    - Khan, Vengeful Heart
+    - Kira Nerys, Firebrand
+    - Kirk, Commanding Officer
+    - L'Rell, Fierce Visionary
+    - La'An Noonien-Singh, Security
+    - Lieutenant Commander Data
+    - Loot, Exuberant Explorer
+    - Lore, Positronic Provocateur
+    - Lt. Cmdr. Geordi La Forge
+    - Lwaxana Troi, Charming Guest
+    - MACO Strike Team
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Miles O'Brien, Transporter Ops
+    - Mogis, God of Slaughter
+    - Moopsy
+    - Mr. Spock, Science Officer
+    - Mugato
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Nog, Ambitious Cadet
+    - Nyota Uhura, Communications
+    - Obsidian Order Operative
+    - Pah-Wraith
+    - Pet Sehlat
+    - Phlox, Unorthodox Doctor
+    - Photosynthetic Physician
+    - Picard, Leading by Example
+    - Planetary Patrol
+    - Prosper, Tome-Bound
+    - Q, Stacking the Deck
+    - Quark, Humble Proprietor
+    - Ravenous Cosmozoan
+    - Relentless Drednok
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rogue Artificial Intelligence
+    - Rok-Tahk, Budding Scientist
+    - Rutherford, Upgraded Ensign
+    - Saavik, Stoic Student
+    - Salt Vampire
+    - Sarek, Federation Ambassador
+    - Saru, Unthreatened
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Scotty, Miracle Worker
+    - Sela, Tal Shiar Paradox
+    - Sen Triplets
+    - Seven of Nine
+    - Seven of Nine, Unassimilated
+    - Sheoldred, the Apocalypse
+    - Shuttle Ace
+    - Silicate Surveyor
+    - Sisay, Weatherlight Captain
+    - Species 8472
+    - Spock, Always Your Friend
+    - Starfleet Security
+    - Starfleet Spanner Jockey
+    - Stella Lee, Wild Card
+    - Storied Veteran
+    - Subcommander T'Pol
+    - Sulu, Space Swashbuckler
+    - Suus Mahna Practitioner
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Tal Shiar Analyst
+    - Tal Shiar Operative
+    - Targ Wrangler
+    - Tasha Yar, Out of Time
+    - Tatyova, Benthic Druid
+    - Temporal Conqueror
+    - Thada Adel, Acquisitor
+    - The Caretaker
+    - The Doctor, EMH
+    - The Duras Sisters
+    - The Traveler
+    - Torbran, Thane of Red Fell
+    - Troubling Tribbles
+    - Una Chin-Riley, Number One
+    - V'Ger, the Intruder
+    - Vash, Freelance Archaeologist
+    - Wesley Crusher, Starfleet Cadet
+    - Will Riker, First in the Field
+    - Worf, Honor-Bound Warrior
+    - Worf, Intelligence Contractor
+    - Xenobotanist
+    - Xindi Surveyors
+    - Zefram Cochrane, Warp Pioneer
+    - Zero, Incorporeal Sensate
+    payoffs:
     - Captain Jonathan Archer
     - Hoshi Sato, Exolinguist
     - Infinite Diversity
     - Saavik, Stoic Student
     - Sarek, Federation Ambassador
     - Starfleet Academy
-    payoffs: []
+    kind: type
+    note: 'conta i tipi di creatura diversi: ogni creatura non Borg aiuta, quindi
+      pendenza di un tema di tipo'
   kw:Station:
     enablers:
     - Borg Cube
@@ -322,8 +516,7 @@ themes:
     - U.S.S. Excelsior, Cutting Edge
     - U.S.S. Reliant, From Hell's Heart
     - U.S.S. Voyager, Lone Wanderer
-    payoffs:
-    - Test of Conviction
+    payoffs: []
   kw:Strange new worlds:
     enablers:
     - Astute Terraformer

@@ -1,0 +1,4190 @@
+# Connessioni tra carte generate da 'python -m draftbot connections'. Non modificare a mano:
+# i temi si correggono in sets/<SET>.tags.yaml e poi si rigenera questo file.
+set_code: TRK
+source_format: premier
+as_of: null
+pair_dev: {}
+payoffs:
+  Assault Drone:
+  - theme: artifacts
+    enablers:
+    - Adversary by Algorithm
+    - Andromedan Automatons
+    - Antagonist Incorporator
+    - Assembly Specialist
+    - Automated Warfare System
+    - Bat'leth
+    - Borg Cube
+    - Class-F Shuttlecraft
+    - Collation Trimatrix
+    - Collective Drone
+    - Combadge
+    - Command Subadjunct
+    - Conquest Mission
+    - Crystalline Entity
+    - Cybernetic Specialist
+    - D-7 Battle Cruiser
+    - DOT-7 Repair Squad
+    - Data, New Life
+    - Deep Space 9
+    - Emergency Holographic Crew
+    - Emergency Medical Hologram
+    - Engineered Explosives
+    - Enterprise NX-01
+    - Federation Probe
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Grand Nagus Zek
+    - Gwyndala, the Progeny
+    - H.M.S. Bounty, Unlikely Timeship
+    - Hive Mind Coprocessor
+    - Holo-Engineer
+    - Hologram Janeway
+    - Hologram Stalker
+    - Interstellar Effigy
+    - Isolinear Processor
+    - Lieutenant Commander Data
+    - Locutus, the One Who Speaks
+    - Lore, Positronic Provocateur
+    - Malfunctioning Holodeck
+    - Neelix, Moral Support
+    - Oberth-Class Starship
+    - Organic Avulsion Unit
+    - Overflow Submatrix
+    - Primary Unimatrix Adjunct
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Relentless Drednok
+    - Replicator
+    - Rogue Artificial Intelligence
+    - Romulan Bird-of-Prey
+    - Sarcophagus, Ship of the Dead
+    - Savvy Profiteer
+    - Sen Triplets
+    - Seven of Nine
+    - Seven of Nine, Unassimilated
+    - Sickbay
+    - Suurok-Class Science Vessel
+    - Tea, Earl Grey, Hot
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The Doctor, EMH
+    - The Holodeck
+    - The Inner Light
+    - Tricorder
+    - Type-2 Phaser
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Discovery, at Black Alert
+    - U.S.S. Enterprise-A, Free Spirit
+    - U.S.S. Enterprise-D, Galaxy-Class
+    - U.S.S. Excelsior, Cutting Edge
+    - U.S.S. Reliant, From Hell's Heart
+    - U.S.S. Voyager, Lone Wanderer
+    - V'Ger, the Intruder
+    - Vexing Drone
+    - Warp Core
+    - Zero, Incorporeal Sensate
+    slope: 0.0018270711111503422
+    e0: 5.903333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Conquest Mission:
+  - theme: artifacts
+    enablers:
+    - Adversary by Algorithm
+    - Andromedan Automatons
+    - Antagonist Incorporator
+    - Assault Drone
+    - Assembly Specialist
+    - Automated Warfare System
+    - Bat'leth
+    - Borg Cube
+    - Class-F Shuttlecraft
+    - Collation Trimatrix
+    - Collective Drone
+    - Combadge
+    - Command Subadjunct
+    - Crystalline Entity
+    - Cybernetic Specialist
+    - D-7 Battle Cruiser
+    - DOT-7 Repair Squad
+    - Data, New Life
+    - Deep Space 9
+    - Emergency Holographic Crew
+    - Emergency Medical Hologram
+    - Engineered Explosives
+    - Enterprise NX-01
+    - Federation Probe
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Grand Nagus Zek
+    - Gwyndala, the Progeny
+    - H.M.S. Bounty, Unlikely Timeship
+    - Hive Mind Coprocessor
+    - Holo-Engineer
+    - Hologram Janeway
+    - Hologram Stalker
+    - Interstellar Effigy
+    - Isolinear Processor
+    - Lieutenant Commander Data
+    - Locutus, the One Who Speaks
+    - Lore, Positronic Provocateur
+    - Malfunctioning Holodeck
+    - Neelix, Moral Support
+    - Oberth-Class Starship
+    - Organic Avulsion Unit
+    - Overflow Submatrix
+    - Primary Unimatrix Adjunct
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Relentless Drednok
+    - Replicator
+    - Rogue Artificial Intelligence
+    - Romulan Bird-of-Prey
+    - Sarcophagus, Ship of the Dead
+    - Savvy Profiteer
+    - Sen Triplets
+    - Seven of Nine
+    - Seven of Nine, Unassimilated
+    - Sickbay
+    - Suurok-Class Science Vessel
+    - Tea, Earl Grey, Hot
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The Doctor, EMH
+    - The Holodeck
+    - The Inner Light
+    - Tricorder
+    - Type-2 Phaser
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Discovery, at Black Alert
+    - U.S.S. Enterprise-A, Free Spirit
+    - U.S.S. Enterprise-D, Galaxy-Class
+    - U.S.S. Excelsior, Cutting Edge
+    - U.S.S. Reliant, From Hell's Heart
+    - U.S.S. Voyager, Lone Wanderer
+    - V'Ger, the Intruder
+    - Vexing Drone
+    - Warp Core
+    - Zero, Incorporeal Sensate
+    slope: 0.0018270711111503422
+    e0: 5.903333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Locutus, the One Who Speaks:
+  - theme: artifacts
+    enablers:
+    - Adversary by Algorithm
+    - Andromedan Automatons
+    - Antagonist Incorporator
+    - Assault Drone
+    - Assembly Specialist
+    - Automated Warfare System
+    - Bat'leth
+    - Borg Cube
+    - Class-F Shuttlecraft
+    - Collation Trimatrix
+    - Collective Drone
+    - Combadge
+    - Command Subadjunct
+    - Conquest Mission
+    - Crystalline Entity
+    - Cybernetic Specialist
+    - D-7 Battle Cruiser
+    - DOT-7 Repair Squad
+    - Data, New Life
+    - Deep Space 9
+    - Emergency Holographic Crew
+    - Emergency Medical Hologram
+    - Engineered Explosives
+    - Enterprise NX-01
+    - Federation Probe
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Grand Nagus Zek
+    - Gwyndala, the Progeny
+    - H.M.S. Bounty, Unlikely Timeship
+    - Hive Mind Coprocessor
+    - Holo-Engineer
+    - Hologram Janeway
+    - Hologram Stalker
+    - Interstellar Effigy
+    - Isolinear Processor
+    - Lieutenant Commander Data
+    - Lore, Positronic Provocateur
+    - Malfunctioning Holodeck
+    - Neelix, Moral Support
+    - Oberth-Class Starship
+    - Organic Avulsion Unit
+    - Overflow Submatrix
+    - Primary Unimatrix Adjunct
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Relentless Drednok
+    - Replicator
+    - Rogue Artificial Intelligence
+    - Romulan Bird-of-Prey
+    - Sarcophagus, Ship of the Dead
+    - Savvy Profiteer
+    - Sen Triplets
+    - Seven of Nine
+    - Seven of Nine, Unassimilated
+    - Sickbay
+    - Suurok-Class Science Vessel
+    - Tea, Earl Grey, Hot
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The Doctor, EMH
+    - The Holodeck
+    - The Inner Light
+    - Tricorder
+    - Type-2 Phaser
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Discovery, at Black Alert
+    - U.S.S. Enterprise-A, Free Spirit
+    - U.S.S. Enterprise-D, Galaxy-Class
+    - U.S.S. Excelsior, Cutting Edge
+    - U.S.S. Reliant, From Hell's Heart
+    - U.S.S. Voyager, Lone Wanderer
+    - V'Ger, the Intruder
+    - Vexing Drone
+    - Warp Core
+    - Zero, Incorporeal Sensate
+    slope: 0.0018270711111503422
+    e0: 5.903333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Bristly Bill, Spine Sower:
+  - theme: counters
+    enablers:
+    - Battle-Scarred Survivalist
+    - Captain Michael Burnham
+    - Cetacean Ops
+    - Cold-Blooded Crew
+    - Culber and Stamets, Star-Crossed
+    - Data, New Life
+    - Deanna Troi, Psychic Counsel
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. McCoy, Surly Surgeon
+    - Emergency Medical Hologram
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - General Chang, Cold Warrior
+    - Gowron, Eager for Battle
+    - Hologram Janeway
+    - I'm a Doctor, Not a . . .
+    - Jadzia Dax, Living Legacy
+    - Jett Reno, Problem Solver
+    - Kenrith, the Returned King
+    - Lieutenant Commander Data
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Neelix, Moral Support
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rutherford, Upgraded Ensign
+    - Sarek, Federation Ambassador
+    - Shields Up!
+    - Sickbay
+    - Support Mission
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Test of Conviction
+    - The Doctor, EMH
+    - The Naked Time
+    - Worf, Honor-Bound Warrior
+    - Xindi Surveyors
+    slope: 0.0007616650769570804
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  - theme: lands
+    enablers:
+    - Captain Kathryn Janeway
+    - Cold-Blooded Crew
+    - Erica Ortegas, Plucky Pilot
+    - Final Frontier
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Hit It!
+    - Horta
+    - Humpback Whales
+    - Loot, Exuberant Explorer
+    - Nog, Ambitious Cadet
+    - Rogue Artificial Intelligence
+    - Unexplored Territory
+    - Warp Core
+    - Warp Speed
+    slope: 0.0025020968259564093
+    e0: 1.1500000000000001
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Dr. Joseph M'Benga:
+  - theme: counters
+    enablers:
+    - Battle-Scarred Survivalist
+    - Bristly Bill, Spine Sower
+    - Captain Michael Burnham
+    - Cetacean Ops
+    - Cold-Blooded Crew
+    - Culber and Stamets, Star-Crossed
+    - Data, New Life
+    - Deanna Troi, Psychic Counsel
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. McCoy, Surly Surgeon
+    - Emergency Medical Hologram
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - General Chang, Cold Warrior
+    - Gowron, Eager for Battle
+    - Hologram Janeway
+    - I'm a Doctor, Not a . . .
+    - Jadzia Dax, Living Legacy
+    - Jett Reno, Problem Solver
+    - Kenrith, the Returned King
+    - Lieutenant Commander Data
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Neelix, Moral Support
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rutherford, Upgraded Ensign
+    - Sarek, Federation Ambassador
+    - Shields Up!
+    - Sickbay
+    - Support Mission
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Test of Conviction
+    - The Doctor, EMH
+    - The Naked Time
+    - Worf, Honor-Bound Warrior
+    - Xindi Surveyors
+    slope: 0.0007616650769570804
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Dr. Leonard "Bones" McCoy:
+  - theme: counters
+    enablers:
+    - Battle-Scarred Survivalist
+    - Bristly Bill, Spine Sower
+    - Captain Michael Burnham
+    - Cetacean Ops
+    - Cold-Blooded Crew
+    - Culber and Stamets, Star-Crossed
+    - Data, New Life
+    - Deanna Troi, Psychic Counsel
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. McCoy, Surly Surgeon
+    - Emergency Medical Hologram
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - General Chang, Cold Warrior
+    - Gowron, Eager for Battle
+    - Hologram Janeway
+    - I'm a Doctor, Not a . . .
+    - Jadzia Dax, Living Legacy
+    - Jett Reno, Problem Solver
+    - Kenrith, the Returned King
+    - Lieutenant Commander Data
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Neelix, Moral Support
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rutherford, Upgraded Ensign
+    - Sarek, Federation Ambassador
+    - Shields Up!
+    - Sickbay
+    - Support Mission
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Test of Conviction
+    - The Doctor, EMH
+    - The Naked Time
+    - Worf, Honor-Bound Warrior
+    - Xindi Surveyors
+    slope: 0.0007616650769570804
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Dr. McCoy, Surly Surgeon:
+  - theme: counters
+    enablers:
+    - Battle-Scarred Survivalist
+    - Bristly Bill, Spine Sower
+    - Captain Michael Burnham
+    - Cetacean Ops
+    - Cold-Blooded Crew
+    - Culber and Stamets, Star-Crossed
+    - Data, New Life
+    - Deanna Troi, Psychic Counsel
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Emergency Medical Hologram
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - General Chang, Cold Warrior
+    - Gowron, Eager for Battle
+    - Hologram Janeway
+    - I'm a Doctor, Not a . . .
+    - Jadzia Dax, Living Legacy
+    - Jett Reno, Problem Solver
+    - Kenrith, the Returned King
+    - Lieutenant Commander Data
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Neelix, Moral Support
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rutherford, Upgraded Ensign
+    - Sarek, Federation Ambassador
+    - Shields Up!
+    - Sickbay
+    - Support Mission
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Test of Conviction
+    - The Doctor, EMH
+    - The Naked Time
+    - Worf, Honor-Bound Warrior
+    - Xindi Surveyors
+    slope: 0.0007616650769570804
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Federation Field Medic:
+  - theme: counters
+    enablers:
+    - Battle-Scarred Survivalist
+    - Bristly Bill, Spine Sower
+    - Captain Michael Burnham
+    - Cetacean Ops
+    - Cold-Blooded Crew
+    - Culber and Stamets, Star-Crossed
+    - Data, New Life
+    - Deanna Troi, Psychic Counsel
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. McCoy, Surly Surgeon
+    - Emergency Medical Hologram
+    - Excalbian Gamemaster
+    - General Chang, Cold Warrior
+    - Gowron, Eager for Battle
+    - Hologram Janeway
+    - I'm a Doctor, Not a . . .
+    - Jadzia Dax, Living Legacy
+    - Jett Reno, Problem Solver
+    - Kenrith, the Returned King
+    - Lieutenant Commander Data
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Neelix, Moral Support
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rutherford, Upgraded Ensign
+    - Sarek, Federation Ambassador
+    - Shields Up!
+    - Sickbay
+    - Support Mission
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Test of Conviction
+    - The Doctor, EMH
+    - The Naked Time
+    - Worf, Honor-Bound Warrior
+    - Xindi Surveyors
+    slope: 0.0007616650769570804
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Phlox, Unorthodox Doctor:
+  - theme: counters
+    enablers:
+    - Battle-Scarred Survivalist
+    - Bristly Bill, Spine Sower
+    - Captain Michael Burnham
+    - Cetacean Ops
+    - Cold-Blooded Crew
+    - Culber and Stamets, Star-Crossed
+    - Data, New Life
+    - Deanna Troi, Psychic Counsel
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. McCoy, Surly Surgeon
+    - Emergency Medical Hologram
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - General Chang, Cold Warrior
+    - Gowron, Eager for Battle
+    - Hologram Janeway
+    - I'm a Doctor, Not a . . .
+    - Jadzia Dax, Living Legacy
+    - Jett Reno, Problem Solver
+    - Kenrith, the Returned King
+    - Lieutenant Commander Data
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Neelix, Moral Support
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rutherford, Upgraded Ensign
+    - Sarek, Federation Ambassador
+    - Shields Up!
+    - Sickbay
+    - Support Mission
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Test of Conviction
+    - The Doctor, EMH
+    - The Naked Time
+    - Worf, Honor-Bound Warrior
+    - Xindi Surveyors
+    slope: 0.0007616650769570804
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Rishkar, Peema Renegade:
+  - theme: counters
+    enablers:
+    - Battle-Scarred Survivalist
+    - Bristly Bill, Spine Sower
+    - Captain Michael Burnham
+    - Cetacean Ops
+    - Cold-Blooded Crew
+    - Culber and Stamets, Star-Crossed
+    - Data, New Life
+    - Deanna Troi, Psychic Counsel
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. McCoy, Surly Surgeon
+    - Emergency Medical Hologram
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - General Chang, Cold Warrior
+    - Gowron, Eager for Battle
+    - Hologram Janeway
+    - I'm a Doctor, Not a . . .
+    - Jadzia Dax, Living Legacy
+    - Jett Reno, Problem Solver
+    - Kenrith, the Returned King
+    - Lieutenant Commander Data
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Neelix, Moral Support
+    - Riku of Many Paths
+    - Rutherford, Upgraded Ensign
+    - Sarek, Federation Ambassador
+    - Shields Up!
+    - Sickbay
+    - Support Mission
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Test of Conviction
+    - The Doctor, EMH
+    - The Naked Time
+    - Worf, Honor-Bound Warrior
+    - Xindi Surveyors
+    slope: 0.0007616650769570804
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  The Doctor, EMH:
+  - theme: counters
+    enablers:
+    - Battle-Scarred Survivalist
+    - Bristly Bill, Spine Sower
+    - Captain Michael Burnham
+    - Cetacean Ops
+    - Cold-Blooded Crew
+    - Culber and Stamets, Star-Crossed
+    - Data, New Life
+    - Deanna Troi, Psychic Counsel
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. McCoy, Surly Surgeon
+    - Emergency Medical Hologram
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - General Chang, Cold Warrior
+    - Gowron, Eager for Battle
+    - Hologram Janeway
+    - I'm a Doctor, Not a . . .
+    - Jadzia Dax, Living Legacy
+    - Jett Reno, Problem Solver
+    - Kenrith, the Returned King
+    - Lieutenant Commander Data
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Neelix, Moral Support
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rutherford, Upgraded Ensign
+    - Sarek, Federation Ambassador
+    - Shields Up!
+    - Sickbay
+    - Support Mission
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Test of Conviction
+    - The Naked Time
+    - Worf, Honor-Bound Warrior
+    - Xindi Surveyors
+    slope: 0.0007616650769570804
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Scotty, Miracle Worker:
+  - theme: kw:Beam me up
+    enablers:
+    - Adversary by Algorithm
+    - Boarding Action
+    - Energize
+    - Federation Resupply
+    - Final Frontier
+    - Open Communications
+    - Pattern Buffer Preservation
+    - Pure Energy
+    - There's Coffee in that Nebula
+    - Transporter Malfunction
+    slope: 0.0015880406950928238
+    e0: 0.7666666666666666
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Elim Garak, Simple Tailor:
+  - theme: kw:Face a dilemma
+    enablers:
+    - Captain James T. Kirk
+    - Command Decision
+    - Commander Raffi Musiker
+    - Consider the Prime Directive
+    - Constable Odo
+    - Culber and Stamets, Star-Crossed
+    - D'Ghor Bloodletter
+    - Dathon and Picard at El-Adrel
+    - Dominion Assault Force
+    - Dr. Leonard "Bones" McCoy
+    - Emergency Holographic Crew
+    - Encounter the Unknown
+    - Ertai Resurrected
+    - Federation Field Medic
+    - Federation Outpost
+    - Federation Probe
+    - Hull Breach
+    - Impossible Choice
+    - Lore, Positronic Provocateur
+    - Make It So
+    - Ni'Var Science Academy
+    - Perils of the Past
+    - Q Continuum
+    - Quark's Bar
+    - Resistance Is Futile
+    - Rogue Artificial Intelligence
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Stray from History
+    - Subcommander T'Pol
+    - Tal Shiar Operative
+    - Tea, Earl Grey, Hot
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Unicomplex
+    - V'Ger, the Intruder
+    - Wesley Crusher, Starfleet Cadet
+    slope: 0.0015880406950928238
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Gabriel Lorca, Mirror Menace:
+  - theme: kw:Face a dilemma
+    enablers:
+    - Captain James T. Kirk
+    - Command Decision
+    - Commander Raffi Musiker
+    - Consider the Prime Directive
+    - Constable Odo
+    - Culber and Stamets, Star-Crossed
+    - D'Ghor Bloodletter
+    - Dathon and Picard at El-Adrel
+    - Dominion Assault Force
+    - Dr. Leonard "Bones" McCoy
+    - Emergency Holographic Crew
+    - Encounter the Unknown
+    - Ertai Resurrected
+    - Federation Field Medic
+    - Federation Outpost
+    - Federation Probe
+    - Hull Breach
+    - Impossible Choice
+    - Lore, Positronic Provocateur
+    - Make It So
+    - Ni'Var Science Academy
+    - Perils of the Past
+    - Q Continuum
+    - Quark's Bar
+    - Resistance Is Futile
+    - Rogue Artificial Intelligence
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Stray from History
+    - Subcommander T'Pol
+    - Tal Shiar Operative
+    - Tea, Earl Grey, Hot
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Unicomplex
+    - V'Ger, the Intruder
+    - Wesley Crusher, Starfleet Cadet
+    slope: 0.0015880406950928238
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Jett Reno, Problem Solver:
+  - theme: kw:Face a dilemma
+    enablers:
+    - Captain James T. Kirk
+    - Command Decision
+    - Commander Raffi Musiker
+    - Consider the Prime Directive
+    - Constable Odo
+    - Culber and Stamets, Star-Crossed
+    - D'Ghor Bloodletter
+    - Dathon and Picard at El-Adrel
+    - Dominion Assault Force
+    - Dr. Leonard "Bones" McCoy
+    - Emergency Holographic Crew
+    - Encounter the Unknown
+    - Ertai Resurrected
+    - Federation Field Medic
+    - Federation Outpost
+    - Federation Probe
+    - Hull Breach
+    - Impossible Choice
+    - Lore, Positronic Provocateur
+    - Make It So
+    - Ni'Var Science Academy
+    - Perils of the Past
+    - Q Continuum
+    - Quark's Bar
+    - Resistance Is Futile
+    - Rogue Artificial Intelligence
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Stray from History
+    - Subcommander T'Pol
+    - Tal Shiar Operative
+    - Tea, Earl Grey, Hot
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Unicomplex
+    - V'Ger, the Intruder
+    - Wesley Crusher, Starfleet Cadet
+    slope: 0.0015880406950928238
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Melkotian Adjudicator:
+  - theme: kw:Face a dilemma
+    enablers:
+    - Captain James T. Kirk
+    - Command Decision
+    - Commander Raffi Musiker
+    - Consider the Prime Directive
+    - Constable Odo
+    - Culber and Stamets, Star-Crossed
+    - D'Ghor Bloodletter
+    - Dathon and Picard at El-Adrel
+    - Dominion Assault Force
+    - Dr. Leonard "Bones" McCoy
+    - Emergency Holographic Crew
+    - Encounter the Unknown
+    - Ertai Resurrected
+    - Federation Field Medic
+    - Federation Outpost
+    - Federation Probe
+    - Hull Breach
+    - Impossible Choice
+    - Lore, Positronic Provocateur
+    - Make It So
+    - Ni'Var Science Academy
+    - Perils of the Past
+    - Q Continuum
+    - Quark's Bar
+    - Resistance Is Futile
+    - Rogue Artificial Intelligence
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Stray from History
+    - Subcommander T'Pol
+    - Tal Shiar Operative
+    - Tea, Earl Grey, Hot
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Unicomplex
+    - V'Ger, the Intruder
+    - Wesley Crusher, Starfleet Cadet
+    slope: 0.0015880406950928238
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Obsidian Order Operative:
+  - theme: kw:Face a dilemma
+    enablers:
+    - Captain James T. Kirk
+    - Command Decision
+    - Commander Raffi Musiker
+    - Consider the Prime Directive
+    - Constable Odo
+    - Culber and Stamets, Star-Crossed
+    - D'Ghor Bloodletter
+    - Dathon and Picard at El-Adrel
+    - Dominion Assault Force
+    - Dr. Leonard "Bones" McCoy
+    - Emergency Holographic Crew
+    - Encounter the Unknown
+    - Ertai Resurrected
+    - Federation Field Medic
+    - Federation Outpost
+    - Federation Probe
+    - Hull Breach
+    - Impossible Choice
+    - Lore, Positronic Provocateur
+    - Make It So
+    - Ni'Var Science Academy
+    - Perils of the Past
+    - Q Continuum
+    - Quark's Bar
+    - Resistance Is Futile
+    - Rogue Artificial Intelligence
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Stray from History
+    - Subcommander T'Pol
+    - Tal Shiar Operative
+    - Tea, Earl Grey, Hot
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Unicomplex
+    - V'Ger, the Intruder
+    - Wesley Crusher, Starfleet Cadet
+    slope: 0.0015880406950928238
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Seven of Nine:
+  - theme: kw:Face a dilemma
+    enablers:
+    - Captain James T. Kirk
+    - Command Decision
+    - Commander Raffi Musiker
+    - Consider the Prime Directive
+    - Constable Odo
+    - Culber and Stamets, Star-Crossed
+    - D'Ghor Bloodletter
+    - Dathon and Picard at El-Adrel
+    - Dominion Assault Force
+    - Dr. Leonard "Bones" McCoy
+    - Emergency Holographic Crew
+    - Encounter the Unknown
+    - Ertai Resurrected
+    - Federation Field Medic
+    - Federation Outpost
+    - Federation Probe
+    - Hull Breach
+    - Impossible Choice
+    - Lore, Positronic Provocateur
+    - Make It So
+    - Ni'Var Science Academy
+    - Perils of the Past
+    - Q Continuum
+    - Quark's Bar
+    - Resistance Is Futile
+    - Rogue Artificial Intelligence
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Stray from History
+    - Subcommander T'Pol
+    - Tal Shiar Operative
+    - Tea, Earl Grey, Hot
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Unicomplex
+    - V'Ger, the Intruder
+    - Wesley Crusher, Starfleet Cadet
+    slope: 0.0015880406950928238
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Tell Me What You See:
+  - theme: kw:Face a dilemma
+    enablers:
+    - Captain James T. Kirk
+    - Command Decision
+    - Commander Raffi Musiker
+    - Consider the Prime Directive
+    - Constable Odo
+    - Culber and Stamets, Star-Crossed
+    - D'Ghor Bloodletter
+    - Dathon and Picard at El-Adrel
+    - Dominion Assault Force
+    - Dr. Leonard "Bones" McCoy
+    - Emergency Holographic Crew
+    - Encounter the Unknown
+    - Ertai Resurrected
+    - Federation Field Medic
+    - Federation Outpost
+    - Federation Probe
+    - Hull Breach
+    - Impossible Choice
+    - Lore, Positronic Provocateur
+    - Make It So
+    - Ni'Var Science Academy
+    - Perils of the Past
+    - Q Continuum
+    - Quark's Bar
+    - Resistance Is Futile
+    - Rogue Artificial Intelligence
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Stray from History
+    - Subcommander T'Pol
+    - Tal Shiar Operative
+    - Tea, Earl Grey, Hot
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Unicomplex
+    - V'Ger, the Intruder
+    - Wesley Crusher, Starfleet Cadet
+    slope: 0.0015880406950928238
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  The Caretaker:
+  - theme: kw:Face a dilemma
+    enablers:
+    - Captain James T. Kirk
+    - Command Decision
+    - Commander Raffi Musiker
+    - Consider the Prime Directive
+    - Constable Odo
+    - Culber and Stamets, Star-Crossed
+    - D'Ghor Bloodletter
+    - Dathon and Picard at El-Adrel
+    - Dominion Assault Force
+    - Dr. Leonard "Bones" McCoy
+    - Emergency Holographic Crew
+    - Encounter the Unknown
+    - Ertai Resurrected
+    - Federation Field Medic
+    - Federation Outpost
+    - Federation Probe
+    - Hull Breach
+    - Impossible Choice
+    - Lore, Positronic Provocateur
+    - Make It So
+    - Ni'Var Science Academy
+    - Perils of the Past
+    - Q Continuum
+    - Quark's Bar
+    - Resistance Is Futile
+    - Rogue Artificial Intelligence
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Stray from History
+    - Subcommander T'Pol
+    - Tal Shiar Operative
+    - Tea, Earl Grey, Hot
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Unicomplex
+    - V'Ger, the Intruder
+    - Wesley Crusher, Starfleet Cadet
+    slope: 0.0015880406950928238
+    e0: 3.0666666666666664
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Captain Jonathan Archer:
+  - theme: kw:Federation
+    enablers:
+    - Academy Instructor
+    - Andromedan Automatons
+    - Arcum Dagsson
+    - Armus, Skin of Evil
+    - Astute Terraformer
+    - Automated Warfare System
+    - Battle-Scarred Survivalist
+    - Beckett Mariner, Impetuous Ensign
+    - Blastoneuron
+    - Brad Boimler, Eager Ensign
+    - Bristly Bill, Spine Sower
+    - Bruvac the Grandiloquent
+    - Cantankerous Captain
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Kathryn Janeway
+    - Captain Michael Burnham
+    - Captain Pike, Fullness of Time
+    - Captain Sisay
+    - Cetacean Ops
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloistered Telepath
+    - Cold-Blooded Crew
+    - Commander Raffi Musiker
+    - Constable Odo
+    - Crystalline Entity
+    - Culber and Stamets, Star-Crossed
+    - Cybernetic Specialist
+    - D'Ghor Bloodletter
+    - D'Vana Tendi, Optimistic Ensign
+    - DOT-7 Repair Squad
+    - Dahar Master
+    - Dal R'El, Augment Orphan
+    - Daniels, Temporal Agent
+    - Data, New Life
+    - Dathon, His Heart Open
+    - David and Carol Marcus, Creators
+    - Deanna Troi, Psychic Counsel
+    - Dominion Assault Force
+    - Dominion Saboteur
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. Joseph M'Benga
+    - Dr. Leonard "Bones" McCoy
+    - Dr. McCoy, Surly Surgeon
+    - Drivnod, Carnage Dominus
+    - Elim Garak, Simple Tailor
+    - Emergency Holographic Crew
+    - Emergency Medical Hologram
+    - Empress Galina
+    - Ensign Pavel Chekov
+    - Erica Ortegas, Plucky Pilot
+    - Ertai Resurrected
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - Federation Probe
+    - Fugitive Listener
+    - Gabriel Lorca, Mirror Menace
+    - General Chang, Cold Warrior
+    - Georgiou, Terran Emperor
+    - Ghost of Illyria
+    - Gowron, Eager for Battle
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gul Dukat, Colonial Prefect
+    - Gwyndala, the Progeny
+    - Hemmer, Fixing What Is Broken
+    - Holo-Engineer
+    - Hologram Janeway
+    - Hologram Stalker
+    - Horta
+    - Hoshi Sato, Exolinguist
+    - Humpback Whales
+    - Interstellar Effigy
+    - Isshin, Two Heavens as One
+    - Jadzia Dax, Living Legacy
+    - Jake Sisko, War Correspondent
+    - Jett Reno, Problem Solver
+    - Jhoira, Weatherlight Captain
+    - Kai Winn, Faithless Leader
+    - Kenrith, the Returned King
+    - Khan, Despot by Design
+    - Khan, Vengeful Heart
+    - Kira Nerys, Firebrand
+    - Kirk, Commanding Officer
+    - L'Rell, Fierce Visionary
+    - La'An Noonien-Singh, Security
+    - Lieutenant Commander Data
+    - Loot, Exuberant Explorer
+    - Lore, Positronic Provocateur
+    - Lt. Cmdr. Geordi La Forge
+    - Lwaxana Troi, Charming Guest
+    - MACO Strike Team
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Miles O'Brien, Transporter Ops
+    - Mogis, God of Slaughter
+    - Moopsy
+    - Mr. Spock, Science Officer
+    - Mugato
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Nog, Ambitious Cadet
+    - Nyota Uhura, Communications
+    - Obsidian Order Operative
+    - Pah-Wraith
+    - Pet Sehlat
+    - Phlox, Unorthodox Doctor
+    - Photosynthetic Physician
+    - Picard, Leading by Example
+    - Planetary Patrol
+    - Prosper, Tome-Bound
+    - Q, Stacking the Deck
+    - Quark, Humble Proprietor
+    - Ravenous Cosmozoan
+    - Relentless Drednok
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rogue Artificial Intelligence
+    - Rok-Tahk, Budding Scientist
+    - Rutherford, Upgraded Ensign
+    - Saavik, Stoic Student
+    - Salt Vampire
+    - Sarek, Federation Ambassador
+    - Saru, Unthreatened
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Scotty, Miracle Worker
+    - Sela, Tal Shiar Paradox
+    - Sen Triplets
+    - Seven of Nine
+    - Seven of Nine, Unassimilated
+    - Sheoldred, the Apocalypse
+    - Shuttle Ace
+    - Silicate Surveyor
+    - Sisay, Weatherlight Captain
+    - Species 8472
+    - Spock, Always Your Friend
+    - Starfleet Security
+    - Starfleet Spanner Jockey
+    - Stella Lee, Wild Card
+    - Storied Veteran
+    - Subcommander T'Pol
+    - Sulu, Space Swashbuckler
+    - Suus Mahna Practitioner
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Tal Shiar Analyst
+    - Tal Shiar Operative
+    - Targ Wrangler
+    - Tasha Yar, Out of Time
+    - Tatyova, Benthic Druid
+    - Temporal Conqueror
+    - Thada Adel, Acquisitor
+    - The Caretaker
+    - The Doctor, EMH
+    - The Duras Sisters
+    - The Traveler
+    - Torbran, Thane of Red Fell
+    - Troubling Tribbles
+    - Una Chin-Riley, Number One
+    - V'Ger, the Intruder
+    - Vash, Freelance Archaeologist
+    - Wesley Crusher, Starfleet Cadet
+    - Will Riker, First in the Field
+    - Worf, Honor-Bound Warrior
+    - Worf, Intelligence Contractor
+    - Xenobotanist
+    - Xindi Surveyors
+    - Zefram Cochrane, Warp Pioneer
+    - Zero, Incorporeal Sensate
+    slope: 0.0015880406950928238
+    e0: 13.416666666666668
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Hoshi Sato, Exolinguist:
+  - theme: kw:Federation
+    enablers:
+    - Academy Instructor
+    - Andromedan Automatons
+    - Arcum Dagsson
+    - Armus, Skin of Evil
+    - Astute Terraformer
+    - Automated Warfare System
+    - Battle-Scarred Survivalist
+    - Beckett Mariner, Impetuous Ensign
+    - Blastoneuron
+    - Brad Boimler, Eager Ensign
+    - Bristly Bill, Spine Sower
+    - Bruvac the Grandiloquent
+    - Cantankerous Captain
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Captain Kathryn Janeway
+    - Captain Michael Burnham
+    - Captain Pike, Fullness of Time
+    - Captain Sisay
+    - Cetacean Ops
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloistered Telepath
+    - Cold-Blooded Crew
+    - Commander Raffi Musiker
+    - Constable Odo
+    - Crystalline Entity
+    - Culber and Stamets, Star-Crossed
+    - Cybernetic Specialist
+    - D'Ghor Bloodletter
+    - D'Vana Tendi, Optimistic Ensign
+    - DOT-7 Repair Squad
+    - Dahar Master
+    - Dal R'El, Augment Orphan
+    - Daniels, Temporal Agent
+    - Data, New Life
+    - Dathon, His Heart Open
+    - David and Carol Marcus, Creators
+    - Deanna Troi, Psychic Counsel
+    - Dominion Assault Force
+    - Dominion Saboteur
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. Joseph M'Benga
+    - Dr. Leonard "Bones" McCoy
+    - Dr. McCoy, Surly Surgeon
+    - Drivnod, Carnage Dominus
+    - Elim Garak, Simple Tailor
+    - Emergency Holographic Crew
+    - Emergency Medical Hologram
+    - Empress Galina
+    - Ensign Pavel Chekov
+    - Erica Ortegas, Plucky Pilot
+    - Ertai Resurrected
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - Federation Probe
+    - Fugitive Listener
+    - Gabriel Lorca, Mirror Menace
+    - General Chang, Cold Warrior
+    - Georgiou, Terran Emperor
+    - Ghost of Illyria
+    - Gowron, Eager for Battle
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gul Dukat, Colonial Prefect
+    - Gwyndala, the Progeny
+    - Hemmer, Fixing What Is Broken
+    - Holo-Engineer
+    - Hologram Janeway
+    - Hologram Stalker
+    - Horta
+    - Humpback Whales
+    - Interstellar Effigy
+    - Isshin, Two Heavens as One
+    - Jadzia Dax, Living Legacy
+    - Jake Sisko, War Correspondent
+    - Jett Reno, Problem Solver
+    - Jhoira, Weatherlight Captain
+    - Kai Winn, Faithless Leader
+    - Kenrith, the Returned King
+    - Khan, Despot by Design
+    - Khan, Vengeful Heart
+    - Kira Nerys, Firebrand
+    - Kirk, Commanding Officer
+    - L'Rell, Fierce Visionary
+    - La'An Noonien-Singh, Security
+    - Lieutenant Commander Data
+    - Loot, Exuberant Explorer
+    - Lore, Positronic Provocateur
+    - Lt. Cmdr. Geordi La Forge
+    - Lwaxana Troi, Charming Guest
+    - MACO Strike Team
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Miles O'Brien, Transporter Ops
+    - Mogis, God of Slaughter
+    - Moopsy
+    - Mr. Spock, Science Officer
+    - Mugato
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Nog, Ambitious Cadet
+    - Nyota Uhura, Communications
+    - Obsidian Order Operative
+    - Pah-Wraith
+    - Pet Sehlat
+    - Phlox, Unorthodox Doctor
+    - Photosynthetic Physician
+    - Picard, Leading by Example
+    - Planetary Patrol
+    - Prosper, Tome-Bound
+    - Q, Stacking the Deck
+    - Quark, Humble Proprietor
+    - Ravenous Cosmozoan
+    - Relentless Drednok
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rogue Artificial Intelligence
+    - Rok-Tahk, Budding Scientist
+    - Rutherford, Upgraded Ensign
+    - Saavik, Stoic Student
+    - Salt Vampire
+    - Sarek, Federation Ambassador
+    - Saru, Unthreatened
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Scotty, Miracle Worker
+    - Sela, Tal Shiar Paradox
+    - Sen Triplets
+    - Seven of Nine
+    - Seven of Nine, Unassimilated
+    - Sheoldred, the Apocalypse
+    - Shuttle Ace
+    - Silicate Surveyor
+    - Sisay, Weatherlight Captain
+    - Species 8472
+    - Spock, Always Your Friend
+    - Starfleet Security
+    - Starfleet Spanner Jockey
+    - Stella Lee, Wild Card
+    - Storied Veteran
+    - Subcommander T'Pol
+    - Sulu, Space Swashbuckler
+    - Suus Mahna Practitioner
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Tal Shiar Analyst
+    - Tal Shiar Operative
+    - Targ Wrangler
+    - Tasha Yar, Out of Time
+    - Tatyova, Benthic Druid
+    - Temporal Conqueror
+    - Thada Adel, Acquisitor
+    - The Caretaker
+    - The Doctor, EMH
+    - The Duras Sisters
+    - The Traveler
+    - Torbran, Thane of Red Fell
+    - Troubling Tribbles
+    - Una Chin-Riley, Number One
+    - V'Ger, the Intruder
+    - Vash, Freelance Archaeologist
+    - Wesley Crusher, Starfleet Cadet
+    - Will Riker, First in the Field
+    - Worf, Honor-Bound Warrior
+    - Worf, Intelligence Contractor
+    - Xenobotanist
+    - Xindi Surveyors
+    - Zefram Cochrane, Warp Pioneer
+    - Zero, Incorporeal Sensate
+    slope: 0.0015880406950928238
+    e0: 13.416666666666668
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Infinite Diversity:
+  - theme: kw:Federation
+    enablers:
+    - Academy Instructor
+    - Andromedan Automatons
+    - Arcum Dagsson
+    - Armus, Skin of Evil
+    - Astute Terraformer
+    - Automated Warfare System
+    - Battle-Scarred Survivalist
+    - Beckett Mariner, Impetuous Ensign
+    - Blastoneuron
+    - Brad Boimler, Eager Ensign
+    - Bristly Bill, Spine Sower
+    - Bruvac the Grandiloquent
+    - Cantankerous Captain
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Captain Kathryn Janeway
+    - Captain Michael Burnham
+    - Captain Pike, Fullness of Time
+    - Captain Sisay
+    - Cetacean Ops
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloistered Telepath
+    - Cold-Blooded Crew
+    - Commander Raffi Musiker
+    - Constable Odo
+    - Crystalline Entity
+    - Culber and Stamets, Star-Crossed
+    - Cybernetic Specialist
+    - D'Ghor Bloodletter
+    - D'Vana Tendi, Optimistic Ensign
+    - DOT-7 Repair Squad
+    - Dahar Master
+    - Dal R'El, Augment Orphan
+    - Daniels, Temporal Agent
+    - Data, New Life
+    - Dathon, His Heart Open
+    - David and Carol Marcus, Creators
+    - Deanna Troi, Psychic Counsel
+    - Dominion Assault Force
+    - Dominion Saboteur
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. Joseph M'Benga
+    - Dr. Leonard "Bones" McCoy
+    - Dr. McCoy, Surly Surgeon
+    - Drivnod, Carnage Dominus
+    - Elim Garak, Simple Tailor
+    - Emergency Holographic Crew
+    - Emergency Medical Hologram
+    - Empress Galina
+    - Ensign Pavel Chekov
+    - Erica Ortegas, Plucky Pilot
+    - Ertai Resurrected
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - Federation Probe
+    - Fugitive Listener
+    - Gabriel Lorca, Mirror Menace
+    - General Chang, Cold Warrior
+    - Georgiou, Terran Emperor
+    - Ghost of Illyria
+    - Gowron, Eager for Battle
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gul Dukat, Colonial Prefect
+    - Gwyndala, the Progeny
+    - Hemmer, Fixing What Is Broken
+    - Holo-Engineer
+    - Hologram Janeway
+    - Hologram Stalker
+    - Horta
+    - Hoshi Sato, Exolinguist
+    - Humpback Whales
+    - Interstellar Effigy
+    - Isshin, Two Heavens as One
+    - Jadzia Dax, Living Legacy
+    - Jake Sisko, War Correspondent
+    - Jett Reno, Problem Solver
+    - Jhoira, Weatherlight Captain
+    - Kai Winn, Faithless Leader
+    - Kenrith, the Returned King
+    - Khan, Despot by Design
+    - Khan, Vengeful Heart
+    - Kira Nerys, Firebrand
+    - Kirk, Commanding Officer
+    - L'Rell, Fierce Visionary
+    - La'An Noonien-Singh, Security
+    - Lieutenant Commander Data
+    - Loot, Exuberant Explorer
+    - Lore, Positronic Provocateur
+    - Lt. Cmdr. Geordi La Forge
+    - Lwaxana Troi, Charming Guest
+    - MACO Strike Team
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Miles O'Brien, Transporter Ops
+    - Mogis, God of Slaughter
+    - Moopsy
+    - Mr. Spock, Science Officer
+    - Mugato
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Nog, Ambitious Cadet
+    - Nyota Uhura, Communications
+    - Obsidian Order Operative
+    - Pah-Wraith
+    - Pet Sehlat
+    - Phlox, Unorthodox Doctor
+    - Photosynthetic Physician
+    - Picard, Leading by Example
+    - Planetary Patrol
+    - Prosper, Tome-Bound
+    - Q, Stacking the Deck
+    - Quark, Humble Proprietor
+    - Ravenous Cosmozoan
+    - Relentless Drednok
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rogue Artificial Intelligence
+    - Rok-Tahk, Budding Scientist
+    - Rutherford, Upgraded Ensign
+    - Saavik, Stoic Student
+    - Salt Vampire
+    - Sarek, Federation Ambassador
+    - Saru, Unthreatened
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Scotty, Miracle Worker
+    - Sela, Tal Shiar Paradox
+    - Sen Triplets
+    - Seven of Nine
+    - Seven of Nine, Unassimilated
+    - Sheoldred, the Apocalypse
+    - Shuttle Ace
+    - Silicate Surveyor
+    - Sisay, Weatherlight Captain
+    - Species 8472
+    - Spock, Always Your Friend
+    - Starfleet Security
+    - Starfleet Spanner Jockey
+    - Stella Lee, Wild Card
+    - Storied Veteran
+    - Subcommander T'Pol
+    - Sulu, Space Swashbuckler
+    - Suus Mahna Practitioner
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Tal Shiar Analyst
+    - Tal Shiar Operative
+    - Targ Wrangler
+    - Tasha Yar, Out of Time
+    - Tatyova, Benthic Druid
+    - Temporal Conqueror
+    - Thada Adel, Acquisitor
+    - The Caretaker
+    - The Doctor, EMH
+    - The Duras Sisters
+    - The Traveler
+    - Torbran, Thane of Red Fell
+    - Troubling Tribbles
+    - Una Chin-Riley, Number One
+    - V'Ger, the Intruder
+    - Vash, Freelance Archaeologist
+    - Wesley Crusher, Starfleet Cadet
+    - Will Riker, First in the Field
+    - Worf, Honor-Bound Warrior
+    - Worf, Intelligence Contractor
+    - Xenobotanist
+    - Xindi Surveyors
+    - Zefram Cochrane, Warp Pioneer
+    - Zero, Incorporeal Sensate
+    slope: 0.0015880406950928238
+    e0: 13.416666666666668
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  - theme: spells
+    enablers:
+    - 70,000 Light-Years from Home
+    - A Good Day to Die
+    - Adversary by Algorithm
+    - Boarding Action
+    - Branching Timeline
+    - Brazen Bluff
+    - Cloak and Phaser
+    - Command Decision
+    - Common Goal
+    - Consider the Prime Directive
+    - Dathon and Picard at El-Adrel
+    - Decree of Pain
+    - Deep Space Scan
+    - Dominion Infiltration
+    - Eject the Warp Core
+    - Encounter the Unknown
+    - Energize
+    - Federation Resupply
+    - Final Frontier
+    - First Contact
+    - Flare of Fortitude
+    - Genesis Effect
+    - Guidance Failure
+    - He's Dead, Jim
+    - Highly Illogical
+    - Hull Breach
+    - I'm a Doctor, Not a . . .
+    - Impossible Choice
+    - Khaaaaaaaaaaaannn!
+    - Live Long and Prosper
+    - Make It So
+    - Mirror Universe Intrusion
+    - Open Communications
+    - Pattern Buffer Preservation
+    - Perils of the Past
+    - Planetary Bombardment
+    - Plasma Cascade
+    - Pure Energy
+    - Reckless Impulse
+    - Red Alert!
+    - Resistance Is Futile
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Shields Up!
+    - Stray from History
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Destruction of Praxis
+    - The Needs of the Many
+    - There's Coffee in that Nebula
+    - Transporter Malfunction
+    - Vulcan Mind-Meld
+    slope: 0.0007838988497177226
+    e0: 4.293333333333334
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Saavik, Stoic Student:
+  - theme: kw:Federation
+    enablers:
+    - Academy Instructor
+    - Andromedan Automatons
+    - Arcum Dagsson
+    - Armus, Skin of Evil
+    - Astute Terraformer
+    - Automated Warfare System
+    - Battle-Scarred Survivalist
+    - Beckett Mariner, Impetuous Ensign
+    - Blastoneuron
+    - Brad Boimler, Eager Ensign
+    - Bristly Bill, Spine Sower
+    - Bruvac the Grandiloquent
+    - Cantankerous Captain
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Captain Kathryn Janeway
+    - Captain Michael Burnham
+    - Captain Pike, Fullness of Time
+    - Captain Sisay
+    - Cetacean Ops
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloistered Telepath
+    - Cold-Blooded Crew
+    - Commander Raffi Musiker
+    - Constable Odo
+    - Crystalline Entity
+    - Culber and Stamets, Star-Crossed
+    - Cybernetic Specialist
+    - D'Ghor Bloodletter
+    - D'Vana Tendi, Optimistic Ensign
+    - DOT-7 Repair Squad
+    - Dahar Master
+    - Dal R'El, Augment Orphan
+    - Daniels, Temporal Agent
+    - Data, New Life
+    - Dathon, His Heart Open
+    - David and Carol Marcus, Creators
+    - Deanna Troi, Psychic Counsel
+    - Dominion Assault Force
+    - Dominion Saboteur
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. Joseph M'Benga
+    - Dr. Leonard "Bones" McCoy
+    - Dr. McCoy, Surly Surgeon
+    - Drivnod, Carnage Dominus
+    - Elim Garak, Simple Tailor
+    - Emergency Holographic Crew
+    - Emergency Medical Hologram
+    - Empress Galina
+    - Ensign Pavel Chekov
+    - Erica Ortegas, Plucky Pilot
+    - Ertai Resurrected
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - Federation Probe
+    - Fugitive Listener
+    - Gabriel Lorca, Mirror Menace
+    - General Chang, Cold Warrior
+    - Georgiou, Terran Emperor
+    - Ghost of Illyria
+    - Gowron, Eager for Battle
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gul Dukat, Colonial Prefect
+    - Gwyndala, the Progeny
+    - Hemmer, Fixing What Is Broken
+    - Holo-Engineer
+    - Hologram Janeway
+    - Hologram Stalker
+    - Horta
+    - Hoshi Sato, Exolinguist
+    - Humpback Whales
+    - Interstellar Effigy
+    - Isshin, Two Heavens as One
+    - Jadzia Dax, Living Legacy
+    - Jake Sisko, War Correspondent
+    - Jett Reno, Problem Solver
+    - Jhoira, Weatherlight Captain
+    - Kai Winn, Faithless Leader
+    - Kenrith, the Returned King
+    - Khan, Despot by Design
+    - Khan, Vengeful Heart
+    - Kira Nerys, Firebrand
+    - Kirk, Commanding Officer
+    - L'Rell, Fierce Visionary
+    - La'An Noonien-Singh, Security
+    - Lieutenant Commander Data
+    - Loot, Exuberant Explorer
+    - Lore, Positronic Provocateur
+    - Lt. Cmdr. Geordi La Forge
+    - Lwaxana Troi, Charming Guest
+    - MACO Strike Team
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Miles O'Brien, Transporter Ops
+    - Mogis, God of Slaughter
+    - Moopsy
+    - Mr. Spock, Science Officer
+    - Mugato
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Nog, Ambitious Cadet
+    - Nyota Uhura, Communications
+    - Obsidian Order Operative
+    - Pah-Wraith
+    - Pet Sehlat
+    - Phlox, Unorthodox Doctor
+    - Photosynthetic Physician
+    - Picard, Leading by Example
+    - Planetary Patrol
+    - Prosper, Tome-Bound
+    - Q, Stacking the Deck
+    - Quark, Humble Proprietor
+    - Ravenous Cosmozoan
+    - Relentless Drednok
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rogue Artificial Intelligence
+    - Rok-Tahk, Budding Scientist
+    - Rutherford, Upgraded Ensign
+    - Salt Vampire
+    - Sarek, Federation Ambassador
+    - Saru, Unthreatened
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Scotty, Miracle Worker
+    - Sela, Tal Shiar Paradox
+    - Sen Triplets
+    - Seven of Nine
+    - Seven of Nine, Unassimilated
+    - Sheoldred, the Apocalypse
+    - Shuttle Ace
+    - Silicate Surveyor
+    - Sisay, Weatherlight Captain
+    - Species 8472
+    - Spock, Always Your Friend
+    - Starfleet Security
+    - Starfleet Spanner Jockey
+    - Stella Lee, Wild Card
+    - Storied Veteran
+    - Subcommander T'Pol
+    - Sulu, Space Swashbuckler
+    - Suus Mahna Practitioner
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Tal Shiar Analyst
+    - Tal Shiar Operative
+    - Targ Wrangler
+    - Tasha Yar, Out of Time
+    - Tatyova, Benthic Druid
+    - Temporal Conqueror
+    - Thada Adel, Acquisitor
+    - The Caretaker
+    - The Doctor, EMH
+    - The Duras Sisters
+    - The Traveler
+    - Torbran, Thane of Red Fell
+    - Troubling Tribbles
+    - Una Chin-Riley, Number One
+    - V'Ger, the Intruder
+    - Vash, Freelance Archaeologist
+    - Wesley Crusher, Starfleet Cadet
+    - Will Riker, First in the Field
+    - Worf, Honor-Bound Warrior
+    - Worf, Intelligence Contractor
+    - Xenobotanist
+    - Xindi Surveyors
+    - Zefram Cochrane, Warp Pioneer
+    - Zero, Incorporeal Sensate
+    slope: 0.0015880406950928238
+    e0: 13.416666666666668
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Sarek, Federation Ambassador:
+  - theme: kw:Federation
+    enablers:
+    - Academy Instructor
+    - Andromedan Automatons
+    - Arcum Dagsson
+    - Armus, Skin of Evil
+    - Astute Terraformer
+    - Automated Warfare System
+    - Battle-Scarred Survivalist
+    - Beckett Mariner, Impetuous Ensign
+    - Blastoneuron
+    - Brad Boimler, Eager Ensign
+    - Bristly Bill, Spine Sower
+    - Bruvac the Grandiloquent
+    - Cantankerous Captain
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Captain Kathryn Janeway
+    - Captain Michael Burnham
+    - Captain Pike, Fullness of Time
+    - Captain Sisay
+    - Cetacean Ops
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloistered Telepath
+    - Cold-Blooded Crew
+    - Commander Raffi Musiker
+    - Constable Odo
+    - Crystalline Entity
+    - Culber and Stamets, Star-Crossed
+    - Cybernetic Specialist
+    - D'Ghor Bloodletter
+    - D'Vana Tendi, Optimistic Ensign
+    - DOT-7 Repair Squad
+    - Dahar Master
+    - Dal R'El, Augment Orphan
+    - Daniels, Temporal Agent
+    - Data, New Life
+    - Dathon, His Heart Open
+    - David and Carol Marcus, Creators
+    - Deanna Troi, Psychic Counsel
+    - Dominion Assault Force
+    - Dominion Saboteur
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. Joseph M'Benga
+    - Dr. Leonard "Bones" McCoy
+    - Dr. McCoy, Surly Surgeon
+    - Drivnod, Carnage Dominus
+    - Elim Garak, Simple Tailor
+    - Emergency Holographic Crew
+    - Emergency Medical Hologram
+    - Empress Galina
+    - Ensign Pavel Chekov
+    - Erica Ortegas, Plucky Pilot
+    - Ertai Resurrected
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - Federation Probe
+    - Fugitive Listener
+    - Gabriel Lorca, Mirror Menace
+    - General Chang, Cold Warrior
+    - Georgiou, Terran Emperor
+    - Ghost of Illyria
+    - Gowron, Eager for Battle
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gul Dukat, Colonial Prefect
+    - Gwyndala, the Progeny
+    - Hemmer, Fixing What Is Broken
+    - Holo-Engineer
+    - Hologram Janeway
+    - Hologram Stalker
+    - Horta
+    - Hoshi Sato, Exolinguist
+    - Humpback Whales
+    - Interstellar Effigy
+    - Isshin, Two Heavens as One
+    - Jadzia Dax, Living Legacy
+    - Jake Sisko, War Correspondent
+    - Jett Reno, Problem Solver
+    - Jhoira, Weatherlight Captain
+    - Kai Winn, Faithless Leader
+    - Kenrith, the Returned King
+    - Khan, Despot by Design
+    - Khan, Vengeful Heart
+    - Kira Nerys, Firebrand
+    - Kirk, Commanding Officer
+    - L'Rell, Fierce Visionary
+    - La'An Noonien-Singh, Security
+    - Lieutenant Commander Data
+    - Loot, Exuberant Explorer
+    - Lore, Positronic Provocateur
+    - Lt. Cmdr. Geordi La Forge
+    - Lwaxana Troi, Charming Guest
+    - MACO Strike Team
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Miles O'Brien, Transporter Ops
+    - Mogis, God of Slaughter
+    - Moopsy
+    - Mr. Spock, Science Officer
+    - Mugato
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Nog, Ambitious Cadet
+    - Nyota Uhura, Communications
+    - Obsidian Order Operative
+    - Pah-Wraith
+    - Pet Sehlat
+    - Phlox, Unorthodox Doctor
+    - Photosynthetic Physician
+    - Picard, Leading by Example
+    - Planetary Patrol
+    - Prosper, Tome-Bound
+    - Q, Stacking the Deck
+    - Quark, Humble Proprietor
+    - Ravenous Cosmozoan
+    - Relentless Drednok
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rogue Artificial Intelligence
+    - Rok-Tahk, Budding Scientist
+    - Rutherford, Upgraded Ensign
+    - Saavik, Stoic Student
+    - Salt Vampire
+    - Saru, Unthreatened
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Scotty, Miracle Worker
+    - Sela, Tal Shiar Paradox
+    - Sen Triplets
+    - Seven of Nine
+    - Seven of Nine, Unassimilated
+    - Sheoldred, the Apocalypse
+    - Shuttle Ace
+    - Silicate Surveyor
+    - Sisay, Weatherlight Captain
+    - Species 8472
+    - Spock, Always Your Friend
+    - Starfleet Security
+    - Starfleet Spanner Jockey
+    - Stella Lee, Wild Card
+    - Storied Veteran
+    - Subcommander T'Pol
+    - Sulu, Space Swashbuckler
+    - Suus Mahna Practitioner
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Tal Shiar Analyst
+    - Tal Shiar Operative
+    - Targ Wrangler
+    - Tasha Yar, Out of Time
+    - Tatyova, Benthic Druid
+    - Temporal Conqueror
+    - Thada Adel, Acquisitor
+    - The Caretaker
+    - The Doctor, EMH
+    - The Duras Sisters
+    - The Traveler
+    - Torbran, Thane of Red Fell
+    - Troubling Tribbles
+    - Una Chin-Riley, Number One
+    - V'Ger, the Intruder
+    - Vash, Freelance Archaeologist
+    - Wesley Crusher, Starfleet Cadet
+    - Will Riker, First in the Field
+    - Worf, Honor-Bound Warrior
+    - Worf, Intelligence Contractor
+    - Xenobotanist
+    - Xindi Surveyors
+    - Zefram Cochrane, Warp Pioneer
+    - Zero, Incorporeal Sensate
+    slope: 0.0015880406950928238
+    e0: 13.416666666666668
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Starfleet Academy:
+  - theme: kw:Federation
+    enablers:
+    - Academy Instructor
+    - Andromedan Automatons
+    - Arcum Dagsson
+    - Armus, Skin of Evil
+    - Astute Terraformer
+    - Automated Warfare System
+    - Battle-Scarred Survivalist
+    - Beckett Mariner, Impetuous Ensign
+    - Blastoneuron
+    - Brad Boimler, Eager Ensign
+    - Bristly Bill, Spine Sower
+    - Bruvac the Grandiloquent
+    - Cantankerous Captain
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Captain Kathryn Janeway
+    - Captain Michael Burnham
+    - Captain Pike, Fullness of Time
+    - Captain Sisay
+    - Cetacean Ops
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloistered Telepath
+    - Cold-Blooded Crew
+    - Commander Raffi Musiker
+    - Constable Odo
+    - Crystalline Entity
+    - Culber and Stamets, Star-Crossed
+    - Cybernetic Specialist
+    - D'Ghor Bloodletter
+    - D'Vana Tendi, Optimistic Ensign
+    - DOT-7 Repair Squad
+    - Dahar Master
+    - Dal R'El, Augment Orphan
+    - Daniels, Temporal Agent
+    - Data, New Life
+    - Dathon, His Heart Open
+    - David and Carol Marcus, Creators
+    - Deanna Troi, Psychic Counsel
+    - Dominion Assault Force
+    - Dominion Saboteur
+    - Dominion Supervisor
+    - Dr. Beverly Crusher
+    - Dr. Joseph M'Benga
+    - Dr. Leonard "Bones" McCoy
+    - Dr. McCoy, Surly Surgeon
+    - Drivnod, Carnage Dominus
+    - Elim Garak, Simple Tailor
+    - Emergency Holographic Crew
+    - Emergency Medical Hologram
+    - Empress Galina
+    - Ensign Pavel Chekov
+    - Erica Ortegas, Plucky Pilot
+    - Ertai Resurrected
+    - Excalbian Gamemaster
+    - Federation Field Medic
+    - Federation Probe
+    - Fugitive Listener
+    - Gabriel Lorca, Mirror Menace
+    - General Chang, Cold Warrior
+    - Georgiou, Terran Emperor
+    - Ghost of Illyria
+    - Gowron, Eager for Battle
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gul Dukat, Colonial Prefect
+    - Gwyndala, the Progeny
+    - Hemmer, Fixing What Is Broken
+    - Holo-Engineer
+    - Hologram Janeway
+    - Hologram Stalker
+    - Horta
+    - Hoshi Sato, Exolinguist
+    - Humpback Whales
+    - Interstellar Effigy
+    - Isshin, Two Heavens as One
+    - Jadzia Dax, Living Legacy
+    - Jake Sisko, War Correspondent
+    - Jett Reno, Problem Solver
+    - Jhoira, Weatherlight Captain
+    - Kai Winn, Faithless Leader
+    - Kenrith, the Returned King
+    - Khan, Despot by Design
+    - Khan, Vengeful Heart
+    - Kira Nerys, Firebrand
+    - Kirk, Commanding Officer
+    - L'Rell, Fierce Visionary
+    - La'An Noonien-Singh, Security
+    - Lieutenant Commander Data
+    - Loot, Exuberant Explorer
+    - Lore, Positronic Provocateur
+    - Lt. Cmdr. Geordi La Forge
+    - Lwaxana Troi, Charming Guest
+    - MACO Strike Team
+    - Melkotian Adjudicator
+    - Mikaeus, the Lunarch
+    - Miles O'Brien, Transporter Ops
+    - Mogis, God of Slaughter
+    - Moopsy
+    - Mr. Spock, Science Officer
+    - Mugato
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Nog, Ambitious Cadet
+    - Nyota Uhura, Communications
+    - Obsidian Order Operative
+    - Pah-Wraith
+    - Pet Sehlat
+    - Phlox, Unorthodox Doctor
+    - Photosynthetic Physician
+    - Picard, Leading by Example
+    - Planetary Patrol
+    - Prosper, Tome-Bound
+    - Q, Stacking the Deck
+    - Quark, Humble Proprietor
+    - Ravenous Cosmozoan
+    - Relentless Drednok
+    - Riku of Many Paths
+    - Rishkar, Peema Renegade
+    - Rogue Artificial Intelligence
+    - Rok-Tahk, Budding Scientist
+    - Rutherford, Upgraded Ensign
+    - Saavik, Stoic Student
+    - Salt Vampire
+    - Sarek, Federation Ambassador
+    - Saru, Unthreatened
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Scotty, Miracle Worker
+    - Sela, Tal Shiar Paradox
+    - Sen Triplets
+    - Seven of Nine
+    - Seven of Nine, Unassimilated
+    - Sheoldred, the Apocalypse
+    - Shuttle Ace
+    - Silicate Surveyor
+    - Sisay, Weatherlight Captain
+    - Species 8472
+    - Spock, Always Your Friend
+    - Starfleet Security
+    - Starfleet Spanner Jockey
+    - Stella Lee, Wild Card
+    - Storied Veteran
+    - Subcommander T'Pol
+    - Sulu, Space Swashbuckler
+    - Suus Mahna Practitioner
+    - Sylvia Tilly, Joy of Discovery
+    - Syndicate Liquidators
+    - Tactical Officer
+    - Tal Shiar Analyst
+    - Tal Shiar Operative
+    - Targ Wrangler
+    - Tasha Yar, Out of Time
+    - Tatyova, Benthic Druid
+    - Temporal Conqueror
+    - Thada Adel, Acquisitor
+    - The Caretaker
+    - The Doctor, EMH
+    - The Duras Sisters
+    - The Traveler
+    - Torbran, Thane of Red Fell
+    - Troubling Tribbles
+    - Una Chin-Riley, Number One
+    - V'Ger, the Intruder
+    - Vash, Freelance Archaeologist
+    - Wesley Crusher, Starfleet Cadet
+    - Will Riker, First in the Field
+    - Worf, Honor-Bound Warrior
+    - Worf, Intelligence Contractor
+    - Xenobotanist
+    - Xindi Surveyors
+    - Zefram Cochrane, Warp Pioneer
+    - Zero, Incorporeal Sensate
+    slope: 0.0015880406950928238
+    e0: 13.416666666666668
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Captain Michael Burnham:
+  - theme: lands
+    enablers:
+    - Captain Kathryn Janeway
+    - Cold-Blooded Crew
+    - Erica Ortegas, Plucky Pilot
+    - Final Frontier
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Hit It!
+    - Horta
+    - Humpback Whales
+    - Loot, Exuberant Explorer
+    - Nog, Ambitious Cadet
+    - Rogue Artificial Intelligence
+    - Unexplored Territory
+    - Warp Core
+    - Warp Speed
+    slope: 0.0025020968259564093
+    e0: 1.1500000000000001
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Cleveland Booker, Empath:
+  - theme: lands
+    enablers:
+    - Captain Kathryn Janeway
+    - Cold-Blooded Crew
+    - Erica Ortegas, Plucky Pilot
+    - Final Frontier
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Hit It!
+    - Horta
+    - Humpback Whales
+    - Loot, Exuberant Explorer
+    - Nog, Ambitious Cadet
+    - Rogue Artificial Intelligence
+    - Unexplored Territory
+    - Warp Core
+    - Warp Speed
+    slope: 0.0025020968259564093
+    e0: 1.1500000000000001
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Dal R'El, Augment Orphan:
+  - theme: lands
+    enablers:
+    - Captain Kathryn Janeway
+    - Cold-Blooded Crew
+    - Erica Ortegas, Plucky Pilot
+    - Final Frontier
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Hit It!
+    - Horta
+    - Humpback Whales
+    - Loot, Exuberant Explorer
+    - Nog, Ambitious Cadet
+    - Rogue Artificial Intelligence
+    - Unexplored Territory
+    - Warp Core
+    - Warp Speed
+    slope: 0.0025020968259564093
+    e0: 1.1500000000000001
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Exploratory Mission:
+  - theme: lands
+    enablers:
+    - Captain Kathryn Janeway
+    - Cold-Blooded Crew
+    - Erica Ortegas, Plucky Pilot
+    - Final Frontier
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Hit It!
+    - Horta
+    - Humpback Whales
+    - Loot, Exuberant Explorer
+    - Nog, Ambitious Cadet
+    - Rogue Artificial Intelligence
+    - Unexplored Territory
+    - Warp Core
+    - Warp Speed
+    slope: 0.0025020968259564093
+    e0: 1.1500000000000001
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Jake Sisko, War Correspondent:
+  - theme: lands
+    enablers:
+    - Captain Kathryn Janeway
+    - Cold-Blooded Crew
+    - Erica Ortegas, Plucky Pilot
+    - Final Frontier
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Hit It!
+    - Horta
+    - Humpback Whales
+    - Loot, Exuberant Explorer
+    - Nog, Ambitious Cadet
+    - Rogue Artificial Intelligence
+    - Unexplored Territory
+    - Warp Core
+    - Warp Speed
+    slope: 0.0025020968259564093
+    e0: 1.1500000000000001
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Planetary Patrol:
+  - theme: lands
+    enablers:
+    - Captain Kathryn Janeway
+    - Cold-Blooded Crew
+    - Erica Ortegas, Plucky Pilot
+    - Final Frontier
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Hit It!
+    - Horta
+    - Humpback Whales
+    - Loot, Exuberant Explorer
+    - Nog, Ambitious Cadet
+    - Rogue Artificial Intelligence
+    - Unexplored Territory
+    - Warp Core
+    - Warp Speed
+    slope: 0.0025020968259564093
+    e0: 1.1500000000000001
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Saurian Explorer:
+  - theme: lands
+    enablers:
+    - Captain Kathryn Janeway
+    - Cold-Blooded Crew
+    - Erica Ortegas, Plucky Pilot
+    - Final Frontier
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Hit It!
+    - Horta
+    - Humpback Whales
+    - Loot, Exuberant Explorer
+    - Nog, Ambitious Cadet
+    - Rogue Artificial Intelligence
+    - Unexplored Territory
+    - Warp Core
+    - Warp Speed
+    slope: 0.0025020968259564093
+    e0: 1.1500000000000001
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Syndicate Liquidators:
+  - theme: lands
+    enablers:
+    - Captain Kathryn Janeway
+    - Cold-Blooded Crew
+    - Erica Ortegas, Plucky Pilot
+    - Final Frontier
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Hit It!
+    - Horta
+    - Humpback Whales
+    - Loot, Exuberant Explorer
+    - Nog, Ambitious Cadet
+    - Rogue Artificial Intelligence
+    - Unexplored Territory
+    - Warp Core
+    - Warp Speed
+    slope: 0.0025020968259564093
+    e0: 1.1500000000000001
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Tatyova, Benthic Druid:
+  - theme: lands
+    enablers:
+    - Captain Kathryn Janeway
+    - Cold-Blooded Crew
+    - Erica Ortegas, Plucky Pilot
+    - Final Frontier
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Hit It!
+    - Horta
+    - Humpback Whales
+    - Loot, Exuberant Explorer
+    - Nog, Ambitious Cadet
+    - Rogue Artificial Intelligence
+    - Unexplored Territory
+    - Warp Core
+    - Warp Speed
+    slope: 0.0025020968259564093
+    e0: 1.1500000000000001
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Xindi Surveyors:
+  - theme: lands
+    enablers:
+    - Captain Kathryn Janeway
+    - Cold-Blooded Crew
+    - Erica Ortegas, Plucky Pilot
+    - Final Frontier
+    - Free Borg Revolutionaries
+    - Genesis Device
+    - Hit It!
+    - Horta
+    - Humpback Whales
+    - Loot, Exuberant Explorer
+    - Nog, Ambitious Cadet
+    - Rogue Artificial Intelligence
+    - Unexplored Territory
+    - Warp Core
+    - Warp Speed
+    slope: 0.0025020968259564093
+    e0: 1.1500000000000001
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Dr. Beverly Crusher:
+  - theme: lifegain
+    enablers:
+    - All Good Things...
+    - Amok Time
+    - Andoria
+    - Artificial Anomaly
+    - Bajor
+    - Blastoneuron
+    - Brad Boimler, Eager Ensign
+    - Cardassia Prime
+    - Commander Raffi Musiker
+    - Daniels, Temporal Agent
+    - Earth, Sector 001
+    - Elim Garak, Simple Tailor
+    - Emergency Medical Hologram
+    - Federation Outpost
+    - Ferenginar
+    - First Contact
+    - Jake Sisko, War Correspondent
+    - Locutus, the One Who Speaks
+    - Obsidian Order Operative
+    - Orion
+    - Qo'noS
+    - Relentless Drednok
+    - Risa
+    - Rogue Artificial Intelligence
+    - Romulus
+    - Salt Vampire
+    - Sheoldred, the Apocalypse
+    - Shuttle Ace
+    - Sickbay
+    - Tatyova, Benthic Druid
+    - Tea, Earl Grey, Hot
+    - Test of Courage
+    - The City on the Edge of Forever
+    - The Measure of a Man
+    - U.S.S. Enterprise-A, Free Spirit
+    - Vulcan
+    - Zero, Incorporeal Sensate
+    slope: 0.002465773798913662
+    e0: 2.836666666666667
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Neelix, Moral Support:
+  - theme: lifegain
+    enablers:
+    - All Good Things...
+    - Amok Time
+    - Andoria
+    - Artificial Anomaly
+    - Bajor
+    - Blastoneuron
+    - Brad Boimler, Eager Ensign
+    - Cardassia Prime
+    - Commander Raffi Musiker
+    - Daniels, Temporal Agent
+    - Earth, Sector 001
+    - Elim Garak, Simple Tailor
+    - Emergency Medical Hologram
+    - Federation Outpost
+    - Ferenginar
+    - First Contact
+    - Jake Sisko, War Correspondent
+    - Locutus, the One Who Speaks
+    - Obsidian Order Operative
+    - Orion
+    - Qo'noS
+    - Relentless Drednok
+    - Risa
+    - Rogue Artificial Intelligence
+    - Romulus
+    - Salt Vampire
+    - Sheoldred, the Apocalypse
+    - Shuttle Ace
+    - Sickbay
+    - Tatyova, Benthic Druid
+    - Tea, Earl Grey, Hot
+    - Test of Courage
+    - The City on the Edge of Forever
+    - The Measure of a Man
+    - U.S.S. Enterprise-A, Free Spirit
+    - Vulcan
+    - Zero, Incorporeal Sensate
+    slope: 0.002465773798913662
+    e0: 2.836666666666667
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Sickbay:
+  - theme: lifegain
+    enablers:
+    - All Good Things...
+    - Amok Time
+    - Andoria
+    - Artificial Anomaly
+    - Bajor
+    - Blastoneuron
+    - Brad Boimler, Eager Ensign
+    - Cardassia Prime
+    - Commander Raffi Musiker
+    - Daniels, Temporal Agent
+    - Earth, Sector 001
+    - Elim Garak, Simple Tailor
+    - Emergency Medical Hologram
+    - Federation Outpost
+    - Ferenginar
+    - First Contact
+    - Jake Sisko, War Correspondent
+    - Locutus, the One Who Speaks
+    - Obsidian Order Operative
+    - Orion
+    - Qo'noS
+    - Relentless Drednok
+    - Risa
+    - Rogue Artificial Intelligence
+    - Romulus
+    - Salt Vampire
+    - Sheoldred, the Apocalypse
+    - Shuttle Ace
+    - Tatyova, Benthic Druid
+    - Tea, Earl Grey, Hot
+    - Test of Courage
+    - The City on the Edge of Forever
+    - The Measure of a Man
+    - U.S.S. Enterprise-A, Free Spirit
+    - Vulcan
+    - Zero, Incorporeal Sensate
+    slope: 0.002465773798913662
+    e0: 2.836666666666667
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Automated Warfare System:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Battle-Scarred Survivalist:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Eject the Warp Core:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  General Chang, Cold Warrior:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Gowron, Eager for Battle:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Grand Nagus Zek:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  In the Pale Moonlight:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Khan, Vengeful Heart:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  L'Rell, Fierce Visionary:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Mogis, God of Slaughter:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Phyrexian Tower:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Sarcophagus, Ship of the Dead:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  The City on the Edge of Forever:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  The Needs of the Many:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Vengeance Mission:
+  - theme: sacrifice
+    enablers:
+    - A Good Day to Die
+    - Academy Instructor
+    - Adversary by Algorithm
+    - Antagonist Incorporator
+    - Artificial Anomaly
+    - Assembly Specialist
+    - Blastoneuron
+    - Boarding Action
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Cha'DIch Investigator
+    - Cleveland Booker, Empath
+    - Cloak and Phaser
+    - Conquest Mission
+    - D-7 Battle Cruiser
+    - David and Carol Marcus, Creators
+    - Dominion Infiltration
+    - Dr. Leonard "Bones" McCoy
+    - Excalbian Gamemaster
+    - Gaseous Anomaly
+    - Genesis Effect
+    - Georgiou, Terran Emperor
+    - Grand Nagus Zek
+    - Gray and Adira, Forever Joined
+    - Gwyndala, the Progeny
+    - Holo-Engineer
+    - Hologram Stalker
+    - Impossible Choice
+    - In the Pale Moonlight
+    - Kobayashi Maru Scenario
+    - L'Rell, Fierce Visionary
+    - MACO Strike Team
+    - Make It So
+    - Mirror Universe Intrusion
+    - Munitions Enthusiast
+    - Neelix, Moral Support
+    - Photosynthetic Physician
+    - Prosper, Tome-Bound
+    - Quark, Humble Proprietor
+    - Replicator
+    - Riku of Many Paths
+    - Rok-Tahk, Budding Scientist
+    - Saurian Explorer
+    - Savvy Profiteer
+    - Sela, Tal Shiar Paradox
+    - Spatial Anomaly
+    - Stable Wormhole
+    - Starfleet Security
+    - Subspace Anomaly
+    - Tasha Yar, Out of Time
+    - Temporal Anomaly
+    - Temporal Conqueror
+    - Tenacious Drone
+    - The City on the Edge of Forever
+    - The Destruction of Praxis
+    - The Duras Sisters
+    - The Inner Light
+    - Troubling Tribbles
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Enterprise-A, Free Spirit
+    slope: 0.001765131373118186
+    e0: 4.753333333333333
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Academy Instructor:
+  - theme: spells
+    enablers:
+    - 70,000 Light-Years from Home
+    - A Good Day to Die
+    - Adversary by Algorithm
+    - Boarding Action
+    - Branching Timeline
+    - Brazen Bluff
+    - Cloak and Phaser
+    - Command Decision
+    - Common Goal
+    - Consider the Prime Directive
+    - Dathon and Picard at El-Adrel
+    - Decree of Pain
+    - Deep Space Scan
+    - Dominion Infiltration
+    - Eject the Warp Core
+    - Encounter the Unknown
+    - Energize
+    - Federation Resupply
+    - Final Frontier
+    - First Contact
+    - Flare of Fortitude
+    - Genesis Effect
+    - Guidance Failure
+    - He's Dead, Jim
+    - Highly Illogical
+    - Hull Breach
+    - I'm a Doctor, Not a . . .
+    - Impossible Choice
+    - Infinite Diversity
+    - Khaaaaaaaaaaaannn!
+    - Live Long and Prosper
+    - Make It So
+    - Mirror Universe Intrusion
+    - Open Communications
+    - Pattern Buffer Preservation
+    - Perils of the Past
+    - Planetary Bombardment
+    - Plasma Cascade
+    - Pure Energy
+    - Reckless Impulse
+    - Red Alert!
+    - Resistance Is Futile
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Shields Up!
+    - Stray from History
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Destruction of Praxis
+    - The Needs of the Many
+    - There's Coffee in that Nebula
+    - Transporter Malfunction
+    - Vulcan Mind-Meld
+    slope: 0.0007838988497177226
+    e0: 4.293333333333334
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  - theme: type:Officer
+    enablers:
+    - Beckett Mariner, Impetuous Ensign
+    - Brad Boimler, Eager Ensign
+    - Cantankerous Captain
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Captain Kathryn Janeway
+    - Captain Michael Burnham
+    - Captain Pike, Fullness of Time
+    - Cetacean Ops
+    - Commander Raffi Musiker
+    - Dathon, His Heart Open
+    - Emergency Holographic Crew
+    - Gabriel Lorca, Mirror Menace
+    - General Chang, Cold Warrior
+    - Gray and Adira, Forever Joined
+    - Hologram Janeway
+    - Kirk, Commanding Officer
+    - Nyota Uhura, Communications
+    - Obsidian Order Operative
+    - Picard, Leading by Example
+    - Saru, Unthreatened
+    - Seven of Nine, Unassimilated
+    - Starfleet Security
+    - Suus Mahna Practitioner
+    - Tactical Officer
+    - Tal Shiar Operative
+    - Tasha Yar, Out of Time
+    - Una Chin-Riley, Number One
+    - Wesley Crusher, Starfleet Cadet
+    - Will Riker, First in the Field
+    - Worf, Honor-Bound Warrior
+    slope: 0.0015880406950928238
+    e0: 2.6066666666666665
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Anthropological Mission:
+  - theme: spells
+    enablers:
+    - 70,000 Light-Years from Home
+    - A Good Day to Die
+    - Adversary by Algorithm
+    - Boarding Action
+    - Branching Timeline
+    - Brazen Bluff
+    - Cloak and Phaser
+    - Command Decision
+    - Common Goal
+    - Consider the Prime Directive
+    - Dathon and Picard at El-Adrel
+    - Decree of Pain
+    - Deep Space Scan
+    - Dominion Infiltration
+    - Eject the Warp Core
+    - Encounter the Unknown
+    - Energize
+    - Federation Resupply
+    - Final Frontier
+    - First Contact
+    - Flare of Fortitude
+    - Genesis Effect
+    - Guidance Failure
+    - He's Dead, Jim
+    - Highly Illogical
+    - Hull Breach
+    - I'm a Doctor, Not a . . .
+    - Impossible Choice
+    - Infinite Diversity
+    - Khaaaaaaaaaaaannn!
+    - Live Long and Prosper
+    - Make It So
+    - Mirror Universe Intrusion
+    - Open Communications
+    - Pattern Buffer Preservation
+    - Perils of the Past
+    - Planetary Bombardment
+    - Plasma Cascade
+    - Pure Energy
+    - Reckless Impulse
+    - Red Alert!
+    - Resistance Is Futile
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Shields Up!
+    - Stray from History
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Destruction of Praxis
+    - The Needs of the Many
+    - There's Coffee in that Nebula
+    - Transporter Malfunction
+    - Vulcan Mind-Meld
+    slope: 0.0007838988497177226
+    e0: 4.293333333333334
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Cetacean Ops:
+  - theme: spells
+    enablers:
+    - 70,000 Light-Years from Home
+    - A Good Day to Die
+    - Adversary by Algorithm
+    - Boarding Action
+    - Branching Timeline
+    - Brazen Bluff
+    - Cloak and Phaser
+    - Command Decision
+    - Common Goal
+    - Consider the Prime Directive
+    - Dathon and Picard at El-Adrel
+    - Decree of Pain
+    - Deep Space Scan
+    - Dominion Infiltration
+    - Eject the Warp Core
+    - Encounter the Unknown
+    - Energize
+    - Federation Resupply
+    - Final Frontier
+    - First Contact
+    - Flare of Fortitude
+    - Genesis Effect
+    - Guidance Failure
+    - He's Dead, Jim
+    - Highly Illogical
+    - Hull Breach
+    - I'm a Doctor, Not a . . .
+    - Impossible Choice
+    - Infinite Diversity
+    - Khaaaaaaaaaaaannn!
+    - Live Long and Prosper
+    - Make It So
+    - Mirror Universe Intrusion
+    - Open Communications
+    - Pattern Buffer Preservation
+    - Perils of the Past
+    - Planetary Bombardment
+    - Plasma Cascade
+    - Pure Energy
+    - Reckless Impulse
+    - Red Alert!
+    - Resistance Is Futile
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Shields Up!
+    - Stray from History
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Destruction of Praxis
+    - The Needs of the Many
+    - There's Coffee in that Nebula
+    - Transporter Malfunction
+    - Vulcan Mind-Meld
+    slope: 0.0007838988497177226
+    e0: 4.293333333333334
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Romulan Bird-of-Prey:
+  - theme: spells
+    enablers:
+    - 70,000 Light-Years from Home
+    - A Good Day to Die
+    - Adversary by Algorithm
+    - Boarding Action
+    - Branching Timeline
+    - Brazen Bluff
+    - Cloak and Phaser
+    - Command Decision
+    - Common Goal
+    - Consider the Prime Directive
+    - Dathon and Picard at El-Adrel
+    - Decree of Pain
+    - Deep Space Scan
+    - Dominion Infiltration
+    - Eject the Warp Core
+    - Encounter the Unknown
+    - Energize
+    - Federation Resupply
+    - Final Frontier
+    - First Contact
+    - Flare of Fortitude
+    - Genesis Effect
+    - Guidance Failure
+    - He's Dead, Jim
+    - Highly Illogical
+    - Hull Breach
+    - I'm a Doctor, Not a . . .
+    - Impossible Choice
+    - Infinite Diversity
+    - Khaaaaaaaaaaaannn!
+    - Live Long and Prosper
+    - Make It So
+    - Mirror Universe Intrusion
+    - Open Communications
+    - Pattern Buffer Preservation
+    - Perils of the Past
+    - Planetary Bombardment
+    - Plasma Cascade
+    - Pure Energy
+    - Reckless Impulse
+    - Red Alert!
+    - Resistance Is Futile
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Shields Up!
+    - Stray from History
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Destruction of Praxis
+    - The Needs of the Many
+    - There's Coffee in that Nebula
+    - Transporter Malfunction
+    - Vulcan Mind-Meld
+    slope: 0.0007838988497177226
+    e0: 4.293333333333334
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Stella Lee, Wild Card:
+  - theme: spells
+    enablers:
+    - 70,000 Light-Years from Home
+    - A Good Day to Die
+    - Adversary by Algorithm
+    - Boarding Action
+    - Branching Timeline
+    - Brazen Bluff
+    - Cloak and Phaser
+    - Command Decision
+    - Common Goal
+    - Consider the Prime Directive
+    - Dathon and Picard at El-Adrel
+    - Decree of Pain
+    - Deep Space Scan
+    - Dominion Infiltration
+    - Eject the Warp Core
+    - Encounter the Unknown
+    - Energize
+    - Federation Resupply
+    - Final Frontier
+    - First Contact
+    - Flare of Fortitude
+    - Genesis Effect
+    - Guidance Failure
+    - He's Dead, Jim
+    - Highly Illogical
+    - Hull Breach
+    - I'm a Doctor, Not a . . .
+    - Impossible Choice
+    - Infinite Diversity
+    - Khaaaaaaaaaaaannn!
+    - Live Long and Prosper
+    - Make It So
+    - Mirror Universe Intrusion
+    - Open Communications
+    - Pattern Buffer Preservation
+    - Perils of the Past
+    - Planetary Bombardment
+    - Plasma Cascade
+    - Pure Energy
+    - Reckless Impulse
+    - Red Alert!
+    - Resistance Is Futile
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Shields Up!
+    - Stray from History
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Destruction of Praxis
+    - The Needs of the Many
+    - There's Coffee in that Nebula
+    - Transporter Malfunction
+    - Vulcan Mind-Meld
+    slope: 0.0007838988497177226
+    e0: 4.293333333333334
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Tal Shiar Analyst:
+  - theme: spells
+    enablers:
+    - 70,000 Light-Years from Home
+    - A Good Day to Die
+    - Adversary by Algorithm
+    - Boarding Action
+    - Branching Timeline
+    - Brazen Bluff
+    - Cloak and Phaser
+    - Command Decision
+    - Common Goal
+    - Consider the Prime Directive
+    - Dathon and Picard at El-Adrel
+    - Decree of Pain
+    - Deep Space Scan
+    - Dominion Infiltration
+    - Eject the Warp Core
+    - Encounter the Unknown
+    - Energize
+    - Federation Resupply
+    - Final Frontier
+    - First Contact
+    - Flare of Fortitude
+    - Genesis Effect
+    - Guidance Failure
+    - He's Dead, Jim
+    - Highly Illogical
+    - Hull Breach
+    - I'm a Doctor, Not a . . .
+    - Impossible Choice
+    - Infinite Diversity
+    - Khaaaaaaaaaaaannn!
+    - Live Long and Prosper
+    - Make It So
+    - Mirror Universe Intrusion
+    - Open Communications
+    - Pattern Buffer Preservation
+    - Perils of the Past
+    - Planetary Bombardment
+    - Plasma Cascade
+    - Pure Energy
+    - Reckless Impulse
+    - Red Alert!
+    - Resistance Is Futile
+    - Rules of Acquisition
+    - Set Phasers to . . .
+    - Shields Up!
+    - Stray from History
+    - Test of Conviction
+    - Test of Courage
+    - Test of Identity
+    - Test of Loyalty
+    - Test of Priorities
+    - The Destruction of Praxis
+    - The Needs of the Many
+    - There's Coffee in that Nebula
+    - Transporter Malfunction
+    - Vulcan Mind-Meld
+    slope: 0.0007838988497177226
+    e0: 4.293333333333334
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Captain Benjamin Sisko:
+  - theme: type:Officer
+    enablers:
+    - Academy Instructor
+    - Beckett Mariner, Impetuous Ensign
+    - Brad Boimler, Eager Ensign
+    - Cantankerous Captain
+    - Captain James T. Kirk
+    - Captain Jean-Luc Picard
+    - Captain Jonathan Archer
+    - Captain Kathryn Janeway
+    - Captain Michael Burnham
+    - Captain Pike, Fullness of Time
+    - Cetacean Ops
+    - Commander Raffi Musiker
+    - Dathon, His Heart Open
+    - Emergency Holographic Crew
+    - Gabriel Lorca, Mirror Menace
+    - General Chang, Cold Warrior
+    - Gray and Adira, Forever Joined
+    - Hologram Janeway
+    - Kirk, Commanding Officer
+    - Nyota Uhura, Communications
+    - Obsidian Order Operative
+    - Picard, Leading by Example
+    - Saru, Unthreatened
+    - Seven of Nine, Unassimilated
+    - Starfleet Security
+    - Suus Mahna Practitioner
+    - Tactical Officer
+    - Tal Shiar Operative
+    - Tasha Yar, Out of Time
+    - Una Chin-Riley, Number One
+    - Wesley Crusher, Starfleet Cadet
+    - Will Riker, First in the Field
+    - Worf, Honor-Bound Warrior
+    slope: 0.0015880406950928238
+    e0: 2.6066666666666665
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Captain Jean-Luc Picard:
+  - theme: type:Officer
+    enablers:
+    - Academy Instructor
+    - Beckett Mariner, Impetuous Ensign
+    - Brad Boimler, Eager Ensign
+    - Cantankerous Captain
+    - Captain Benjamin Sisko
+    - Captain James T. Kirk
+    - Captain Jonathan Archer
+    - Captain Kathryn Janeway
+    - Captain Michael Burnham
+    - Captain Pike, Fullness of Time
+    - Cetacean Ops
+    - Commander Raffi Musiker
+    - Dathon, His Heart Open
+    - Emergency Holographic Crew
+    - Gabriel Lorca, Mirror Menace
+    - General Chang, Cold Warrior
+    - Gray and Adira, Forever Joined
+    - Hologram Janeway
+    - Kirk, Commanding Officer
+    - Nyota Uhura, Communications
+    - Obsidian Order Operative
+    - Picard, Leading by Example
+    - Saru, Unthreatened
+    - Seven of Nine, Unassimilated
+    - Starfleet Security
+    - Suus Mahna Practitioner
+    - Tactical Officer
+    - Tal Shiar Operative
+    - Tasha Yar, Out of Time
+    - Una Chin-Riley, Number One
+    - Wesley Crusher, Starfleet Cadet
+    - Will Riker, First in the Field
+    - Worf, Honor-Bound Warrior
+    slope: 0.0015880406950928238
+    e0: 2.6066666666666665
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Hemmer, Fixing What Is Broken:
+  - theme: type:Spacecraft
+    enablers:
+    - Borg Cube
+    - Class-F Shuttlecraft
+    - D-7 Battle Cruiser
+    - Deep Space 9
+    - Enterprise NX-01
+    - H.M.S. Bounty, Unlikely Timeship
+    - Oberth-Class Starship
+    - Romulan Bird-of-Prey
+    - Sarcophagus, Ship of the Dead
+    - Suurok-Class Science Vessel
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Discovery, at Black Alert
+    - U.S.S. Enterprise-A, Free Spirit
+    - U.S.S. Enterprise-D, Galaxy-Class
+    - U.S.S. Excelsior, Cutting Edge
+    - U.S.S. Reliant, From Hell's Heart
+    - U.S.S. Voyager, Lone Wanderer
+    slope: 0.0015880406950928238
+    e0: 1.3033333333333332
+    measured: false
+    raw_slope_iwd: null
+    z: null
+  Zefram Cochrane, Warp Pioneer:
+  - theme: type:Spacecraft
+    enablers:
+    - Borg Cube
+    - Class-F Shuttlecraft
+    - D-7 Battle Cruiser
+    - Deep Space 9
+    - Enterprise NX-01
+    - H.M.S. Bounty, Unlikely Timeship
+    - Oberth-Class Starship
+    - Romulan Bird-of-Prey
+    - Sarcophagus, Ship of the Dead
+    - Suurok-Class Science Vessel
+    - U.S.S. Cerritos, Following Up
+    - U.S.S. Discovery, at Black Alert
+    - U.S.S. Enterprise-A, Free Spirit
+    - U.S.S. Enterprise-D, Galaxy-Class
+    - U.S.S. Excelsior, Cutting Edge
+    - U.S.S. Reliant, From Hell's Heart
+    - U.S.S. Voyager, Lone Wanderer
+    slope: 0.0015880406950928238
+    e0: 1.3033333333333332
+    measured: false
+    raw_slope_iwd: null
+    z: null
+tau: 0.0
+notes:
+- nessun dato per coppia in TRK premier
+- nessun game data o tag per TRK premier
+- 'payoff senza game data: pendenza media del tipo di tema (priors/connections_prior.yaml)'
+fitted_at: '2026-11-28'

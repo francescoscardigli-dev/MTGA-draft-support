@@ -61,6 +61,7 @@ class Projector:
         self.c_arch = model.coef["arch"]
         self.synergy = None      # SynergyRuntime opzionale (Fase 5): entra nel punteggio
         self.synergy_info = None  # SynergyRuntime solo per spiegare (temi delle carte)
+        self.connections = None   # ConnectionsRuntime (Fase 11): qualita' per coppia, payoff ed enabler
         self.shift: dict[str, float] = {}   # spostamento delle carte future per archetipo (segnali, signals.py)
 
     # -- valore del mazzo proiettato -----------------------------------------------------------
@@ -87,6 +88,10 @@ class Projector:
 
     def pool_values(self, pool: Sequence[Card], pair: str) -> np.ndarray:
         # solo magie: le terre non occupano i 23 posti delle magie, valgono per il fixing
+        cx = self.connections
+        if cx is not None and cx.use_pair:
+            return np.array([c.q + cx.dev(c.name, pair) for c in pool if not c.is_land and c.castable_in(pair)],
+                            dtype=float)
         return np.array([c.q for c in pool if not c.is_land and c.castable_in(pair)], dtype=float)
 
     def fixing_value(self, cards: Sequence[Card], pair: str) -> float:
@@ -118,10 +123,14 @@ class Projector:
             f = fut + self.shift.get(a, 0.0) if self.shift else fut
             vals = np.concatenate([self.pool_values(pool, a), self.pool_values(extra, a), f])
             out[a] = self.deck_value(vals, a) + self.fixing_value(list(pool) + list(extra), a)
-            if self.synergy is not None:
+            if self.synergy is not None or self.connections is not None:
                 cs = [c for c in list(pool) + list(extra) if not c.is_basic and c.castable_in(a)]
                 total = len(cs) + len(fut)
-                out[a] += self.synergy.value(cs, len(fut), min(1.0, DECK_SLOTS / total) if total else 1.0)
+                scale = min(1.0, DECK_SLOTS / total) if total else 1.0
+                if self.synergy is not None:
+                    out[a] += self.synergy.value(cs, len(fut), scale)
+                if self.connections is not None:
+                    out[a] += self.connections.payoff_value(cs, a, len(fut), scale)
         return out
 
     # -- archetipi -----------------------------------------------------------------------------

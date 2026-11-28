@@ -50,7 +50,7 @@ def _norm(s) -> str:
 
 
 def check_builds(model: DeckModel, book: CardBook, set_code: str, fmt: str, since: str, n_drafts: int = 300,
-                 synergy=None) -> BuildCheck:
+                 synergy=None, connections=None) -> BuildCheck:
     deck, info = load_decks(set_code, fmt)
     ids = info.index.get_level_values(0)
     builds = info.index.get_level_values(1).astype(str)
@@ -58,7 +58,7 @@ def check_builds(model: DeckModel, book: CardBook, set_code: str, fmt: str, sinc
     drafts = [d for d in read_drafts(set_code, fmt, since=since, tiers=("high",), max_drafts=n_drafts * 2, seed=5)
               if d.draft_id in first][:n_drafts]
     ca = CardArrays.from_book(list(deck.columns), book)
-    builder = Builder(book, model, synergy)
+    builder = Builder(book, model, synergy, connections=connections)
     rows = []
     for d in drafts:
         i = first[d.draft_id]
@@ -100,7 +100,8 @@ def check_builds(model: DeckModel, book: CardBook, set_code: str, fmt: str, sinc
 
 
 def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_drafts: int = 300,
-        log=print) -> BuildCheck:
+        log=print, connections: str = "") -> BuildCheck:
+    """``connections``: "" (nessuna), "coppia", "payoff" o "entrambe" (Fase 11, stimate fino al taglio)."""
     from datetime import date, timedelta
 
     from ..stats.prior import fit, load_prior, tables_for
@@ -115,7 +116,13 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
     since = (date.fromisoformat(cutoff) + timedelta(days=1)).isoformat()
     log(f"modelli fino al {cutoff}; verifica sui draft dal {since}")
     load_format(fmt)
-    return check_builds(model, book, set_code, fmt, since, n_drafts)
+    cx = None
+    if connections:
+        from ..synergy.connections import ConnectionsRuntime, build_connections
+        conn = build_connections(con, set_code, as_of=cutoff)
+        log("connessioni: " + "; ".join(conn.notes))
+        cx = ConnectionsRuntime(conn, book, connections in ("coppia", "entrambe"), connections in ("payoff", "entrambe"))
+    return check_builds(model, book, set_code, fmt, since, n_drafts, connections=cx)
 
 
 def format_check(set_code: str, fmt: str, cutoff: str, c: BuildCheck) -> str:

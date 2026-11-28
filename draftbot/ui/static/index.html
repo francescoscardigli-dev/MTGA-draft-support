@@ -133,7 +133,7 @@ function renderPick(ev) {
   const showWheel = ev.wheel_possible && ev.pack_cards.some((c) => c.wheel != null);
   $("pack").innerHTML = `<table><tr><th>Carta</th><th></th><th class="num">Qualità</th><th></th><th class="num">Costo</th>
     ${showWheel ? '<th class="num">Torna</th>' : ""}</tr>` + ev.pack_cards.map((c) => `<tr class="${reco.has(c.name) ? "reco" : ""}">
-      <td title="${esc(c.name)}">${esc(c.name)}</td><td>${pips(c.colors)}</td>
+      <td title="${esc(c.name)}">${esc(c.name)}${(c.links || []).map((l) => `<div class="small">${esc(l)}</div>`).join("")}</td><td>${pips(c.colors)}</td>
       <td class="num">${pts(c.q)}</td><td>${qbar(c.q)}</td><td class="num">${c.mv}</td>
       ${showWheel ? `<td class="num">${pct(c.wheel)}</td>` : ""}</tr>`).join("") + "</table>" +
     (ev.unknown_ids && ev.unknown_ids.length ? `<div class="small loss">ID senza corrispondenza: ${ev.unknown_ids.join(", ")}</div>` : "");
@@ -163,7 +163,7 @@ function renderBuilds(ev) {
     const basics = Object.entries(b.basics).map(([n, k]) => `${k} ${esc(n)}`).join(", ");
     return `<div class="build"><h3>${i + 1}. ${esc(b.label)} <span class="small">${pct(b.expected_wr, 1)}</span></h3>
       <div class="small">terre ${b.lands}: ${basics}${b.nonbasic_lands.length ? ", " + b.nonbasic_lands.map(esc).join(", ") : ""}</div>
-      <div class="small">curva ${curve}</div>${b.notes.map((n) => `<div class="small">${esc(n)}</div>`).join("")}
+      <div class="small">curva ${curve} · giocate da 2 mana: ${b.two_drops}${b.two_drops < 6 ? ' <span class="loss">(poche: i dati dicono almeno 6)</span>' : ""}</div>${b.notes.map((n) => `<div class="small">${esc(n)}</div>`).join("")}
       <div style="margin-top:6px">${b.spells.map((c) => `<div class="small">${c.mv} · ${esc(c.name)} <span style="float:right">${pts(c.q)}</span></div>`).join("")}</div>
     </div>`;
   }).join("") || '<div class="empty">Nessuna build possibile con questo pool</div>';
