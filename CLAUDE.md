@@ -83,11 +83,13 @@ Cose aperte (aggiornato 2026-11-28, sessione del Pick Two), in ordine:
 10. **Drop a due mana (richiesta dell'utente, 2026-11-28).** Dopo un 2-2 con un mazzo RB proposto dal tool
     l'utente ha trovato la curva troppo alta; molti professionisti insistono sul numero di drop a due. Nel
     valutatore di mazzo `n_le2` e' lineare con coefficiente circa 0 (Pick Two -0,00008) e `n_ge5` e' persino
-    leggermente positivo: un effetto soglia (es. penalita' sotto 5-6 carte a costo 2) non puo' emergere. Da
-    fare: misurare sui game data 17Lands (FRA, HOB, MSH) la win rate per numero di drop a due e di carte a costo
-    >= 5, a parita' di qualita'; provare termini non lineari (soglia o spline) per curva e costo medio nel
-    valutatore e un peso dei drop a due al pick a fine busta; tenere solo se migliora backtest e build-check.
-    Chiedere all'utente la lista del mazzo RB per controllarne la curva.
+    leggermente positivo: un effetto soglia (es. penalita' sotto 5-6 carte a costo 2) non puo' emergere.
+    **Analisi fatta: `docs/curve_report.md`.** Effetto soglia confermato: sotto circa 6 drop a due si perde
+    circa 0,5 punti per drop a due mancante in Pick Two (HOB circa 1; Premier circa 0,1-0,3); sopra 7 la curva
+    e' piatta; costo medio alto non penalizzato a parita' di qualita'; zero carte a costo >= 5 costano circa
+    1,7 punti. Il costruttore propone build con <= 4 drop a due nell'8% dei pool, contro il 3% dei giocatori
+    forti (FRA Pick Two). **Proposta in attesa di approvazione:** termine `short2 = max(0, 6 - drop a due)` nel
+    valutatore, poi `build-check` e `backtest`, e la curva nella UI. Chiedere all'utente la lista del mazzo RB.
 11. **Enabler e payoff al pick (richiesta dell'utente, 2026-11-28).** Il valore di una carta deve dipendere da
     enabler e payoff gia' nel pool e ancora prendibili. Esempio: l'utente ha preso Elim Garak, Simple Tailor
     (dreno 2 quando "face a dilemma") senza alcun dilemma nel mazzo; la carta avrebbe richiesto di prendere carte
