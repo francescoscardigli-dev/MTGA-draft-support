@@ -80,7 +80,15 @@ Cose aperte (aggiornato 2026-11-28, sessione del Pick Two), in ordine:
 8. **TRK:** qualita' dal solo prior finche' 17Lands non pubblica i game data; allora `update-data TRK`,
    ricontrollare calibrazione e, se serve, ristimare i modelli (`fit-deck-model`, `fit-imitation`).
 9. **Tag dei temi** (`sets/*.tags.yaml`): generati con regole, `reviewed: false`, da rivedere a mano.
-10. Minori: rarita' delle carte ospiti (stampa originale, effetto piccolo); statistiche per archetipo non
+10. **Drop a due mana (richiesta dell'utente, 2026-11-28).** Dopo un 2-2 con un mazzo RB proposto dal tool
+    l'utente ha trovato la curva troppo alta; molti professionisti insistono sul numero di drop a due. Nel
+    valutatore di mazzo `n_le2` e' lineare con coefficiente circa 0 (Pick Two -0,00008) e `n_ge5` e' persino
+    leggermente positivo: un effetto soglia (es. penalita' sotto 5-6 carte a costo 2) non puo' emergere. Da
+    fare: misurare sui game data 17Lands (FRA, HOB, MSH) la win rate per numero di drop a due e di carte a costo
+    >= 5, a parita' di qualita'; provare termini non lineari (soglia o spline) per curva e costo medio nel
+    valutatore e un peso dei drop a due al pick a fine busta; tenere solo se migliora backtest e build-check.
+    Chiedere all'utente la lista del mazzo RB per controllarne la curva.
+11. Minori: rarita' delle carte ospiti (stampa originale, effetto piccolo); statistiche per archetipo non
     usate (tau circa 0,3).
 
 Note tecniche da ricordare:
