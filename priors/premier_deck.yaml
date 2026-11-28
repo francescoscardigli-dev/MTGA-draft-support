@@ -1,22 +1,23 @@
 # Modello del mazzo generato da 'python -m draftbot fit-deck-model'. Non modificare a mano.
 # Contiene solo coefficienti e il profilo di qualita' di un mazzo tipico.
 format: premier
-intercept: -0.009108752044459663
+intercept: -0.006963591011554917
 coef:
-  mean_q: 1.6489358382985937
-  top3: 1.2245695870897575
+  mean_q: 1.646776523967699
+  top3: 1.2262689208326223
   arch: 0.0
-  n_le2: 0.0014115366129349289
-  n_ge5: 0.00304579563168524
-  lands: -0.006292605860217983
-  splash: -0.022972473447590066
-  extra_colors: -0.03404375228351125
-  fix_2c: 0.0014107855166138033
-  fix_splash: 0.0013681773330866764
-  fix_3c: 0.003998440573890345
-  splash_cards: 0.0003105192247857
-  splash_two_pips: -0.005942123927626189
-control_coef: 0.9331632786083
+  n_le2: 0.0012313922254538333
+  n_ge5: 0.003022925747022911
+  short2: -0.0014840529776764875
+  lands: -0.00636016450377892
+  splash: -0.02292249411432156
+  extra_colors: -0.03409575922379811
+  fix_2c: 0.0014005644215564716
+  fix_splash: 0.00136793805157675
+  fix_3c: 0.004020670548138738
+  splash_cards: 0.00027221795932106627
+  splash_two_pips: -0.005990152789123016
+control_coef: 0.9329731766201447
 profile:
 - 0.052118665783758775
 - 0.03633783669385794
@@ -52,7 +53,7 @@ fitted_at: '2026-11-28'
 notes:
 - win rate per partita, pesi = partite
 - 'profilo: mazzi a 2 colori dei giocatori >= 0.58'
-- 'arch: coefficiente stimato -0.085 < 0, fissato a 0 (gia'' nella qualita'')'
+- 'arch: coefficiente stimato -0.079 < 0, fissato a 0 (gia'' nella qualita'')'
 type_share:
   2c: 0.524962918690633
   splash: 0.34053671939293345
