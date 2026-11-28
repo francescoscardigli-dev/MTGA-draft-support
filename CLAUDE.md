@@ -88,7 +88,18 @@ Cose aperte (aggiornato 2026-11-28, sessione del Pick Two), in ordine:
     >= 5, a parita' di qualita'; provare termini non lineari (soglia o spline) per curva e costo medio nel
     valutatore e un peso dei drop a due al pick a fine busta; tenere solo se migliora backtest e build-check.
     Chiedere all'utente la lista del mazzo RB per controllarne la curva.
-11. Minori: rarita' delle carte ospiti (stampa originale, effetto piccolo); statistiche per archetipo non
+11. **Enabler e payoff al pick (richiesta dell'utente, 2026-11-28).** Il valore di una carta deve dipendere da
+    enabler e payoff gia' nel pool e ancora prendibili. Esempio: l'utente ha preso Elim Garak, Simple Tailor
+    (dreno 2 quando "face a dilemma") senza alcun dilemma nel mazzo; la carta avrebbe richiesto di prendere carte
+    con dilemmi, e viceversa le carte con dilemmi avrebbero dovuto salire di valore dopo Garak. Due problemi
+    trovati: (a) i tag a regole mettono tutte le carte con la keyword tra gli enabler: in `sets/TRK.tags.yaml`
+    `kw:Face a dilemma` ha Garak tra gli enabler e `payoffs: []`; serve distinguere chi genera la meccanica da chi
+    la premia (testo "whenever you ..."), poi rivedere a mano; (b) le sinergie sono fuori dal punteggio di
+    default (Fase 5). Da fare: correggere i tag dei payoff; per i payoff "condizionali" (che valgono poco senza
+    enabler) ridurre il valore quando enabler nel pool + attesi nelle buste restanti sono pochi, e alzare il
+    valore degli enabler dopo aver preso un payoff; mostrare nella UI "payoff: N enabler nel pool"; tenere nel
+    punteggio solo se non peggiora backtest e build-check (su TRK la verifica aspetta i game data).
+12. Minori: rarita' delle carte ospiti (stampa originale, effetto piccolo); statistiche per archetipo non
     usate (tau circa 0,3).
 
 Note tecniche da ricordare:
