@@ -200,11 +200,10 @@ class Builder:
             sc = [c.name for c in chosen if not c.castable_in(main)]
             notes.append(f"splash {splash}: {', '.join(sc)}")
         if self.connections is not None:
-            _, rows = self.connections.payoff_value(chosen, main, detail=True, castable_only=False)
+            _, rows = self.connections.payoff_value(chosen, main, detail=True, castable_only=False, force=True)
             for p, theme, e, e0, v in rows:
                 if abs(v) >= 0.0005:
-                    notes.append(f"{p}: {e:.0f} enabler ({theme.split(':')[-1]}; in media {e0:.0f}), "
-                                 f"{v * 100:+.1f} punti")
+                    notes.append(f"payoff {p}: {e:.0f} enabler ({theme.split(':')[-1]}; in media {e0:.0f})")
         return Build(main, splash, sorted(chosen, key=lambda c: (c.mv, c.name)), lands, basics, best, syn, wr, x,
                      notes)
 

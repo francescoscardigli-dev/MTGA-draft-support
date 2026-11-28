@@ -43,7 +43,8 @@ from .tags import load_tags
 SOURCE_FORMAT = "premier"
 MIN_GIH = 150            # partite con la carta in mano per una cella carta x coppia
 MIN_DECK_GAMES = 3000    # partite con il payoff nel mazzo per stimarne la pendenza
-MAX_ENABLER_GAP = 6.0    # oltre questo scarto dagli enabler medi l'effetto non e' misurato: si tronca
+MAX_ENABLER_GAP = 6.0
+MAX_NOTE_ENABLERS = 60   # oltre, "fa girare X" non si mostra (quasi ogni carta del set e' un enabler)    # oltre questo scarto dagli enabler medi l'effetto non e' misurato: si tronca
 
 
 def theme_kind(theme: str, d: dict | None = None) -> str:
@@ -406,10 +407,11 @@ class ConnectionsRuntime:
         return self.conn.dev(name, pair) if self.use_pair else 0.0
 
     def payoff_value(self, cards, pair: str, n_future: float = 0.0, scale: float = 1.0,
-                     detail: bool = False, castable_only: bool = True):
+                     detail: bool = False, castable_only: bool = True, force: bool = False):
         """Valore (frazione di win rate) dei payoff tra ``cards`` giocabili in ``pair`` (tutte le carte con
-        ``castable_only=False``: mazzo finale gia' scelto, anche a 3 colori)."""
-        if not self.use_payoffs:
+        ``castable_only=False``: mazzo finale gia' scelto, anche a 3 colori). ``force``: calcola anche se i
+        payoff sono fuori dal punteggio (spiegazioni)."""
+        if not self.use_payoffs and not force:
             return (0.0, []) if detail else 0.0
         names = [c.name for c in cards if not c.is_basic and (not castable_only or c.castable_in(pair))]
         present = set(names)
@@ -444,7 +446,8 @@ def card_notes(conn: Connections, name: str, pool_names: list[str]) -> list[str]
     for x in conn.payoffs_of(name):
         have = sum(n in set(x.enablers) for n in pool if n != name)
         out.append(f"payoff {_theme_label(x.theme)}: {have} enabler nel pool (in media {x.e0:.0f} nel mazzo)")
-    helped = sorted({p for p, x in conn.enabler_of(name) if p in pool})
+    # temi con moltissimi enabler (es. Federation: tutte le creature) non dicono nulla della singola carta
+    helped = sorted({p for p, x in conn.enabler_of(name) if p in pool and len(x.enablers) <= MAX_NOTE_ENABLERS})
     if helped:
         out.append("fa girare " + ", ".join(helped))
     d = conn.pair_dev.get(name, {})

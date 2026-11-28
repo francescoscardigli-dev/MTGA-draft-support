@@ -9,7 +9,7 @@ Documenti da leggere prima di lavorare: `docs/plan.md` (piano approvato),
 `docs/phase0_report.md` (verifiche), `docs/phase1_report.md` (database carte),
 `docs/phase2_report.md` (parser del log), `docs/phase3_report.md` (statistiche),
 `docs/phase4_report.md` (motore di pick e backtest), `docs/phase5_report.md` (sinergie),
-`docs/phase6_report.md` (costruzione del mazzo), `docs/phase7_report.md` (wheel, segnali, live), `docs/phase8_report.md` (UI), `docs/phase9_report.md` (generalità, cose aperte), `docs/phase10_report.md` (imitazione, fixing, splash).
+`docs/phase6_report.md` (costruzione del mazzo), `docs/phase7_report.md` (wheel, segnali, live), `docs/phase8_report.md` (UI), `docs/phase9_report.md` (generalità, cose aperte), `docs/phase10_report.md` (imitazione, fixing, splash), `docs/phase11_report.md` (drop a due, connessioni, tag TRK).
 Guida d'uso: `docs/guida.md`.
 
 ## Modalità di lavoro richiesta dall'utente
@@ -51,8 +51,9 @@ Guida d'uso: `docs/guida.md`.
 | 8 UI web locale, revisione | completata (verificata su log sintetici) |
 | 9 Generalità, rifinitura | completata (test su OM1 ed EOE da zero; 3 problemi di generalità corretti) |
 | 10 Idee da altri tool | strato di imitazione (+3/+9 top-1), fixing nel valutatore e al pick, splash dai dati: vedi `docs/phase10_report.md` |
+| 11 Drop a due, connessioni | `short2` attivo; qualita' per coppia di colori attiva (dal Premier, anche in Pick Two); payoff/enabler solo informazione (peggiorano il backtest); tag TRK rivisti: vedi `docs/phase11_report.md` |
 
-Cose aperte (aggiornato 2026-11-28, sessione del Pick Two), in ordine:
+Cose aperte (aggiornato 2026-11-28, Fase 11), in ordine:
 1. **Log reali: verificati entrambi i formati.** Premier TRK (`tests/fixtures/logs/premier_trk_real.log`,
    `test_real_premier_log`) e Pick Two TRK (`pick_two_trk_real.log`, `test_real_pick_two_log`): il parser
    legge 21/21 pick senza note. Per nuovi log: `log-clean <log> tests/fixtures/logs/<nome>.log` (il nome
@@ -63,7 +64,8 @@ Cose aperte (aggiornato 2026-11-28, sessione del Pick Two), in ordine:
    busta e senza alcun messaggio, con il timer di Arena sotto il minuto. Corretto: con `--set/--format` il
    motore si carica all'avvio (`LiveSession.preload`); messaggi di stato nel Terminale e nella pagina
    (caricamento, motore pronto, log seguito o non trovato, draft trovato); senza `--log` la UI legge prima
-   `Player-prev.log`. **Da confermare sul Mac dell'utente al prossimo draft** (se resta vuota: chiedere le
+   `Player-prev.log`. **Da confermare sul Mac dell'utente al prossimo draft** (il log caricato il 2026-11-28 e'
+   quello del draft precedente, non dice se la UI ha funzionato) (se resta vuota: chiedere le
    righe stampate nel Terminale). Durante il draft l'utente ha usato i consigli via screenshot in chat.
 3. **Installazione dell'utente:** macOS Monterey, MacBook Pro 2015 Intel, Python 3.14 da python.org, Arena
    da Steam; codice scaricato come ZIP del branch in `~/Documents/MTGA-draft-support`, venv `.venv`.
@@ -80,36 +82,14 @@ Cose aperte (aggiornato 2026-11-28, sessione del Pick Two), in ordine:
 8. **TRK:** qualita' dal solo prior finche' 17Lands non pubblica i game data; allora `update-data TRK`,
    ricontrollare calibrazione e, se serve, ristimare i modelli (`fit-deck-model`, `fit-imitation`).
 9. **Tag dei temi** (`sets/*.tags.yaml`): generati con regole, `reviewed: false`, da rivedere a mano.
-10. **Drop a due mana (richiesta dell'utente, 2026-11-28).** Dopo un 2-2 con un mazzo RB proposto dal tool
-    l'utente ha trovato la curva troppo alta; molti professionisti insistono sul numero di drop a due. Nel
-    valutatore di mazzo `n_le2` e' lineare con coefficiente circa 0 (Pick Two -0,00008) e `n_ge5` e' persino
-    leggermente positivo: un effetto soglia (es. penalita' sotto 5-6 carte a costo 2) non puo' emergere.
-    **Analisi fatta: `docs/curve_report.md`.** Effetto soglia confermato: sotto circa 6 drop a due si perde
-    circa 0,5 punti per drop a due mancante in Pick Two (HOB circa 1; Premier circa 0,1-0,3); sopra 7 la curva
-    e' piatta; costo medio alto non penalizzato a parita' di qualita'; zero carte a costo >= 5 costano circa
-    1,7 punti. Il costruttore propone build con <= 4 drop a due nell'8% dei pool, contro il 3% dei giocatori
-    forti (FRA Pick Two). **Proposta in attesa di approvazione:** termine `short2 = max(0, 6 - drop a due)` nel
-    valutatore, poi `build-check` e `backtest`, e la curva nella UI. Chiedere all'utente la lista del mazzo RB.
-11. **Enabler e payoff al pick (richiesta dell'utente, 2026-11-28).** Il valore di una carta deve dipendere da
-    enabler e payoff gia' nel pool e ancora prendibili. Esempio: l'utente ha preso Elim Garak, Simple Tailor
-    (dreno 2 quando "face a dilemma") senza alcun dilemma nel mazzo; la carta avrebbe richiesto di prendere carte
-    con dilemmi, e viceversa le carte con dilemmi avrebbero dovuto salire di valore dopo Garak. Due problemi
-    trovati: (a) i tag a regole mettono tutte le carte con la keyword tra gli enabler: in `sets/TRK.tags.yaml`
-    `kw:Face a dilemma` ha Garak tra gli enabler e `payoffs: []`; serve distinguere chi genera la meccanica da chi
-    la premia (testo "whenever you ..."), poi rivedere a mano; (b) le sinergie sono fuori dal punteggio di
-    default (Fase 5). Da fare: correggere i tag dei payoff; per i payoff "condizionali" (che valgono poco senza
-    enabler) ridurre il valore quando enabler nel pool + attesi nelle buste restanti sono pochi, e alzare il
-    valore degli enabler dopo aver preso un payoff; mostrare nella UI "payoff: N enabler nel pool"; tenere nel
-    punteggio solo se non peggiora backtest e build-check (su TRK la verifica aspetta i game data).
-    **Analisi fatta: `docs/synergy_report.md`** (IWD carta per carta su FRA, HOB, MSH). I payoff dipendono
-    dagli enabler: +0,16 punti di IWD per enabler in media, 12,9% dei payoff significativi (2,3% per caso);
-    temi tribali, guadagno di vita, artefatti da +0,3 a +2 per enabler. I mazzi con un payoff hanno 1-2 enabler
-    in piu' a parita' di colori. Cimitero e token con segno negativo: probabilmente tag sbagliati.
-12. **Qualita' per coppia di colori (richiesta dell'utente, 2026-11-28).** Misurata in `docs/synergy_report.md`:
-    la deviazione dell'IWD di una carta tra coppie di colori e' reale (correlazione tra meta' campione 0,4-0,5
-    in Premier, tau 1,5-2,2 punti). Corregge la conclusione delle Fasi 3 e 5 (tau circa 0,3). **Proposta in
-    attesa di approvazione: Fase 11** (qualita' per coppia, payoff ed enabler nella proiezione del mazzo solo per
-    i payoff nel pool, tag corretti, verifiche), da fare insieme ai drop a due (punto 10).
+10. **Drop a due (Fase 11, fatto):** `short2` nel valutatore (Pick Two -0,62 punti per giocata da 2 mana
+    mancante sotto 6). Il mazzo BR dell'utente ne aveva 9: la curva non era il problema (Garak senza dilemmi).
+11. **Payoff ed enabler (Fase 11):** misurati (`docs/synergy_report.md`, `priors/<SET>_connections.yaml`) ma
+    **fuori dal punteggio**: nel backtest FRA peggiorano il top-1 di 2-3 punti, come le sinergie della Fase 5.
+    Mostrati nella UI e nelle note dei mazzi. Da provare: peso ridotto o solo nella costruzione finale.
+12. **Qualita' per coppia di colori (Fase 11, attiva):** stimata sul Premier dello stesso set e usata anche in
+    Pick Two; backtest Premier +0,3 top-1, Pick Two invariato. TRK: manca finche' non ci sono i game data
+    (allora `python -m draftbot connections TRK`).
 13. Minori: rarita' delle carte ospiti (stampa originale, effetto piccolo).
 
 Note tecniche da ricordare:

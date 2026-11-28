@@ -101,11 +101,11 @@ dell'evento, usa `--set TRK --format premier`.
   imitazione, Fase 10), che combina il valore del motore con la popolarità della carta e i colori probabili.
 - Le **terre doppie** nei propri colori valgono circa quanto una buona magia giocabile (Fase 10).
 - **Connessioni** (Fase 11), sotto il nome delle carte della busta:
-  - "payoff ...: N enabler nel pool": la carta rende di piu' con piu' enabler. Il motore la valuta di piu' se ne
-    hai (o ne arriveranno) piu' della media, di meno se ne hai pochi;
+  - "payoff ...: N enabler nel pool": la carta rende di piu' con piu' enabler. E' un'informazione per te: nel
+    punteggio del motore i payoff non entrano, perche' sui draft passati peggiorano i consigli (Fase 11);
   - "fa girare X": la carta e' un enabler di un payoff che hai gia';
   - "rende di piu' in BR": la carta va meglio in quella coppia di colori (misurato sul Premier dello stesso set;
-    vale anche per il Pick Two).
+    vale anche per il Pick Two). Questa parte e' nel punteggio.
 - Nei **mazzi proposti** compaiono le giocate da 2 mana, con un avviso sotto 6: sotto quella soglia i dati
   mostrano circa mezzo punto di win rate perso per ogni giocata mancante (`docs/curve_report.md`).
 

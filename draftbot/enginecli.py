@@ -108,7 +108,7 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bt.add_argument("--out", type=Path, help="scrive il report anche in questo file")
 
 
-CONNECTIONS_DEFAULT = False  # Fase 11: da attivare dopo le verifiche (backtest e build-check in corso)
+CONNECTIONS_DEFAULT = True   # Fase 11: qualita' per coppia nel punteggio; payoff/enabler solo come informazione
 
 
 def _projector(con, code: str, fmt: str, synergy: bool = False, connections: bool | None = None) -> Projector:
@@ -128,7 +128,8 @@ def _projector(con, code: str, fmt: str, synergy: bool = False, connections: boo
     # connessioni (Fase 11): qualita' per coppia e payoff/enabler dal file priors/<SET>_connections.yaml
     if CONNECTIONS_DEFAULT if connections is None else connections:
         from .synergy.connections import runtime_for
-        proj.connections = runtime_for(con, book, code)
+        # payoff/enabler fuori dal punteggio: nel backtest peggiorano l'accordo (docs/phase11_report.md)
+        proj.connections = runtime_for(con, book, code, use_payoffs=False)
     # nel punteggio solo su richiesta: nel backtest su FRA le sinergie peggiorano l'accordo (Fase 5)
     if synergy:
         proj.synergy = proj.synergy_info
