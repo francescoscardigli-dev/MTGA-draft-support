@@ -101,8 +101,16 @@ Cose aperte (aggiornato 2026-11-28, sessione del Pick Two), in ordine:
     enabler) ridurre il valore quando enabler nel pool + attesi nelle buste restanti sono pochi, e alzare il
     valore degli enabler dopo aver preso un payoff; mostrare nella UI "payoff: N enabler nel pool"; tenere nel
     punteggio solo se non peggiora backtest e build-check (su TRK la verifica aspetta i game data).
-12. Minori: rarita' delle carte ospiti (stampa originale, effetto piccolo); statistiche per archetipo non
-    usate (tau circa 0,3).
+    **Analisi fatta: `docs/synergy_report.md`** (IWD carta per carta su FRA, HOB, MSH). I payoff dipendono
+    dagli enabler: +0,16 punti di IWD per enabler in media, 12,9% dei payoff significativi (2,3% per caso);
+    temi tribali, guadagno di vita, artefatti da +0,3 a +2 per enabler. I mazzi con un payoff hanno 1-2 enabler
+    in piu' a parita' di colori. Cimitero e token con segno negativo: probabilmente tag sbagliati.
+12. **Qualita' per coppia di colori (richiesta dell'utente, 2026-11-28).** Misurata in `docs/synergy_report.md`:
+    la deviazione dell'IWD di una carta tra coppie di colori e' reale (correlazione tra meta' campione 0,4-0,5
+    in Premier, tau 1,5-2,2 punti). Corregge la conclusione delle Fasi 3 e 5 (tau circa 0,3). **Proposta in
+    attesa di approvazione: Fase 11** (qualita' per coppia, payoff ed enabler nella proiezione del mazzo solo per
+    i payoff nel pool, tag corretti, verifiche), da fare insieme ai drop a due (punto 10).
+13. Minori: rarita' delle carte ospiti (stampa originale, effetto piccolo).
 
 Note tecniche da ricordare:
 - Set con buste diverse: `format_overrides` in `sets/<CODICE>.yaml` (EOE: Premier 13 carte); usare sempre
