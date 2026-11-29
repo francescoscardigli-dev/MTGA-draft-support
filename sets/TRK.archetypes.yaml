@@ -7,7 +7,7 @@
 # -2 non funziona (manca il motore della carta). Coppie non elencate: 0 (neutra).
 # Le carte d'oro non sono elencate: si giocano solo nella loro coppia.
 set_code: TRK
-reviewed: false
+reviewed: false   # 2026-11-29: riviste con l'utente le 6 carte in disaccordo con i draft data
 archetypes:
   WU: Spacecraft e station (tappare le proprie creature), carte che si attivano quando si tappano
   UB: dilemmi (carte modali, "choose one") e surveil
@@ -24,9 +24,9 @@ cards:
   Class-F Shuttlecraft: {WU: 1}
   Crystalline Entity: {WB: 2}
   Cybernetic Specialist: {BG: 2, WB: 1, note: toglie carte dal cimitero}
-  Deep Space 9: {WU: 1}
+  Deep Space 9: {UG: 1, BR: -1, WR: -1, note: rampa per arrivare a 9 mana}
   Sickbay: {WG: 1}
-  Tricorder: {BG: 1}
+  Tricorder: {WR: 1, note: 'mazzi aggressivi: il surveil quando attacca sistema la pescata (rivisto con l''utente)'}
   U.S.S. Cerritos, Following Up: {WU: 1, WR: 1}
   U.S.S. Enterprise-D, Galaxy-Class: {WU: 1}
   Warp Core: {WU: 1, UG: 1}
@@ -34,7 +34,7 @@ cards:
   # --- nero
   A Good Day to Die: {BR: 1}
   Assault Drone: {WB: 2, BR: -1, BG: -1, note: Borg}
-  Automated Warfare System: {BR: 1, WB: 1, note: sacrificio}
+  Automated Warfare System: {WB: 2, note: creatura artefatto per il Borg}
   Battle-Scarred Survivalist: {BR: 2, note: creature che muoiono}
   Blastoneuron: {BG: 2, note: carte che lasciano il cimitero}
   Cha'DIch Investigator: {BR: 1}
@@ -52,14 +52,12 @@ cards:
   Grand Nagus Zek: {BR: 2}
   Hive Mind Coprocessor: {WB: 2, UB: -1, BR: -1, BG: -1}
   Impossible Choice: {UB: 1}
-  In the Pale Moonlight: {BR: 1, UB: 1}
   Khan, Vengeful Heart: {BR: 1, WB: 1}
   Obsidian Order Operative: {UB: 2, BR: -1, BG: -1, WB: -1, note: payoff dei dilemmi}
   Organic Avulsion Unit: {WB: 2, UB: -1, BR: -1, BG: -1}
   Overflow Submatrix: {WB: 2, UB: -2, BR: -2, BG: -1}
   Pattern Buffer Preservation: {BG: 1}
   Relentless Drednok: {WB: 1, BG: 1}
-  Resistance Is Futile: {WB: 1, UB: 1}
   Rogue Artificial Intelligence: {UB: 1, WB: 1}
   Sela, Tal Shiar Paradox: {BG: 2}
   Storied Veteran: {BR: 1, BG: 1}
@@ -131,7 +129,7 @@ cards:
   Reckless Impulse: {UR: 1}
   Red Alert!: {WR: 1}
   Sarcophagus, Ship of the Dead: {BR: 2, WR: 1}
-  Starfleet Security: {WR: 1, BR: 1}
+  Starfleet Security: {BR: 2, WR: 1, RG: -1, UR: -1, note: muore e da' un Indizio}
   Tal Shiar Analyst: {UR: 2}
   Targ Wrangler: {BR: 1}
   Test of Identity: {BR: 1, WR: 1, UR: 1}

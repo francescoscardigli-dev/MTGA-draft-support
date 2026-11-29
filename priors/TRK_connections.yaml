@@ -113,10 +113,10 @@ pair_dev:
     UR: 0.00194
     WR: -0.00087
   Bristly Bill, Spine Sower:
-    BG: -0.00323
-    RG: 0.00108
-    UG: -0.00323
-    WG: 0.00539
+    BG: -0.00326
+    RG: 0.00109
+    UG: -0.00326
+    WG: 0.00543
   Bruvac the Grandiloquent:
     UB: 1.0e-05
     UG: -0.00034
@@ -388,10 +388,10 @@ pair_dev:
     WR: -0.00106
     WU: -0.00153
   Drivnod, Carnage Dominus:
-    BG: 0.00108
-    BR: 0.00539
-    UB: -0.00323
-    WB: -0.00323
+    BG: 0.00109
+    BR: 0.00543
+    UB: -0.00326
+    WB: -0.00326
   Eject the Warp Core:
     BG: 0.00107
     BR: -0.00051
@@ -683,10 +683,10 @@ pair_dev:
     UR: 0.00227
     WU: 0.00047
   Loot, Exuberant Explorer:
-    BG: -0.00216
-    RG: 0.00216
-    UG: 0.00216
-    WG: -0.00216
+    BG: -0.00217
+    RG: 0.00217
+    UG: 0.00217
+    WG: -0.00217
   Lt. Cmdr. Geordi La Forge:
     UB: -0.00204
     UG: -0.00477
@@ -723,10 +723,10 @@ pair_dev:
     UR: -0.00484
     WU: -0.00153
   Mikaeus, the Lunarch:
-    WB: -0.00216
-    WG: 0.00647
-    WR: -0.00216
-    WU: -0.00216
+    WB: -0.00217
+    WG: 0.00652
+    WR: -0.00217
+    WU: -0.00217
   Miles O'Brien, Transporter Ops:
     WB: -0.00198
     WG: 0.00041
