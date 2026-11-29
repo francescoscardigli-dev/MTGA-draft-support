@@ -131,6 +131,12 @@ dell'evento, usa `--set TRK --format premier`.
   - "fa girare X": la carta e' un enabler di un payoff che hai gia';
   - "rende di piu' in BR": la carta va meglio in quella coppia di colori (misurato sul Premier dello stesso set;
     vale anche per il Pick Two). Questa parte e' nel punteggio.
+- **Archetipi** (Fase 14): una carta rende diversamente secondo la coppia di colori (es. First Contact meglio in
+  BG che in RG). Per TRK si misura dai draft data (quanto i giocatori di ogni coppia mettono in mazzo e prendono
+  la carta), e conta sia nel valore sia nella "scelta dei forti". Sotto le carte: "rende di piu' in BG: ..." e
+  "in RG (archetipo probabile) rende meno". Una bomba prevale comunque. Per vedere i numeri:
+  `python -m draftbot draftfit TRK --card "First Contact"`. Il database scritto a mano e' in
+  `sets/TRK.archetypes.yaml`.
 - **Interazione** (Fase 13): sotto le carte della busta "interazione (rimozione o contromagia)"; nel titolo del
   pool il numero di interazioni prese; nei mazzi proposti il numero, con un avviso sotto 5. Il costruttore di
   mazzi conta circa mezzo punto di win rate per ogni interazione e preferisce splashare rimozioni; il valore dei

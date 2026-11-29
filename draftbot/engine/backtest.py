@@ -477,7 +477,8 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
         projector.connections = None
     return BacktestResult(set_code, fmt, cutoff, prior_sets, len(fit_drafts), agreement, deck, model,
                           projector.arch.lambdas, projector.arch.tiebreak, projector.arch.mix, agreement_syn,
-                          syn_summary, agreement_conn, conn_summary, agreement_inter)
+                          syn_summary, agreement_conn=agreement_conn, agreement_inter=agreement_inter,
+                          connections_summary=conn_summary)
 
 
 def format_result(r: BacktestResult) -> str:

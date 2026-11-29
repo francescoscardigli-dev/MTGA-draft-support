@@ -9,7 +9,7 @@ Documenti da leggere prima di lavorare: `docs/plan.md` (piano approvato),
 `docs/phase0_report.md` (verifiche), `docs/phase1_report.md` (database carte),
 `docs/phase2_report.md` (parser del log), `docs/phase3_report.md` (statistiche),
 `docs/phase4_report.md` (motore di pick e backtest), `docs/phase5_report.md` (sinergie),
-`docs/phase6_report.md` (costruzione del mazzo), `docs/phase7_report.md` (wheel, segnali, live), `docs/phase8_report.md` (UI), `docs/phase9_report.md` (generalità, cose aperte), `docs/phase10_report.md` (imitazione, fixing, splash), `docs/phase11_report.md` (drop a due, connessioni, tag TRK), `docs/phase12_report.md` (avvio con doppio clic), `docs/phase13_report.md` (interazione).
+`docs/phase6_report.md` (costruzione del mazzo), `docs/phase7_report.md` (wheel, segnali, live), `docs/phase8_report.md` (UI), `docs/phase9_report.md` (generalità, cose aperte), `docs/phase10_report.md` (imitazione, fixing, splash), `docs/phase11_report.md` (drop a due, connessioni, tag TRK), `docs/phase12_report.md` (avvio con doppio clic), `docs/phase13_report.md` (interazione), `docs/phase14_report.md` (archetipi dai draft data).
 Guida d'uso: `docs/guida.md`.
 
 ## Modalità di lavoro richiesta dall'utente
@@ -53,9 +53,14 @@ Guida d'uso: `docs/guida.md`.
 | 10 Idee da altri tool | strato di imitazione (+3/+9 top-1), fixing nel valutatore e al pick, splash dai dati: vedi `docs/phase10_report.md` |
 | 12 Avvio con doppio clic | `Avvia draft.command` (macOS) / `.bat` (Windows) + schermata iniziale nella UI (espansione, formato, Prepara -> Pronto); provato da zero qui e **funzionante sul Mac dell'utente** (2026-11-29: Prepara TRK Pick Two -> Pronto); resta da vedere un draft dal vivo |
 | 13 Interazione | riconoscimento dal testo; `n_inter` e `splash_inter` nel valutatore (costruttore di mazzi) **attivi**; interazione al pick **spenta** (peggiora il backtest; con obiettivo 4 quasi neutra: da decidere con l'utente); UI con conteggi: vedi `docs/phase13_report.md` |
+| 14 Archetipi | qualita' per coppia dai **draft data** (`synergy/draftfit.py`, attiva per TRK, vale quanto quella dei game data su FRA); popolarita' per archetipo `pop_arch` nello strato di imitazione (Premier +0,4 top-1); database a mano `sets/TRK.archetypes.yaml` (`reviewed: false`): vedi `docs/phase14_report.md` |
 | 11 Drop a due, connessioni | `short2` attivo; qualita' per coppia di colori attiva (dal Premier, anche in Pick Two); payoff/enabler solo informazione (peggiorano il backtest); tag TRK rivisti: vedi `docs/phase11_report.md` |
 
-Cose aperte (aggiornato 2026-11-29, Fase 13), in ordine:
+Cose aperte (aggiornato 2026-11-29, Fase 14), in ordine:
+0. **Fase 14 (2026-11-29) da approvare dall'utente.** Richiesta: pesare ogni carta secondo l'archetipo (es.
+   First Contact ottima in BG, scarsa in RG), la bomba prevale. Fatto: vedi `docs/phase14_report.md`. Da fare:
+   revisione del database a mano con l'utente; ristimare lo strato di imitazione anche su EOE e OM1 (ora solo FRA);
+   dirgli che l'effetto misurato e' piu' piccolo dell'intuizione (al massimo circa 1,5 punti).
 1. **Log reali: verificati entrambi i formati.** Premier TRK (`tests/fixtures/logs/premier_trk_real.log`,
    `test_real_premier_log`) e Pick Two TRK (`pick_two_trk_real.log`, `test_real_pick_two_log`): il parser
    legge 21/21 pick senza note. Per nuovi log: `log-clean <log> tests/fixtures/logs/<nome>.log` (il nome
@@ -118,6 +123,11 @@ non verificata, più lo script di pulizia; (b) Fase 3 (statistiche su FRA) mentr
 L'utente ha scelto (a): fatta. Poi ha chiesto le Fasi 3 e 4, poi di procedere in autonomia con 5-9:
 fatte. Elenco ordinato delle cose aperte in `docs/phase9_report.md`; la prima è la verifica sui log
 reali di Arena (Fase 2), che sblocca anche la verifica di live e UI.
+
+## Sessione 2026-11-29 (Fase 14)
+
+- Branch `claude/sweet-wright-g3vo9g` (contiene tutto il lavoro precedente). La cache `data/draftfit/` si rigenera
+  da sola (circa 2-4 minuti per set). `python -m draftbot connections TRK` per rigenerare `pick_dev` e qualita' per coppia.
 
 ## Ultima sessione (2026-11-28/29) e ripresa
 
