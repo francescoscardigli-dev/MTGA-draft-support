@@ -50,13 +50,12 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
 
 ## Cose da fare quando riprendiamo (in ordine)
 
-1. **Discussione con l'utente sui segnali e i cambi di coppia** (richiesta del 2026-11-29, analisi in
-   `docs/phase15_report.md` sezione 4). Dati: essere nella coppia aperta vale circa +3 punti di win rate; cambiare
-   verso una coppia aperta dopo i primi 4 pick recupera poco o nulla (solo FRA Pick Two +1,0 +- 0,6); verso una
-   piu' chiusa costa 1-2 punti. Proposte da discutere: (a) pannello "piano" nella UI a ogni pick (coppia che si
-   costruisce; per le coppie migliori mazzo atteso, apertura, carte del pool giocabili; avviso di cambio
-   plausibile); (b) segnali per archetipo (carte specifiche di una coppia, dal database della Fase 14);
-   (c) verificare un delta piu' alto in busta 1 sulla qualita' del mazzo finale. Non implementare prima della discussione.
+1. **Fase 16 in corso** (`docs/phase16_report.md`). Decisioni dell'utente (2026-11-29): pannello "piano",
+   segnali per archetipo, verifica del peso in busta 1; avviso di cambio solo quando il motore lo vede; motivo in una
+   riga se la coppia aperta non conviene. Fatto: pannello nella UI (`engine/plan.py`). Verifica dei segnali: peso piu'
+   alto in busta 1 **non** giustificato (segnali presto contano meno); **segnale per coppia** aggiunge informazione
+   (Pick Two +0,20 +- 0,06, Premier dalla busta 2). Prossimo passo, da far approvare: segnale per coppia nel motore +
+   backtest FRA; ristimare delta Pick Two (dati fino al taglio 0,20-0,25 contro 0,14 in uso).
 2. **Prossimo draft dell'utente** con la versione nuova: chiedere il log, rifare la revisione (`review --log`) e
    controllare carte giocabili nei colori finali (nel draft del 2026-11-29: 23 giocabili RG su 42, 16 fuori colore).
 3. **TRK game data:** quando 17Lands li pubblica: `update-data TRK`, `connections TRK` (passa ai game data),
@@ -89,13 +88,14 @@ fermare. Nei log macOS/Steam visti il nome utente non compare; non committare ma
   payoff), `draftfit_prior.yaml` (conversione draft data -> punti).
 - Cache non versionate in `data/`: `draftfit/` (misure dai draft data, 2-4 min per set), `imitation/` (verifiche
   dello strato, `*_v14.pkl`).
-- Analisi dei cambi di coppia: `python -m draftbot.engine.pivotcheck SET FORMATO`.
+- Analisi dei cambi di coppia: `python -m draftbot.engine.pivotcheck SET FORMATO`; segnali per taglio e per coppia:
+  `python -m draftbot.engine.signalcheck FRA pick_two 2026-10-13 HOB MSH`.
 
 ## Comandi
 
 ```bash
 pip install -e .[dev,ui]
-python -m pytest                                  # 137 test
+python -m pytest                                  # 138 test
 python -m draftbot add-set TRK                    # e FRA, HOB, MSH (prior), EOE, OM1 (verifiche)
 python -m draftbot update-data TRK                # tutti i set: circa 10-15 minuti
 python -m draftbot recommend TRK --format pick_two --pack "..." --pool "..."
