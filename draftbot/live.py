@@ -209,7 +209,8 @@ class LiveSession:
                 if p.pack_cards is not None and (p.pack, p.pick) <= (last.pack, last.pick):
                     st.observe(p.pack, p.pick, self._cards(eng, p.pack_cards)[0], fmt_cfg, eng.signal_base)
             xl = extra_logits(eng.signal_model, st, fmt_cfg.pass_directions[last.pack])
-            shift = future_shift(st, fmt_cfg, last.pack, last.pick, eng.signal_model.future_shift)
+            shift = future_shift(st, fmt_cfg, last.pack, last.pick, eng.signal_model.future_shift,
+                                 getattr(eng.signal_model, "future_shift_pair", 0.0))
             sig_summary = st.colors_summary()
         wheel_fn = (lambda rem: eng.wheel.survival(rem, fmt_cfg, eng.pop)) if eng.wheel is not None else None
         cx0 = getattr(eng.projector, "connections", None)

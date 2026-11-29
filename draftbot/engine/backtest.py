@@ -197,7 +197,8 @@ def pick_agreement(projector: Projector, drafts: list[DraftRec], ata: dict[str, 
             if signals is not None:
                 st.observe(p.pack_number, p.pick_number, pack, fmt, signals[0])
                 xl = extra_logits(signals[1], st, fmt.pass_directions[p.pack_number])
-                sh = future_shift(st, fmt, p.pack_number, p.pick_number, signals[1].future_shift)
+                sh = future_shift(st, fmt, p.pack_number, p.pick_number, signals[1].future_shift,
+                                  getattr(signals[1], "future_shift_pair", 0.0))
             if len(pack) < len(p.pack) or len(p.picked) != n_turn or len(pack) < n_turn:
                 continue
             human = tuple(sorted(p.picked))

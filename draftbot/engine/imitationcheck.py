@@ -70,7 +70,8 @@ def collect(proj: Projector, drafts, base, flow, wm, pop, arch_pop=None) -> list
         for p in sorted(d.picks, key=lambda p: (p.pack_number, p.pick_number)):
             pack = _cards(proj.book, p.pack)
             st.observe(p.pack_number, p.pick_number, pack, fmt, base)
-            sh = future_shift(st, fmt, p.pack_number, p.pick_number, flow.future_shift)
+            sh = future_shift(st, fmt, p.pack_number, p.pick_number, flow.future_shift,
+                              getattr(flow, "future_shift_pair", 0.0))
             if len(pack) < len(p.pack) or len(p.picked) != n_turn or len(pack) < n_turn:
                 continue
             pool = _cards(proj.book, p.pool)

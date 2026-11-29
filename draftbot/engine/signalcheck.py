@@ -114,7 +114,62 @@ def run(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n: int
     return out
 
 
+
+
+def run_agreement(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_fit: int = 1500,
+                  n_test: int = 300, log=print) -> dict:
+    """Accordo con i forti (wheel e strato di imitazione attivi) con il flusso per colore e con colore + coppia."""
+    from datetime import date, timedelta
+    from .backtest import _cards, final_colors, pick_agreement, read_drafts
+    from .imitation import load as load_imitation
+    from .imitationcheck import setup
+    from .signals import SignalBaseline, SignalModel, fit_future_shift, fit_future_shift_joint
+    from ..stats.ratings import Filters, ratings
+    from ..synergy.connections import runtime_for
+    proj, _base, flow, wm, pop = setup(con, set_code, fmt, cutoff, prior_sets, log=log)
+    cx = runtime_for(con, proj.book, set_code, as_of=cutoff, use_payoffs=False)
+    proj.connections = cx
+    pdev = cx.conn.pair_dev if cx is not None else {}
+    fit_d = read_drafts(set_code, fmt, until=cutoff, max_drafts=n_fit, seed=1)
+    colors = final_colors(set_code, fmt)
+    base = SignalBaseline.fit(((p.pack_number, p.pick_number, _cards(proj.book, p.pack)) for d in fit_d
+                               for p in d.picks), pair_dev=pdev)
+    dc, sc, nn = fit_future_shift(proj, fit_d, colors, base)
+    jc, jp, sjc, sjp, nj = fit_future_shift_joint(proj, fit_d, colors, base)
+    log(f"delta solo colore {dc:+.3f} +- {sc:.3f}; insieme: colore {jc:+.3f} +- {sjc:.3f}, coppia {jp:+.3f} +- {sjp:.3f} "
+        f"({nj} campioni)")
+    since = (date.fromisoformat(cutoff) + timedelta(days=1)).isoformat()
+    test = read_drafts(set_code, fmt, since=since, tiers=("high",), max_drafts=n_test, seed=2)
+    ata = ratings(con, set_code, fmt, Filters(as_of=cutoff)).cards.set_index("card")["ata"].to_dict()
+    im = load_imitation(fmt)
+    imit = (im, pop, cx.conn.pick_dev if cx is not None else None) if im is not None else None
+    variants = {
+        "nessun flusso": SignalModel(future_shift=0.0),
+        "flusso per colore (in uso)": SignalModel(future_shift=max(dc, 0.0)),
+        "colore + coppia": SignalModel(future_shift=max(jc, 0.0), future_shift_pair=max(jp, 0.0)),
+    }
+    out = {"delta": (dc, sc), "joint": (jc, jp, sjc, sjp)}
+    per = {}
+    for name, sm in variants.items():
+        for lab, im_ in (("motore", None), ("con strato", imit)):
+            a = next(x for x in pick_agreement(proj, test, ata, signals=(base, sm), wheel=(wm, pop), imitation=im_)
+                     if x.label == "motore")
+            out[(name, lab)] = (a.top1, a.top3)
+            per[(name, lab)] = np.array(a.per_draft, dtype=float) if a.per_draft else None
+            log(f"  {name:<28} {lab:<11} top-1 {a.top1:.1%}  top-3 {a.top3:.1%}")
+    from .imitation import paired_ci
+    for lab in ("motore", "con strato"):
+        x, y = per[("colore + coppia", lab)], per[("flusso per colore (in uso)", lab)]
+        if x is not None and y is not None and len(x) == len(y):
+            d, lo, hi = paired_ci(x, y)
+            log(f"  colore + coppia contro in uso ({lab}): top-1 {d * 100:+.1f} punti [{lo * 100:+.1f}, {hi * 100:+.1f}]")
+    return out
+
+
 if __name__ == "__main__":
     from .. import db
-    s, f, cut, *prior = sys.argv[1:]
-    run(db.connect(), s, f, cut, prior)
+    args = sys.argv[1:]
+    agree = "--agreement" in args
+    args = [a for a in args if a != "--agreement"]
+    s, f, cut, *prior = args
+    (run_agreement if agree else run)(db.connect(), s, f, cut, prior)
