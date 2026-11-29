@@ -92,6 +92,10 @@
     <div id="pack"></div>
   </section>
   <section>
+    <div id="planBox" class="hidden">
+      <h2>Piano</h2>
+      <div id="plan"></div>
+    </div>
     <h2>Archetipi probabili</h2>
     <div id="arch"></div>
     <div id="sigBox" class="hidden">
@@ -170,6 +174,17 @@ function renderPick(ev) {
       <span><span class="bar" style="width:${Math.max(2, Math.abs(v) / mx * 100)}%;background:${v >= 0 ? "var(--good)" : "var(--bad)"}"></span></span>
       <span class="small" style="text-align:right">${pts(v)}</span></div>`).join("");
   }
+  if (ev.plan) {
+    const pl = ev.plan;
+    $("planBox").classList.remove("hidden");
+    $("plan").innerHTML = `<div class="small">costruisci <b>${pips(pl.building)} ${pl.building}</b>: ${pl.usable} carte utilizzabili, apertura ${pts(pl.open)}</div>
+      <table><tr><th>Coppia</th><th class="num">Prob.</th><th class="num">Mazzo atteso</th><th class="num">Apertura</th><th class="num">Utilizzabili</th></tr>` +
+      pl.rows.map((r) => `<tr class="${r.pair === pl.building ? "reco" : ""}"><td>${pips(r.pair)} <span class="small">${r.pair}</span></td>
+        <td class="num">${pct(r.prob)}</td><td class="num">${pts(r.expected)}</td>
+        <td class="num" style="color:${r.open >= 0 ? "var(--good)" : "var(--bad)"}">${pts(r.open)}</td><td class="num">${r.usable}</td></tr>`).join("") + "</table>" +
+      (pl.alert ? `<div class="loss" style="margin-top:4px"><b>${esc(pl.alert)}</b></div>` : "") +
+      (pl.note ? `<div class="small" style="margin-top:4px">${esc(pl.note)}</div>` : "");
+  } else { $("planBox").classList.add("hidden"); }
   $("poolN").textContent = `(${ev.pool.length})` + (ev.pool_interaction ? ` · interazioni ${ev.pool_interaction.length}` : "");
   const counts = {};
   ev.pool.forEach((n) => counts[n] = (counts[n] || 0) + 1);

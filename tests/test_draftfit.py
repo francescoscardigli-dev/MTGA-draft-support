@@ -114,3 +114,20 @@ def test_guard_puts_engine_best_first_when_committed():
     assert guard_committed(ranked, {"RG": 0.4, "BR": 0.3}, 0.5)[0][0] is a   # colori non decisi
     c = Option((card("Close", 0.0, "R"),), 0.0025, {})
     assert guard_committed([(a, 0.6), (c, 0.4)], {"RG": 0.8}, 0.5)[0][0] is a   # scarto piccolo
+
+
+def test_draft_plan_alerts_only_when_engine_sees_a_better_pair():
+    from draftbot.engine.plan import draft_plan
+    pool = [card(f"R{i}", 0.02, "R") for i in range(4)] + [card(f"G{i}", 0.02, "G") for i in range(3)] \
+        + [card("U0", 0.02, "U")]
+    p = projector(pool)
+    probs = {a: 0.1 for a in PAIRS}
+    pl = draft_plan(p, pool, probs, None, None)
+    assert pl["building"] == "RG" and pl["usable"] == 7 and pl["alert"] is None
+    # UR molto aperta: le carte future di UR valgono di piu' -> avviso con le carte utilizzabili in UR
+    pl = draft_plan(p, pool, probs, {"UR": 0.05}, {"U": 0.03, "R": 0.0})
+    assert pl["alert"] and "UR" in pl["alert"] and "5 carte" in pl["alert"]
+    # UB aperta ma con una sola carta utilizzabile: nessun avviso, una riga spiega perche'
+    pl = draft_plan(p, pool, probs, {"UB": 0.002}, {"U": 0.02, "B": 0.02})
+    assert pl["alert"] is None and pl["note"] and pl["note"].startswith("UB")
+    assert draft_plan(p, pool[:2], probs, None, None) is None

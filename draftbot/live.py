@@ -217,6 +217,8 @@ class LiveSession:
                 if eng.imitation is not None else None)
         opts, probs = recommend(eng.projector, pool, pack, k=self.k, extra_logits=xl, wheel=wheel_fn, shift=shift,
                                 imitation=imit)
+        from .engine.plan import draft_plan
+        plan = draft_plan(eng.projector, pool, probs, shift, sig_summary)   # Fase 16: piano del draft
         wheel_probs = {}
         if eng.wheel is not None and pack:
             for c, w in zip(pack, eng.wheel.survival(pack, fmt_cfg, eng.pop)):
@@ -247,6 +249,7 @@ class LiveSession:
                            for c in sorted(pack, key=lambda c: -c.q)],
             "archetypes": dict(sorted(probs.items(), key=lambda kv: -kv[1])),
             "signals": sig_summary,
+            "plan": plan,
             "pool": [c.name for c in pool],
             "pool_interaction": [c.name for c in pool if c.interaction],
             "unknown_ids": missing,
