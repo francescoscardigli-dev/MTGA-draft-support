@@ -119,6 +119,13 @@ class SignalState:
         n = max(self.n["left"] + self.n["right"], 1)
         return {c: (self.by_dir["left"][c] + self.by_dir["right"][c]) / n for c in COLORS}
 
+    def pairs_summary(self) -> dict[str, float] | None:
+        """Scarto medio per pick dell'offerta per coppia (Fase 16); None se non misurata."""
+        n = self.n_pair["left"] + self.n_pair["right"]
+        if not n:
+            return None
+        return {a: (self.by_dir_pair["left"][a] + self.by_dir_pair["right"][a]) / n for a in PAIRS}
+
     def mean_pair(self, direction: str) -> dict[str, float]:
         n = self.n_pair[direction]
         return {a: (self.by_dir_pair[direction][a] / n if n else 0.0) for a in PAIRS}

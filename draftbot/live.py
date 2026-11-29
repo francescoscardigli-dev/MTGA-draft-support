@@ -88,7 +88,9 @@ def load_engine(con, set_code: str, fmt: str) -> Engine:
             proj.arch.early_temp = ex.signal.early_temp
             if ex.signal.g_same or ex.signal.g_other or ex.signal.future_shift:
                 eng.signal_model = ex.signal
-                eng.signal_base = signal_baseline(con, set_code, fmt, proj.book)
+                pdev = proj.connections.conn.pair_dev if (proj.connections is not None and
+                                                          getattr(ex.signal, "future_shift_pair", 0.0)) else None
+                eng.signal_base = signal_baseline(con, set_code, fmt, proj.book, pair_dev=pdev)
     return eng
 
 
@@ -202,7 +204,7 @@ class LiveSession:
         from .engine.signals import SignalState, extra_logits, future_shift
         pool, _ = self._cards(eng, [g for p in picks if (p.pack, p.pick) < (last.pack, last.pick) for g in p.picked])
         pack, missing = self._cards(eng, last.pack_cards)
-        xl, sig_summary, shift = None, None, None
+        xl, sig_summary, shift, pair_summary = None, None, None, None
         if eng.signal_model is not None:
             st = SignalState()
             for p in picks:
@@ -212,6 +214,7 @@ class LiveSession:
             shift = future_shift(st, fmt_cfg, last.pack, last.pick, eng.signal_model.future_shift,
                                  getattr(eng.signal_model, "future_shift_pair", 0.0))
             sig_summary = st.colors_summary()
+            pair_summary = st.pairs_summary()
         wheel_fn = (lambda rem: eng.wheel.survival(rem, fmt_cfg, eng.pop)) if eng.wheel is not None else None
         cx0 = getattr(eng.projector, "connections", None)
         imit = ((eng.imitation, eng.pop, cx0.conn.pick_dev if cx0 is not None else None)
@@ -219,7 +222,7 @@ class LiveSession:
         opts, probs = recommend(eng.projector, pool, pack, k=self.k, extra_logits=xl, wheel=wheel_fn, shift=shift,
                                 imitation=imit)
         from .engine.plan import draft_plan
-        plan = draft_plan(eng.projector, pool, probs, shift, sig_summary)   # Fase 16: piano del draft
+        plan = draft_plan(eng.projector, pool, probs, shift, sig_summary, pair_summary)   # Fase 16: piano del draft
         wheel_probs = {}
         if eng.wheel is not None and pack:
             for c, w in zip(pack, eng.wheel.survival(pack, fmt_cfg, eng.pop)):

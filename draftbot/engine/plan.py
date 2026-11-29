@@ -33,7 +33,8 @@ def _usable(pool: Sequence[Card], pair: str) -> int:
 
 
 def draft_plan(projector, pool: Sequence[Card], probs: dict[str, float], shift: dict[str, float] | None,
-               colors_open: dict[str, float] | None) -> dict | None:
+               colors_open: dict[str, float] | None, pairs_open: dict[str, float] | None = None) -> dict | None:
+    """``pairs_open``: apertura misurata per coppia (Fase 16); se manca, somma dei due colori."""
     if len(pool) < MIN_POOL:
         return None
     old = projector.shift
@@ -44,7 +45,8 @@ def draft_plan(projector, pool: Sequence[Card], probs: dict[str, float], shift: 
         sig = projector.arch_values(pool) if shift else base
     finally:
         projector.shift = old
-    opn = {a: sum((colors_open or {}).get(c, 0.0) for c in a) for a in PAIRS}
+    opn = (dict(pairs_open) if pairs_open else
+           {a: sum((colors_open or {}).get(c, 0.0) for c in a) for a in PAIRS})
     building = max(PAIRS, key=lambda a: base[a])
     best = max(PAIRS, key=lambda a: sig[a])
     rows = [{"pair": a, "prob": float(probs.get(a, 0.0)), "expected": float(sig[a] - sig[building]),
