@@ -61,6 +61,12 @@ Cose aperte (aggiornato 2026-11-29, Fase 14), in ordine:
    First Contact ottima in BG, scarsa in RG), la bomba prevale. Fatto: vedi `docs/phase14_report.md`. Da fare:
    revisione del database a mano con l'utente; ristimare lo strato di imitazione anche su EOE e OM1 (ora solo FRA);
    dirgli che l'effetto misurato e' piu' piccolo dell'intuizione (al massimo circa 1,5 punti).
+   Database a mano rivisto e approvato dall'utente (`reviewed: true`).
+0b. **Da fare dopo (chiesto dall'utente, 2026-11-29):** qualita' delle carte del Pick Two stimata anche con le
+   partite Premier (FRA: GIH WR Premier vs Pick Two correlazione 0,95, massimo atteso 0,96, pendenza 0,96; Premier
+   ha 3,4 volte le partite). Provare pooling o Premier come base + correzione Pick Two, backtest FRA Pick Two;
+   per TRK anche il prior dalle scelte di entrambi i formati. Restano dal Pick Two le parti strutturali (tavolo,
+   wheel, short2). Il top-1 Pick Two e' piu' basso perche' si sceglie tra coppie, non per dati peggiori.
 1. **Log reali: verificati entrambi i formati.** Premier TRK (`tests/fixtures/logs/premier_trk_real.log`,
    `test_real_premier_log`) e Pick Two TRK (`pick_two_trk_real.log`, `test_real_pick_two_log`): il parser
    legge 21/21 pick senza note. Per nuovi log: `log-clean <log> tests/fixtures/logs/<nome>.log` (il nome
@@ -126,7 +132,7 @@ reali di Arena (Fase 2), che sblocca anche la verifica di live e UI.
 
 ## Sessione 2026-11-29 (Fase 14)
 
-- Branch `claude/sweet-wright-g3vo9g` (contiene tutto il lavoro precedente). La cache `data/draftfit/` si rigenera
+- Branch `claude/sweet-wright-g3vo9g` (contiene tutto il lavoro precedente); l'utente lo installa e lo prova dal 2026-11-29. La cache `data/draftfit/` si rigenera
   da sola (circa 2-4 minuti per set). `python -m draftbot connections TRK` per rigenerare `pick_dev` e qualita' per coppia.
 
 ## Ultima sessione (2026-11-28/29) e ripresa
