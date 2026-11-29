@@ -51,7 +51,7 @@ Guida d'uso: `docs/guida.md`.
 | 8 UI web locale, revisione | completata (verificata su log sintetici) |
 | 9 Generalità, rifinitura | completata (test su OM1 ed EOE da zero; 3 problemi di generalità corretti) |
 | 10 Idee da altri tool | strato di imitazione (+3/+9 top-1), fixing nel valutatore e al pick, splash dai dati: vedi `docs/phase10_report.md` |
-| 12 Avvio con doppio clic | `Avvia draft.command` (macOS) / `.bat` (Windows) + schermata iniziale nella UI (espansione, formato, Prepara -> Pronto); provato da zero qui, **da provare sul Mac dell'utente** |
+| 12 Avvio con doppio clic | `Avvia draft.command` (macOS) / `.bat` (Windows) + schermata iniziale nella UI (espansione, formato, Prepara -> Pronto); provato da zero qui e **funzionante sul Mac dell'utente** (2026-11-29: Prepara TRK Pick Two -> Pronto); resta da vedere un draft dal vivo |
 | 11 Drop a due, connessioni | `short2` attivo; qualita' per coppia di colori attiva (dal Premier, anche in Pick Two); payoff/enabler solo informazione (peggiorano il backtest); tag TRK rivisti: vedi `docs/phase11_report.md` |
 
 Cose aperte (aggiornato 2026-11-28, Fase 11), in ordine:
@@ -92,7 +92,10 @@ Cose aperte (aggiornato 2026-11-28, Fase 11), in ordine:
 12. **Qualita' per coppia di colori (Fase 11, attiva):** stimata sul Premier dello stesso set e usata anche in
     Pick Two; backtest Premier +0,3 top-1, Pick Two invariato. TRK: manca finche' non ci sono i game data
     (allora `python -m draftbot connections TRK`).
-13. Minori: rarita' delle carte ospiti (stampa originale, effetto piccolo).
+13. **Aggiornamenti dell'utente:** non copiare lo ZIP sopra la cartella col Finder (crea copie "file 2" e mescola
+    versioni; successo il 2026-11-29). Procedura in `docs/guida.md` sezione 0: cartella nuova, spostare `data`,
+    doppio clic su `Avvia draft.command` (ricrea `.venv` se la cartella e' stata spostata).
+14. Minori: rarita' delle carte ospiti (stampa originale, effetto piccolo).
 
 Note tecniche da ricordare:
 - Set con buste diverse: `format_overrides` in `sets/<CODICE>.yaml` (EOE: Premier 13 carte); usare sempre
