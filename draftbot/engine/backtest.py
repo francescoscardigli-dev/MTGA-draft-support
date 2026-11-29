@@ -361,7 +361,7 @@ class BacktestResult:
     agreement_syn: list[Agreement] | None = None
     synergy_summary: str = ""
     agreement_conn: dict[str, Agreement] | None = None     # Fase 11: varianti con le connessioni
-    agreement_inter: dict[str, Agreement] | None = None    # Fase 13: varianti senza interazione
+    agreement_inter: dict[str, Agreement] | None = None    # Fase 13: varianti con l'interazione al pick
     connections_summary: str = ""
 
 
@@ -419,16 +419,19 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
             projector.synergy = None
     agreement_inter = None
     if interaction:
-        # Fase 13: il motore (sopra) usa l'interazione se il valutatore ha n_inter > 0; qui le varianti senza
+        # Fase 13: il motore (sopra) non usa l'interazione al pick; qui le varianti con
         log(f"interazione: coefficiente {projector.c_inter * 100:+.2f} punti per carta, splash "
             f"{projector.c_splash_inter * 100:+.2f}")
         agreement_inter = {}
-        for label, ui, uo in (("senza interazione", False, False), ("senza fuori colore", True, False)):
-            projector.use_interaction, projector.use_offcolor = ui, uo
+        for label, ui, uo, tgt in (("con interazione fino a 5", True, False, 5.0),
+                                   ("con interazione fino a 4", True, False, 4.0),
+                                   ("con interazione lineare", True, False, None)):
+            projector.use_interaction, projector.use_offcolor, projector.inter_target = ui, uo, tgt
             a = pick_agreement(projector, test, ata)
             agreement_inter[label] = next(x for x in a if x.label == "motore")
             log(f"  {label}: top-1 {agreement_inter[label].top1:.1%}, top-3 {agreement_inter[label].top3:.1%}")
-        projector.use_interaction = projector.use_offcolor = projector.c_inter > 0
+        projector.use_interaction = projector.use_offcolor = False
+        projector.inter_target = 5.0
     agreement_conn, conn_summary = None, ""
     if connections:
         # Fase 11: connessioni stimate con i dati fino al taglio (Premier dello stesso set)

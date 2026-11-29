@@ -28,6 +28,8 @@ from .book import PAIRS, Card, CardBook
 from .deckmodel import DECK_SLOTS, FIX_CAP, DeckModel
 
 N_BUCKETS = 10
+PICK_INTERACTION = False   # Fase 13: interazione nel valore dei pick (vedi docs/phase13_report.md)
+INTER_TARGET = 5.0         # obiettivo di interazioni nel mazzo per il valore al pick
 
 
 @dataclass
@@ -65,9 +67,14 @@ class Projector:
         # Fase 13: interazione (rimozioni, contromagie) nel mazzo proiettato, con il coefficiente del valutatore
         self.c_inter = max(model.coef.get("n_inter", 0.0), 0.0)
         self.c_splash_inter = max(model.coef.get("splash_inter", 0.0), 0.0)
-        self.use_interaction = self.c_inter > 0
-        self.use_offcolor = self.c_inter > 0
+        # al pick l'interazione peggiora l'accordo con i giocatori forti (Fase 13: FRA Premier top-1 da 50,6% a
+        # 44,5%, Pick Two da 35,8% a 33,4%): resta nel costruttore di mazzi, qui solo su richiesta
+        self.use_interaction = PICK_INTERACTION and self.c_inter > 0
+        self.use_offcolor = PICK_INTERACTION and self.c_inter > 0
         self._inter_rate: dict[str, float] | None = None
+        # obiettivo di interazioni (idea dell'utente): una rimozione vale c_inter finche' il mazzo proiettato ne ha
+        # meno di inter_target, poi 0. None = lineare (come nel valutatore di mazzo)
+        self.inter_target: float | None = INTER_TARGET
         self.shift: dict[str, float] = {}   # spostamento delle carte future per archetipo (segnali, signals.py)
 
     # -- valore del mazzo proiettato -----------------------------------------------------------
@@ -136,7 +143,8 @@ class Projector:
         v = 0.0
         if self.use_interaction:
             n = sum(c.interaction for c in cards if not c.is_land and c.castable_in(pair))
-            v += self.c_inter * (n * scale + n_future * self.inter_rate(pair))
+            proj = n * scale + n_future * self.inter_rate(pair)
+            v += self.c_inter * (min(proj, self.inter_target) if self.inter_target else proj)
         if self.use_offcolor:
             # rimozione fuori colore: giocabile con uno splash di un colore (al massimo 2 simboli); vale per la
             # probabilita' di finire con uno splash (quota dei mazzi del formato), al piu' 2 carte

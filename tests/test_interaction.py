@@ -48,8 +48,22 @@ def test_projection_values_interaction():
     bear = card("Bear", 0.0, "B")
     p = projector([kill, bear])
     p.model.coef["n_inter"] = 0.005
-    p.c_inter, p.use_interaction = 0.005, True
+    p.c_inter, p.use_interaction, p.inter_target = 0.005, True, None    # al pick e' spento di default (Fase 13): qui lo si accende
     base = p.arch_values([])
     with_kill, with_bear = p.arch_values([], [kill]), p.arch_values([], [bear])
     assert with_kill["WB"] - with_bear["WB"] == pytest.approx(0.005, rel=0.3)
     assert with_kill["WU"] == pytest.approx(with_bear["WU"])
+
+
+def test_interaction_target_saturates():
+    from test_engine import card, projector
+    from draftbot.engine.book import Card
+    kills = [Card(f"Kill{i}", 0.0, 0.01, "B", 2, False, False, False, "common", "B", "", True) for i in range(8)]
+    p = projector(kills + [card("Bear", 0.0, "B")])
+    p.c_inter, p.use_interaction, p.inter_target = 0.005, True, 5.0
+    few = p.interaction_value(kills[:2], "WB", 0, 1.0)
+    many = p.interaction_value(kills[:7], "WB", 0, 1.0)
+    assert few == pytest.approx(0.010) and many == pytest.approx(0.025)   # oltre 5 non conta di piu'
+    # il valore marginale di una rimozione in piu': pieno sotto l'obiettivo, zero sopra
+    assert p.interaction_value(kills[:3], "WB", 0, 1.0) - few == pytest.approx(0.005)
+    assert p.interaction_value(kills[:8], "WB", 0, 1.0) - many == pytest.approx(0.0)
