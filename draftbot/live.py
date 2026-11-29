@@ -64,6 +64,7 @@ class Engine:
     signal_base: object = None
     signal_model: object = None
     imitation: object = None
+    hand_arch: dict | None = None     # Fase 14: database degli archetipi scritto a mano (spiegazioni)
 
 
 def load_engine(con, set_code: str, fmt: str) -> Engine:
@@ -211,7 +212,9 @@ class LiveSession:
             shift = future_shift(st, fmt_cfg, last.pack, last.pick, eng.signal_model.future_shift)
             sig_summary = st.colors_summary()
         wheel_fn = (lambda rem: eng.wheel.survival(rem, fmt_cfg, eng.pop)) if eng.wheel is not None else None
-        imit = (eng.imitation, eng.pop) if eng.imitation is not None else None
+        cx0 = getattr(eng.projector, "connections", None)
+        imit = ((eng.imitation, eng.pop, cx0.conn.pick_dev if cx0 is not None else None)
+                if eng.imitation is not None else None)
         opts, probs = recommend(eng.projector, pool, pack, k=self.k, extra_logits=xl, wheel=wheel_fn, shift=shift,
                                 imitation=imit)
         wheel_probs = {}
@@ -223,7 +226,10 @@ class LiveSession:
         pool_names = [c.name for c in pool]
         if cx is not None:
             from .synergy.connections import card_notes
-            links = {c.name: card_notes(cx.conn, c.name, pool_names) for c in pack}
+            if eng.hand_arch is None:
+                from .synergy.draftfit import load_archetypes
+                eng.hand_arch = load_archetypes(eng.set_code) or {}
+            links = {c.name: card_notes(cx.conn, c.name, pool_names, probs, eng.hand_arch) for c in pack}
         else:
             links = {}
         for c in pack:   # Fase 13: interazione

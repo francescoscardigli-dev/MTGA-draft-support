@@ -367,6 +367,7 @@ class BacktestResult:
 
 def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], *,
         n_drafts: int = 300, n_fit_drafts: int = 1500, synergy: bool = True, connections: bool = False,
+        draftfit: bool = False,
         interaction: bool = False, log=print) -> BacktestResult:
     from datetime import date, timedelta
 
@@ -442,6 +443,34 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
         agreement_conn = {}
         for label, up, uo in (("coppia", True, False), ("payoff", False, True), ("entrambe", True, True)):
             projector.connections = ConnectionsRuntime(conn, book, up, uo)
+            a = pick_agreement(projector, test, ata)
+            agreement_conn[label] = next(x for x in a if x.label == "motore")
+            log(f"  {label}: top-1 {agreement_conn[label].top1:.1%}, top-3 {agreement_conn[label].top3:.1%}")
+        projector.connections = None
+    if draftfit:
+        # Fase 14: qualita' per coppia dai draft data (stimata fino al taglio), da sola o con quella dei game data
+        from ..synergy.connections import Connections, ConnectionsRuntime, build_connections
+        from ..synergy.draftfit import draft_pair_dev
+        dpd, notes = draft_pair_dev(con, set_code, as_of=cutoff)
+        gconn = build_connections(con, set_code, as_of=cutoff)
+        log("draftfit: " + "; ".join(notes))
+        conn_summary = (conn_summary + "; " if conn_summary else "") + "; ".join(notes)
+        agreement_conn = agreement_conn or {}
+
+        def mix(wg: float, wd: float) -> dict[str, dict[str, float]]:
+            out: dict[str, dict[str, float]] = {}
+            for src, w in ((gconn.pair_dev, wg), (dpd, wd)):
+                if not w:
+                    continue
+                for c, x in src.items():
+                    for p, v in x.items():
+                        out.setdefault(c, {})[p] = out.get(c, {}).get(p, 0.0) + w * v
+            return out
+        for label, wg, wd in (("coppia dai game data", 1.0, 0.0), ("coppia dai draft data", 0.0, 1.0),
+                              ("coppia dai draft data x2", 0.0, 2.0), ("coppia game + draft (media)", 0.5, 0.5),
+                              ("coppia game + draft (somma)", 1.0, 1.0)):
+            c = Connections(set_code, None, cutoff, mix(wg, wd), {})
+            projector.connections = ConnectionsRuntime(c, book, True, False)
             a = pick_agreement(projector, test, ata)
             agreement_conn[label] = next(x for x in a if x.label == "motore")
             log(f"  {label}: top-1 {agreement_conn[label].top1:.1%}, top-3 {agreement_conn[label].top3:.1%}")

@@ -3,7 +3,1353 @@
 set_code: TRK
 source_format: premier
 as_of: null
-pair_dev: {}
+pair_dev:
+  70,000 Light-Years from Home:
+    WB: -0.00122
+    WG: 0.00252
+    WR: -0.00197
+    WU: 0.00157
+  A Good Day to Die:
+    BG: -0.00212
+    BR: 0.00207
+    UB: -0.00365
+    WB: 0.00087
+  Academy Instructor:
+    BR: -0.00271
+    RG: -0.00567
+    UR: 0.01347
+    WR: -0.00264
+  Adversary by Algorithm:
+    BG: 0.00173
+    RG: -0.0015
+    UG: 0.00061
+    WG: -0.00049
+  Amok Time:
+    BG: 0.00034
+    RG: 0.00072
+    UG: -0.00096
+    WG: -0.00075
+  Andromedan Automatons:
+    WB: 0.00328
+    WG: -0.00554
+    WR: -0.00028
+    WU: -0.00154
+  Antagonist Incorporator:
+    WB: 0.00262
+    WG: -0.00281
+    WR: -0.00178
+    WU: 0.00063
+  Anthropological Mission:
+    UB: -0.00208
+    UG: -0.00618
+    UR: 0.00784
+    WU: -0.00023
+  Arcum Dagsson:
+    UG: 0.00033
+    UR: -0.00045
+  Armus, Skin of Evil:
+    BG: 0.00139
+    BR: -0.00085
+    UB: 0.00056
+    WB: -0.0016
+  Assault Drone:
+    BG: -0.01256
+    BR: -0.01166
+    UB: -0.00435
+    WB: 0.01394
+  Assembly Specialist:
+    WB: 0.00653
+    WG: -0.0066
+    WR: -0.00288
+    WU: -0.00318
+  Astute Terraformer:
+    BG: -0.00139
+    RG: 0.00052
+    UG: 0.00247
+    WG: -0.00458
+  Automated Warfare System:
+    BG: -0.00856
+    BR: 0.00073
+    UB: -0.00747
+    WB: 0.00783
+  Bat'leth:
+    BG: -0.00038
+    BR: -0.00064
+    UB: -0.00069
+    WB: 0.00185
+  Battle-Scarred Survivalist:
+    BG: -0.005
+    BR: 0.00907
+    UB: -0.0105
+    WB: -0.00641
+  Beckett Mariner, Impetuous Ensign:
+    BR: 0.00107
+    RG: -0.00173
+    UR: -0.00288
+    WR: 0.00421
+  Blastoneuron:
+    BG: 0.00402
+    BR: 0.0028
+    UB: -0.00792
+    WB: -0.0044
+  Boarding Action:
+    BR: 0.00248
+    RG: -0.00254
+    UR: 0.00114
+    WR: -0.00042
+  Brad Boimler, Eager Ensign:
+    WB: -0.00831
+    WG: 0.0056
+    WR: 0.00253
+    WU: 0.00239
+  Branching Timeline:
+    BG: -0.00351
+    RG: -0.00408
+    UG: 0.00778
+    WG: -0.00385
+  Brazen Bluff:
+    BR: -0.00079
+    RG: 5.0e-05
+    UR: 0.00194
+    WR: -0.00087
+  Bristly Bill, Spine Sower:
+    BG: -0.00323
+    RG: 0.00108
+    UG: -0.00323
+    WG: 0.00539
+  Bruvac the Grandiloquent:
+    UB: 1.0e-05
+    UG: -0.00034
+    UR: -0.00021
+    WU: 0.00066
+  Cantankerous Captain:
+    BR: 0.00114
+    RG: 0.00097
+    UR: -0.00783
+    WR: 0.00186
+  Captain Benjamin Sisko:
+    WB: -0.00352
+    WG: 0.00126
+    WR: -0.00242
+    WU: 0.00662
+  Captain James T. Kirk:
+    BR: -0.00145
+    RG: 0.00054
+    UR: 0.0007
+    WR: 0.00077
+  Captain Jean-Luc Picard:
+    WB: -0.00127
+    WG: 0.00095
+    WR: 0.00039
+    WU: 8.0e-05
+  Captain Jonathan Archer:
+    BG: -0.00062
+    RG: 0.00056
+    UG: 3.0e-05
+    WG: -0.0006
+  Captain Kathryn Janeway:
+    BG: -0.00126
+    RG: 0.00051
+    UG: 0.00074
+    WG: -0.00113
+  Captain Michael Burnham:
+    BR: -0.00226
+    RG: 0.00335
+    UR: -0.00471
+    WR: -0.00067
+  Captain Pike, Fullness of Time:
+    BG: -0.00031
+    RG: -0.00013
+    UG: 0.00186
+    WG: -0.00271
+  Captain's Tutelage:
+    BR: 0.00103
+    RG: 0.00096
+    UR: -0.00524
+    WR: -0.00016
+  Cetacean Ops:
+    UB: -0.00291
+    UG: -0.00384
+    UR: 0.00667
+    WU: 0.00027
+  Cha'DIch Investigator:
+    BG: -2.0e-05
+    BR: 0.00779
+    UB: -0.00977
+    WB: -0.00963
+  Class-F Shuttlecraft:
+    BG: 0.00066
+    BR: -0.00852
+    RG: -0.00124
+    UB: 0.00094
+    UG: 0.00672
+    UR: 0.00047
+    WB: -0.00281
+    WG: 0.00148
+    WR: -0.00687
+    WU: 0.00605
+  Cloak and Phaser:
+    UB: -0.00827
+    UG: 0.00786
+    UR: -0.00367
+    WU: -0.00864
+  Cloistered Telepath:
+    UB: 0.00027
+    UG: -0.00031
+    UR: -1.0e-05
+    WU: 0.00016
+  Cold-Blooded Crew:
+    BG: -0.0003
+    RG: 0.0002
+    UG: -0.00025
+    WG: 0.00048
+  Collation Trimatrix:
+    BG: -0.01107
+    BR: -0.01113
+    UB: -0.00138
+    WB: 0.01488
+  Collective Drone:
+    BG: -0.01196
+    BR: -0.01074
+    UB: -0.00315
+    WB: 0.0141
+  Combadge:
+    BG: -0.00098
+    BR: -0.00077
+    RG: 0.00072
+    UB: -0.00212
+    UG: -0.00085
+    UR: -0.00069
+    WB: 0.00126
+    WG: 0.00084
+    WR: 0.00063
+    WU: 0.00053
+  Command Decision:
+    WB: -0.00103
+    WG: 0.00181
+    WR: -0.00155
+    WU: 0.00169
+  Command Subadjunct:
+    WB: 0.00612
+    WG: -0.01132
+    WR: -0.00156
+    WU: -0.00292
+  Commander Raffi Musiker:
+    BG: 0.00154
+    BR: -0.00118
+    UB: 0.00519
+    WB: -0.00556
+  Common Goal:
+    BG: 0.00013
+    RG: 0.00107
+    UG: -0.00091
+    WG: -0.00143
+  Conquest Mission:
+    WB: 0.01007
+    WG: -0.0122
+    WR: -0.01518
+    WU: -0.00433
+  Consider the Prime Directive:
+    UB: 0.00255
+    UG: -0.00181
+    UR: 0.0022
+    WU: -0.00313
+  Crystalline Entity:
+    BG: 0.00026
+    BR: -0.00655
+    RG: -0.00463
+    UB: 0.00037
+    UG: 0.00502
+    UR: -0.00103
+    WB: 0.00424
+    WG: 0.0005
+    WR: -0.00235
+    WU: 0.00465
+  Culber and Stamets, Star-Crossed:
+    BG: -0.00118
+    RG: 0.00047
+    UG: -0.00112
+    WG: 0.00258
+  Cybernetic Specialist:
+    BG: 0.00752
+    BR: -0.00528
+    RG: -0.00206
+    UB: -0.00104
+    UG: 0.00181
+    UR: -0.0049
+    WB: 0.00375
+    WG: -0.0023
+    WR: -0.00433
+    WU: -0.00182
+  D'Ghor Bloodletter:
+    BG: 0.00055
+    BR: 0.00201
+    UB: 0.00168
+    WB: -0.00523
+  D-7 Battle Cruiser:
+    BR: 0.00111
+    RG: -0.00073
+    UR: -0.00039
+    WR: 0.00023
+  DOT-7 Repair Squad:
+    WB: 0.00357
+    WG: -0.00421
+    WR: -0.0014
+    WU: -0.00211
+  Dahar Master:
+    BR: 0.00619
+    RG: -0.0041
+    UR: -0.00717
+    WR: 0.00056
+  Data, New Life:
+    UB: 0.00088
+    UG: -0.00225
+    UR: 0.00162
+    WU: 0.0019
+  Dathon and Picard at El-Adrel:
+    BG: -0.00072
+    RG: 0.00117
+    UG: -0.00159
+    WG: 0.00051
+  David and Carol Marcus, Creators:
+    BG: -0.00091
+    RG: -0.00087
+    UG: 0.00339
+    WG: -0.00346
+  De-evolve:
+    BG: 0.0034
+    BR: -0.00267
+    UB: 0.00105
+    WB: -0.0015
+  Deanna Troi, Psychic Counsel:
+    WB: -0.00143
+    WG: 0.00082
+    WR: 0.00055
+    WU: 0.00065
+  Death Is Irrelevant:
+    BG: 0.00198
+    BR: -0.00495
+    UB: 0.00036
+    WB: 0.00263
+  Deep Space 9:
+    BG: 0.00212
+    BR: -0.00551
+    RG: 0.00129
+    UB: -0.00133
+    UG: 0.0056
+    UR: -0.00097
+    WB: -0.0027
+    WG: 0.00221
+    WR: -0.00379
+    WU: -0.00015
+  Deep Space Scan:
+    UB: -0.00603
+    UG: 0.00699
+    UR: -0.0039
+    WU: -0.00696
+  Dominion Assault Force:
+    BG: 0.00245
+    RG: 0.0015
+    UG: -0.00207
+    WG: -0.00635
+  Dominion Infiltration:
+    BR: -0.00034
+    RG: -0.00014
+    UR: 0.00073
+    WR: 0.00012
+  Dominion Saboteur:
+    UB: -0.00035
+    UG: 0.00204
+    UR: -0.0023
+    WU: -0.00082
+  Dominion Supervisor:
+    BG: -0.00391
+    RG: 0.00022
+    UG: -0.0055
+    WG: 0.01084
+  Dr. Beverly Crusher:
+    WB: -0.00206
+    WG: 0.00743
+    WR: -0.00544
+    WU: -0.00099
+  Dr. Joseph M'Benga:
+    BG: -0.00513
+    RG: -0.00177
+    UG: -0.00266
+    WG: 0.01207
+  Dr. Leonard "Bones" McCoy:
+    BG: 0.00028
+    RG: 0.00011
+    UG: 4.0e-05
+    WG: -0.00073
+  Dr. McCoy, Surly Surgeon:
+    WB: -0.00509
+    WG: 0.0075
+    WR: -0.00106
+    WU: -0.00153
+  Drivnod, Carnage Dominus:
+    BG: 0.00108
+    BR: 0.00539
+    UB: -0.00323
+    WB: -0.00323
+  Eject the Warp Core:
+    BG: 0.00107
+    BR: -0.00051
+    UB: 0.00076
+    WB: -0.00115
+  Elim Garak, Simple Tailor:
+    BG: -0.00155
+    BR: -7.0e-05
+    UB: 0.00873
+    WB: -0.00599
+  Emergency Holographic Crew:
+    UB: 0.00412
+    UG: -0.0047
+    UR: -0.0034
+    WU: 0.00452
+  Emergency Medical Hologram:
+    WB: 0.00216
+    WG: 0.00121
+    WR: -0.00104
+    WU: -0.00507
+  Encounter the Unknown:
+    BR: -0.00261
+    RG: 0.0002
+    UR: 0.00573
+    WR: -0.00201
+  Energize:
+    UB: -0.00249
+    UG: -5.0e-05
+    UR: 0.00315
+    WU: -0.00075
+  Engineered Explosives:
+    BG: 0.00185
+    BR: -0.0058
+    RG: -0.00141
+    UB: 0.00163
+    UG: 0.00791
+    UR: 0.00053
+    WB: -0.00648
+    WG: 5.0e-05
+    WR: -0.00301
+    WU: 0.00225
+  Ensign Pavel Chekov:
+    UB: -0.00755
+    UG: 0.00782
+    UR: -0.00368
+    WU: -0.00851
+  Enterprise NX-01:
+    UB: -0.00158
+    UG: -0.00325
+    UR: 0.00028
+    WU: 0.00704
+  Erica Ortegas, Plucky Pilot:
+    BR: -0.0046
+    RG: 0.00444
+    UR: -0.00507
+    WR: -0.00087
+  Excalbian Gamemaster:
+    WB: -0.00331
+    WG: 0.00171
+    WR: 0.00148
+    WU: 0.00175
+  Exploratory Mission:
+    BR: -0.00314
+    RG: 0.0026
+    UR: -0.00011
+    WR: -0.00041
+  Federation Field Medic:
+    WB: -0.00695
+    WG: 0.00662
+    WR: 0.00118
+    WU: 0.0006
+  Federation Probe:
+    UB: 0.00657
+    UG: -0.00785
+    UR: -0.0011
+    WU: 0.00325
+  Federation Resupply:
+    WB: -0.00253
+    WG: 0.00051
+    WR: -0.00165
+    WU: 0.00483
+  Final Frontier:
+    BG: -0.002
+    RG: -0.00214
+    UG: 0.00572
+    WG: -0.00427
+  First Contact:
+    BG: 0.00508
+    RG: -0.00201
+    UG: 0.00014
+    WG: -0.00653
+  Flare of Fortitude:
+    WB: -0.00045
+    WR: 0.00041
+  Free Borg Revolutionaries:
+    WB: 0.00278
+    WG: -0.00231
+    WR: -0.00081
+    WU: -0.0025
+  Fugitive Listener:
+    BG: 0.0024
+    BR: 0.00262
+    UB: -0.00149
+    WB: -0.00606
+  Gabriel Lorca, Mirror Menace:
+    BG: -0.00024
+    BR: -0.00432
+    UB: 0.01062
+    WB: -0.00609
+  General Chang, Cold Warrior:
+    BG: -0.0099
+    BR: 0.01276
+    UB: -0.0124
+    WB: -0.0086
+  Genesis Device:
+    BG: -0.00333
+    RG: 0.00051
+    UG: 0.00287
+    WG: -0.00225
+  Genesis Effect:
+    BR: -0.00354
+    RG: 0.0029
+    UR: 0.00168
+    WR: -0.00276
+  Georgiou, Terran Emperor:
+    BG: 0.00217
+    BR: 0.00023
+    UB: -0.00134
+    WB: -0.00142
+  Ghost of Illyria:
+    WB: -0.00333
+    WG: 0.00328
+    WR: -0.00044
+    WU: 0.00229
+  Grand Nagus Zek:
+    BG: -0.00148
+    BR: 0.00423
+    UB: -0.00241
+    WB: -0.00294
+  Guidance Failure:
+    UB: -0.00225
+    UG: 0.00081
+    UR: 0.0012
+    WU: -0.00021
+  Gul Dukat, Colonial Prefect:
+    BG: 0.0037
+    BR: -0.00174
+    UB: 2.0e-05
+    WB: -0.00156
+  Gwyndala, the Progeny:
+    UB: -0.00023
+    UG: -0.00113
+    UR: -0.00051
+    WU: 0.00349
+  H.M.S. Bounty, Unlikely Timeship:
+    UB: -0.00215
+    UG: -0.00143
+    UR: 0.00139
+    WU: 0.00371
+  He's Dead, Jim:
+    BG: 0.00177
+    BR: -0.00069
+    UB: 0.00053
+    WB: -0.00165
+  Highly Illogical:
+    UB: -0.00088
+    UG: 6.0e-05
+    UR: 0.00173
+    WU: -0.00111
+  Hive Mind Coprocessor:
+    BG: -0.01017
+    BR: -0.00809
+    UB: 0.00038
+    WB: 0.01221
+  Holo-Engineer:
+    BG: 0.00014
+    RG: 0.00071
+    UG: 0.00036
+    WG: -0.00249
+  Hologram Janeway:
+    WB: -0.00101
+    WG: 7.0e-05
+    WR: 0.00292
+    WU: -0.00243
+  Hologram Stalker:
+    BG: 0.00141
+    RG: 0.00036
+    UG: -0.00023
+    WG: -0.00319
+  Horta:
+    BR: -0.00204
+    RG: 0.00281
+    UR: -0.00025
+    WR: -0.00288
+  Hoshi Sato, Exolinguist:
+    UB: -0.00239
+    UG: 0.00236
+    UR: -0.00063
+    WU: -0.0016
+  Humpback Whales:
+    UB: -0.00152
+    UG: 0.00196
+    UR: -0.00116
+    WU: -0.00074
+  I'm a Doctor, Not a . . .:
+    BG: -0.00173
+    RG: 0.00068
+    UG: -0.00361
+    WG: 0.00521
+  Impossible Choice:
+    BG: -0.00149
+    BR: -0.00236
+    UB: 0.00582
+    WB: -0.00062
+  In the Pale Moonlight:
+    BG: 0.00237
+    BR: -0.00235
+    UB: 0.00169
+    WB: -0.00111
+  Infinite Diversity:
+    BR: -0.00328
+    RG: 0.0017
+    UR: 0.00242
+    WR: -0.00186
+  Interstellar Effigy:
+    UB: -0.00178
+    UG: 0.0005
+    UR: 0.00095
+    WU: 0.00012
+  Isolinear Processor:
+    BG: -0.00341
+    BR: -0.0051
+    RG: -0.00448
+    UB: 0.00159
+    UG: -0.00217
+    UR: -0.00318
+    WB: 0.0088
+    WG: -0.00234
+    WR: -0.00431
+    WU: 0.00671
+  Jadzia Dax, Living Legacy:
+    BG: 7.0e-05
+    RG: -0.00017
+    UG: 0.00044
+    WG: -0.00057
+  Jake Sisko, War Correspondent:
+    BG: -0.00137
+    RG: 0.00144
+    UG: 0.00051
+    WG: -0.00275
+  Jett Reno, Problem Solver:
+    UB: 0.00859
+    UG: -0.00654
+    UR: -0.00536
+    WU: 0.00163
+  Kai Winn, Faithless Leader:
+    BG: 0.00087
+    BR: 0.00306
+    UB: -0.0014
+    WB: -0.00463
+  Khaaaaaaaaaaaannn!:
+    BR: -0.00091
+    RG: 0.00068
+    UR: 0.00072
+    WR: -0.00083
+  Khan, Despot by Design:
+    BR: 0.0
+    RG: 0.00151
+    UR: -0.00311
+    WR: -0.00047
+  Khan, Vengeful Heart:
+    BG: -2.0e-05
+    BR: 0.0007
+    UB: -0.00092
+    WB: -0.00013
+  Kobayashi Maru Scenario:
+    UB: -0.00225
+    UG: 0.00067
+    UR: 0.00299
+    WU: -0.00248
+  La'An Noonien-Singh, Security:
+    BR: 0.00133
+    RG: -7.0e-05
+    UR: -0.00724
+    WR: 0.00369
+  Lieutenant Commander Data:
+    UB: 0.00041
+    UG: -0.00194
+    UR: 0.00227
+    WU: 0.00047
+  Loot, Exuberant Explorer:
+    BG: -0.00216
+    RG: 0.00216
+    UG: 0.00216
+    WG: -0.00216
+  Lt. Cmdr. Geordi La Forge:
+    UB: -0.00204
+    UG: -0.00477
+    UR: -0.00142
+    WU: 0.00861
+  Lwaxana Troi, Charming Guest:
+    BR: -0.00112
+    RG: 0.00027
+    UR: -0.00118
+    WR: 0.00261
+  MACO Strike Team:
+    BG: -0.00098
+    RG: 0.00289
+    UG: -0.00246
+    WG: -0.00108
+  Make It So:
+    UB: 0.00039
+    UG: -0.0009
+    UR: 0.00283
+    WU: -0.00238
+  Malfunctioning Holodeck:
+    WB: -0.00074
+    WG: 0.00065
+    WR: -0.00041
+    WU: 0.00113
+  Marooned:
+    UB: -0.00017
+    UG: 0.00057
+    UR: 0.00026
+    WU: -0.00125
+  Melkotian Adjudicator:
+    UB: 0.01006
+    UG: -0.00747
+    UR: -0.00484
+    WU: -0.00153
+  Mikaeus, the Lunarch:
+    WB: -0.00216
+    WG: 0.00647
+    WR: -0.00216
+    WU: -0.00216
+  Miles O'Brien, Transporter Ops:
+    WB: -0.00198
+    WG: 0.00041
+    WR: -0.00095
+    WU: 0.00334
+  Moopsy:
+    BG: 0.0009
+    RG: -0.0005
+    UG: 0.00119
+    WG: -0.00278
+  Mr. Spock, Science Officer:
+    UB: -0.00051
+    UG: 0.00071
+    UR: -0.0003
+    WU: -0.00042
+  Mugato:
+    BG: 0.00044
+    RG: 0.00069
+    UG: -0.00115
+    WG: -0.00036
+  Munitions Enthusiast:
+    BR: 0.00117
+    RG: 0.0004
+    UR: -0.00306
+    WR: 7.0e-05
+  Neelix, Moral Support:
+    BG: 0.00188
+    RG: -0.00517
+    UG: 0.00055
+    WG: 0.00628
+  Nyota Uhura, Communications:
+    UB: -0.00175
+    UG: 0.0011
+    UR: 0.00126
+    WU: -0.00167
+  Oberth-Class Starship:
+    WB: -0.00024
+    WG: 5.0e-05
+    WR: -0.00226
+    WU: 0.00302
+  Obsidian Order Operative:
+    BG: -0.00262
+    BR: -0.00425
+    UB: 0.01121
+    WB: -0.005
+  Open Communications:
+    UB: -0.00365
+    UG: -0.001
+    UR: 0.00621
+    WU: -0.00223
+  Organic Avulsion Unit:
+    BG: -0.01298
+    BR: -0.01068
+    UB: -0.00405
+    WB: 0.01341
+  Overflow Submatrix:
+    BG: -0.00561
+    BR: -0.00521
+    UB: 0.00193
+    WB: 0.00871
+  Pah-Wraith:
+    BR: -0.00418
+    RG: 0.00426
+    UR: -0.00073
+    WR: -0.00375
+  Pattern Buffer Preservation:
+    BG: 0.00547
+    BR: -0.00233
+    UB: -0.00248
+    WB: -0.00242
+  Peace in Our Time:
+    WB: -0.00321
+    WG: 0.00245
+    WR: -0.00299
+    WU: 0.0048
+  Perils of the Past:
+    BR: 0.00059
+    RG: 0.00032
+    UR: -0.00206
+    WR: -4.0e-05
+  Pet Sehlat:
+    WB: -0.00667
+    WG: -5.0e-05
+    WR: 0.00695
+    WU: 0.00022
+  Photosynthetic Physician:
+    BG: 0.0052
+    RG: -0.00051
+    UG: -0.00276
+    WG: -0.00556
+  Picard, Leading by Example:
+    WB: -0.00452
+    WG: 0.00255
+    WR: 0.00351
+    WU: -0.00093
+  Planetary Bombardment:
+    BR: -5.0e-05
+    RG: 5.0e-05
+    UR: 0.0007
+    WR: -0.00073
+  Planetary Patrol:
+    BR: -0.00148
+    RG: 0.00414
+    UR: -0.00904
+    WR: -0.00102
+  Plasma Cascade:
+    BR: -0.00056
+    RG: 0.00055
+    UR: 0.00096
+    WR: -0.00125
+  Primary Unimatrix Adjunct:
+    WB: 0.00549
+    WG: -0.00587
+    WR: -0.00426
+    WU: 0.00068
+  Pure Energy:
+    WB: -0.00247
+    WG: 0.00507
+    WR: 0.00024
+    WU: -0.00287
+  Q, Stacking the Deck:
+    BR: -0.00136
+    RG: 0.00043
+    UR: 0.00068
+    WR: 0.00036
+  Quark, Humble Proprietor:
+    BR: 0.0017
+    RG: 0.00148
+    UR: -0.00433
+    WR: -0.00165
+  Ravenous Cosmozoan:
+    BR: -0.00126
+    RG: -0.00512
+    UR: 0.01137
+    WR: -0.00374
+  Reckless Impulse:
+    BR: -2.0e-05
+    RG: -0.00037
+    UR: 0.00193
+    WR: -0.00106
+  Red Alert!:
+    BR: 0.00139
+    RG: -0.00261
+    UR: -0.00301
+    WR: 0.00394
+  Relentless Drednok:
+    BG: 0.00073
+    BR: -0.00138
+    UB: -0.00617
+    WB: 0.00421
+  Replicator:
+    BG: 0.00285
+    BR: -0.00217
+    RG: -0.00093
+    UB: -0.00187
+    UG: 0.00231
+    UR: 0.00057
+    WB: -0.00055
+    WG: 0.00307
+    WR: -0.0041
+    WU: 0.00073
+  Resistance Is Futile:
+    BG: 0.0
+    BR: -0.00049
+    UB: 0.00207
+    WB: -0.00093
+  Rishkar, Peema Renegade:
+    RG: 0.00028
+    UG: -0.00036
+  Rogue Artificial Intelligence:
+    BG: 0.00182
+    BR: -0.0052
+    UB: 0.00447
+    WB: 0.00031
+  Rok-Tahk, Budding Scientist:
+    BG: -0.00058
+    RG: -0.00052
+    UG: 0.00201
+    WG: -0.0013
+  Romulan Bird-of-Prey:
+    UB: 0.0014
+    UG: -0.00561
+    UR: 0.00317
+    WU: 0.0049
+  Rules of Acquisition:
+    UB: 0.00093
+    UG: -0.0006
+    UR: 0.00026
+    WU: -0.00064
+  Rutherford, Upgraded Ensign:
+    WB: 0.00384
+    WG: -0.00551
+    WR: -0.00671
+    WU: 0.00484
+  Saavik, Stoic Student:
+    WB: -0.00637
+    WG: 0.00386
+    WR: 0.00126
+    WU: 0.00333
+  Salt Vampire:
+    BG: 0.00152
+    BR: 0.00059
+    UB: 0.001
+    WB: -0.00351
+  Sarcophagus, Ship of the Dead:
+    BR: 0.00351
+    RG: -0.00328
+    UR: -0.00457
+    WR: 0.00379
+  Saru, Unthreatened:
+    BG: 0.00017
+    RG: -0.0014
+    UG: 0.00017
+    WG: 0.00271
+  Saurian Explorer:
+    BG: -0.00269
+    RG: 0.00333
+    UG: -0.00151
+    WG: -0.00277
+  Savvy Profiteer:
+    BR: -0.00224
+    RG: 0.00203
+    UR: 0.00068
+    WR: -0.00162
+  Scotty, Miracle Worker:
+    UB: 0.00034
+    UG: -0.00042
+    UR: 0.00077
+    WU: -0.00061
+  Sela, Tal Shiar Paradox:
+    BG: 0.00386
+    BR: -0.00048
+    UB: -0.00074
+    WB: -0.00399
+  Set Phasers to . . .:
+    WB: -0.00141
+    WG: 0.00261
+    WR: -0.00228
+    WU: 0.00273
+  Seven of Nine, Unassimilated:
+    UB: -0.00183
+    UG: 0.00218
+    UR: -0.00163
+    WU: -0.00121
+  Sheoldred, the Apocalypse:
+    BG: -0.00044
+    BR: 0.00056
+  Shields Up!:
+    WB: -0.00201
+    WG: 0.00339
+    WR: 0.00157
+    WU: -0.0028
+  Shuttle Ace:
+    WB: -0.00395
+    WG: 0.00361
+    WR: 0.00135
+    WU: 0.0008
+  Sickbay:
+    BG: 0.00172
+    BR: -0.00379
+    RG: 0.0016
+    UB: -0.00581
+    UG: -0.00123
+    UR: -0.00388
+    WB: 0.00213
+    WG: 0.00693
+    WR: 0.00138
+    WU: -0.00205
+  Silicate Surveyor:
+    BR: -0.00194
+    RG: 0.00314
+    UR: -0.00279
+    WR: -0.00174
+  Sisay, Weatherlight Captain:
+    WB: -0.00106
+    WG: 0.00169
+    WR: -0.0006
+    WU: 4.0e-05
+  Species 8472:
+    BG: -0.00131
+    RG: -0.00043
+    UG: 0.0037
+    WG: -0.0045
+  Stable Wormhole:
+    BG: -0.00405
+    RG: 0.00172
+    UG: 0.00069
+    WG: -0.00029
+  Starfleet Security:
+    BR: 0.00633
+    RG: -0.00558
+    UR: -0.00717
+    WR: 0.00196
+  Starfleet Spanner Jockey:
+    UB: -0.00243
+    UG: -0.00147
+    UR: 0.00491
+    WU: -0.00104
+  Storied Veteran:
+    BG: -0.00233
+    BR: 0.0097
+    UB: -0.01325
+    WB: -0.00886
+  Stray from History:
+    BG: 0.00503
+    BR: -0.00442
+    UB: 0.00334
+    WB: -0.00342
+  Subcommander T'Pol:
+    UB: 0.00078
+    UG: -1.0e-05
+    UR: 7.0e-05
+    WU: -0.0011
+  Sulu, Space Swashbuckler:
+    WB: -0.00389
+    WG: 0.00057
+    WR: 0.00062
+    WU: 0.00429
+  Support Mission:
+    BG: -0.00358
+    RG: -0.00136
+    UG: -0.00299
+    WG: 0.009
+  Suurok-Class Science Vessel:
+    UB: -0.00176
+    UG: -0.00366
+    UR: 0.00242
+    WU: 0.00569
+  Suus Mahna Practitioner:
+    UB: -0.00508
+    UG: 0.00546
+    UR: -0.00371
+    WU: -0.0033
+  Sylvia Tilly, Joy of Discovery:
+    BG: 0.00164
+    RG: 0.00073
+    UG: -0.0027
+    WG: 0.0002
+  Syndicate Liquidators:
+    BG: -0.00182
+    RG: 0.00247
+    UG: -0.00154
+    WG: -0.00115
+  Tactical Officer:
+    WB: -0.00951
+    WG: 0.0045
+    WR: 0.00801
+    WU: -0.00429
+  Tal Shiar Analyst:
+    BR: -0.00146
+    RG: -0.00601
+    UR: 0.01069
+    WR: 0.00078
+  Tal Shiar Operative:
+    BG: 0.00075
+    BR: 0.00076
+    UB: 0.00629
+    WB: -0.00935
+  Targ Wrangler:
+    BR: 0.00716
+    RG: -0.00653
+    UR: -0.00765
+    WR: 0.00185
+  Tasha Yar, Out of Time:
+    BR: 0.00075
+    RG: -2.0e-05
+    UR: -0.00135
+    WR: 0.0002
+  Tea, Earl Grey, Hot:
+    BG: -0.00126
+    BR: -0.00163
+    RG: -0.00183
+    UB: 0.00555
+    UG: 0.00058
+    UR: 0.00169
+    WB: 1.0e-05
+    WG: -0.00145
+    WR: -0.00274
+    WU: 0.00192
+  Tell Me What You See:
+    BG: -0.00443
+    BR: -0.00742
+    UB: 0.01373
+    WB: -0.00534
+  Temporal Conqueror:
+    BG: 0.00276
+    RG: -3.0e-05
+    UG: 0.00013
+    WG: -0.00657
+  Tenacious Drone:
+    BG: -0.00384
+    BR: 0.00066
+    UB: -0.00409
+    WB: 0.00492
+  Test of Conviction:
+    WB: -0.0004
+    WG: 0.00218
+    WR: 0.00057
+    WU: -0.00276
+  Test of Courage:
+    BG: 0.00266
+    RG: -0.00271
+    UG: 0.00029
+    WG: 0.00094
+  Test of Identity:
+    BR: 0.00666
+    RG: -0.00599
+    UR: -0.00101
+    WR: -0.0029
+  Test of Loyalty:
+    BG: 0.00435
+    BR: -0.00488
+    UB: 0.00499
+    WB: -0.00462
+  Test of Priorities:
+    UB: 0.00354
+    UG: -0.00208
+    UR: 0.00032
+    WU: -0.00142
+  The Caretaker:
+    UB: 0.00558
+    UG: -0.0017
+    UR: -0.00434
+    WU: 0.00012
+  The Destruction of Praxis:
+    BG: 0.00913
+    BR: -0.00705
+    UB: 0.00444
+    WB: -0.00919
+  The Holodeck:
+    BG: 0.00362
+    BR: -0.00455
+    RG: 0.00089
+    UB: -0.00101
+    UG: 0.0051
+    UR: -0.00124
+    WB: -0.00427
+    WG: 0.00214
+    WR: -0.00403
+    WU: 0.00037
+  The Measure of a Man:
+    WB: -0.00143
+    WG: -6.0e-05
+    WR: 0.00167
+    WU: 0.00027
+  The Naked Time:
+    BR: 0.0006
+    RG: 0.0001
+    UR: -0.00442
+    WR: 0.0025
+  The Needs of the Many:
+    WB: -0.0002
+    WG: 0.00235
+    WR: -0.0016
+    WU: -0.00034
+  The Wrath of Khan:
+    BR: -0.00067
+    RG: 0.00079
+    UR: 0.00068
+    WR: -0.00134
+  There's Coffee in that Nebula:
+    WB: -0.00089
+    WG: 3.0e-05
+    WR: -0.00025
+    WU: 0.00188
+  Those Old Scientists:
+    UB: -2.0e-05
+    UG: -0.00118
+    UR: 0.00213
+    WU: -0.00064
+  Torbran, Thane of Red Fell:
+    BR: 0.00127
+    RG: -0.00134
+  Transporter Malfunction:
+    BR: -0.00117
+    RG: 0.00065
+    UR: 0.00133
+    WR: -0.00074
+  Tricorder:
+    BG: -0.00315
+    BR: 0.00272
+    RG: -0.00097
+    UB: -0.00537
+    UG: -0.00557
+    UR: -0.00255
+    WB: 0.00344
+    WG: -0.00097
+    WR: 0.00604
+    WU: -0.00149
+  Troubling Tribbles:
+    WB: -0.0028
+    WG: 0.00417
+    WR: 0.00187
+    WU: -0.00313
+  Type-2 Phaser:
+    BG: -0.00266
+    BR: 0.00126
+    RG: -0.00199
+    UB: -0.00288
+    UG: -0.00373
+    UR: -0.00178
+    WB: 0.00244
+    WG: 0.00078
+    WR: 0.00423
+    WU: 0.00111
+  U.S.S. Cerritos, Following Up:
+    BG: -0.00038
+    BR: -0.00156
+    RG: 0.0006
+    UB: -0.00343
+    UG: -0.00065
+    UR: -2.0e-05
+    WB: 0.00077
+    WG: 0.00068
+    WR: 0.00118
+    WU: 0.00474
+  U.S.S. Discovery, at Black Alert:
+    BG: -0.00059
+    RG: 1.0e-05
+    UG: 0.00088
+    WG: -0.00097
+  U.S.S. Enterprise-A, Free Spirit:
+    WB: -0.00152
+    WG: 0.00088
+    WR: 0.0003
+    WU: 0.00105
+  U.S.S. Enterprise-D, Galaxy-Class:
+    BG: -0.00116
+    BR: -0.00182
+    RG: 0.00048
+    UB: 0.00106
+    UG: 0.00159
+    UR: 0.00181
+    WB: -0.00051
+    WG: 0.00107
+    WR: -0.00119
+    WU: 0.001
+  U.S.S. Excelsior, Cutting Edge:
+    WB: -0.00075
+    WG: 0.0003
+    WR: -0.00174
+    WU: 0.00305
+  U.S.S. Reliant, From Hell's Heart:
+    BG: 0.00222
+    BR: -0.00164
+    UB: 0.00124
+    WB: -0.00135
+  U.S.S. Voyager, Lone Wanderer:
+    BG: -0.00149
+    RG: -0.00024
+    UG: 0.00223
+    WG: -0.00142
+  Una Chin-Riley, Number One:
+    WB: -0.00475
+    WG: 0.00137
+    WR: 0.00694
+    WU: -0.00565
+  V'Ger, the Intruder:
+    UB: 0.00081
+    UG: 0.00096
+    UR: -0.00232
+    WU: -0.00051
+  Vengeance Mission:
+    BG: -0.00622
+    BR: 0.0053
+    UB: -0.00765
+    WB: 0.00056
+  Vexing Drone:
+    WB: 0.00457
+    WG: -0.00611
+    WR: -0.00069
+    WU: -0.0048
+  Vulcan Mind-Meld:
+    UB: -0.00112
+    UG: -0.00085
+    UR: 0.00372
+    WU: -0.00208
+  Warp Core:
+    BG: -0.00024
+    BR: -0.00669
+    RG: -0.00171
+    UB: 0.00149
+    UG: 0.0063
+    UR: 0.00275
+    WB: -0.00274
+    WG: -0.00016
+    WR: -0.00572
+    WU: 0.00597
+  Warp Speed:
+    BG: -0.00627
+    RG: -0.00631
+    UG: 0.0108
+    WG: -0.00778
+  Wesley Crusher, Starfleet Cadet:
+    UB: 0.00064
+    UG: -0.00181
+    UR: 0.00176
+    WU: 0.00128
+  Will Riker, First in the Field:
+    BR: -0.00189
+    RG: 0.00387
+    UR: -0.00392
+    WR: -0.00369
+  Worf, Intelligence Contractor:
+    BR: 0.00309
+    RG: -0.00196
+    UR: -0.00364
+    WR: 0.00165
+  Xenobotanist:
+    BG: 0.00027
+    RG: -0.00085
+    UG: 0.00207
+    WG: -0.00274
+  Xindi Surveyors:
+    BG: -0.00393
+    RG: 0.00299
+    UG: -0.0022
+    WG: 0.00156
+  Zefram Cochrane, Warp Pioneer:
+    UB: 0.00084
+    UG: -0.00769
+    UR: -0.00692
+    WU: 0.01166
 payoffs:
   Assault Drone:
   - theme: artifacts
@@ -4185,6 +5531,10 @@ payoffs:
 tau: 0.0
 notes:
 - nessun dato per coppia in TRK premier
+- 'qualita'' per coppia dai draft data (premier, pick_two): md celle 1061, tau 0.086,
+  corr meta'' +0.92, pk celle 1074, tau 0.065, corr meta'' +0.89'
+- 'database a mano: 0.43 punti per unita'' (stimata sui draft data), usato per 4 carte
+  senza draft data sufficienti'
 - nessun game data o tag per TRK premier
 - 'payoff senza game data: pendenza media del tipo di tema (priors/connections_prior.yaml)'
-fitted_at: '2026-11-28'
+fitted_at: '2026-11-29'

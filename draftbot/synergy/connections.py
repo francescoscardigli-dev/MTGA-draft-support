@@ -81,6 +81,8 @@ class Connections:
     tau: float | None = None                        # deviazione reale tra coppie (frazione)
     notes: list[str] = field(default_factory=list)
     fitted_at: str = ""
+    # Fase 14: carta -> coppia -> deviazione della frequenza di presa (draft data), per lo strato di imitazione
+    pick_dev: dict[str, dict[str, float]] = field(default_factory=dict)
 
     # -- uso ---------------------------------------------------------------------------------
     def dev(self, card: str, pair: str) -> float:
@@ -99,6 +101,8 @@ class Connections:
         path.parent.mkdir(parents=True, exist_ok=True)
         d = asdict(self)
         d["pair_dev"] = {c: {p: round(v, 5) for p, v in sorted(x.items())} for c, x in sorted(self.pair_dev.items())}
+        d["pick_dev"] = {c: {p: round(v, 4) for p, v in sorted(x.items()) if abs(v) >= 5e-4}
+                         for c, x in sorted(self.pick_dev.items())}
         head = ("# Connessioni tra carte generate da 'python -m draftbot connections'. Non modificare a mano:\n"
                 "# i temi si correggono in sets/<SET>.tags.yaml e poi si rigenera questo file.\n")
         path.write_text(head + yaml.safe_dump(_plain(d), sort_keys=False, allow_unicode=True), encoding="utf-8")
@@ -126,6 +130,7 @@ def load_connections(set_code: str, path: Path | None = None) -> Connections | N
     d = yaml.safe_load(path.read_text(encoding="utf-8"))
     d["payoffs"] = {c: [Payoff(**x) for x in xs] for c, xs in (d.get("payoffs") or {}).items()}
     d["pair_dev"] = d.get("pair_dev") or {}
+    d["pick_dev"] = d.get("pick_dev") or {}
     return Connections(**d)
 
 
@@ -321,6 +326,16 @@ def build_connections(con: sqlite3.Connection, set_code: str, *, as_of: str | No
     notes: list[str] = []
     pair_dev, tau, n1 = estimate_pair_dev(con, set_code, fmt, as_of)
     notes += n1
+    if not pair_dev:
+        # Fase 14: senza game data la qualita' per coppia viene dai draft data (carte messe in mazzo e prese per
+        # coppia di colori), con il database scritto a mano (sets/<SET>.archetypes.yaml) per le carte con pochi dati
+        from .draftfit import draft_pair_dev, load_archetypes, with_hand_fallback
+        pair_dev, n3 = draft_pair_dev(con, set_code, as_of=as_of)
+        notes += n3
+        if pair_dev:
+            castable = _castable_pairs(con, set_code)
+            pair_dev, n4 = with_hand_fallback(pair_dev, load_archetypes(set_code), castable)
+            notes += n4
     tags = load_tags(set_code)
     prior = load_kind_prior()
     kp = prior.get("kind_slope_iwd", {})
@@ -352,7 +367,25 @@ def build_connections(con: sqlite3.Connection, set_code: str, *, as_of: str | No
             e0 = float(e0_by.get(k, 23 * share))
             for p in d.get("payoffs", []):
                 payoffs.setdefault(p, []).append(Payoff(theme, [n for n in ens if n != p], s * in_hand, e0, False))
-    return Connections(set_code, fmt, as_of, pair_dev, payoffs, tau, notes, date.today().isoformat())
+    pick_dev: dict[str, dict[str, float]] = {}
+    try:
+        from .draftfit import measure as draft_measure
+        dm, _info = draft_measure(con, set_code, as_of=as_of)
+        if "pk" in dm:
+            for (c, p), v in dm["pk"].items():
+                if v:
+                    pick_dev.setdefault(c, {})[p] = float(v)
+    except FileNotFoundError:
+        pass
+    return Connections(set_code, fmt, as_of, pair_dev, payoffs, tau, notes, date.today().isoformat(), pick_dev)
+
+
+def _castable_pairs(con: sqlite3.Connection, set_code: str) -> dict[str, list[str]]:
+    out = {}
+    for n, c in con.execute("SELECT name, cost_colors FROM cards WHERE set_code=? AND is_land=0", (set_code,)):
+        cols = set(x for x in "WUBRG" if x in (c or ""))
+        out[n] = [p for p in PAIRS if cols <= set(p)]
+    return out
 
 
 def _set_cards(con: sqlite3.Connection, set_code: str) -> list[str]:
@@ -439,7 +472,8 @@ def runtime_for(con: sqlite3.Connection, book, set_code: str, *, as_of: str | No
     return ConnectionsRuntime(conn, book, use_pair, use_payoffs, weight)
 
 
-def card_notes(conn: Connections, name: str, pool_names: list[str]) -> list[str]:
+def card_notes(conn: Connections, name: str, pool_names: list[str], probs: dict[str, float] | None = None,
+               hand: dict | None = None) -> list[str]:
     """Spiegazione breve per la UI: payoff con quanti enabler nel pool, o quali payoff del pool fa girare."""
     out = []
     pool = list(pool_names)
@@ -452,9 +486,17 @@ def card_notes(conn: Connections, name: str, pool_names: list[str]) -> list[str]
         out.append("fa girare " + ", ".join(helped))
     d = conn.pair_dev.get(name, {})
     if d:
-        hi = max(d, key=d.get)
+        hi, lo = max(d, key=d.get), min(d, key=d.get)
+        arch = (hand or {}).get("archetypes", {})
+        why = (hand or {}).get("cards", {}).get(name, {}).get("note") or arch.get(hi, "")
         if d[hi] >= 0.005:
-            out.append(f"rende di piu' in {hi} ({d[hi] * 100:+.1f})")
+            out.append(f"rende di piu' in {hi} ({d[hi] * 100:+.1f})" + (f": {why}" if why else ""))
+        top = max(probs, key=probs.get) if probs else None
+        # Fase 14: nell'archetipo verso cui si sta andando la carta rende meno della sua media
+        if top and probs[top] >= 0.4 and d.get(top, 0.0) <= -0.004:
+            out.append(f"in {top} (archetipo probabile, {probs[top]:.0%}) rende meno ({d[top] * 100:+.1f})")
+        elif d[lo] <= -0.008 and lo != top:
+            out.append(f"rende meno in {lo} ({d[lo] * 100:+.1f})")
     return out
 
 

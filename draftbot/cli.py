@@ -176,7 +176,7 @@ def main(argv: list[str] | None = None) -> int:
                     "SELECT kind, detail FROM issues WHERE set_code=? ORDER BY kind, detail", (code,)):
                 print(f"{kind:<24} {detail}")
             return 0
-        if args.command in ("tag-set", "synergy", "connections"):
+        if args.command in ("tag-set", "synergy", "connections", "draftfit"):
             from .synergycli import run as run_synergy
             return run_synergy(args)
         if args.command in ("fit-deck-model", "recommend", "backtest", "build", "build-check", "fit-extras", "fit-imitation", "live",

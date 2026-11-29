@@ -69,7 +69,8 @@ def recommend(projector: Projector, pool: Sequence[Card], pack: Sequence[Card], 
         n = picks_per_turn or fmt.picks_per_turn
         progress = min((len(pool) / n) / max(fmt.total_picks - 1, 1), 1.0)
         out = []
-        for o, pr in rerank(imitation[0], opts, probs, imitation[1], progress)[:k]:
+        arch_pop = imitation[2] if len(imitation) > 2 else None    # Fase 14: popolarita' per archetipo
+        for o, pr in rerank(imitation[0], opts, probs, imitation[1], progress, arch_pop)[:k]:
             o.p_strong = pr
             out.append(o)
         return out, probs

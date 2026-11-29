@@ -10,6 +10,9 @@ grandezze note al momento del pick:
 - ``fit``: quanto le carte stanno negli archetipi probabili del pool (somma su archetipi di P(a) per le
   carte giocabili in a);
 - ``rare``: carte rare o mitiche; ``gold``: carte multicolore; ``land``: terre non base;
+- ``pop_arch`` (Fase 14): popolarita' nell'archetipo, cioe' quanto piu' spesso della media della carta la
+  prendono i giocatori che finiscono nella coppia a (draft data, ``synergy/draftfit.py``), pesata con P(a);
+  in punti percentuali di frequenza di presa. Una carta da cimitero e' presa di piu' da chi va in BG;
 - le interazioni di valore, qualita', popolarita' e fit con ``early`` = 1 - avanzamento del draft.
 
 P(opzione) = softmax(X beta) sulle opzioni della busta (in Pick Two: tutte le coppie). La stima e'
@@ -33,7 +36,7 @@ from .book import Card
 from .pick import Option
 
 FEATURES = ("value", "q", "pop", "fit", "rare", "gold", "land",
-            "value_early", "q_early", "pop_early", "fit_early")
+            "value_early", "q_early", "pop_early", "fit_early", "pop_arch")
 
 
 @dataclass
@@ -43,6 +46,7 @@ class PickFeatures:
     draft: int               # indice del draft (per il bootstrap)
     phase: str
     keys: list[tuple[str, ...]] = field(default_factory=list)
+    probs: dict[str, float] | None = None   # archetipi al momento del pick (per ricalcolare variabili nuove)
 
 
 @dataclass
@@ -70,9 +74,13 @@ class ImitationModel:
     @classmethod
     def from_dict(cls, d: dict) -> "ImitationModel":
         feats = tuple(d["features"])
-        if feats != FEATURES:
-            raise ValueError(f"variabili del modello salvato diverse da quelle del codice: {feats}")
-        return cls(np.array(d["coef"], dtype=float), feats, d.get("l2", 1.0), d.get("n_picks", 0),
+        unknown = [f for f in feats if f not in FEATURES]
+        if unknown:
+            raise ValueError(f"variabili del modello salvato sconosciute al codice: {unknown}")
+        # modelli salvati prima di nuove variabili: le variabili mancanti hanno coefficiente 0
+        saved = dict(zip(feats, d["coef"]))
+        coef = np.array([float(saved.get(f, 0.0)) for f in FEATURES])
+        return cls(coef, FEATURES, d.get("l2", 1.0), d.get("n_picks", 0),
                    d.get("loglik", 0.0), list(d.get("notes", [])))
 
 
@@ -99,8 +107,15 @@ def _fits(card: Card, pair: str) -> bool:
     return card.is_land or set(card.colors) <= set(pair)
 
 
+def arch_pop_value(cards, probs: dict[str, float], arch_pop: dict[str, dict[str, float]] | None) -> float:
+    """Somma sulle carte di sum_a P(a) x deviazione della frequenza di presa nella coppia a (punti percentuali)."""
+    if not arch_pop:
+        return 0.0
+    return 100 * sum(sum(p * arch_pop.get(c.name, {}).get(a, 0.0) for a, p in probs.items()) for c in cards)
+
+
 def option_features(options: Sequence[Option], probs: dict[str, float], pop: dict[str, float],
-                    progress: float) -> np.ndarray:
+                    progress: float, arch_pop: dict[str, dict[str, float]] | None = None) -> np.ndarray:
     early = 1.0 - progress
     rows = []
     for o in options:
@@ -111,16 +126,17 @@ def option_features(options: Sequence[Option], probs: dict[str, float], pop: dic
         rare = sum(c.rarity in ("rare", "mythic") for c in o.cards)
         gold = sum(len(c.colors) > 1 for c in o.cards)
         land = sum(c.is_land and not c.is_basic for c in o.cards)
-        rows.append([v, q, pp, fit, rare, gold, land, v * early, q * early, pp * early, fit * early])
+        pa = arch_pop_value(o.cards, probs, arch_pop)
+        rows.append([v, q, pp, fit, rare, gold, land, v * early, q * early, pp * early, fit * early, pa])
     return np.array(rows, dtype=float)
 
 
 def rerank(model: ImitationModel, options: list[Option], probs: dict[str, float], pop: dict[str, float],
-           progress: float) -> list[tuple[Option, float]]:
+           progress: float, arch_pop: dict[str, dict[str, float]] | None = None) -> list[tuple[Option, float]]:
     """Opzioni riordinate per probabilita' di scelta di un giocatore forte."""
     if not options:
         return []
-    p = model.probs(option_features(options, probs, pop, progress))
+    p = model.probs(option_features(options, probs, pop, progress, arch_pop))
     order = np.argsort(-p, kind="stable")
     return [(options[i], float(p[i])) for i in order]
 

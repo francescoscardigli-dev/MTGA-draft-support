@@ -23,12 +23,20 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     cn.add_argument("--fit-prior", action="store_true",
                     help="stima il prior per tipo di tema (per i set senza game data) dai set indicati")
     cn.add_argument("--show", type=int, default=12, help="payoff da mostrare")
+    df = sub.add_parser("draftfit", help="adattamento delle carte agli archetipi dai draft data (Fase 14)")
+    df.add_argument("codes", nargs="+", help="set; con --fit-prior i set con game data da cui stimare la scala")
+    df.add_argument("--fit-prior", action="store_true",
+                    help="stima la conversione in punti di win rate sui set con game data")
+    df.add_argument("--card", action="append", default=[], help="mostra solo queste carte")
+    df.add_argument("--show", type=int, default=15, help="carte da mostrare (le piu' legate a un archetipo)")
 
 
 def run(args: argparse.Namespace) -> int:
     con = db.connect()
     if args.command == "connections":
         return run_connections(con, args)
+    if args.command == "draftfit":
+        return run_draftfit(con, args)
     code = load_set(args.code).code
     if args.command == "tag-set":
         from .synergy.tags import write_tags, load_tags
@@ -105,5 +113,36 @@ def run_connections(con, args: argparse.Namespace) -> int:
             hi, lo = max(d, key=d.get), min(d, key=d.get)
             print(f"  {n:<42} meglio in {hi} ({d[hi] * 100:+.1f}), peggio in {lo} ({d[lo] * 100:+.1f})")
         print(f"Scritto: {path}")
+    print(ATTRIBUTION)
+    return 0
+
+
+def run_draftfit(con, args: argparse.Namespace) -> int:
+    from .synergy import draftfit as dfit
+    codes = [load_set(c).code for c in args.codes]
+    if args.fit_prior:
+        path = dfit.fit_prior(con, codes)
+        d = dfit.load_prior()
+        print(f"Scritto: {path}")
+        print("  coefficienti: " + ", ".join(f"{k} {v:+.4f}" for k, v in d["coef"].items())
+              + f"; correlazione con i game data {d['corr_fit']:+.2f}")
+        for s, x in d["per_set"].items():
+            print(f"  {s}: celle {x['cells']}, correlazione md {x['corr_md']:+.2f}, pk {x['corr_pk']:+.2f}")
+        print(ATTRIBUTION)
+        return 0
+    for c in codes:
+        pdv, notes = dfit.draft_pair_dev(con, c)
+        print(f"{c}: " + "; ".join(notes))
+        hand = dfit.load_archetypes(c)
+        names = args.card or [n for _, n in sorted(((max(d.values()) - min(d.values()), n)
+                                                     for n, d in pdv.items() if len(d) > 1), reverse=True)[:args.show]]
+        for n in names:
+            d = pdv.get(n)
+            if not d:
+                print(f"  {n:<40} nessun dato")
+                continue
+            row = "  ".join(f"{p} {v * 100:+.1f}" for p, v in sorted(d.items(), key=lambda kv: -kv[1]))
+            note = (hand or {}).get("cards", {}).get(n, {}).get("note", "")
+            print(f"  {n:<40} {row}" + (f"   ({note})" if note else ""))
     print(ATTRIBUTION)
     return 0

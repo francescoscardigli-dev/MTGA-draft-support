@@ -108,6 +108,8 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
                     help="confronta anche le varianti senza interazione (Fase 13)")
     bt.add_argument("--connections", action="store_true",
                     help="confronta anche le varianti con le connessioni della Fase 11 (coppia, payoff, entrambe)")
+    bt.add_argument("--draftfit", action="store_true",
+                    help="confronta la qualita' per coppia dai draft data con quella dei game data (Fase 14)")
     bt.add_argument("--out", type=Path, help="scrive il report anche in questo file")
 
 
@@ -210,7 +212,7 @@ def run(args: argparse.Namespace) -> int:
         code = load_set(args.code).code
         r = bt.run(con, code, args.fmt, args.cutoff, [load_set(s).code for s in args.prior_sets],
                    n_drafts=args.drafts, n_fit_drafts=args.fit_drafts, connections=args.connections,
-                   interaction=args.interaction)
+                   interaction=args.interaction, draftfit=args.draftfit)
         text = bt.format_result(r)
         print(text)
         if args.out:
@@ -228,7 +230,7 @@ def run(args: argparse.Namespace) -> int:
             lines.append(f"## {code} {args.fmt} (taglio {cutoff}, prior {' '.join(prior_sets)})")
             r = imitationcheck.run(con, code, args.fmt, cutoff, prior_sets, args.train, args.test,
                                    log=lambda m: (print(m), lines.append(m)))
-            train, test = imitationcheck.cached(f"{code}_{args.fmt}_{cutoff}", lambda: None)
+            train, test = imitationcheck.cached(f"{code}_{args.fmt}_{cutoff}_v14", lambda: None)
             allp += list(train) + list(test)
         m = imitation.fit(allp)
         m.notes = [f"stimato su {len(allp)} pick di giocatori forti: {', '.join(args.sets)}"]
@@ -394,7 +396,8 @@ def run(args: argparse.Namespace) -> int:
     imit = None
     if im is not None and pack:
         from .engine.phase7check import popularity
-        imit = (im, popularity(con, code, args.fmt, None))
+        imit = (im, popularity(con, code, args.fmt, None),
+                proj.connections.conn.pick_dev if proj.connections is not None else None)
     opts, probs = recommend(proj, pool, pack, k=args.k, wheel=wheel_fn, imitation=imit)
     if imit is not None:
         print("Ordine: probabilita' di scelta di un giocatore forte (strato di imitazione); il valore e' quello del motore")
