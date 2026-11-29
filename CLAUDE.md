@@ -141,8 +141,8 @@ reali di Arena (Fase 2), che sblocca anche la verifica di live e UI.
   precedente). Report: `docs/curve_report.md`, `docs/synergy_report.md`, `docs/interaction_report.md`,
   `docs/phase11_report.md`, `docs/phase12_report.md`, `docs/phase13_report.md`.
 - Ultimo draft dell'utente (Pick Two TRK, 2026-11-29 notte): pool RG; build proposta RG 62,5% con 5
-  interazioni, alternativa RG + splash B con 6. L'utente lo stava costruendo: chiedere com'e' andato e, se lo
-  manda, il log con il mazzo giocato.
+  interazioni, alternativa RG + splash B con 6. Risultato (riferito il 2026-11-29): 0-2, secondo l'utente per le
+  pescate, mazzo giudicato molto buono. Log del mazzo giocato non ricevuto.
 - Per riprendere: chiedere all'utente la decisione sull'interazione al pick (punto 13). Altre idee in coda:
   payoff/enabler con peso ridotto o solo nel costruttore (punto 11); TRK game data quando 17Lands li pubblica
   (punti 8 e 12); `.app` vera per macOS (rinviata, vedi `docs/phase12_report.md`).
