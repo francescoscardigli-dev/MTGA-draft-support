@@ -137,6 +137,11 @@ dell'evento, usa `--set TRK --format premier`.
   "in RG (archetipo probabile) rende meno". Una bomba prevale comunque. Per vedere i numeri:
   `python -m draftbot draftfit TRK --card "First Contact"`. Il database scritto a mano e' in
   `sets/TRK.archetypes.yaml`.
+- **Piano** (Fase 16), sopra gli archetipi: la coppia che stai costruendo e, per le 4 coppie migliori, il mazzo
+  atteso rispetto a quella (punti di win rate), quanto e' aperta (offerta di carte di quella coppia in piu' o in meno
+  del previsto, per pick) e quante carte del pool sono gia' utilizzabili. "Cambio plausibile" compare solo quando il
+  motore vede una coppia migliore di oltre 0,2 punti; se una coppia e' piu' aperta ma non conviene, una riga dice
+  perche'. Nota: cambiare dopo i primi pick in media rende poco; i segnali contano soprattutto se letti presto.
 - **Colori decisi** (Fase 15): quando un archetipo e' almeno al 50% e il draft e' oltre il primo terzo, il tool non
   consiglia piu' carte popolari fuori colore se c'e' un'opzione nei tuoi colori che vale di piu' nel mazzo; nella
   spiegazione compare "prima perche' i colori sono decisi".

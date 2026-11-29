@@ -1,4 +1,4 @@
-# Fase 16 — Piano del draft e segnali (in corso)
+# Fase 16 — Piano del draft e segnali
 
 Data: 2026-11-29. Richiesta dell'utente: a ogni pick sapere cosa si costruisce, cosa e' aperto e chiuso, la
 probabilita' di un buon mazzo nei colori scelti, e cambiare strategia (soprattutto in busta 1) se un archetipo e'
@@ -40,10 +40,28 @@ Lettura:
   passa quasi tutto alla coppia (+0,20 +- 0,06 dal pick 5 in poi). In Premier solo dall'inizio della busta 2
   (+0,15 +- 0,05), a fine busta 1 rumore.
 
-## Prossimo passo (da approvare)
+## 3. Segnale per coppia nel motore (fatto, attivo)
 
-Mettere il segnale per coppia nel motore (spostamento delle carte future per coppia con i due pesi stimati) e
-verificarlo con il backtest FRA (accordo con i forti) e sulla qualita' del mazzo finale; ristimare il delta del
-Pick Two. Entra nei consigli solo se non peggiora.
+`signals.pair_availability`, `SignalBaseline` con l'offerta attesa per coppia (serve la qualita' per coppia del set:
+`pair_dev` delle connessioni), `future_shift(..., delta_pair)`, `fit_future_shift_joint` (colore e coppia insieme).
 
-Comandi: `python -m draftbot.engine.signalcheck FRA pick_two 2026-10-13 HOB MSH`.
+Verifica dell'accordo con i forti (FRA, stima fino al 2026-10-13, 300 draft dopo, wheel attivo):
+
+| | Pick Two motore | Pick Two con strato | Premier motore | Premier con strato |
+|---|---|---|---|---|
+| nessun flusso | 36,6% | 40,4% | 52,3% | 57,0% |
+| flusso per colore (prima in uso) | 37,6% | 40,9% | 52,9% | 57,3% |
+| colore + coppia | 37,6% | 40,8% | 53,0% | 57,2% |
+| colore + coppia contro colore | +0,0 [-0,2, +0,3] | -0,1 [-0,3, +0,2] | +0,1 [-0,1, +0,3] | -0,2 [-0,4, +0,1] |
+
+Neutro sull'accordo; migliora la previsione della qualita' del mazzo finale (sezione 2). Come per il flusso della
+Fase 7 (tarato sui dati, non costa nulla) e' **attivo**. Pesi salvati (`fit-extras FRA`, tutti i dati, 1.080-1.256
+campioni): Premier colore +0,097 +- 0,053, coppia +0,103 +- 0,066; Pick Two colore +0,058 +- 0,055, coppia
++0,122 +- 0,066 (prima solo colore: Premier 0,167, Pick Two 0,138). `fit-extras` ha ristimato anche il wheel con lo
+stesso metodo e piu' campioni.
+
+Il pannello usa l'apertura misurata per coppia. Draft dell'utente del 2026-11-29 rifatto: al **P1p3** avviso "cambio
+plausibile: UG aperta (+2,4), 2 carte utilizzabili, +0,27 punti rispetto a RG" (anche BG +0,23 e WG +0,20: il verde
+era aperto, il rosso chiuso). Dal P1p4 RG torna la migliore (piu' carte utilizzabili) e le note lo spiegano.
+
+Comandi: `python -m draftbot.engine.signalcheck FRA pick_two 2026-10-13 HOB MSH [--agreement]`.

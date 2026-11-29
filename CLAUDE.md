@@ -39,23 +39,22 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
 | Qualita' delle carte (3) | GIH WR bayesiana con prior da ATA/ALSA; **Pick Two anche dalle partite Premier** (Fase 15, neutra su FRA) |
 | Valutatore e costruttore di mazzo (4, 6) | con fixing, splash, `short2` (drop a due), interazione (`n_inter`, `splash_inter`) |
 | Pick (4) | valore atteso sul mazzo finale proiettato, probabilita' degli archetipi |
-| Wheel, flusso dei colori (7) | attivi (delta Premier +0,17, Pick Two +0,14 per unita' di segnale) |
+| Wheel, flusso dei colori (7, 16) | attivi; flusso per colore e per coppia (Premier 0,10/0,10, Pick Two 0,06/0,12) |
 | Strato di imitazione (10) | attivo, con `pop_arch` (Fase 14) e rete di sicurezza (Fase 15); FRA+EOE / FRA+OM1 |
 | Qualita' per coppia (11, 14) | dai game data se ci sono, altrimenti dai **draft data** (TRK); vale uguale su FRA |
 | Payoff/enabler, sinergie (5, 11) | solo informazione nella UI (peggiorano il backtest) |
-| UI (8, 12) | funziona dal vivo sul Mac dell'utente (draft Pick Two TRK del 2026-11-29) |
+| UI (8, 12, 16) | funziona dal vivo sul Mac dell'utente; pannello "piano" (Fase 16) |
 
 Numeri di riferimento (FRA, taglio 2026-10-13): motore top-1 Premier 51%, Pick Two 36%; con lo strato di
 imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (91 al primo pick), non per dati peggiori.
 
 ## Cose da fare quando riprendiamo (in ordine)
 
-1. **Fase 16 in corso** (`docs/phase16_report.md`). Decisioni dell'utente (2026-11-29): pannello "piano",
-   segnali per archetipo, verifica del peso in busta 1; avviso di cambio solo quando il motore lo vede; motivo in una
-   riga se la coppia aperta non conviene. Fatto: pannello nella UI (`engine/plan.py`). Verifica dei segnali: peso piu'
-   alto in busta 1 **non** giustificato (segnali presto contano meno); **segnale per coppia** aggiunge informazione
-   (Pick Two +0,20 +- 0,06, Premier dalla busta 2). Prossimo passo, da far approvare: segnale per coppia nel motore +
-   backtest FRA; ristimare delta Pick Two (dati fino al taglio 0,20-0,25 contro 0,14 in uso).
+1. **Fase 16 (2026-11-29) da approvare** (`docs/phase16_report.md`): pannello "piano" nella UI (`engine/plan.py`:
+   coppia che si costruisce, mazzo atteso, apertura per coppia, carte utilizzabili, avviso di cambio oltre 0,2 punti,
+   riga di spiegazione); peso piu' alto in busta 1 **non** giustificato; **segnale per coppia attivo** (neutro
+   sull'accordo, migliora la previsione del mazzo; pesi Premier colore 0,10 / coppia 0,10, Pick Two 0,06 / 0,12).
+   Sul draft RG dell'utente l'avviso sarebbe comparso al P1p3 (verde aperto, rosso chiuso).
 2. **Prossimo draft dell'utente** con la versione nuova: chiedere il log, rifare la revisione (`review --log`) e
    controllare carte giocabili nei colori finali (nel draft del 2026-11-29: 23 giocabili RG su 42, 16 fuori colore).
 3. **TRK game data:** quando 17Lands li pubblica: `update-data TRK`, `connections TRK` (passa ai game data),
@@ -86,7 +85,7 @@ fermare. Nei log macOS/Steam visti il nome utente non compare; non committare ma
 - Set con buste diverse: `format_overrides` in `sets/<CODICE>.yaml` (EOE Premier 13 carte); usare `format_for`.
 - `priors/`: prior, mazzo, extras (wheel, flusso), imitazione, connessioni per set (`pair_dev`, `pick_dev`,
   payoff), `draftfit_prior.yaml` (conversione draft data -> punti).
-- Cache non versionate in `data/`: `draftfit/` (misure dai draft data, 2-4 min per set), `imitation/` (verifiche
+- Cache non versionate in `data/`: `signal_baseline_<SET>_<fmt>_v16.json` (offerta attesa per colore e coppia), `draftfit/` (misure dai draft data, 2-4 min per set), `imitation/` (verifiche
   dello strato, `*_v14.pkl`).
 - Analisi dei cambi di coppia: `python -m draftbot.engine.pivotcheck SET FORMATO`; segnali per taglio e per coppia:
   `python -m draftbot.engine.signalcheck FRA pick_two 2026-10-13 HOB MSH`.
