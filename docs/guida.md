@@ -137,6 +137,9 @@ dell'evento, usa `--set TRK --format premier`.
   "in RG (archetipo probabile) rende meno". Una bomba prevale comunque. Per vedere i numeri:
   `python -m draftbot draftfit TRK --card "First Contact"`. Il database scritto a mano e' in
   `sets/TRK.archetypes.yaml`.
+- **Colori decisi** (Fase 15): quando un archetipo e' almeno al 50% e il draft e' oltre il primo terzo, il tool non
+  consiglia piu' carte popolari fuori colore se c'e' un'opzione nei tuoi colori che vale di piu' nel mazzo; nella
+  spiegazione compare "prima perche' i colori sono decisi".
 - **Interazione** (Fase 13): sotto le carte della busta "interazione (rimozione o contromagia)"; nel titolo del
   pool il numero di interazioni prese; nei mazzi proposti il numero, con un avviso sotto 5. Il costruttore di
   mazzi conta circa mezzo punto di win rate per ogni interazione e preferisce splashare rimozioni; il valore dei
