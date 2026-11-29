@@ -7,7 +7,7 @@
 # -2 non funziona (manca il motore della carta). Coppie non elencate: 0 (neutra).
 # Le carte d'oro non sono elencate: si giocano solo nella loro coppia.
 set_code: TRK
-reviewed: false   # 2026-11-29: riviste con l'utente le 6 carte in disaccordo con i draft data
+reviewed: true   # 2026-11-29: rivisto con l'utente (6 carte corrette), il resto approvato
 archetypes:
   WU: Spacecraft e station (tappare le proprie creature), carte che si attivano quando si tappano
   UB: dilemmi (carte modali, "choose one") e surveil
