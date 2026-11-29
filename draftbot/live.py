@@ -226,6 +226,9 @@ class LiveSession:
             links = {c.name: card_notes(cx.conn, c.name, pool_names) for c in pack}
         else:
             links = {}
+        for c in pack:   # Fase 13: interazione
+            if c.interaction:
+                links.setdefault(c.name, []).insert(0, "interazione (rimozione o contromagia)")
         return {
             "type": "pick", "draft_id": d.draft_id, "set": eng.set_code, "format": eng.format,
             "pack": last.pack + 1, "pick": last.pick + 1, "pool_size": len(pool),
@@ -239,6 +242,7 @@ class LiveSession:
             "archetypes": dict(sorted(probs.items(), key=lambda kv: -kv[1])),
             "signals": sig_summary,
             "pool": [c.name for c in pool],
+            "pool_interaction": [c.name for c in pool if c.interaction],
             "unknown_ids": missing,
         }
 
@@ -251,6 +255,7 @@ class LiveSession:
                             "lands": b.n_lands, "basics": b.basics, "nonbasic_lands": [l.name for l in b.lands],
                             "curve": b.curve(), "notes": b.notes,
                             "two_drops": sum(c.mv == 2 for c in b.spells),
+                            "interaction": sum(c.interaction for c in b.spells),
                             "spells": [{"name": c.name, "q": c.q, "mv": c.mv} for c in b.spells]}
                            for b in builds],
                 "unknown_ids": missing}

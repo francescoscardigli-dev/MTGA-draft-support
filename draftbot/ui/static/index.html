@@ -170,7 +170,7 @@ function renderPick(ev) {
       <span><span class="bar" style="width:${Math.max(2, Math.abs(v) / mx * 100)}%;background:${v >= 0 ? "var(--good)" : "var(--bad)"}"></span></span>
       <span class="small" style="text-align:right">${pts(v)}</span></div>`).join("");
   }
-  $("poolN").textContent = `(${ev.pool.length})`;
+  $("poolN").textContent = `(${ev.pool.length})` + (ev.pool_interaction ? ` · interazioni ${ev.pool_interaction.length}` : "");
   const counts = {};
   ev.pool.forEach((n) => counts[n] = (counts[n] || 0) + 1);
   $("pool").innerHTML = Object.entries(counts).map(([n, k]) => `<span>${esc(n)}${k > 1 ? " ×" + k : ""}</span>`).join("");
@@ -185,7 +185,8 @@ function renderBuilds(ev) {
     const basics = Object.entries(b.basics).map(([n, k]) => `${k} ${esc(n)}`).join(", ");
     return `<div class="build"><h3>${i + 1}. ${esc(b.label)} <span class="small">${pct(b.expected_wr, 1)}</span></h3>
       <div class="small">terre ${b.lands}: ${basics}${b.nonbasic_lands.length ? ", " + b.nonbasic_lands.map(esc).join(", ") : ""}</div>
-      <div class="small">curva ${curve} · giocate da 2 mana: ${b.two_drops}${b.two_drops < 6 ? ' <span class="loss">(poche: i dati dicono almeno 6)</span>' : ""}</div>${b.notes.map((n) => `<div class="small">${esc(n)}</div>`).join("")}
+      <div class="small">curva ${curve} · giocate da 2 mana: ${b.two_drops}${b.two_drops < 6 ? ' <span class="loss">(poche: i dati dicono almeno 6)</span>' : ""}
+        · interazioni: ${b.interaction ?? "–"}${b.interaction != null && b.interaction < 5 ? ' <span class="loss">(sotto la media: ogni rimozione vale circa mezzo punto)</span>' : ""}</div>${b.notes.map((n) => `<div class="small">${esc(n)}</div>`).join("")}
       <div style="margin-top:6px">${b.spells.map((c) => `<div class="small">${c.mv} · ${esc(c.name)} <span style="float:right">${pts(c.q)}</span></div>`).join("")}</div>
     </div>`;
   }).join("") || '<div class="empty">Nessuna build possibile con questo pool</div>';

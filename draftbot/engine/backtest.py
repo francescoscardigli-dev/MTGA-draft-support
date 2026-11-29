@@ -361,12 +361,13 @@ class BacktestResult:
     agreement_syn: list[Agreement] | None = None
     synergy_summary: str = ""
     agreement_conn: dict[str, Agreement] | None = None     # Fase 11: varianti con le connessioni
+    agreement_inter: dict[str, Agreement] | None = None    # Fase 13: varianti senza interazione
     connections_summary: str = ""
 
 
 def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], *,
         n_drafts: int = 300, n_fit_drafts: int = 1500, synergy: bool = True, connections: bool = False,
-        log=print) -> BacktestResult:
+        interaction: bool = False, log=print) -> BacktestResult:
     from datetime import date, timedelta
 
     from ..stats.calibrate import estimate_drift
@@ -416,6 +417,18 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
             projector.synergy = rt
             agreement_syn = pick_agreement(projector, test, ata)
             projector.synergy = None
+    agreement_inter = None
+    if interaction:
+        # Fase 13: il motore (sopra) usa l'interazione se il valutatore ha n_inter > 0; qui le varianti senza
+        log(f"interazione: coefficiente {projector.c_inter * 100:+.2f} punti per carta, splash "
+            f"{projector.c_splash_inter * 100:+.2f}")
+        agreement_inter = {}
+        for label, ui, uo in (("senza interazione", False, False), ("senza fuori colore", True, False)):
+            projector.use_interaction, projector.use_offcolor = ui, uo
+            a = pick_agreement(projector, test, ata)
+            agreement_inter[label] = next(x for x in a if x.label == "motore")
+            log(f"  {label}: top-1 {agreement_inter[label].top1:.1%}, top-3 {agreement_inter[label].top3:.1%}")
+        projector.use_interaction = projector.use_offcolor = projector.c_inter > 0
     agreement_conn, conn_summary = None, ""
     if connections:
         # Fase 11: connessioni stimate con i dati fino al taglio (Premier dello stesso set)
@@ -432,7 +445,7 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
         projector.connections = None
     return BacktestResult(set_code, fmt, cutoff, prior_sets, len(fit_drafts), agreement, deck, model,
                           projector.arch.lambdas, projector.arch.tiebreak, projector.arch.mix, agreement_syn,
-                          syn_summary, agreement_conn, conn_summary)
+                          syn_summary, agreement_conn, conn_summary, agreement_inter)
 
 
 def format_result(r: BacktestResult) -> str:
@@ -450,6 +463,9 @@ def format_result(r: BacktestResult) -> str:
         a = next(x for x in r.agreement_syn if x.label == "motore")
         ov = f", carte in comune {a.overlap:.1%}" if a.overlap is not None else ""
         out.append(f"motore + sinergie: top-1 {a.top1:.1%}, top-3 {a.top3:.1%}{ov}")
+    if r.agreement_inter:
+        for k, a in r.agreement_inter.items():
+            out.append(f"motore {k} (Fase 13): top-1 {a.top1:.1%}, top-3 {a.top3:.1%}")
     if r.agreement_conn:
         out.append(f"Connessioni (Fase 11): {r.connections_summary}")
         for k, a in r.agreement_conn.items():

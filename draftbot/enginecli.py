@@ -104,6 +104,8 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bt.add_argument("--prior-sets", nargs="+", required=True)
     bt.add_argument("--drafts", type=int, default=300, help="draft di verifica")
     bt.add_argument("--fit-drafts", type=int, default=1500, help="draft per stimare lambda")
+    bt.add_argument("--interaction", action="store_true",
+                    help="confronta anche le varianti senza interazione (Fase 13)")
     bt.add_argument("--connections", action="store_true",
                     help="confronta anche le varianti con le connessioni della Fase 11 (coppia, payoff, entrambe)")
     bt.add_argument("--out", type=Path, help="scrive il report anche in questo file")
@@ -207,7 +209,8 @@ def run(args: argparse.Namespace) -> int:
         from .engine import backtest as bt
         code = load_set(args.code).code
         r = bt.run(con, code, args.fmt, args.cutoff, [load_set(s).code for s in args.prior_sets],
-                   n_drafts=args.drafts, n_fit_drafts=args.fit_drafts, connections=args.connections)
+                   n_drafts=args.drafts, n_fit_drafts=args.fit_drafts, connections=args.connections,
+                   interaction=args.interaction)
         text = bt.format_result(r)
         print(text)
         if args.out:
