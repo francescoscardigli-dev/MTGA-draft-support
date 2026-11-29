@@ -92,10 +92,15 @@ Cose aperte (aggiornato 2026-11-28, Fase 11), in ordine:
 12. **Qualita' per coppia di colori (Fase 11, attiva):** stimata sul Premier dello stesso set e usata anche in
     Pick Two; backtest Premier +0,3 top-1, Pick Two invariato. TRK: manca finche' non ci sono i game data
     (allora `python -m draftbot connections TRK`).
-13. **Aggiornamenti dell'utente:** non copiare lo ZIP sopra la cartella col Finder (crea copie "file 2" e mescola
+13. **Interazione (richiesta dell'utente, 2026-11-29): analisi in `docs/interaction_report.md`.** Le rimozioni
+    contano oltre la GIH WR: circa +0,6/0,7 punti per rimozione nel mazzo, senza tetto fino a 7+ (0 -> -3,4;
+    7+ -> +1,5); splashare una rimozione rende circa +0,5 rispetto a un'altra carta. **Proposta Fase 13 in attesa
+    di approvazione:** `n_removal` e splash di rimozioni nel valutatore, rimozioni nella proiezione al pick,
+    rimozioni fuori colore per probabilita' di splash, verifiche.
+14. **Aggiornamenti dell'utente:** non copiare lo ZIP sopra la cartella col Finder (crea copie "file 2" e mescola
     versioni; successo il 2026-11-29). Procedura in `docs/guida.md` sezione 0: cartella nuova, spostare `data`,
     doppio clic su `Avvia draft.command` (ricrea `.venv` se la cartella e' stata spostata).
-14. Minori: rarita' delle carte ospiti (stampa originale, effetto piccolo).
+15. Minori: rarita' delle carte ospiti (stampa originale, effetto piccolo).
 
 Note tecniche da ricordare:
 - Set con buste diverse: `format_overrides` in `sets/<CODICE>.yaml` (EOE: Premier 13 carte); usare sempre
