@@ -110,6 +110,8 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
                     help="confronta anche le varianti con le connessioni della Fase 11 (coppia, payoff, entrambe)")
     bt.add_argument("--draftfit", action="store_true",
                     help="confronta la qualita' per coppia dai draft data con quella dei game data (Fase 14)")
+    bt.add_argument("--quality-pool", action="store_true",
+                    help="qualita' delle carte anche dagli altri formati del set (Fase 15)")
     bt.add_argument("--out", type=Path, help="scrive il report anche in questo file")
 
 
@@ -212,7 +214,8 @@ def run(args: argparse.Namespace) -> int:
         code = load_set(args.code).code
         r = bt.run(con, code, args.fmt, args.cutoff, [load_set(s).code for s in args.prior_sets],
                    n_drafts=args.drafts, n_fit_drafts=args.fit_drafts, connections=args.connections,
-                   interaction=args.interaction, draftfit=args.draftfit)
+                   interaction=args.interaction, draftfit=args.draftfit,
+                   quality_pool=args.quality_pool)
         text = bt.format_result(r)
         print(text)
         if args.out:

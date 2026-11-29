@@ -367,7 +367,7 @@ class BacktestResult:
 
 def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], *,
         n_drafts: int = 300, n_fit_drafts: int = 1500, synergy: bool = True, connections: bool = False,
-        draftfit: bool = False,
+        draftfit: bool = False, quality_pool: bool = False,
         interaction: bool = False, log=print) -> BacktestResult:
     from datetime import date, timedelta
 
@@ -383,7 +383,18 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
     prior.half_life = saved.half_life if saved else None
     prior.drift_sd, _ = estimate_drift(con, prior_sets, fmt, prior.half_life)
     log(f"prior stimato su {', '.join(prior_sets)}; qualita' delle carte con i dati fino al {cutoff}")
-    book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life)
+    pool_with = []
+    if quality_pool:
+        # Fase 15: qualita' delle carte anche dagli altri formati del set (prior stimato sugli stessi set del prior)
+        for f2 in load_set(set_code).formats:
+            if f2 != fmt:
+                p2 = fit(tables_for(con, prior_sets, f2), f2)
+                s2 = load_prior(f2)
+                p2.half_life = s2.half_life if s2 else None
+                p2.drift_sd, _ = estimate_drift(con, prior_sets, f2, p2.half_life)
+                pool_with.append((f2, p2))
+        log("qualita' delle carte anche da: " + ", ".join(f for f, _ in pool_with))
+    book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life, pool_with=pool_with)
     model = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
     log(f"modello del mazzo: {model.n_decks} mazzi fino al {cutoff}")
     projector = Projector(book, model, fmt_cfg)

@@ -11,6 +11,7 @@ import sqlite3
 from dataclasses import dataclass, field
 
 import numpy as np
+from typing import Sequence
 import pandas as pd
 
 from ..stats.prior import PriorModel
@@ -95,10 +96,36 @@ def _produces(m) -> str:
     return m["color_identity"] or ""
 
 
+def _pooled(con, set_code, f, t, pool_with):
+    """Sostituisce gih_bayes e gih_sd con la media pesata tra formati (scarti dalla media di ciascun formato)."""
+    base = t.cards.set_index("card")
+    num = (base["gih_bayes"] - t.baseline_gih) / base["gih_sd"].clip(lower=1e-4) ** 2
+    den = 1 / base["gih_sd"].clip(lower=1e-4) ** 2
+    for fmt2, prior2 in pool_with:
+        t2 = ratings(con, set_code, fmt2, f, prior=prior2)
+        o = t2.cards.set_index("card").reindex(base.index)
+        ok = o["gih_bayes"].notna() & o["gih_sd"].notna()
+        w = (1 / o["gih_sd"].clip(lower=1e-4) ** 2).where(ok, 0.0)
+        num = num + ((o["gih_bayes"] - t2.baseline_gih) * w).where(ok, 0.0)
+        den = den + w
+    cards = t.cards.copy()
+    idx = cards["card"]
+    cards["gih_bayes"] = (num / den).reindex(idx).to_numpy() + t.baseline_gih
+    cards["gih_sd"] = (1 / np.sqrt(den)).reindex(idx).to_numpy()
+    import dataclasses
+    return dataclasses.replace(t, cards=cards)
+
+
 def load_book(con: sqlite3.Connection, set_code: str, fmt: str, *, prior: PriorModel | None,
-              as_of: str | None = None, half_life: float | None = None) -> CardBook:
+              as_of: str | None = None, half_life: float | None = None,
+              pool_with: Sequence[tuple[str, PriorModel | None]] = ()) -> CardBook:
+    """``pool_with``: altri formati (con il loro prior) da cui prendere anche la qualita' delle carte. La qualita'
+    e' la media delle stime dei formati pesata con l'inverso della varianza (Fase 15: la win rate in mano di una
+    carta e' la stessa grandezza in Premier e Pick Two, FRA correlazione 0,95 con massimo atteso 0,96)."""
     f = Filters(as_of=as_of, half_life=half_life)
     t = ratings(con, set_code, fmt, f, prior=prior)
+    if pool_with:
+        t = _pooled(con, set_code, f, t, pool_with)
     meta = pd.read_sql_query(
         "SELECT name AS card, cost_colors, color_identity, mv, is_land, is_creature, type_line, rarity, "
         "pip_w, pip_u, pip_b, pip_r, pip_g, oracle_text FROM cards WHERE set_code=?", con, params=[set_code]).set_index("card")
