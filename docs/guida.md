@@ -131,6 +131,10 @@ dell'evento, usa `--set TRK --format premier`.
   - "fa girare X": la carta e' un enabler di un payoff che hai gia';
   - "rende di piu' in BR": la carta va meglio in quella coppia di colori (misurato sul Premier dello stesso set;
     vale anche per il Pick Two). Questa parte e' nel punteggio.
+- **Interazione** (Fase 13): sotto le carte della busta "interazione (rimozione o contromagia)"; nel titolo del
+  pool il numero di interazioni prese; nei mazzi proposti il numero, con un avviso sotto 5. Il costruttore di
+  mazzi conta circa mezzo punto di win rate per ogni interazione e preferisce splashare rimozioni; il valore dei
+  pick invece non cambia (sui draft passati peggiorerebbe i consigli: `docs/phase13_report.md`).
 - Nei **mazzi proposti** compaiono le giocate da 2 mana, con un avviso sotto 6: sotto quella soglia i dati
   mostrano circa mezzo punto di win rate perso per ogni giocata mancante (`docs/curve_report.md`).
 

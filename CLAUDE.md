@@ -9,7 +9,7 @@ Documenti da leggere prima di lavorare: `docs/plan.md` (piano approvato),
 `docs/phase0_report.md` (verifiche), `docs/phase1_report.md` (database carte),
 `docs/phase2_report.md` (parser del log), `docs/phase3_report.md` (statistiche),
 `docs/phase4_report.md` (motore di pick e backtest), `docs/phase5_report.md` (sinergie),
-`docs/phase6_report.md` (costruzione del mazzo), `docs/phase7_report.md` (wheel, segnali, live), `docs/phase8_report.md` (UI), `docs/phase9_report.md` (generalità, cose aperte), `docs/phase10_report.md` (imitazione, fixing, splash), `docs/phase11_report.md` (drop a due, connessioni, tag TRK), `docs/phase12_report.md` (avvio con doppio clic).
+`docs/phase6_report.md` (costruzione del mazzo), `docs/phase7_report.md` (wheel, segnali, live), `docs/phase8_report.md` (UI), `docs/phase9_report.md` (generalità, cose aperte), `docs/phase10_report.md` (imitazione, fixing, splash), `docs/phase11_report.md` (drop a due, connessioni, tag TRK), `docs/phase12_report.md` (avvio con doppio clic), `docs/phase13_report.md` (interazione).
 Guida d'uso: `docs/guida.md`.
 
 ## Modalità di lavoro richiesta dall'utente
@@ -36,7 +36,7 @@ Guida d'uso: `docs/guida.md`.
 - Il suggerimento restituisce k carte (in Pick Two si valutano le coppie).
 - I tag LLM di meccaniche e archetipi si fanno nella fase delle sinergie (Fase 5).
 
-## Stato al 2026-11-28 (tutte le fasi del piano completate)
+## Stato al 2026-11-29 (tutte le fasi del piano completate)
 
 | Fase | Stato |
 |---|---|
@@ -52,14 +52,16 @@ Guida d'uso: `docs/guida.md`.
 | 9 Generalità, rifinitura | completata (test su OM1 ed EOE da zero; 3 problemi di generalità corretti) |
 | 10 Idee da altri tool | strato di imitazione (+3/+9 top-1), fixing nel valutatore e al pick, splash dai dati: vedi `docs/phase10_report.md` |
 | 12 Avvio con doppio clic | `Avvia draft.command` (macOS) / `.bat` (Windows) + schermata iniziale nella UI (espansione, formato, Prepara -> Pronto); provato da zero qui e **funzionante sul Mac dell'utente** (2026-11-29: Prepara TRK Pick Two -> Pronto); resta da vedere un draft dal vivo |
+| 13 Interazione | riconoscimento dal testo; `n_inter` e `splash_inter` nel valutatore (costruttore di mazzi) **attivi**; interazione al pick **spenta** (peggiora il backtest; con obiettivo 4 quasi neutra: da decidere con l'utente); UI con conteggi: vedi `docs/phase13_report.md` |
 | 11 Drop a due, connessioni | `short2` attivo; qualita' per coppia di colori attiva (dal Premier, anche in Pick Two); payoff/enabler solo informazione (peggiorano il backtest); tag TRK rivisti: vedi `docs/phase11_report.md` |
 
-Cose aperte (aggiornato 2026-11-28, Fase 11), in ordine:
+Cose aperte (aggiornato 2026-11-29, Fase 13), in ordine:
 1. **Log reali: verificati entrambi i formati.** Premier TRK (`tests/fixtures/logs/premier_trk_real.log`,
    `test_real_premier_log`) e Pick Two TRK (`pick_two_trk_real.log`, `test_real_pick_two_log`): il parser
    legge 21/21 pick senza note. Per nuovi log: `log-clean <log> tests/fixtures/logs/<nome>.log` (il nome
    utente non compare nei log di macOS/Steam visti finora), controllo a mano, test. Mai committare il log grezzo.
-2. **UI dal vivo, primo draft Pick Two dell'utente (2026-11-28): la pagina restava vuota.** Riprodotto qui:
+2. **UI dal vivo: FUNZIONA** (draft Pick Two TRK del 2026-11-29: pick uguali al motore 81%, top-3 100%; log in
+   `Player.log` dell'utente, non versionato). Storia: il 2026-11-28 la pagina restava vuota. Riprodotto qui:
    parser e motore funzionano riga per riga; la causa piu' probabile e' il primo caricamento del motore per
    un formato nuovo (cache di `signal_baseline`: 17-19 s qui, di piu' sul MacBook 2015), fatto solo alla prima
    busta e senza alcun messaggio, con il timer di Arena sotto il minuto. Corretto: con `--set/--format` il
@@ -92,11 +94,13 @@ Cose aperte (aggiornato 2026-11-28, Fase 11), in ordine:
 12. **Qualita' per coppia di colori (Fase 11, attiva):** stimata sul Premier dello stesso set e usata anche in
     Pick Two; backtest Premier +0,3 top-1, Pick Two invariato. TRK: manca finche' non ci sono i game data
     (allora `python -m draftbot connections TRK`).
-13. **Interazione (richiesta dell'utente, 2026-11-29): analisi in `docs/interaction_report.md`.** Le rimozioni
-    contano oltre la GIH WR: circa +0,6/0,7 punti per rimozione nel mazzo, senza tetto fino a 7+ (0 -> -3,4;
-    7+ -> +1,5); splashare una rimozione rende circa +0,5 rispetto a un'altra carta. **Proposta Fase 13 in attesa
-    di approvazione:** `n_removal` e splash di rimozioni nel valutatore, rimozioni nella proiezione al pick,
-    rimozioni fuori colore per probabilita' di splash, verifiche.
+13. **Interazione (Fase 13, 2026-11-29).** Fatto: costruttore con `n_inter` (+0,43 P2 / +0,51 Premier per
+    carta) e `splash_inter`. **Punto aperto con l'utente:** al pick e' spento. L'utente vorrebbe che una
+    rimozione valga molto quando se ne hanno poche e niente oltre 4-5. Implementato come obiettivo
+    (`INTER_TARGET` in `projection.py`); backtest con obiettivo 4: -0,7 (P2) / -0,8 (Premier) punti di top-1;
+    obiettivo 5 e lineare peggio. Proposta: opzione nella UI ("spingi le interazioni fino a 4"), spenta di
+    default, oppure accenderla se l'utente accetta il piccolo calo. I dati dei mazzi non mostrano la soglia
+    (lineare fino a 7+): dirlo sempre.
 14. **Aggiornamenti dell'utente:** non copiare lo ZIP sopra la cartella col Finder (crea copie "file 2" e mescola
     versioni; successo il 2026-11-29). Procedura in `docs/guida.md` sezione 0: cartella nuova, spostare `data`,
     doppio clic su `Avvia draft.command` (ricrea `.venv` se la cartella e' stata spostata).
@@ -114,6 +118,20 @@ non verificata, più lo script di pulizia; (b) Fase 3 (statistiche su FRA) mentr
 L'utente ha scelto (a): fatta. Poi ha chiesto le Fasi 3 e 4, poi di procedere in autonomia con 5-9:
 fatte. Elenco ordinato delle cose aperte in `docs/phase9_report.md`; la prima è la verifica sui log
 reali di Arena (Fase 2), che sblocca anche la verifica di live e UI.
+
+## Ultima sessione (2026-11-28/29) e ripresa
+
+- Fasi 11-13 fatte in questa sessione (branch `claude/focused-lovelace-emqan7`, che contiene tutto il lavoro
+  precedente). Report: `docs/curve_report.md`, `docs/synergy_report.md`, `docs/interaction_report.md`,
+  `docs/phase11_report.md`, `docs/phase12_report.md`, `docs/phase13_report.md`.
+- Ultimo draft dell'utente (Pick Two TRK, 2026-11-29 notte): pool RG; build proposta RG 62,5% con 5
+  interazioni, alternativa RG + splash B con 6. L'utente lo stava costruendo: chiedere com'e' andato e, se lo
+  manda, il log con il mazzo giocato.
+- Per riprendere: chiedere all'utente la decisione sull'interazione al pick (punto 13). Altre idee in coda:
+  payoff/enabler con peso ridotto o solo nel costruttore (punto 11); TRK game data quando 17Lands li pubblica
+  (punti 8 e 12); `.app` vera per macOS (rinviata, vedi `docs/phase12_report.md`).
+- Nuova sessione cloud: rigenerare `data/` con `add-set` e `update-data` per FRA, HOB, MSH, TRK (circa 10 min),
+  (le connessioni sono gia' in `priors/`: rigenerarle con `connections` solo se cambiano i dati o i tag).
 
 ## Comandi
 
