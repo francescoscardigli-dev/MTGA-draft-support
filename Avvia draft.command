@@ -18,18 +18,25 @@ if [ -z "$PY" ]; then
   pausa; exit 1
 fi
 
-if [ ! -x .venv/bin/python ]; then
+# l'ambiente Python funziona solo nella cartella dove e' stato creato: se la cartella e' stata spostata o
+# rinominata (o l'ambiente e' rotto) lo si ricrea
+VPY=.venv/bin/python
+if [ -d .venv ] && ! "$VPY" -c 'import sys, pathlib; sys.exit(0 if pathlib.Path(sys.prefix).resolve() == pathlib.Path(".venv").resolve() else 1)' >/dev/null 2>&1; then
+  echo "L'ambiente Python non corrisponde a questa cartella (spostata o rinominata?): lo ricreo..."
+  rm -rf .venv
+fi
+if [ ! -x "$VPY" ]; then
   echo "Prima installazione: creo l'ambiente Python in .venv ..."
   "$PY" -m venv .venv || { echo "Creazione dell'ambiente non riuscita."; pausa; exit 1; }
 fi
-# shellcheck disable=SC1091
-source .venv/bin/activate
 
 STAMP=.venv/.draftbot-installato
-if [ ! -f "$STAMP" ] || [ pyproject.toml -nt "$STAMP" ]; then
+# reinstalla se manca il segno, se pyproject.toml e' cambiato o se draftbot non viene da questa cartella
+if [ ! -f "$STAMP" ] || [ pyproject.toml -nt "$STAMP" ] || \
+   ! "$VPY" -I -c 'import sys, pathlib, draftbot; sys.exit(0 if pathlib.Path(draftbot.__file__).resolve().parent.parent == pathlib.Path(".").resolve() else 1)' >/dev/null 2>&1; then
   echo "Installo le dipendenze (solo la prima volta o dopo un aggiornamento)..."
-  python -m pip install -q --upgrade pip > .venv/installazione.log 2>&1
-  if python -m pip install -q -e ".[ui]" >> .venv/installazione.log 2>&1; then
+  "$VPY" -m pip install -q --upgrade pip > .venv/installazione.log 2>&1
+  if "$VPY" -m pip install -q -e ".[ui]" >> .venv/installazione.log 2>&1; then
     touch "$STAMP"
   else
     tail -n 20 .venv/installazione.log
@@ -44,5 +51,5 @@ echo "Avvio draftbot: la pagina si apre nel browser (se non si apre: http://127.
 echo "Scegli espansione e formato, premi Prepara, aspetta 'Pronto', poi apri Arena e inizia il draft."
 echo "Per chiudere draftbot: Control+C qui (non Cmd+C), oppure chiudi questa finestra."
 echo ""
-python -m draftbot ui --open
+"$VPY" -m draftbot ui --open
 pausa

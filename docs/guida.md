@@ -20,8 +20,14 @@ non modifica il client.
 6. Per chiudere: Control+C nella finestra del Terminale, oppure chiudi la finestra.
 
 Se nel log c'e' un draft diverso da quello scelto (per esempio Premier invece di Pick Two), la pagina lo dice e
-carica il motore giusto. Per aggiornare il tool: scarica il nuovo ZIP e copialo sopra la cartella (i dati in
-`data/` e l'ambiente `.venv` restano).
+carica il motore giusto.
+
+Per aggiornare il tool **non copiare lo ZIP sopra la cartella con il Finder**: macOS puo' tenere entrambe le
+versioni dei file ("pick_two 2.yaml") e mescolare codice vecchio e nuovo. Invece:
+1. rinomina la cartella attuale (es. `MTGA-draft-support-vecchia`);
+2. decomprimi lo ZIP nuovo e chiamalo `MTGA-draft-support`;
+3. sposta dentro i dati gia' scaricati: `mv ~/Documents/MTGA-draft-support-vecchia/data ~/Documents/MTGA-draft-support/`;
+4. doppio clic su `Avvia draft.command` (ricrea da solo l'ambiente Python), poi cancella la cartella vecchia.
 
 ## 1. Installazione a mano (alternativa)
 
