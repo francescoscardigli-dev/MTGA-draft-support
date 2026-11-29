@@ -213,14 +213,12 @@ FORMAT_LABEL = {"premier": "Premier Draft", "pick_two": "Pick Two Draft"}
 def available_sets() -> list[dict]:
     """Espansioni con una config in sets/: formati disponibili e stato dei dati locali."""
     from .. import db
-    from ..config import SETS_DIR, load_set
+    from ..config import available_sets as set_codes, load_set
     con = db.connect()
     out = []
-    for p in sorted(SETS_DIR.glob("*.yaml")):
-        if p.name.count(".") > 1:          # <SET>.tags.yaml
-            continue
+    for code in set_codes():
         try:
-            cfg = load_set(p.stem)
+            cfg = load_set(code)
         except Exception:
             continue
         fmts = [f for f in ("premier", "pick_two") if f in cfg.formats]

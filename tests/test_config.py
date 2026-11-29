@@ -61,3 +61,13 @@ def test_engine_has_no_hardcoded_set_codes():
         for code in codes:
             assert f'"{code}"' not in text and f"'{code}'" not in text, f"{code} in {py.name}"
             assert f'"{code.lower()}"' not in text and f"'{code.lower()}'" not in text, f"{code} in {py.name}"
+
+
+def test_duplicate_copies_from_finder_are_ignored(tmp_path):
+    """macOS, copiando una cartella sopra un'altra, puo' lasciare 'pick_two 2.yaml': non deve bloccare."""
+    from draftbot.config import FORMATS_DIR, available_formats
+    import shutil
+    for p in FORMATS_DIR.glob("*.yaml"):
+        shutil.copy(p, tmp_path / p.name)
+    shutil.copy(FORMATS_DIR / "pick_two.yaml", tmp_path / "pick_two 2.yaml")
+    assert available_formats(tmp_path) == available_formats(FORMATS_DIR)

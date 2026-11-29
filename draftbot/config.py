@@ -6,6 +6,8 @@ arriva da ``sets/<codice>.yaml`` e ``formats/<nome>.yaml``.
 
 from __future__ import annotations
 
+import re
+
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -193,9 +195,13 @@ def format_for(name: str, set_code: str | None = None, sets_dir: Path = SETS_DIR
     return _apply(fmt, ov) if ov else fmt
 
 
+_CONFIG_NAME = re.compile(r"^[A-Za-z0-9_]+$")
+
+
 def available_sets(sets_dir: Path = SETS_DIR) -> list[str]:
-    return sorted(p.stem for p in sets_dir.glob("*.yaml") if ".tags" not in p.stem)
+    # nomi validi soltanto: copie come "TRK 2.yaml" (create da macOS copiando sopra una cartella) si ignorano
+    return sorted(p.stem for p in sets_dir.glob("*.yaml") if _CONFIG_NAME.match(p.stem))
 
 
 def available_formats(formats_dir: Path = FORMATS_DIR) -> list[str]:
-    return sorted(p.stem for p in formats_dir.glob("*.yaml"))
+    return sorted(p.stem for p in formats_dir.glob("*.yaml") if _CONFIG_NAME.match(p.stem))
