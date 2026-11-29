@@ -102,3 +102,15 @@ def test_bomb_still_beats_archetype_fit():
     p.connections = ConnectionsRuntime(Connections("XXX", None, None, dev, {}), p.book, True, False)
     opts, _ = recommend(p, pool, [fit, bomb], k=2)
     assert opts[0].names == ("Bomb",)
+
+
+def test_guard_puts_engine_best_first_when_committed():
+    from draftbot.engine.pick import Option, guard_committed
+    a = Option((card("Popular", 0.0, "W"),), 0.002, {})
+    b = Option((card("OnColor", 0.0, "R"),), 0.006, {})
+    ranked = [(a, 0.6), (b, 0.4)]
+    assert guard_committed(ranked, {"RG": 0.8}, 0.5)[0][0] is b
+    assert guard_committed(ranked, {"RG": 0.8}, 0.1)[0][0] is a      # inizio draft: niente rete
+    assert guard_committed(ranked, {"RG": 0.4, "BR": 0.3}, 0.5)[0][0] is a   # colori non decisi
+    c = Option((card("Close", 0.0, "R"),), 0.0025, {})
+    assert guard_committed([(a, 0.6), (c, 0.4)], {"RG": 0.8}, 0.5)[0][0] is a   # scarto piccolo

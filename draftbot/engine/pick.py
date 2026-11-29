@@ -32,6 +32,7 @@ class Option:
     secondary: float = 0.0               # contributo se entrasse nel mazzo (spareggio, pesato da tiebreak)
     wheel_bonus: float = 0.0             # valore atteso della carta migliore che tornera' al giro dopo
     p_strong: float | None = None        # probabilita' che un giocatore forte la scelga (strato di imitazione)
+    guarded: bool = False                # messa prima dalla rete di sicurezza (colori decisi)
 
     @property
     def names(self) -> tuple[str, ...]:
@@ -41,7 +42,8 @@ class Option:
         contrib = sorted(((self.probs[a] * g, a) for a, g in self.gains.items()), reverse=True)[:top]
         parts = [f"{a} {p * 100:.1f}" for p, a in contrib if p > 1e-5]
         q = ", ".join(f"{c.name} q {c.q * 100:+.1f}" for c in self.cards)
-        return f"{q}; guadagno sul mazzo {self.deck_gain * 100:+.2f}; per archetipo: {', '.join(parts) or '-'}"
+        g = "; prima perche' i colori sono decisi e vale di piu' nel mazzo" if self.guarded else ""
+        return f"{q}; guadagno sul mazzo {self.deck_gain * 100:+.2f}; per archetipo: {', '.join(parts) or '-'}{g}"
 
 
 def recommend(projector: Projector, pool: Sequence[Card], pack: Sequence[Card], k: int = 3,
@@ -70,12 +72,36 @@ def recommend(projector: Projector, pool: Sequence[Card], pack: Sequence[Card], 
         progress = min((len(pool) / n) / max(fmt.total_picks - 1, 1), 1.0)
         out = []
         arch_pop = imitation[2] if len(imitation) > 2 else None    # Fase 14: popolarita' per archetipo
-        for o, pr in rerank(imitation[0], opts, probs, imitation[1], progress, arch_pop)[:k]:
+        ranked = rerank(imitation[0], opts, probs, imitation[1], progress, arch_pop)
+        ranked = guard_committed(ranked, probs, progress)
+        for o, pr in ranked[:k]:
             o.p_strong = pr
             out.append(o)
         return out, probs
     finally:
         projector.shift = old_shift
+
+
+# Rete di sicurezza dello strato di imitazione (2026-11-29, dopo un draft Pick Two TRK dell'utente in cui lo strato
+# prendeva carte rare fuori colore con i colori gia' decisi): con un archetipo almeno a GUARD_P, dopo GUARD_FROM del
+# draft, se la scelta dei forti vale piu' di GUARD_GAP (frazione di win rate) meno della migliore del motore, va
+# prima quella del motore. FRA: top-1 Premier 57,8% -> 57,4%, Pick Two 41,5% -> 41,3%; valore perso per pick
+# secondo il motore 0,026 -> 0,016 e 0,044 -> 0,027 punti (docs/phase15_report.md).
+GUARD_P = 0.5
+GUARD_FROM = 1 / 3
+GUARD_GAP = 0.001
+
+
+def guard_committed(ranked, probs: dict[str, float], progress: float):
+    if not ranked or not probs or max(probs.values()) < GUARD_P or progress < GUARD_FROM:
+        return ranked
+    best = max(range(len(ranked)), key=lambda i: ranked[i][0].value)
+    if best == 0 or ranked[best][0].value - ranked[0][0].value <= GUARD_GAP:
+        return ranked
+    ranked = list(ranked)
+    ranked.insert(0, ranked.pop(best))
+    ranked[0][0].guarded = True
+    return ranked
 
 
 def _recommend(projector, pool, pack, k, picks_per_turn, extra_logits, wheel):
