@@ -386,8 +386,8 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
     pool_with = []
     if quality_pool:
         # Fase 15: qualita' delle carte anche dagli altri formati del set (prior stimato sugli stessi set del prior)
-        for f2 in load_set(set_code).formats:
-            if f2 != fmt:
+        for f2 in format_for(fmt, set_code).quality_also_from:
+            if f2 != fmt and f2 in load_set(set_code).formats:
                 p2 = fit(tables_for(con, prior_sets, f2), f2)
                 s2 = load_prior(f2)
                 p2.half_life = s2.half_life if s2 else None

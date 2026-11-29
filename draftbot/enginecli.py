@@ -123,7 +123,9 @@ def _projector(con, code: str, fmt: str, synergy: bool = False, connections: boo
     model = load_deck_model(fmt)
     if model is None:
         raise SystemExit(f"Modello del mazzo assente: esegui python -m draftbot fit-deck-model --format {fmt} --sets ...")
-    book = load_book(con, code, fmt, prior=prior, half_life=prior.half_life if prior else None)
+    pool_with = [(f2, load_prior(f2)) for f2 in format_for(fmt, code).quality_also_from
+                 if f2 != fmt and f2 in load_set(code).formats]
+    book = load_book(con, code, fmt, prior=prior, half_life=prior.half_life if prior else None, pool_with=pool_with)
     arch = ArchetypeModel(model.lambdas, mix=model.arch_mix, tiebreak=model.tiebreak) if model.lambdas else None
     proj = Projector(book, model, format_for(fmt, code), arch)
     # sinergie: solo se misurate sui game data di questo set (i temi cambiano da set a set)
