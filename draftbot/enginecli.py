@@ -89,6 +89,7 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     ui.add_argument("--format", dest="fmt")
     ui.add_argument("--port", type=int, default=8765)
     ui.add_argument("--new-only", action="store_true", help="ignora quanto gia' scritto nel log")
+    ui.add_argument("--open", action="store_true", help="apre la pagina nel browser")
 
     rv = sub.add_parser("review", help="revisione post-draft di un draft letto da Player.log")
     rv.add_argument("--log", type=Path)
@@ -259,9 +260,11 @@ def run(args: argparse.Namespace) -> int:
         # senza --log si legge prima Player-prev.log: dopo un riavvio di Arena il draft appena fatto e' li'
         before = [] if args.log else [p for p in default_log_paths() if p != path]
         if path is None:
-            print("Percorso di Player.log sconosciuto su questo sistema: usa --log")
-            return 1
-        return serve(path, args.live_set, args.fmt, args.port, from_start=not args.new_only, before=before)
+            # la pagina parte comunque (preparazione dei dati); per seguire il draft serve --log
+            print("Percorso di Player.log sconosciuto su questo sistema: la pagina parte, ma per seguire il "
+                  "draft riavvia con --log <percorso di Player.log>")
+        return serve(path, args.live_set, args.fmt, args.port, from_start=not args.new_only, before=before,
+                     open_browser=args.open)
 
     if args.command == "review":
         from .arenalog import parse_files

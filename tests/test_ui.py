@@ -81,3 +81,39 @@ def test_tail_reports_missing_log_reads_prev_and_preloads(tmp_path, monkeypatch)
         while _time.time() < deadline and not any("seguo il log" in m for m in client.get("/api/state").json()["messages"]):
             _time.sleep(0.05)
         assert any("seguo il log" in m for m in client.get("/api/state").json()["messages"])
+
+
+def test_setup_lists_sets_and_prepare_reaches_ready(monkeypatch):
+    """Fase 12: schermata iniziale. La preparazione (carte, dati, motore) arriva a 'ready'."""
+    import time
+
+    import draftbot.ui.server as srv
+    sess = LiveSession()
+    sess.engines[("TRK", "pick_two")] = _fake_engine(IDS)
+    calls = []
+    monkeypatch.setattr(srv, "prepare_set", lambda code, fmt, publish, update=True: calls.append((code, fmt)) or True)
+    monkeypatch.setattr(sess, "engine", lambda s, f: sess.engines.get((s, f)) or _fake_engine(IDS))
+    app = create_app(None, session=sess)
+    with TestClient(app) as client:
+        s = client.get("/api/setup").json()
+        codes = {x["code"]: x for x in s["sets"]}
+        assert "TRK" in codes and set(codes["TRK"]["formats"]) == {"premier", "pick_two"}
+        assert s["prep"]["state"] == "idle"
+        assert client.post("/api/prepare", json={"set": "TRK", "format": "draft"}).status_code == 400
+        assert client.post("/api/prepare", json={"set": "trk", "format": "pick_two"}).json()["ok"]
+        for _ in range(100):
+            if client.get("/api/setup").json()["prep"]["state"] == "ready":
+                break
+            time.sleep(0.05)
+        assert client.get("/api/setup").json()["prep"] == {"state": "ready", "set": "TRK", "format": "pick_two"}
+    assert calls == [("TRK", "pick_two")]
+    assert sess.preferred == ("TRK", "pick_two")
+
+
+def test_preferred_set_warns_when_log_draft_differs():
+    sess, sd, lines = _session_with_draft()      # draft Premier TRK nel log
+    sess.preferred = ("TRK", "pick_two")
+    evs = []
+    sess.on_event(evs.append)
+    sess.feed(lines[:40])
+    assert any(e["type"] == "error" and "scelto all'inizio" in e["message"] for e in evs)

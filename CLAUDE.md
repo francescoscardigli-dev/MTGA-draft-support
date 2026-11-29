@@ -9,7 +9,7 @@ Documenti da leggere prima di lavorare: `docs/plan.md` (piano approvato),
 `docs/phase0_report.md` (verifiche), `docs/phase1_report.md` (database carte),
 `docs/phase2_report.md` (parser del log), `docs/phase3_report.md` (statistiche),
 `docs/phase4_report.md` (motore di pick e backtest), `docs/phase5_report.md` (sinergie),
-`docs/phase6_report.md` (costruzione del mazzo), `docs/phase7_report.md` (wheel, segnali, live), `docs/phase8_report.md` (UI), `docs/phase9_report.md` (generalità, cose aperte), `docs/phase10_report.md` (imitazione, fixing, splash), `docs/phase11_report.md` (drop a due, connessioni, tag TRK).
+`docs/phase6_report.md` (costruzione del mazzo), `docs/phase7_report.md` (wheel, segnali, live), `docs/phase8_report.md` (UI), `docs/phase9_report.md` (generalità, cose aperte), `docs/phase10_report.md` (imitazione, fixing, splash), `docs/phase11_report.md` (drop a due, connessioni, tag TRK), `docs/phase12_report.md` (avvio con doppio clic).
 Guida d'uso: `docs/guida.md`.
 
 ## Modalità di lavoro richiesta dall'utente
@@ -51,6 +51,7 @@ Guida d'uso: `docs/guida.md`.
 | 8 UI web locale, revisione | completata (verificata su log sintetici) |
 | 9 Generalità, rifinitura | completata (test su OM1 ed EOE da zero; 3 problemi di generalità corretti) |
 | 10 Idee da altri tool | strato di imitazione (+3/+9 top-1), fixing nel valutatore e al pick, splash dai dati: vedi `docs/phase10_report.md` |
+| 12 Avvio con doppio clic | `Avvia draft.command` (macOS) / `.bat` (Windows) + schermata iniziale nella UI (espansione, formato, Prepara -> Pronto); provato da zero qui, **da provare sul Mac dell'utente** |
 | 11 Drop a due, connessioni | `short2` attivo; qualita' per coppia di colori attiva (dal Premier, anche in Pick Two); payoff/enabler solo informazione (peggiorano il backtest); tag TRK rivisti: vedi `docs/phase11_report.md` |
 
 Cose aperte (aggiornato 2026-11-28, Fase 11), in ordine:
@@ -67,7 +68,8 @@ Cose aperte (aggiornato 2026-11-28, Fase 11), in ordine:
    `Player-prev.log`. **Da confermare sul Mac dell'utente al prossimo draft** (il log caricato il 2026-11-28 e'
    quello del draft precedente, non dice se la UI ha funzionato) (se resta vuota: chiedere le
    righe stampate nel Terminale). Durante il draft l'utente ha usato i consigli via screenshot in chat.
-3. **Installazione dell'utente:** macOS Monterey, MacBook Pro 2015 Intel, Python 3.14 da python.org, Arena
+3. **Installazione dell'utente** (dal 2026-11-29 reinstallato da zero in `~/Documents/MTGA-draft-support`,
+   branch `claude/focused-lovelace-emqan7`; consigliato ora l'avvio con `Avvia draft.command`): macOS Monterey, MacBook Pro 2015 Intel, Python 3.14 da python.org, Arena
    da Steam; codice scaricato come ZIP del branch in `~/Documents/MTGA-draft-support`, venv `.venv`.
    Funzionano `add-set`, `update-data`, `status`, `ui` (dopo `pip install websockets`, ora nelle dipendenze
    `[ui]`). Ancora da provare dall'utente: `build --log` sul suo draft. Ricordargli: Control+C (non Cmd+C)

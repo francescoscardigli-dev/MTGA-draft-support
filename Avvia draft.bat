@@ -1,0 +1,21 @@
+@echo off
+rem draftbot - avvio con doppio clic (Windows). Vedi "Avvia draft.command" per macOS.
+cd /d "%~dp0"
+where py >nul 2>nul && (set PY=py -3) || (set PY=python)
+if not exist .venv\Scripts\python.exe (
+  echo Prima installazione: creo l'ambiente Python in .venv ...
+  %PY% -m venv .venv || (echo Serve Python 3.11 o successivo da https://www.python.org & pause & exit /b 1)
+)
+call .venv\Scripts\activate.bat
+if not exist .venv\.draftbot-installato (
+  echo Installo le dipendenze...
+  python -m pip install -q --upgrade pip > .venv\installazione.log 2>&1
+  python -m pip install -q -e ".[ui]" >> .venv\installazione.log 2>&1 || (echo Installazione non riuscita: dettagli in .venv\installazione.log & pause & exit /b 1)
+  echo ok> .venv\.draftbot-installato
+)
+echo.
+echo Avvio draftbot: la pagina si apre nel browser (se non si apre: http://127.0.0.1:8765).
+echo Scegli espansione e formato, premi Prepara, aspetta "Pronto", poi apri Arena e inizia il draft.
+echo Per chiudere: Ctrl+C qui, oppure chiudi questa finestra.
+python -m draftbot ui --open
+pause

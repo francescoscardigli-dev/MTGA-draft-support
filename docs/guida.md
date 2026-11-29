@@ -4,7 +4,26 @@ Assistente locale per i draft di MTG Arena (Premier Draft e Pick Two Draft). Leg
 sola lettura, suggerisce i pick spiegando il punteggio e propone il mazzo finale. Non clicca nulla e
 non modifica il client.
 
-## 1. Installazione (una volta)
+## 0. Il modo piu' semplice: doppio clic (Fase 12)
+
+1. Installa Python 3.11 o successivo da python.org (su macOS poi doppio clic su `Install Certificates.command`
+   nella cartella `/Applicazioni/Python 3.x`).
+2. Scarica il codice (ZIP del branch) e decomprimilo, per esempio in `Documenti/MTGA-draft-support`.
+3. Doppio clic su **`Avvia draft.command`** (macOS) o **`Avvia draft.bat`** (Windows). La prima volta macOS
+   puo' bloccarlo perche' scaricato da Internet: tasto destro sul file > Apri > Apri. Se dice che non e'
+   eseguibile, nel Terminale: `chmod +x ~/Documents/MTGA-draft-support/"Avvia draft.command"`.
+4. La prima volta lo script crea l'ambiente Python e installa le dipendenze (qualche minuto), poi apre la
+   pagina nel browser (se non si apre: http://127.0.0.1:8765).
+5. Nella pagina scegli **espansione** e **formato** e premi **Prepara**: il tool importa le carte se mancano,
+   aggiorna i dati 17Lands e prepara il motore, mostrando ogni passo. Quando compare **"Pronto"**, apri Arena
+   e inizia il draft: i consigli arrivano da soli.
+6. Per chiudere: Control+C nella finestra del Terminale, oppure chiudi la finestra.
+
+Se nel log c'e' un draft diverso da quello scelto (per esempio Premier invece di Pick Two), la pagina lo dice e
+carica il motore giusto. Per aggiornare il tool: scarica il nuovo ZIP e copialo sopra la cartella (i dati in
+`data/` e l'ambiente `.venv` restano).
+
+## 1. Installazione a mano (alternativa)
 
 Serve Python 3.11 o successivo.
 

@@ -47,6 +47,13 @@
   .loss { color: var(--bad); }
   footer { padding: 8px 18px 16px; color: var(--muted); font-size: 11px; }
   .hidden { display: none; }
+  #setup { margin: 14px 18px 0; }
+  #setup select, #setup input, #setup button { background: #23262d; color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 10px; font: inherit; margin-right: 8px; }
+  #setup button.go { border-color: var(--accent); color: var(--accent); cursor: pointer; }
+  #setup button:disabled { opacity: .5; cursor: default; }
+  #setupLog { max-height: 160px; overflow: auto; margin-top: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+  .ready { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--good); border-radius: 8px; color: var(--good); font-weight: 600; font-size: 15px; }
   @media (max-width: 1000px) { main { grid-template-columns: 1fr; } .build { width: 100%; } }
 </style>
 </head>
@@ -59,6 +66,21 @@
   <span style="flex:1"></span>
   <nav><button id="tabLive" class="active">Draft</button> <button id="tabReview">Revisione</button></nav>
 </header>
+
+<section id="setup">
+  <h2>Prepara il draft</h2>
+  <div id="setupForm">
+    <select id="setSel"></select>
+    <input id="setNew" placeholder="altra espansione (codice)" size="22">
+    <select id="fmtSel"><option value="pick_two">Pick Two Draft</option><option value="premier">Premier Draft</option></select>
+    <label class="small"><input type="checkbox" id="updChk" checked> aggiorna i dati 17Lands</label>
+    <button id="goBtn" class="go">Prepara</button>
+    <button id="hideBtn" class="hidden">Nascondi</button>
+  </div>
+  <div id="setInfo" class="small" style="margin-top:6px"></div>
+  <div id="setupLog"></div>
+  <div id="readyBox" class="ready hidden"></div>
+</section>
 
 <main id="live">
   <section>
@@ -169,11 +191,72 @@ function renderBuilds(ev) {
   }).join("") || '<div class="empty">Nessuna build possibile con questo pool</div>';
 }
 
+let SETS = [];
+function setInfo() {
+  const x = SETS.find((s) => s.code === $("setSel").value);
+  if (!x) { $("setInfo").textContent = ""; return; }
+  const f = $("fmtSel").value, until = x.data_until[f];
+  $("setInfo").textContent = x.cards ? `${x.cards} carte nel database; dati 17Lands ${f === "pick_two" ? "Pick Two" : "Premier"}: ` +
+    (until ? `fino al ${until}` : "non ancora scaricati") : "carte non ancora importate: verranno scaricate";
+}
+function fillFormats() {
+  const x = SETS.find((s) => s.code === $("setSel").value), cur = $("fmtSel").value;
+  const fs = $("setNew").value.trim() ? ["pick_two", "premier"] : (x ? x.formats : ["pick_two", "premier"]);
+  $("fmtSel").innerHTML = fs.map((f) => `<option value="${f}">${f === "pick_two" ? "Pick Two Draft" : "Premier Draft"}</option>`).join("");
+  if (fs.includes(cur)) $("fmtSel").value = cur;
+  setInfo();
+}
+function setupLine(msg, cls) {
+  const d = document.createElement("div");
+  if (cls) d.className = cls;
+  d.textContent = msg;
+  $("setupLog").appendChild(d);
+  $("setupLog").scrollTop = $("setupLog").scrollHeight;
+}
+function showReady(set, fmt, msg) {
+  $("readyBox").textContent = msg || `Pronto per ${set} ${fmt}: apri Arena e inizia il draft`;
+  $("goBtn").textContent = "Prepara un altro draft";
+  $("readyBox").classList.remove("hidden");
+  $("goBtn").disabled = false;
+  $("hideBtn").classList.remove("hidden");
+}
+const FMT = {pick_two: "Pick Two Draft", premier: "Premier Draft"};
+async function loadSetup(initial = false) {
+  const s = await (await fetch("/api/setup")).json();
+  SETS = s.sets;
+  $("setSel").innerHTML = SETS.map((x) => `<option value="${x.code}">${esc(x.code)} · ${esc(x.name)}</option>`).join("");
+  const pref = s.prep.set || (SETS.find((x) => x.code === "TRK") ? "TRK" : SETS.length ? SETS[SETS.length - 1].code : "");
+  if (pref && SETS.find((x) => x.code === pref)) $("setSel").value = pref;
+  fillFormats();
+  if (s.prep.format) $("fmtSel").value = s.prep.format;
+  setInfo();
+  // avvio con --set/--format: gia' pronto, il riquadro si chiude (si riapre con un clic sul titolo)
+  if (initial && s.prep.state === "ready" && s.prep.set) { showReady(s.prep.set, FMT[s.prep.format]); $("setup").classList.add("hidden"); }
+  if (s.prep.state === "running") { $("goBtn").disabled = true; setupLine("preparazione in corso..."); }
+}
+$("setSel").onchange = fillFormats;
+$("setNew").oninput = fillFormats;
+$("fmtSel").onchange = setInfo;
+$("hideBtn").onclick = () => $("setup").classList.add("hidden");
+$("goBtn").onclick = async () => {
+  const set = $("setNew").value.trim() || $("setSel").value;
+  $("setupLog").innerHTML = ""; $("readyBox").classList.add("hidden"); $("goBtn").disabled = true;
+  const r = await fetch("/api/prepare", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({set, format: $("fmtSel").value, update: $("updChk").checked})});
+  if (!r.ok) { setupLine((await r.json()).detail, "loss"); $("goBtn").disabled = false; }
+};
+
 function handle(ev) {
-  if (ev.type === "pick") renderPick(ev);
+  if (ev.type === "setup") { setupLine(ev.message); return; }
+  if (ev.type === "ready") { setupLine(ev.message); showReady(ev.set, ev.format, ev.message); loadSetup(); return; }
+  if (ev.type === "pick") { $("setup").classList.add("hidden"); renderPick(ev); }
   else if (ev.type === "build") renderBuilds(ev);
   else if (ev.type === "status" || ev.type === "error") {
     $("messages").innerHTML = `<div class="${ev.type === "error" ? "loss" : ""}">${esc(ev.message)}</div>`;
+    if (!$("setup").classList.contains("hidden") && $("goBtn").disabled) {
+      setupLine(ev.message, ev.type === "error" ? "loss" : "");
+      if (ev.type === "error") $("goBtn").disabled = false;
+    }
   }
 }
 
@@ -220,6 +303,9 @@ $("tabLive").onclick = () => { $("live").classList.remove("hidden"); $("reviewPa
 $("tabReview").onclick = () => { $("live").classList.add("hidden"); $("reviewPane").classList.remove("hidden");
   $("tabReview").classList.add("active"); $("tabLive").classList.remove("active"); loadDrafts(); };
 
+$("where").onclick = () => $("setup").classList.remove("hidden");
+$("where").title = "clic: prepara un altro draft";
+loadSetup(true);
 loadState();
 connect();
 </script>

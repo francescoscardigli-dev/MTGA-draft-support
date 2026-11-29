@@ -96,11 +96,13 @@ class LiveSession:
         self.parser = LogParser()
         self.k = k
         self.forced = (set_code, fmt)
+        self.preferred: tuple[str, str] | None = None   # scelto nella schermata iniziale (Fase 12)
         self.engines: dict[tuple[str, str], Engine] = {}
         self.callbacks: list[Callable[[dict], None]] = []
         self.done: set[tuple[str, int, int]] = set()
         self.built: set[str] = set()
         self.seen: set[str] = set()
+        self.warned: set[str] = set()
         self.last_event: dict | None = None
 
     def on_event(self, cb: Callable[[dict], None]) -> None:
@@ -155,6 +157,14 @@ class LiveSession:
             self.emit({"type": "status", "message": f"draft trovato: {d.event_name or d.draft_id}"})
         set_code = self.forced[0] or d.set_code
         fmt = self.forced[1] or (d.fmt.name if d.fmt else None)
+        if self.preferred and d.draft_id not in self.warned:
+            # scelta della schermata iniziale: vale il draft letto dal log, ma se e' diverso lo si dice
+            ps, pf = self.preferred
+            if (set_code and load_set(set_code).code != ps) or (fmt and fmt != pf):
+                self.warned.add(d.draft_id)
+                self.emit({"type": "error", "message": f"il draft nel log e' {set_code} {fmt}, non {ps} {pf} come "
+                                                       f"scelto all'inizio: carico il motore per {set_code} {fmt}"})
+            set_code, fmt = set_code or ps, fmt or pf
         if not set_code or not fmt:
             self.emit({"type": "status", "message": f"draft {d.draft_id}: set o formato non riconosciuti "
                                                       f"(evento: {d.event_name}); usa --set e --format"})
