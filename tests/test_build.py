@@ -75,3 +75,25 @@ def test_alternatives_list_near_equal_bench_cards_only():
     alts = {a: (o, d) for a, o, d in b.alternatives}
     assert "Quasi" in alts and "Scarsa" not in alts
     assert alts["Quasi"][0] in names and -0.01 <= alts["Quasi"][1] <= 0
+
+
+def test_needs_creature_classification():
+    from draftbot.engine.dependency import needs_creature
+    bite = "One or two target creatures you control each deal damage equal to their power to target creature."
+    fight = "Target creature you control fights target creature you don't control."
+    assert needs_creature(bite, "Sorcery", False, False) == "bite"
+    assert needs_creature(fight, "Instant", False, False) == "bite"
+    assert needs_creature("Equipped creature gets +2/+0.", "Artifact — Equipment", False, False) == "support"
+    assert needs_creature("Deal 3 damage to target creature.", "Instant", False, False) == ""
+    assert needs_creature(fight, "Creature — Bear", True, False) == ""     # porta il proprio corpo
+
+
+def test_dependency_term_prefers_creatures_with_bite_cards():
+    import dataclasses
+    bite = [dataclasses.replace(card(f"Bite{i}", 0.02, "G"), is_creature=False, needs="bite") for i in range(3)]
+    spells = [dataclasses.replace(card(f"S{i}", 0.02, "G"), is_creature=False) for i in range(5)]
+    crea = [card(f"C{i}", 0.02, "G") for i in range(15)]
+    b = Builder(book(bite + spells + crea), model(), dependency={"bite": 0.0014, "support": 0.0, "c0": 14.0})
+    assert abs(b.dependency_value(bite + spells + crea[:12]) - 3 * 0.0014 * (12 - 14)) < 1e-12
+    assert b.dependency_value(spells + crea) == 0.0
+    assert Builder(book(crea), model()).dependency_value(bite + crea) == 0.0

@@ -365,6 +365,7 @@ def run(args: argparse.Namespace) -> int:
 
     if args.command == "build":
         from .engine.build import Builder
+        from .engine.dependency import load_dependency
         code = load_set(args.code).code
         proj = _projector(con, code, args.fmt, synergy=args.synergy)
         if args.log is not None:
@@ -375,7 +376,8 @@ def run(args: argparse.Namespace) -> int:
             print(f"Dal log: pool del draft {where}")
         else:
             pool = _resolve(proj.book, [x.strip() for x in args.pool.split(";") if x.strip()])
-        builds = Builder(proj.book, proj.model, proj.synergy, connections=proj.connections).best_builds(pool, k=args.k)
+        builds = Builder(proj.book, proj.model, proj.synergy, connections=proj.connections,
+                         dependency=load_dependency()).best_builds(pool, k=args.k)
         if not builds:
             print("Nessuna build possibile: servono almeno 22 carte giocabili in 2-3 colori.")
             return 1

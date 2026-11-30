@@ -36,6 +36,7 @@ class Card:
     produces: str = ""       # per le terre non base: colori di mana prodotti (identita' di colore; WUBRG per
                              # le terre "di ogni colore" e per quelle che cercano una base)
     interaction: bool = False  # rimozione o contromagia (Fase 13, engine/interaction.py)
+    needs: str = ""            # Fase 20: 'bite' / 'support' se ha bisogno di una propria creatura (engine/dependency.py)
 
     def fixes(self, colors: str) -> bool:
         """Terra di fixing per un mazzo di questi colori: produce almeno due dei suoi colori."""
@@ -132,6 +133,7 @@ def load_book(con: sqlite3.Connection, set_code: str, fmt: str, *, prior: PriorM
     q = (t.cards.set_index("card")["gih_bayes"] - t.baseline_gih).to_dict()
     sd = t.cards.set_index("card")["gih_sd"].to_dict()
     from .interaction import is_interaction, load_overrides
+    from .dependency import needs_creature
     over = load_overrides(set_code)
     cards = {}
     for name, m in meta.iterrows():
@@ -144,6 +146,7 @@ def load_book(con: sqlite3.Connection, set_code: str, fmt: str, *, prior: PriorM
                            0.0 if basic else float(sd.get(name, 0.0) or 0.0), "" if basic else cols,
                            float(m["mv"] or 0), land, basic, bool(m["is_creature"]), m["rarity"] or "",
                            pips, _produces(m) if land and not basic else "",
-                           (not land) and is_interaction(m["oracle_text"] or "", name, over))
+                           (not land) and is_interaction(m["oracle_text"] or "", name, over),
+                           needs_creature(m["oracle_text"], m["type_line"], bool(m["is_creature"]), land))
     delta, share = _arch_stats(con, set_code, fmt, f)
     return CardBook(set_code, fmt, cards, t.baseline_gih or 0.0, delta, share, as_of)
