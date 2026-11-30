@@ -95,7 +95,30 @@ quale log stanno seguendo (`seguo il log: ...`), se non lo trovano (`log non tro
 trovano il draft (`draft trovato: ...`). Senza `--log` la UI legge prima `Player-prev.log`: dopo un
 riavvio di Arena trova anche il draft appena fatto.
 
-oppure, senza browser:
+### Pannello compatto sopra Arena (Windows)
+
+Con `Avvia draft.bat` si apre anche un **pannello compatto**, una finestra stretta in alto a destra
+**sempre in primo piano**, da tenere sopra Arena mentre fai i pick. A mano si apre con
+`python -m draftbot ui --panel`, oppure con `python -m draftbot panel` se la UI è già avviata. Si può
+aprire anche nel browser: http://127.0.0.1:8765/panel.
+
+Ha tre schede:
+- **Consigli**: le opzioni migliori, con il loro valore. A fine draft qui compaiono i mazzi proposti.
+- **Busta**: tutte le carte della busta, con qualità, costo e probabilità che tornino.
+- **Piano**: la coppia da costruire, gli archetipi probabili, i colori aperti e il pool.
+
+Per cambiare scheda: clic sulle linguette, tasti **1 · 2 · 3** oppure frecce **◀ ▶**. I tasti
+funzionano quando il pannello ha il focus. Il pannello si ricorda l'ultima scheda aperta.
+
+- **Arena va tenuta in finestra o "senza bordi"**: sopra lo schermo intero esclusivo Windows non mostra
+  altre finestre. In Arena: Opzioni > Grafica, disattiva lo schermo intero, oppure premi Alt+Invio.
+- Il pannello usa una finestra "app" di Edge, o di Chrome se Edge manca. Se nessuno dei due c'è, si apre
+  nel browser predefinito e per tenerlo sopra Arena serve PowerToys ("Always On Top", Win+Ctrl+T).
+- Il pannello non clicca e non scrive nulla in Arena: i pick li fai tu.
+- Su macOS e Linux si apre nel browser, senza la funzione "sempre in primo piano".
+- La preparazione del draft e la revisione restano nella pagina completa (link in alto nel pannello).
+
+### Senza browser
 
 ```bash
 python -m draftbot live

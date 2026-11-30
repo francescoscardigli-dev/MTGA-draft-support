@@ -43,7 +43,7 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
 | Strato di imitazione (10) | attivo, con `pop_arch` (Fase 14) e rete di sicurezza (Fase 15); FRA+EOE / FRA+OM1 |
 | Qualita' per coppia (11, 14) | dai game data se ci sono, altrimenti dai **draft data** (TRK); vale uguale su FRA |
 | Payoff/enabler, sinergie (5, 11) | solo informazione nella UI (peggiorano il backtest) |
-| UI (8, 12, 16) | funziona dal vivo sul Mac dell'utente; pannello "piano" (Fase 16) |
+| UI (8, 12, 16) | funziona dal vivo sul Mac dell'utente; pannello "piano" (Fase 16); pannello compatto a schede `/panel`, sempre in primo piano su Windows (da provare dal vivo) |
 
 Numeri di riferimento (FRA, taglio 2026-10-13): motore top-1 Premier 51%, Pick Two 36%; con lo strato di
 imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (91 al primo pick), non per dati peggiori.

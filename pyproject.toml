@@ -17,7 +17,7 @@ ui = ["fastapi>=0.110", "uvicorn>=0.29", "websockets>=12"]   # websockets: senza
 packages = ["draftbot", "draftbot.sources", "draftbot.arenalog", "draftbot.stats", "draftbot.engine", "draftbot.synergy", "draftbot.ui"]
 
 [tool.setuptools.package-data]
-"draftbot.ui" = ["static/*.html"]
+"draftbot.ui" = ["static/*.html", "static/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -180,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
             from .synergycli import run as run_synergy
             return run_synergy(args)
         if args.command in ("fit-deck-model", "recommend", "backtest", "build", "build-check", "fit-extras", "fit-imitation", "live",
-                            "check-extras", "ui", "review"):
+                            "check-extras", "ui", "panel", "review"):
             from .enginecli import run as run_engine
             return run_engine(args)
         if args.command in ("update-data", "stats", "fit-prior", "calibrate"):

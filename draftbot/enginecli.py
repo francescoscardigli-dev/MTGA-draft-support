@@ -90,6 +90,10 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     ui.add_argument("--port", type=int, default=8765)
     ui.add_argument("--new-only", action="store_true", help="ignora quanto gia' scritto nel log")
     ui.add_argument("--open", action="store_true", help="apre la pagina nel browser")
+    ui.add_argument("--panel", action="store_true",
+                    help="apre anche il pannello compatto (su Windows sempre in primo piano, sopra Arena)")
+    pn = sub.add_parser("panel", help="apre il pannello compatto di una UI gia' avviata (python -m draftbot ui)")
+    pn.add_argument("--port", type=int, default=8765)
 
     rv = sub.add_parser("review", help="revisione post-draft di un draft letto da Player.log")
     rv.add_argument("--log", type=Path)
@@ -274,7 +278,13 @@ def run(args: argparse.Namespace) -> int:
             print("Percorso di Player.log sconosciuto su questo sistema: la pagina parte, ma per seguire il "
                   "draft riavvia con --log <percorso di Player.log>")
         return serve(path, args.live_set, args.fmt, args.port, from_start=not args.new_only, before=before,
-                     open_browser=args.open)
+                     open_browser=args.open, panel=args.panel)
+
+    if args.command == "panel":
+        from .paths import data_dir
+        from .ui.panel import open_panel
+        open_panel(f"http://127.0.0.1:{args.port}/panel", data_dir() / "panel-browser", background=False)
+        return 0
 
     if args.command == "review":
         from .arenalog import parse_files

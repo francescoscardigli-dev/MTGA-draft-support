@@ -5,6 +5,7 @@ Il server ascolta solo su 127.0.0.1: non e' raggiungibile da altri computer.
 
 - un thread segue Player.log e passa le righe a ``LiveSession``;
 - gli eventi (pick, build, status, error) vanno a tutti i browser connessi via WebSocket ``/ws``;
+- ``GET /panel``: pannello compatto a schede (Consigli, Busta, Piano) da tenere sopra Arena (vedi ``panel.py``);
 - ``GET /api/state``: ultimo pick e ultima build (per chi si connette a draft iniziato);
 - ``GET /api/drafts``: draft letti dal log; ``GET /api/review/{draft_id}``: revisione post-draft;
 - ``GET /api/setup`` e ``POST /api/prepare`` (Fase 12): schermata iniziale. Si sceglie espansione e formato;
@@ -23,7 +24,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 from ..live import LiveSession, LogTailer
 from ..sources.seventeenlands import ATTRIBUTION
@@ -155,6 +156,14 @@ def create_app(log_path: Path | None, set_code: str | None = None, fmt: str | No
     def index() -> str:
         return (STATIC / "index.html").read_text(encoding="utf-8")
 
+    @app.get("/panel", response_class=HTMLResponse)
+    def panel() -> str:
+        return (STATIC / "panel.html").read_text(encoding="utf-8")
+
+    @app.get("/common.js")
+    def common_js() -> Response:
+        return Response((STATIC / "common.js").read_text(encoding="utf-8"), media_type="text/javascript")
+
     @app.get("/api/state")
     def state() -> JSONResponse:
         return JSONResponse({"log": str(log_path) if log_path else None, "pick": hub.last.get("pick"),
@@ -279,7 +288,8 @@ def prepare_set(code: str, fmt: str, publish, update: bool = True) -> bool:
 
 
 def serve(log_path: Path | None, set_code: str | None, fmt: str | None, port: int = 8765,
-          from_start: bool = True, before: list[Path] | None = None, open_browser: bool = False) -> int:
+          from_start: bool = True, before: list[Path] | None = None, open_browser: bool = False,
+          panel: bool = False) -> int:
     import uvicorn
     app = create_app(log_path, set_code, fmt, from_start=from_start, before=before, echo=True)
     url = f"http://127.0.0.1:{port}"
@@ -287,5 +297,9 @@ def serve(log_path: Path | None, set_code: str | None, fmt: str | None, port: in
     if open_browser:
         import webbrowser
         threading.Timer(1.5, lambda: webbrowser.open(url)).start()
+    if panel:
+        from ..paths import data_dir
+        from .panel import open_panel
+        threading.Timer(2.0, lambda: open_panel(f"{url}/panel", data_dir() / "panel-browser")).start()
     uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
     return 0

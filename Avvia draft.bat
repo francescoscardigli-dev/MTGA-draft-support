@@ -16,6 +16,7 @@ if not exist .venv\.draftbot-installato (
 echo.
 echo Avvio draftbot: la pagina si apre nel browser (se non si apre: http://127.0.0.1:8765).
 echo Scegli espansione e formato, premi Prepara, aspetta "Pronto", poi apri Arena e inizia il draft.
+echo Si apre anche il pannello compatto, sempre in primo piano: tieni Arena in finestra o "senza bordi".
 echo Per chiudere: Ctrl+C qui, oppure chiudi questa finestra.
-python -m draftbot ui --open
+python -m draftbot ui --open --panel
 pause

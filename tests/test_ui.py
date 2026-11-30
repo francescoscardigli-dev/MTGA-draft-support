@@ -117,3 +117,38 @@ def test_preferred_set_warns_when_log_draft_differs():
     sess.on_event(evs.append)
     sess.feed(lines[:40])
     assert any(e["type"] == "error" and "scelto all'inizio" in e["message"] for e in evs)
+
+
+def test_panel_page_and_shared_script():
+    sess, sd, lines = _session_with_draft()
+    app = create_app(None, session=sess)
+    with TestClient(app) as client:
+        page = client.get("/panel").text
+        assert "<title>draftbot pannello</title>" in page          # il titolo serve a ritrovare la finestra
+        for pane_id in ("options", "pack", "plan", "arch", "signals", "pool", "buildList"):
+            assert f'id="{pane_id}"' in page
+        js = client.get("/common.js")
+        assert js.status_code == 200 and "javascript" in js.headers["content-type"]
+        assert "function renderPick" in js.text and "function renderBuilds" in js.text
+        assert '<script src="/common.js"></script>' in client.get("/").text
+
+
+def test_panel_launcher_command_line(tmp_path):
+    from pathlib import Path
+
+    from draftbot.ui.panel import TITLE, browser_args, find_browser
+    assert find_browser({}) is None
+    edge = tmp_path / "x86" / "Microsoft" / "Edge" / "Application" / "msedge.exe"
+    chrome = tmp_path / "local" / "Google" / "Chrome" / "Application" / "chrome.exe"
+    chrome.parent.mkdir(parents=True)
+    chrome.write_text("")
+    env = {"PROGRAMFILES(X86)": str(tmp_path / "x86"), "LOCALAPPDATA": str(tmp_path / "local")}
+    assert find_browser(env) == chrome
+    edge.parent.mkdir(parents=True)
+    edge.write_text("")
+    assert find_browser(env) == edge                               # Edge prima di Chrome
+    args = browser_args(edge, "http://127.0.0.1:8765/panel", Path("prof"), 1920)
+    assert "--app=http://127.0.0.1:8765/panel" in args
+    assert "--window-position=1476,24" in args                     # in alto a destra
+    assert not any(a.startswith("--window-position") for a in browser_args(edge, "u", Path("p"), None))
+    assert TITLE == "draftbot pannello"
