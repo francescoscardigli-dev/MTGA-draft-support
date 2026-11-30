@@ -248,9 +248,9 @@ class LiveSession:
             "options": [{"cards": list(o.names), "value": o.value, "deck_gain": o.deck_gain,
                          "wheel_bonus": o.wheel_bonus, "explain": o.explain(), "p_strong": o.p_strong,
                          "themes": {n: info.roles(n) for n in o.names} if info else {}} for o in opts],
-            "pack_cards": [{"name": c.name, "q": c.q, "colors": c.colors, "mv": c.mv, "rarity": c.rarity,
-                            "wheel": wheel_probs.get(c.name), "links": links.get(c.name, [])}
-                           for c in sorted(pack, key=lambda c: -c.q)],
+            "pack_cards": [{"name": c.name, "q": None if c.is_basic else c.q, "colors": c.colors, "mv": c.mv,
+                            "rarity": c.rarity, "wheel": wheel_probs.get(c.name), "links": links.get(c.name, [])}
+                           for c in pack_order(pack)],
             "archetypes": dict(sorted(probs.items(), key=lambda kv: -kv[1])),
             "signals": sig_summary,
             "plan": plan,
@@ -272,6 +272,12 @@ class LiveSession:
                             "spells": [{"name": c.name, "q": c.q, "mv": c.mv} for c in b.spells]}
                            for b in builds],
                 "unknown_ids": missing}
+
+
+def pack_order(pack):
+    """Carte della busta per qualita' decrescente, terre base in fondo: la loro qualita' e' 0 (la media del set)
+    solo per convenzione, e in una busta debole le metteva sopra carte vere."""
+    return sorted(pack, key=lambda c: (c.is_basic, -c.q))
 
 
 def run_console(path: Path, set_code: str | None, fmt: str | None, poll: float = 0.5,
