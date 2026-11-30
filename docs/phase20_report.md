@@ -76,7 +76,7 @@ una o due carte.
 medie (+0,3 punti per carta). In Premier sottostima anche il numero di creature (+0,15 per creatura), ma in Pick Two
 il segno è opposto (−0,16). Non c'è niente di abbastanza stabile per cambiarlo.
 
-### Termine nel costruttore (`priors/dependency.yaml`, **spento**: `active: false`)
+### Termine nel costruttore (`priors/dependency.yaml`, **acceso** su decisione dell'utente, 2026-11-30)
 
 Al punteggio del valutatore si aggiunge: somma sulle carte dipendenti di coef(gruppo) × (creature del mazzo − 13,8).
 Coefficienti: morso 0,0013 e supporto 0,0003 (le stime Premier, arrotondate). Le creature sono le carte creatura:
@@ -108,3 +108,5 @@ Accendere il termine (`active: true` in `priors/dependency.yaml`)?
   mostrare un miglioramento.
 
 Con il termine spento restano comunque le alternative quasi equivalenti, che mostrano lo stesso tipo di scelta.
+
+**Decisione (2026-11-30):** l'utente ha scelto di accendere il termine.

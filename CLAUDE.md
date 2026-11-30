@@ -30,6 +30,8 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
   costruttore di mazzi.
 - **Rete di sicurezza dello strato di imitazione: attiva** (2026-11-29): con colori decisi non si scende sotto il
   valore del motore per carte popolari fuori colore; costa 0,4-1,1 punti di top-1, dimezza il valore perso.
+- **Magie di morso/lotta nel costruttore: termine attivo** (2026-11-30, Fase 20): +0,13 punti per carta per creatura
+  oltre 13,8 (supporto +0,03); `priors/dependency.yaml`.
 - Database degli archetipi TRK scritto a mano rivisto con l'utente: `reviewed: true`.
 
 ## Stato del motore (2026-11-29)
@@ -70,11 +72,11 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
 4. **Fase 19 (2026-11-30, nessuna modifica al tool; solo lo strumento di analisi)** (`docs/phase19_report.md`, `engine/splashcheck.py`): splash nel costruttore.
    Valutatore calibrato fuori campione: mazzi con splash - senza -0,3 +- 0,7 punti (6 casi); splash dei giocatori
    contro il costruttore -0,0 +- 0,9 -> nessuna modifica. Pick Two +1,7 +- 1,6: da ricontrollare con i game data TRK.
-5. **Fase 20 (2026-11-30, in attesa di decisione)** (`docs/phase20_report.md`, `engine/dependency.py`,
+5. **Fase 20 (2026-11-30, approvata: termine acceso)** (`docs/phase20_report.md`, `engine/dependency.py`,
    `engine/creaturecheck.py`): (a) alternative quasi equivalenti (entro 1 punto) sotto i mazzi proposti, solo
    informazione, attive; (b) magie di morso/lotta valgono +0,13 punti per carta per creatura in piu' (15 set, 2 milioni
-   di mazzi; 12 set su 15 positivi); termine nel costruttore in `priors/dependency.yaml`, **spento** finche' l'utente
-   non decide; build-check FRA neutro. Per rifare la misura servono i game data dei 15 set (`update-data X --kind game`).
+   di mazzi; 12 set su 15 positivi); termine nel costruttore in `priors/dependency.yaml`, **acceso** (decisione dell'utente
+   2026-11-30); build-check FRA neutro. Per rifare la misura servono i game data dei 15 set (`update-data X --kind game`).
 6. **Draft dell'utente del 2026-11-30 sera (Windows, Pick Two TRK, primo uso del pannello compatto)**: fatto,
    vedi storia dei draft. Restano da sentire risultato del mazzo e conferma di `Avvia draft.bat`. Note originali:
    **Prossimo draft dell'utente (sera del 2026-11-30, Windows, Pick Two TRK, primo uso del pannello compatto)**:
