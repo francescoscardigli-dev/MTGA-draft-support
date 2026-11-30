@@ -1,0 +1,3 @@
+FRA pick_two: 300 draft del campione, 6300 pick
+  top-1 con i forti: 42.10% [40.84%, 43.29%]
+  top-1 con i forti con almeno 4 vittorie (104 draft): 42.26% [40.25%, 44.28%]
