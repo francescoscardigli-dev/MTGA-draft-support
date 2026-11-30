@@ -1,3 +1,4 @@
 FRA premier: 200 draft di giocatori forti
 pick: 8400, di cui con una terra di fixing e colori delineati: 908
   fattore 1: top-1 55.93%; situazioni fixing 908: motore prende la terra 20.8%, giocatori 18.8%, top-1 54.3%
+  fattore 0.5: top-1 55.76%; situazioni fixing 908: motore prende la terra 20.5%, giocatori 18.8%, top-1 53.9%
