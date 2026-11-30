@@ -107,7 +107,10 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
   differenza P1p1, 0,15 punti); pool con 6 carte fuori colore (contro 16) e 30 giocabili RG non terre; build
   proposta RG 67,5% (12 creature, 3 Common Goal, Cleveland Booker escluso). Pannello sopra Arena in finestra:
   perfetto, posizione ok. Corretto: le terre base nella scheda Busta finivano sopra carte deboli (qualita' 0 per
-  convenzione) -> ora in fondo e senza qualita' (`live.pack_order`). Risultato del mazzo: da sentire.
+  convenzione) -> ora in fondo e senza qualita' (`live.pack_order`). Risultato: **0-2** (partita 1: creatura
+  blu avversaria che macina e torna in gioco 5 volte; partita 2: avversario primo e in curva, nessuna rimozione
+  pescata con 9-10 nel mazzo). Bilancio TRK Pick Two dell'utente: circa 2-6 in partite, contro win rate attese
+  ~62-67%: la win rate attesa assoluta non e' calibrata su TRK (niente game data) -> ricontrollare quando escono.
 
 ## Installazione dell'utente
 
