@@ -17,7 +17,7 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
   `sets/<CODICE>.tags.yaml`, `sets/<CODICE>.archetypes.yaml`, `formats/<nome>.yaml`.
 - Una modifica entra nel punteggio solo se le verifiche senza dati futuri non peggiorano (backtest su FRA,
   verifica dello strato di imitazione su FRA/EOE/OM1). Eccezioni decise con l'utente: vedi "Decisioni".
-- Branch di lavoro: quello assegnato alla sessione. Ultimo: `claude/funny-archimedes-nqmnao` (contiene tutto, anche
+- Branch di lavoro: quello assegnato alla sessione. Ultimo: `claude/eloquent-pasteur-kam3bb` (contiene tutto, anche `claude/funny-archimedes-nqmnao` e
   `claude/sweet-wright-g3vo9g`).
 
 ## Decisioni prese (approvate)
