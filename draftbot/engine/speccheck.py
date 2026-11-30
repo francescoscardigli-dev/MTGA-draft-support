@@ -374,9 +374,11 @@ def engine_vs_players(set_code: str, fmt: str, n_drafts: int = 300, log=print) -
             def kind(names):
                 ks = {cat.get(n, "other") for n in names}
                 return "spec" if "spec" in ks else "fix" if "fix" in ks else "on" if "on" in ks else "other"
+            base, _ = recommend(eng.projector, pool, pack, k=1, extra_logits=xl, wheel=wheel_fn, shift=sh)
             rows.append(dict(draft_id=d.draft_id, pack=p.pack_number, pick=p.pick_number, q_on=q_on,
                              q_spec=q_spec, q_fix=q_fix, human=kind(p.picked),
-                             engine=kind(opts[0].names) if opts else "none"))
+                             engine=kind(opts[0].names) if opts else "none",
+                             base=kind(base[0].names) if base else "none"))
         if (i + 1) % 50 == 0:
             log(f"  {i + 1} draft, {len(rows)} situazioni")
     return pd.DataFrame(rows)
@@ -388,16 +390,16 @@ def engine_report(E: pd.DataFrame) -> str:
     E = E.copy()
     E["gap"] = pd.cut(E.q_spec - E.q_on, GAP_BINS, labels=GAP_LABELS)
     E["fgap"] = pd.cut(E.q_fix - E.q_on, GAP_BINS, labels=GAP_LABELS)
-    L.append(f"{'speculativa, gap':<18} {'n':>6} {'forti':>7} {'motore':>7}")
-    for gb in GAP_LABELS:
-        s = E[E.gap == gb]
-        if len(s) >= 30:
-            L.append(f"{gb:<18} {len(s):>6} {(s.human == 'spec').mean():>7.1%} {(s.engine == 'spec').mean():>7.1%}")
-    L.append(f"\n{'fixing, gap':<18} {'n':>6} {'forti':>7} {'motore':>7}")
-    for gb in GAP_LABELS:
-        s = E[E.fgap == gb]
-        if len(s) >= 30:
-            L.append(f"{gb:<18} {len(s):>6} {(s.human == 'fix').mean():>7.1%} {(s.engine == 'fix').mean():>7.1%}")
+    hb = "base" in E
+    extra = f" {'senza imit.':>11}" if hb else ""
+    for lab, gcol, k in (("speculativa, gap", "gap", "spec"), ("fixing, gap", "fgap", "fix")):
+        L.append(f"{lab:<18} {'n':>6} {'forti':>7} {'motore':>7}{extra}")
+        for gb in GAP_LABELS:
+            s = E[E[gcol] == gb]
+            if len(s) >= 30:
+                L.append(f"{gb:<18} {len(s):>6} {(s.human == k).mean():>7.1%} {(s.engine == k).mean():>7.1%}"
+                         + (f" {(s.base == k).mean():>11.1%}" if hb else ""))
+        L.append("")
     return "\n".join(L)
 
 

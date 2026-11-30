@@ -64,6 +64,7 @@ class Projector:
         self.synergy = None      # SynergyRuntime opzionale (Fase 5): entra nel punteggio
         self.synergy_info = None  # SynergyRuntime solo per spiegare (temi delle carte)
         self.connections = None   # ConnectionsRuntime (Fase 11): qualita' per coppia, payoff ed enabler
+        self.fix_scale = 1.0      # Fase 17: fattore sul valore delle terre di fixing al pick (verifica in fixcheck)
         # Fase 13: interazione (rimozioni, contromagie) nel mazzo proiettato, con il coefficiente del valutatore
         self.c_inter = max(model.coef.get("n_inter", 0.0), 0.0)
         self.c_splash_inter = max(model.coef.get("splash_inter", 0.0), 0.0)
@@ -166,7 +167,7 @@ class Projector:
         for a in PAIRS:
             f = fut + self.shift.get(a, 0.0) if self.shift else fut
             vals = np.concatenate([self.pool_values(pool, a), self.pool_values(extra, a), f])
-            out[a] = self.deck_value(vals, a) + self.fixing_value(list(pool) + list(extra), a)
+            out[a] = self.deck_value(vals, a) + self.fix_scale * self.fixing_value(list(pool) + list(extra), a)
             if self.synergy is not None or self.connections is not None or self.use_interaction or self.use_offcolor:
                 cs = [c for c in list(pool) + list(extra) if not c.is_basic and c.castable_in(a)]
                 total = len(cs) + len(fut)
