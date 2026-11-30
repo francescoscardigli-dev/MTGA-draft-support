@@ -94,6 +94,9 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
 - 2026-11-29 notte: RG proposto 62,5%; risultato 0-2, secondo l'utente per le pescate.
 - 2026-11-29: RG, tutti i pick come il motore; pool con 16 carte fuori colore, mazzo RG da 23 giocabili esatte
   (motivo: lo strato di imitazione prendeva rare fuori colore -> rete di sicurezza, Fase 15).
+- 2026-11-30 sera (primo draft su Windows, log letto senza problemi): RG, 20/21 pick come il motore (unica
+  differenza P1p1, 0,15 punti); pool con 6 carte fuori colore (contro 16) e 30 giocabili RG non terre; build
+  proposta RG 67,5% (12 creature, 3 Common Goal, Cleveland Booker escluso). Risultato e pannello: da sentire.
 
 ## Installazione dell'utente
 
