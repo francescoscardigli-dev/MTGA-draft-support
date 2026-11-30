@@ -78,7 +78,7 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
    di mazzi; 12 set su 15 positivi); termine nel costruttore in `priors/dependency.yaml`, **acceso** (decisione dell'utente
    2026-11-30); build-check FRA neutro. Per rifare la misura servono i game data dei 15 set (`update-data X --kind game`).
 6. **Draft dell'utente del 2026-11-30 sera (Windows, Pick Two TRK, primo uso del pannello compatto)**: fatto,
-   vedi storia dei draft. Restano da sentire risultato del mazzo e conferma di `Avvia draft.bat`. Note originali:
+   vedi storia dei draft; Windows verificato dal vivo. Note originali:
    **Prossimo draft dell'utente (sera del 2026-11-30, Windows, Pick Two TRK, primo uso del pannello compatto)**:
    l'utente manda `Player.log` (o `Player-prev.log` se ha riavviato Arena) e le impressioni sul mazzo.
    - ripulire il log con `log-clean` prima di usarlo; non committare mai il log grezzo;
@@ -111,6 +111,9 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
   blu avversaria che macina e torna in gioco 5 volte; partita 2: avversario primo e in curva, nessuna rimozione
   pescata con 9-10 nel mazzo). Bilancio TRK Pick Two dell'utente: circa 2-6 in partite, contro win rate attese
   ~62-67%: la win rate attesa assoluta non e' calibrata su TRK (niente game data) -> ricontrollare quando escono.
+  Giocato il mazzo con Cleveland Booker; `Avvia draft.bat` e Prepara su Windows: **funzionano** (2026-11-30).
+  Partita 1 persa contro 2 Ensign Pavel Chekov (1/5) rigiocati con beam me up: i danni rossi del pool (2-4) non
+  uccidono una costituzione 5 da soli (solo Genesis Effect).
 
 ## Installazione dell'utente
 
