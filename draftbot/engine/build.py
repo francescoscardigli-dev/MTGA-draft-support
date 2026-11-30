@@ -25,6 +25,8 @@ from .book import COLORS, PAIRS, Card, CardBook
 from .deckmodel import DeckModel, deck_features
 
 MAX_SPLASH = 3
+ALT_TOL = 0.01           # Fase 20: alternative entro 1 punto di win rate attesa (sotto il rumore del modello)
+ALT_MAX = 5
 SPLASH_MIN_Q = 0.0       # nessuna soglia: il costo dello splash e' nel valutatore (Fase 10)
 SPLASH_SOURCES = 3       # fonti per il colore di splash; 4 se una carta ha due simboli del colore
 SPLASH_MAX_PIPS = 2
@@ -46,6 +48,7 @@ class Build:
     expected_wr: float                # win rate attesa per un giocatore medio (indicativa)
     features: dict[str, float] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    alternatives: list[tuple[str, str, float]] = field(default_factory=list)   # (entra, esce, punti; Fase 20)
 
     @property
     def label(self) -> str:
@@ -207,6 +210,39 @@ class Builder:
         return Build(main, splash, sorted(chosen, key=lambda c: (c.mv, c.name)), lands, basics, best, syn, wr, x,
                      notes)
 
+    def alternatives(self, b: Build, pool: Sequence[Card], tol: float = ALT_TOL, k: int = ALT_MAX
+                     ) -> list[tuple[str, str, float]]:
+        """Fase 20: carte del pool rimaste fuori che valgono quasi quanto una carta del mazzo.
+
+        Per ogni carta in panchina (giocabile nella build) lo scambio uno-a-uno migliore con una carta del mazzo,
+        valutato dal valutatore completo (terre base ricalcolate). Si tengono gli scambi che costano al massimo
+        ``tol`` (1 punto di win rate attesa): sotto questa soglia il modello non distingue davvero le carte e la
+        scelta resta al giocatore. Solo informazione: la build non cambia."""
+        used = Counter(c.name for c in b.spells)
+        avail = Counter(c.name for c in pool if _allowed(c, b.main, b.splash))
+        bench = {c.name: c for c in pool if _allowed(c, b.main, b.splash) and avail[c.name] > used[c.name]}
+        if not bench:
+            return []
+        splash_now = sum(not c.castable_in(b.main) for c in b.spells)
+        out = []
+        for bn, bc in bench.items():
+            best = None
+            for i, c in enumerate(b.spells):
+                if c.name == bn or (i and b.spells[i - 1].name == c.name):
+                    continue
+                if b.splash and not bc.castable_in(b.main) and c.castable_in(b.main) and splash_now >= MAX_SPLASH:
+                    continue
+                trial = b.spells[:i] + [bc] + b.spells[i + 1:]
+                basics = self._basics(trial, b.lands, b.n_lands, b.main, b.splash)
+                s, _, _ = self.evaluate(trial, b.lands, basics, b.main, b.splash)
+                d = s - b.score
+                if best is None or d > best[2]:
+                    best = (bn, c.name, d)
+            if best is not None and best[2] >= -tol:
+                out.append(best)
+        out.sort(key=lambda t: -t[2])
+        return out[:k]
+
     def best_builds(self, pool: Sequence[Card], k: int = 3) -> list[Build]:
         """Le k build migliori tra: coppie, coppie con splash, tre colori principali."""
         import itertools
@@ -232,4 +268,6 @@ class Builder:
             if key not in seen:
                 seen.add(key)
                 uniq.append(b)
+        for b in uniq[:k]:
+            b.alternatives = self.alternatives(b, pool)
         return uniq[:k]

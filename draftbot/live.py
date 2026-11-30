@@ -267,6 +267,7 @@ class LiveSession:
                 "builds": [{"label": b.label, "expected_wr": b.expected_wr, "score": b.score,
                             "lands": b.n_lands, "basics": b.basics, "nonbasic_lands": [l.name for l in b.lands],
                             "curve": b.curve(), "notes": b.notes,
+                            "alternatives": [{"card": a, "instead_of": o, "delta": d} for a, o, d in b.alternatives],
                             "two_drops": sum(c.mv == 2 for c in b.spells),
                             "interaction": sum(c.interaction for c in b.spells),
                             "spells": [{"name": c.name, "q": c.q, "mv": c.mv} for c in b.spells]}

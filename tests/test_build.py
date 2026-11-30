@@ -62,3 +62,16 @@ def test_three_colors_need_enough_cards_per_color():
            [card("B1", 0.03, "B")]
     builds = Builder(book(pool), model()).best_builds(pool, k=5)
     assert all(len(b.main) == 2 for b in builds)       # WUB con una sola carta nera non e' a tre colori
+
+
+def test_alternatives_list_near_equal_bench_cards_only():
+    # 23 carte WU nel mazzo; in panchina una quasi uguale all'ultima e una molto peggiore
+    pool = [card(f"W{i}", 0.03 - i * 0.001, "W", mv=3) for i in range(12)] + \
+           [card(f"U{i}", 0.02 - i * 0.001, "U", mv=3) for i in range(11)] + \
+           [card("Quasi", 0.0095, "U", mv=3), card("Scarsa", -0.30, "W", mv=3)]
+    b = Builder(book(pool), model()).best_builds(pool, k=1)[0]
+    names = {c.name for c in b.spells}
+    assert "Quasi" not in names and "Scarsa" not in names
+    alts = {a: (o, d) for a, o, d in b.alternatives}
+    assert "Quasi" in alts and "Scarsa" not in alts
+    assert alts["Quasi"][0] in names and -0.01 <= alts["Quasi"][1] <= 0

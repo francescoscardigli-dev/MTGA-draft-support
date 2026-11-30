@@ -80,6 +80,8 @@ function renderBuilds(ev) {
       <div class="small">terre ${b.lands}: ${basics}${b.nonbasic_lands.length ? ", " + b.nonbasic_lands.map(esc).join(", ") : ""}</div>
       <div class="small">curva ${curve} · giocate da 2 mana: ${b.two_drops}${b.two_drops < 6 ? ' <span class="loss">(poche: i dati dicono almeno 6)</span>' : ""}
         · interazioni: ${b.interaction ?? "–"}${b.interaction != null && b.interaction < 5 ? ' <span class="loss">(sotto la media: ogni rimozione vale circa mezzo punto)</span>' : ""}</div>${b.notes.map((n) => `<div class="small">${esc(n)}</div>`).join("")}
+      ${(b.alternatives || []).length ? `<div class="small" style="margin-top:4px"><b>quasi equivalenti</b> (entro 1 punto: il modello non le distingue, scegli tu):` +
+        b.alternatives.map((a) => `<div class="small">· ${esc(a.card)} al posto di ${esc(a.instead_of)} <span style="float:right">${pts(a.delta)}</span></div>`).join("") + "</div>" : ""}
       <div style="margin-top:6px">${b.spells.map((c) => `<div class="small">${c.mv} · ${esc(c.name)} <span style="float:right">${pts(c.q)}</span></div>`).join("")}</div>
     </div>`;
   }).join("") || '<div class="empty">Nessuna build possibile con questo pool</div>';

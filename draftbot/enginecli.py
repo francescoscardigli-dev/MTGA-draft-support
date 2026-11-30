@@ -391,6 +391,9 @@ def run(args: argparse.Namespace) -> int:
                 print(f"   sinergie: {b.synergy * 100:+.2f} punti")
             for n in b.notes:
                 print(f"   {n}")
+            if b.alternatives:
+                print("   quasi equivalenti (entro 1 punto, scegli tu): " + "; ".join(
+                    f"{a} al posto di {o} ({d * 100:+.2f})" for a, o, d in b.alternatives))
             by_mv: dict[int, list[str]] = {}
             for c in b.spells:
                 by_mv.setdefault(min(int(c.mv), 6), []).append(f"{c.name} ({c.q * 100:+.1f})")
