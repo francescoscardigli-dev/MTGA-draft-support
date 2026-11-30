@@ -2,3 +2,6 @@ FRA pick_two: 150 draft di giocatori forti
 pick: 3150, di cui con una terra di fixing e colori delineati: 200
   fattore 1: top-1 40.25%; situazioni fixing 200: motore prende la terra 38.0%, giocatori 36.0%, top-1 33.0%
   fattore 0.5: top-1 40.22%; situazioni fixing 200: motore prende la terra 36.5%, giocatori 36.0%, top-1 33.5%
+  fattore 0: top-1 40.10%; situazioni fixing 200: motore prende la terra 35.0%, giocatori 36.0%, top-1 34.0%
+  fattore 0.5 - fattore 1: top-1 -0.03 punti [-0.35, +0.25]
+  fattore 0 - fattore 1: top-1 -0.16 punti [-0.60, +0.25]

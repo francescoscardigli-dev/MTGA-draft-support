@@ -55,11 +55,11 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
    riga di spiegazione); peso piu' alto in busta 1 **non** giustificato; **segnale per coppia attivo** (neutro
    sull'accordo, migliora la previsione del mazzo; pesi Premier colore 0,10 / coppia 0,10, Pick Two 0,06 / 0,12).
    Sul draft RG dell'utente l'avviso sarebbe comparso al P1p3 (verde aperto, rosso chiuso).
-2. **Fase 17 (2026-11-30) da approvare** (`docs/phase17_report.md`, `engine/speccheck.py`): pick speculativi e
-   fixing. I forti li prendono poco piu' degli altri (+1/+5 punti percentuali); la speculativa finisce nel mazzo 1
-   volta su 4-6 e si accompagna a -0,5/-0,9 punti di win rate (anche per i forti) -> nessun bonus. Il motore
-   prende il fixing circa il doppio dei forti (FRA Premier gap 2-5: 67% contro 31%) -> proposta: ridurre
-   qualita' delle terre o `fixing_value`, da verificare nel backtest.
+2. **Fase 17 (2026-11-30, approvata la misura)** (`docs/phase17_report.md`, `engine/speccheck.py`, `engine/fixcheck.py`):
+   pick speculativi e terre di fixing. I forti li prendono poco piu' degli altri (+1/+5 punti percentuali); la
+   speculativa finisce nel mazzo 1 volta su 4-6 e si accompagna a -0,5/-0,9 punti di win rate -> nessun bonus.
+   Il motore prende le terre quanto i forti; ridurre il fixing peggiora il top-1 Premier (-0,26 a fattore 0) ->
+   `Projector.fix_scale` resta 1. Prossimo tema proposto dall'utente: campione fisso di draft di giocatori forti.
 3. **Prossimo draft dell'utente** con la versione nuova: chiedere il log, rifare la revisione (`review --log`) e
    controllare carte giocabili nei colori finali (nel draft del 2026-11-29: 23 giocabili RG su 42, 16 fuori colore).
 4. **TRK game data:** quando 17Lands li pubblica: `update-data TRK`, `connections TRK` (passa ai game data),
