@@ -17,7 +17,8 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
   `sets/<CODICE>.tags.yaml`, `sets/<CODICE>.archetypes.yaml`, `formats/<nome>.yaml`.
 - Una modifica entra nel punteggio solo se le verifiche senza dati futuri non peggiorano (backtest su FRA,
   verifica dello strato di imitazione su FRA/EOE/OM1). Eccezioni decise con l'utente: vedi "Decisioni".
-- Branch di lavoro: quello assegnato alla sessione. Ultimo: `claude/sweet-wright-g3vo9g` (contiene tutto).
+- Branch di lavoro: quello assegnato alla sessione. Ultimo: `claude/funny-archimedes-nqmnao` (contiene tutto, anche
+  `claude/sweet-wright-g3vo9g`).
 
 ## Decisioni prese (approvate)
 
@@ -69,8 +70,16 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
 4. **Fase 19 (2026-11-30, nessuna modifica al tool; solo lo strumento di analisi)** (`docs/phase19_report.md`, `engine/splashcheck.py`): splash nel costruttore.
    Valutatore calibrato fuori campione: mazzi con splash - senza -0,3 +- 0,7 punti (6 casi); splash dei giocatori
    contro il costruttore -0,0 +- 0,9 -> nessuna modifica. Pick Two +1,7 +- 1,6: da ricontrollare con i game data TRK.
-5. **Prossimo draft dell'utente** con la versione nuova: chiedere il log, rifare la revisione (`review --log`) e
-   controllare carte giocabili nei colori finali (nel draft del 2026-11-29: 23 giocabili RG su 42, 16 fuori colore).
+5. **Prossimo draft dell'utente (sera del 2026-11-30, Windows, Pick Two TRK, primo uso del pannello compatto)**:
+   l'utente manda `Player.log` (o `Player-prev.log` se ha riavviato Arena) e le impressioni sul mazzo.
+   - ripulire il log con `log-clean` prima di usarlo; non committare mai il log grezzo;
+   - rifare la revisione (`review --log`) e contare le carte giocabili nei colori finali (draft del 2026-11-29:
+     23 giocabili RG su 42, 16 fuori colore);
+   - pannello: chiedere se e' rimasto sopra Arena **a schermo intero** (non verificato: funziona solo se lo schermo
+     intero di Arena/Unity e' "senza bordi"; se no, Arena in finestra con Alt+Invio), posizione, leggibilita'.
+     Annotare l'esito nella guida (`docs/guida.md`, sezione 3, "Pannello compatto").
+   - primo uso su Windows in assoluto: il percorso del log (`arenalog/paths.py`, USERPROFILE) e l'avvio con
+     `Avvia draft.bat` non sono mai stati provati dal vivo; se qualcosa non va, partire da li'.
 6. **TRK game data:** quando 17Lands li pubblica: `update-data TRK`, `connections TRK` (passa ai game data),
    ricontrollare calibrazione; eventualmente `fit-deck-model`, `fit-imitation`.
 7. Payoff/enabler con peso ridotto o solo nel costruttore (Fase 11, punto aperto da tempo).
@@ -88,11 +97,15 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
 
 ## Installazione dell'utente
 
-macOS Monterey, MacBook Pro 2015 Intel, Python 3.14 da python.org, Arena da Steam. Codice come ZIP del branch in
-`~/Documents/MTGA-draft-support`, avvio con `Avvia draft.command`; nella pagina Prepara -> Pronto. Per aggiornare:
-cartella nuova (non copiare sopra col Finder), spostare `data/`, doppio clic (guida sezione 0). Control+C per
-fermare. Nei log macOS/Steam visti il nome utente non compare; non committare mai un log grezzo
-(`log-clean` per le fixture).
+- **Windows (in uso dal 2026-11-30)**: Arena da Steam. Codice come ZIP del branch in una cartella nuova, avvio con
+  `Avvia draft.bat` (apre la pagina completa e il pannello compatto sempre in primo piano: `ui --open --panel`);
+  nella pagina TRK + Pick Two -> Prepara -> Pronto. Log: `%USERPROFILE%\AppData\LocalLow\Wizards Of The Coast\MTGA\Player.log`.
+- **macOS (usato fino al 2026-11-29)**: Monterey, MacBook Pro 2015 Intel, Python 3.14 da python.org, Arena da Steam,
+  `~/Documents/MTGA-draft-support`, `Avvia draft.command`. Sul Mac il pannello si apre solo nel browser
+  (`http://127.0.0.1:8765/panel`), senza "sempre in primo piano".
+- Per aggiornare: cartella nuova (non copiare sopra), spostare `data/`, doppio clic (guida sezione 0). Control+C
+  per fermare. Nei log macOS/Steam visti il nome utente non compare; non committare mai un log grezzo
+  (`log-clean` per le fixture).
 
 ## Note tecniche
 
@@ -126,4 +139,6 @@ python -m draftbot sample-check FRA --format premier   # accordo con il campione
 
 L'ambiente consente solo `api.scryfall.com`, `data.scryfall.io`, `www.17lands.com`, `data.17landscapes.com`
 (oltre ai gestori di pacchetti). `data/` non e' nel repository: in una sessione nuova rigenerarla con `add-set` e
-`update-data` (FRA, HOB, MSH, TRK; EOE e OM1 solo per ristimare lo strato di imitazione).
+`update-data` (FRA, HOB, MSH, TRK; EOE e OM1 solo per ristimare lo strato di imitazione). Tutti i set: circa 30
+minuti. Le verifiche sul campione fisso (`sample-check`) non hanno bisogno dei dati grezzi 17Lands, ma del
+database delle carte e dei dati del set (`add-set` + `update-data`) per caricare il motore.
