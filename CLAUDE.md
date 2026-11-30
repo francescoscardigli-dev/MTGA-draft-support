@@ -50,7 +50,7 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
 
 ## Cose da fare quando riprendiamo (in ordine)
 
-1. **Fase 16 (2026-11-29) da approvare** (`docs/phase16_report.md`): pannello "piano" nella UI (`engine/plan.py`:
+1. **Fase 16 (2026-11-29, approvata 2026-11-30)** (`docs/phase16_report.md`): pannello "piano" nella UI (`engine/plan.py`:
    coppia che si costruisce, mazzo atteso, apertura per coppia, carte utilizzabili, avviso di cambio oltre 0,2 punti,
    riga di spiegazione); peso piu' alto in busta 1 **non** giustificato; **segnale per coppia attivo** (neutro
    sull'accordo, migliora la previsione del mazzo; pesi Premier colore 0,10 / coppia 0,10, Pick Two 0,06 / 0,12).
@@ -60,13 +60,13 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
    speculativa finisce nel mazzo 1 volta su 4-6 e si accompagna a -0,5/-0,9 punti di win rate -> nessun bonus.
    Il motore prende le terre quanto i forti; ridurre il fixing peggiora il top-1 Premier (-0,26 a fattore 0) ->
    `Projector.fix_scale` resta 1.
-3. **Fase 18 (2026-11-30) da approvare** (`docs/phase18_report.md`, `engine/sample.py`): campione fisso in `samples/`
+3. **Fase 18 (2026-11-30, approvata)** (`docs/phase18_report.md`, `engine/sample.py`): campione fisso in `samples/`
    (forti >= 58%, dalla terza settimana, 1000 draft per set/formato, vittorie salvate: mazzi forti = Premier >= 5,
    Pick Two = 4). Riferimento `sample-check` (300 draft, motore completo): FRA 56,2% / 42,1%, HOB 60,6% / 45,4%,
    MSH 56,4% / 41,0%, EOE 64,3% (Premier / Pick Two). MSH Pick Two: colonne `pool_` di 17Lands con la sola prima
    carta presa. TRK: da costruire quando ci sono dati dopo il 2026-11-24. Prossimo passo proposto: qualita' delle
    carte dalle sole partite dei forti: **scartata dall'utente** (correlazione 0,98 con tutti, +50-60% di rumore).
-4. **Fase 19 (2026-11-30) da approvare** (`docs/phase19_report.md`, `engine/splashcheck.py`): splash nel costruttore.
+4. **Fase 19 (2026-11-30, nessuna modifica al tool; solo lo strumento di analisi)** (`docs/phase19_report.md`, `engine/splashcheck.py`): splash nel costruttore.
    Valutatore calibrato fuori campione: mazzi con splash - senza -0,3 +- 0,7 punti (6 casi); splash dei giocatori
    contro il costruttore -0,0 +- 0,9 -> nessuna modifica. Pick Two +1,7 +- 1,6: da ricontrollare con i game data TRK.
 5. **Prossimo draft dell'utente** con la versione nuova: chiedere il log, rifare la revisione (`review --log`) e
