@@ -204,6 +204,8 @@ Entrambi sono anche nella UI: il riquadro "Mazzi proposti" e la scheda "Revision
 | `cards TRK --name Picard -v` | cercare una carta |
 | `log-drafts` | draft trovati nel log, con controlli di coerenza |
 | `log-clean <in> <out> --redact "<nome>"` | copia del log senza dati personali |
+| `sample-check FRA --format premier` | accordo del motore con il campione fisso di draft di giocatori forti (300 draft, pochi minuti; `--drafts 1000` per tutti) |
+| `sample-build FRA --format premier` | ricostruisce il campione dai dati 17Lands (serve `update-data`) |
 
 ## 6. Aggiungere un nuovo set
 

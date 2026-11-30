@@ -95,6 +95,15 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     pn = sub.add_parser("panel", help="apre il pannello compatto di una UI gia' avviata (python -m draftbot ui)")
     pn.add_argument("--port", type=int, default=8765)
 
+    sb = sub.add_parser("sample-build", help="campione fisso di draft di giocatori forti (samples/, Fase 18)")
+    sb.add_argument("code")
+    sb.add_argument("--format", dest="fmt", required=True)
+    sb.add_argument("--n", type=int, default=1000)
+    sc = sub.add_parser("sample-check", help="accordo del motore con il campione di giocatori forti (Fase 18)")
+    sc.add_argument("code")
+    sc.add_argument("--format", dest="fmt", required=True)
+    sc.add_argument("--drafts", type=int, default=300, help="primi N draft del campione (300 rapido, 1000 tutti)")
+
     rv = sub.add_parser("review", help="revisione post-draft di un draft letto da Player.log")
     rv.add_argument("--log", type=Path)
     rv.add_argument("--draft", help="ID del draft (anche solo l'inizio); default: l'ultimo")
@@ -284,6 +293,16 @@ def run(args: argparse.Namespace) -> int:
         from .paths import data_dir
         from .ui.panel import open_panel
         open_panel(f"http://127.0.0.1:{args.port}/panel", data_dir() / "panel-browser", background=False)
+        return 0
+
+    if args.command == "sample-build":
+        from .engine.sample import build
+        build(args.code, args.fmt, args.n)
+        return 0
+
+    if args.command == "sample-check":
+        from .engine.sample import check
+        check(args.code, args.fmt, args.drafts)
         return 0
 
     if args.command == "review":
