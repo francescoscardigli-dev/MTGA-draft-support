@@ -87,7 +87,7 @@ def situations(set_code: str, fmt: str, chunksize: int = 40_000, log=print) -> t
     MM = T[[f"m{x}" for x in COLORS]].to_numpy(float)          # mana prodotto (terre)
     anyc = T.anycolor.to_numpy()
     spell = known & ~land
-    two = "pick_2" in h
+    two = "pick_2" in h and "pick_2_maindeck_rate" in h
     meta = ["draft_id", "draft_time", "pack_number", "pick_number", "pick", "pick_maindeck_rate",
             "event_match_wins", "event_match_losses", "user_game_win_rate_bucket"]
     if two:

@@ -70,3 +70,21 @@ speculativa vs nei colori, gap > 3             n=  27659 (19941 scelte)  effetto
 fixing vs nei colori, tutti                    n=  31470 (12250 scelte)  effetto -0.57 ± 0.69 punti di win rate
 fixing vs nei colori, migliore nei colori < +1 n=  21547 (10642 scelte)  effetto -0.72 ± 0.79 punti di win rate
 fixing vs nei colori, migliore nei colori < -1 n=   9441 (6313 scelte)  effetto -1.08 ± 1.18 punti di win rate
+
+## 5. Il motore attuale nelle stesse situazioni (draft dei giocatori forti)
+situazioni: 2026 in 246 draft
+
+speculativa, gap        n   forti  motore
+<0                    823   33.2%   17.9%
+0-1                   216   50.0%   38.4%
+1-2                   198   56.6%   54.0%
+2-3                   155   58.7%   54.8%
+3-5                   249   67.9%   71.5%
+>5                    359   91.1%   89.7%
+
+fixing, gap             n   forti  motore
+<0                    327   15.9%   21.1%
+0-1                    73   23.3%   43.8%
+1-2                    58   36.2%   44.8%
+3-5                    50   36.0%   56.0%
+>5                     73   28.8%   38.4%
