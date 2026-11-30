@@ -1,6 +1,6 @@
 # Fase 20: magie che hanno bisogno di una propria creatura (engine/dependency.py, docs/phase20_report.md).
 # Valore per carta e per creatura in piu' rispetto a c0 (frazioni di win rate). Spento finche' l'utente non approva.
 active: false
-bite: 0.0014
-support: 0.0006
-c0: 13.7
+bite: 0.0013
+support: 0.0003
+c0: 13.8

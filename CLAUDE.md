@@ -5,7 +5,7 @@ punteggio, aiuta col mazzo finale. Formati: Premier Draft e Pick Two Draft. Set 
 foglio bonus SDS). Set per sviluppo e verifica delle statistiche: FRA (game data Premier e Pick Two); prior da
 FRA, HOB, MSH; test di generalita' su EOE (Premier) e OM1 (Pick Two).
 
-Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase19_report.md` (uno per fase),
+Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase20_report.md` (uno per fase),
 `docs/curve_report.md`, `docs/synergy_report.md`, `docs/interaction_report.md`. Guida d'uso: `docs/guida.md`.
 
 ## Modalita' di lavoro richiesta dall'utente
@@ -70,7 +70,14 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
 4. **Fase 19 (2026-11-30, nessuna modifica al tool; solo lo strumento di analisi)** (`docs/phase19_report.md`, `engine/splashcheck.py`): splash nel costruttore.
    Valutatore calibrato fuori campione: mazzi con splash - senza -0,3 +- 0,7 punti (6 casi); splash dei giocatori
    contro il costruttore -0,0 +- 0,9 -> nessuna modifica. Pick Two +1,7 +- 1,6: da ricontrollare con i game data TRK.
-5. **Prossimo draft dell'utente (sera del 2026-11-30, Windows, Pick Two TRK, primo uso del pannello compatto)**:
+5. **Fase 20 (2026-11-30, in attesa di decisione)** (`docs/phase20_report.md`, `engine/dependency.py`,
+   `engine/creaturecheck.py`): (a) alternative quasi equivalenti (entro 1 punto) sotto i mazzi proposti, solo
+   informazione, attive; (b) magie di morso/lotta valgono +0,13 punti per carta per creatura in piu' (15 set, 2 milioni
+   di mazzi; 12 set su 15 positivi); termine nel costruttore in `priors/dependency.yaml`, **spento** finche' l'utente
+   non decide; build-check FRA neutro. Per rifare la misura servono i game data dei 15 set (`update-data X --kind game`).
+6. **Draft dell'utente del 2026-11-30 sera (Windows, Pick Two TRK, primo uso del pannello compatto)**: fatto,
+   vedi storia dei draft. Restano da sentire risultato del mazzo e conferma di `Avvia draft.bat`. Note originali:
+   **Prossimo draft dell'utente (sera del 2026-11-30, Windows, Pick Two TRK, primo uso del pannello compatto)**:
    l'utente manda `Player.log` (o `Player-prev.log` se ha riavviato Arena) e le impressioni sul mazzo.
    - ripulire il log con `log-clean` prima di usarlo; non committare mai il log grezzo;
    - rifare la revisione (`review --log`) e contare le carte giocabili nei colori finali (draft del 2026-11-29:

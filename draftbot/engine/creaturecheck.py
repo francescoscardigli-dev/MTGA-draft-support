@@ -175,6 +175,8 @@ def report(df: pd.DataFrame, sets_names: dict[str, dict]) -> str:
                  f"{100 * a[1]:.3f} | {100 * o[0]:+.3f} | {100 * a[2]:+.3f} | {100 * a[3]:.3f} | {100 * o[2]:+.3f} |")
     L.append("")
     L.append("## 4. Carte di morso trovate")
+    if not sets_names:
+        L.append("(mazzi caricati da file: l'elenco e' nelle righe di avanzamento di ogni set)")
     for k, v in sets_names.items():
         L.append(f"- {k}: {', '.join(v['bite']) or '-'}")
     return "\n".join(L)
