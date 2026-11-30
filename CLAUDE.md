@@ -87,13 +87,13 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
      Annotare l'esito nella guida (`docs/guida.md`, sezione 3, "Pannello compatto").
    - primo uso su Windows in assoluto: il percorso del log (`arenalog/paths.py`, USERPROFILE) e l'avvio con
      `Avvia draft.bat` non sono mai stati provati dal vivo; se qualcosa non va, partire da li'.
-6. **TRK game data:** quando 17Lands li pubblica: `update-data TRK`, `connections TRK` (passa ai game data),
+7. **TRK game data:** quando 17Lands li pubblica: `update-data TRK`, `connections TRK` (passa ai game data),
    ricontrollare calibrazione; eventualmente `fit-deck-model`, `fit-imitation`.
-7. Payoff/enabler con peso ridotto o solo nel costruttore (Fase 11, punto aperto da tempo).
-8. Database del client Arena (`update-cards --arena-db`): non trovato su macOS con Arena da Steam.
-9. ~~Splash~~: verificato in Fase 19, il costruttore e' corretto.
-10. Tag dei temi (`sets/*.tags.yaml`) generati a regole: rivedere cimitero e token.
-11. Minori: rarita' delle carte ospiti; `.app` vera per macOS.
+8. Payoff/enabler con peso ridotto o solo nel costruttore (Fase 11, punto aperto da tempo).
+9. Database del client Arena (`update-cards --arena-db`): non trovato su macOS con Arena da Steam.
+10. ~~Splash~~: verificato in Fase 19, il costruttore e' corretto.
+11. Tag dei temi (`sets/*.tags.yaml`) generati a regole: rivedere cimitero e token.
+12. Minori: rarita' delle carte ospiti; `.app` vera per macOS.
 
 ## Storia dei draft dell'utente (Pick Two TRK)
 
