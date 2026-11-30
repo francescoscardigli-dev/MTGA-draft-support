@@ -5,7 +5,7 @@ punteggio, aiuta col mazzo finale. Formati: Premier Draft e Pick Two Draft. Set 
 foglio bonus SDS). Set per sviluppo e verifica delle statistiche: FRA (game data Premier e Pick Two); prior da
 FRA, HOB, MSH; test di generalita' su EOE (Premier) e OM1 (Pick Two).
 
-Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase15_report.md` (uno per fase),
+Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase17_report.md` (uno per fase),
 `docs/curve_report.md`, `docs/synergy_report.md`, `docs/interaction_report.md`. Guida d'uso: `docs/guida.md`.
 
 ## Modalita' di lavoro richiesta dall'utente
@@ -55,15 +55,20 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
    riga di spiegazione); peso piu' alto in busta 1 **non** giustificato; **segnale per coppia attivo** (neutro
    sull'accordo, migliora la previsione del mazzo; pesi Premier colore 0,10 / coppia 0,10, Pick Two 0,06 / 0,12).
    Sul draft RG dell'utente l'avviso sarebbe comparso al P1p3 (verde aperto, rosso chiuso).
-2. **Prossimo draft dell'utente** con la versione nuova: chiedere il log, rifare la revisione (`review --log`) e
+2. **Fase 17 (2026-11-30) da approvare** (`docs/phase17_report.md`, `engine/speccheck.py`): pick speculativi e
+   fixing. I forti li prendono poco piu' degli altri (+1/+5 punti percentuali); la speculativa finisce nel mazzo 1
+   volta su 4-6 e si accompagna a -0,5/-0,9 punti di win rate (anche per i forti) -> nessun bonus. Il motore
+   prende il fixing circa il doppio dei forti (FRA Premier gap 2-5: 67% contro 31%) -> proposta: ridurre
+   qualita' delle terre o `fixing_value`, da verificare nel backtest.
+3. **Prossimo draft dell'utente** con la versione nuova: chiedere il log, rifare la revisione (`review --log`) e
    controllare carte giocabili nei colori finali (nel draft del 2026-11-29: 23 giocabili RG su 42, 16 fuori colore).
-3. **TRK game data:** quando 17Lands li pubblica: `update-data TRK`, `connections TRK` (passa ai game data),
+4. **TRK game data:** quando 17Lands li pubblica: `update-data TRK`, `connections TRK` (passa ai game data),
    ricontrollare calibrazione; eventualmente `fit-deck-model`, `fit-imitation`.
-4. Payoff/enabler con peso ridotto o solo nel costruttore (Fase 11, punto aperto da tempo).
-5. Database del client Arena (`update-cards --arena-db`): non trovato su macOS con Arena da Steam.
-6. Splash: proposti nel 13-25% dei mazzi, reali 28-47% (costa 2-3 punti secondo i dati).
-7. Tag dei temi (`sets/*.tags.yaml`) generati a regole: rivedere cimitero e token.
-8. Minori: rarita' delle carte ospiti; `.app` vera per macOS.
+5. Payoff/enabler con peso ridotto o solo nel costruttore (Fase 11, punto aperto da tempo).
+6. Database del client Arena (`update-cards --arena-db`): non trovato su macOS con Arena da Steam.
+7. Splash: proposti nel 13-25% dei mazzi, reali 28-47% (costa 2-3 punti secondo i dati).
+8. Tag dei temi (`sets/*.tags.yaml`) generati a regole: rivedere cimitero e token.
+9. Minori: rarita' delle carte ospiti; `.app` vera per macOS.
 
 ## Storia dei draft dell'utente (Pick Two TRK)
 
