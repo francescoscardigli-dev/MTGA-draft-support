@@ -165,6 +165,10 @@ fattori, quindi il confronto tra i fattori è corretto; il livello assoluto dell
 
 ## Limiti
 
+- **MSH Pick Two:** nei dati 17Lands le colonne del pool contengono solo la prima delle due carte prese a ogni
+  pick (scoperto in Fase 18). Lì i colori "delineati" sono stimati su metà pool: il caso è meno affidabile degli
+  altri, ma va nella stessa direzione.
+
 - **Analisi osservazionale:** win rate dell'evento, non per partita.
 - **Soglie fisse per i colori "delineati":** 5 magie colorate, 70% nella coppia.
 - **Verifica del fixing solo su FRA:** per ogni fattore servono circa 10 minuti di motore completo.

@@ -94,24 +94,34 @@ def build(set_code: str, fmt: str, n: int = N_DRAFTS, chunksize: int = 40_000, l
     full.sort(key=lambda d: _h(d["id"]))
     chosen = full[:n]
     # il pool di un pick = carte prese prima: verifica contro le colonne pool_ di 17Lands
-    bad = 0
+    # (MSH Pick Two: le colonne pool_ di 17Lands contengono solo la prima delle due carte prese; si accetta se
+    # la differenza si spiega esattamente cosi' e si usa il pool completo ricostruito dai pick)
+    bad = bad_first = 0
     for d in chosen:
         order = sorted(range(len(d["picks"])), key=lambda k: (d["picks"][k][0], d["picks"][k][1]))
         acc: list[int] = []
+        first: list[int] = []
         for k in order:
-            if sorted(acc) != d["pools"][k]:
-                bad += 1
+            bad += sorted(acc) != d["pools"][k]
+            bad_first += sorted(first) != d["pools"][k]
             acc += d["picks"][k][3]
+            first += d["picks"][k][3][:1]
         d["picks"] = [d["picks"][k] for k in order]
         del d["pools"]
     n_picks = sum(len(d["picks"]) for d in chosen)
     log(f"pool ricostruito dai pick diverso da quello di 17Lands in {bad} pick su {n_picks}")
+    note = ""
     if bad > 0.01 * n_picks:
-        raise RuntimeError("pool non ricostruibile dai pick: il formato del file va cambiato")
+        if bad_first <= 0.01 * n_picks:
+            note = ("pool_ di 17Lands con la sola prima carta presa a ogni pick: pool ricostruito dai pick "
+                    "(entrambe le carte)")
+            log("nota: " + note)
+        else:
+            raise RuntimeError("pool non ricostruibile dai pick: il formato del file va cambiato")
     strong = STRONG_WINS.get(fmt, 5)
     out = {"version": VERSION, "set": code, "format": fmt, "attribution": ATTRIBUTION,
            "criteria": {"min_bucket": MIN_BUCKET, "since": since, "skip_days": SKIP_DAYS, "strong_wins": strong,
-                        "drafts_available": len(full)},
+                        "drafts_available": len(full), "note": note},
            "cards": names, "drafts": chosen}
     p = sample_path(code, fmt)
     p.parent.mkdir(parents=True, exist_ok=True)
