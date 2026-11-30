@@ -12,7 +12,7 @@ Per ogni draft:
   valutatore fa pagare troppo lo splash (e il costruttore e' troppo prudente); se piu' bassi, troppo poco;
 - carte splashate dal giocatore (numero, qualita', rimozioni).
 
-Uso: python -m draftbot.engine.splashcheck FRA premier [--drafts 1500]
+Uso: python -m draftbot.engine.splashcheck FRA premier --prior-sets HOB MSH [--drafts 1000]
 """
 
 from __future__ import annotations
@@ -32,7 +32,6 @@ from .book import load_book
 from .build import Builder
 from .deckmodel import CardArrays, deck_matrix_features, fit_deck_model, load_decks
 
-PRIOR_SETS = {"FRA": ["HOB", "MSH"], "HOB": ["FRA", "MSH"], "MSH": ["FRA", "HOB"], "EOE": ["FRA", "HOB", "MSH"]}
 SKIP_DAYS = 14
 
 
@@ -47,13 +46,13 @@ def cutoff_for(set_code: str, fmt: str) -> str:
     return (date.fromisoformat(first) + timedelta(days=SKIP_DAYS - 1)).isoformat()
 
 
-def collect(set_code: str, fmt: str, n_drafts: int = 1500, log=print) -> pd.DataFrame:
+def collect(set_code: str, fmt: str, prior_sets: list[str], n_drafts: int = 1500, log=print) -> pd.DataFrame:
     con = db.connect()
     code = load_set(set_code).code
     cutoff = cutoff_for(code, fmt)
     since = (date.fromisoformat(cutoff) + timedelta(days=1)).isoformat()
     saved = load_prior(fmt)
-    prior = fit(tables_for(con, [load_set(x).code for x in PRIOR_SETS.get(code, [])], fmt), fmt)
+    prior = fit(tables_for(con, [load_set(x).code for x in prior_sets], fmt), fmt)
     prior.half_life = saved.half_life if saved else None
     book = load_book(con, code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life)
     model = fit_deck_model(con, {code: book}, fmt, as_of=cutoff)
@@ -181,6 +180,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("set_code")
     ap.add_argument("fmt")
+    ap.add_argument("--prior-sets", nargs="+", required=True,
+                    help="set da cui stimare il prior (Fase 19: gli altri tra FRA, HOB, MSH; per EOE tutti e tre)")
     ap.add_argument("--drafts", type=int, default=1500)
     ap.add_argument("--out")
     a = ap.parse_args(argv)
@@ -189,7 +190,7 @@ def main(argv=None) -> int:
     if cache.is_file():
         df = pd.read_pickle(cache)
     else:
-        df = collect(a.set_code, a.fmt, a.drafts)
+        df = collect(a.set_code, a.fmt, a.prior_sets, a.drafts)
         df.to_pickle(cache)
     txt = report(df)
     print(txt)
