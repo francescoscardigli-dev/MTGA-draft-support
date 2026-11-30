@@ -91,6 +91,8 @@ def build(set_code: str, fmt: str, n: int = N_DRAFTS, chunksize: int = 40_000, l
             d["pools"].append(sorted(int(j) for j in np.nonzero(Q[i])[0] for _ in range(int(Q[i, j]))))
     full = [d for d in D.values() if len(d["picks"]) == fmt_cfg.total_picks]
     log(f"draft di giocatori forti dal {since}: {len(D)}, completi {len(full)}")
+    if not full:
+        raise RuntimeError(f"nessun draft di giocatori forti dal {since}: dati del formato ancora troppo recenti")
     full.sort(key=lambda d: _h(d["id"]))
     chosen = full[:n]
     # il pool di un pick = carte prese prima: verifica contro le colonne pool_ di 17Lands
@@ -125,8 +127,9 @@ def build(set_code: str, fmt: str, n: int = N_DRAFTS, chunksize: int = 40_000, l
            "cards": names, "drafts": chosen}
     p = sample_path(code, fmt)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(p, "wt", encoding="utf-8") as f:
-        json.dump(out, f, separators=(",", ":"))
+    data = json.dumps(out, separators=(",", ":")).encode("utf-8")
+    with open(p, "wb") as fh, gzip.GzipFile(fileobj=fh, mode="wb", mtime=0) as f:   # mtime=0: file riproducibile
+        f.write(data)
     n_strong = sum(d["wins"] >= strong for d in chosen)
     log(f"scritto {p} ({p.stat().st_size / 1e6:.1f} MB): {len(chosen)} draft, di cui {n_strong} con almeno "
         f"{strong} vittorie")
