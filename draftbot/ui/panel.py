@@ -40,7 +40,12 @@ def browser_args(exe: Path, url: str, profile: Path, screen_width: int | None) -
     """Riga di comando della finestra app. Un profilo separato fa partire una finestra nuova con la
     dimensione chiesta anche se il browser e' gia' aperto, e ne ricorda posizione e dimensione."""
     args = [str(exe), f"--app={url}", f"--window-size={WIDTH},{HEIGHT}", f"--user-data-dir={profile}",
-            "--no-first-run", "--no-default-browser-check"]
+            "--no-first-run", "--no-default-browser-check",
+            # Arena a schermo intero copre tutto lo schermo: Edge/Chrome considerano il pannello "nascosto" e
+            # smettono di ridisegnarlo (rilevamento delle finestre coperte), anche se e' sempre in primo piano.
+            # Visto dal vivo il 2026-11-30: il pannello restava fermo finche' Arena era a schermo intero.
+            "--disable-features=CalculateNativeWinOcclusion", "--disable-backgrounding-occluded-windows",
+            "--disable-renderer-backgrounding", "--disable-background-timer-throttling"]
     if screen_width:
         args.append(f"--window-position={max(0, screen_width - WIDTH - MARGIN)},{MARGIN}")
     return args

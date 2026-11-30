@@ -112,6 +112,11 @@ funzionano quando il pannello ha il focus. Il pannello si ricorda l'ultima sched
 
 - **Arena va tenuta in finestra o "senza bordi"**: sopra lo schermo intero esclusivo Windows non mostra
   altre finestre. In Arena: Opzioni > Grafica, disattiva lo schermo intero, oppure premi Alt+Invio.
+- Provato dal vivo (2026-11-30): **con Arena in finestra il pannello funziona** (sopra Arena, posizione giusta).
+  Con Arena a schermo intero il pannello restava visibile ma **non si aggiornava**: Edge smetteva di ridisegnarlo
+  perché lo considerava coperto. Dalla versione successiva il pannello si apre con le opzioni che lo impediscono;
+  se resta fermo lo stesso, gioca con Arena in finestra (Alt+Invio). Il numero del pick in alto nel pannello
+  (es. "P1 p3") deve corrispondere a quello di Arena: se non cambia, il pannello è fermo.
 - Il pannello usa una finestra "app" di Edge, o di Chrome se Edge manca. Se nessuno dei due c'è, si apre
   nel browser predefinito e per tenerlo sopra Arena serve PowerToys ("Always On Top", Win+Ctrl+T).
 - Il pannello non clicca e non scrive nulla in Arena: i pick li fai tu.

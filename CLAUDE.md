@@ -46,7 +46,7 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
 | Strato di imitazione (10) | attivo, con `pop_arch` (Fase 14) e rete di sicurezza (Fase 15); FRA+EOE / FRA+OM1 |
 | Qualita' per coppia (11, 14) | dai game data se ci sono, altrimenti dai **draft data** (TRK); vale uguale su FRA |
 | Payoff/enabler, sinergie (5, 11) | solo informazione nella UI (peggiorano il backtest) |
-| UI (8, 12, 16) | funziona dal vivo sul Mac dell'utente; pannello "piano" (Fase 16); pannello compatto a schede `/panel`, sempre in primo piano su Windows (da provare dal vivo) |
+| UI (8, 12, 16) | funziona dal vivo sul Mac dell'utente; pannello "piano" (Fase 16); pannello compatto a schede `/panel`, sempre in primo piano su Windows: ok con Arena in finestra; a schermo intero non si ridisegnava (flag anti-occlusione aggiunti il 2026-11-30, da riprovare) |
 
 Numeri di riferimento (FRA, taglio 2026-10-13): motore top-1 Premier 51%, Pick Two 36%; con lo strato di
 imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (91 al primo pick), non per dati peggiori.
@@ -97,7 +97,7 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
 11. Tag dei temi (`sets/*.tags.yaml`) generati a regole: rivedere cimitero e token.
 12. Minori: rarita' delle carte ospiti; `.app` vera per macOS.
 
-## Storia dei draft dell'utente (Pick Two TRK)
+## Storia dei draft dell'utente (Pick Two TRK, poi FRA Premier)
 
 - 2026-11-28: BR, 2-2 (Fase 11: curva e Garak senza dilemmi).
 - 2026-11-29 notte: RG proposto 62,5%; risultato 0-2, secondo l'utente per le pescate.
@@ -114,6 +114,10 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
   Giocato il mazzo con Cleveland Booker; `Avvia draft.bat` e Prepara su Windows: **funzionano** (2026-11-30).
   Partita 1 persa contro 2 Ensign Pavel Chekov (1/5) rigiocati con beam me up: i danni rossi del pool (2-4) non
   uccidono una costituzione 5 da soli (solo Genesis Effect).
+- 2026-11-30 notte, **FRA Premier** (primo Premier dal vivo, parser ok: 42/42 pick): pannello fermo per i primi
+  pick con Arena a schermo intero (Edge non ridisegnava la finestra coperta) -> aggiunti a `ui/panel.py` i flag
+  `--disable-features=CalculateNativeWinOcclusion` ecc. (non verificato dal vivo). Revisione: 81% top-1, 95% top-3,
+  0,55 punti persi; pool sparso (B con R/G, molte terre doppie): build proposta BRG 57,2%.
 
 ## Installazione dell'utente
 

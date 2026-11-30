@@ -150,5 +150,7 @@ def test_panel_launcher_command_line(tmp_path):
     args = browser_args(edge, "http://127.0.0.1:8765/panel", Path("prof"), 1920)
     assert "--app=http://127.0.0.1:8765/panel" in args
     assert "--window-position=1476,24" in args                     # in alto a destra
+    assert "--disable-features=CalculateNativeWinOcclusion" in args   # si ridisegna anche sopra lo schermo intero
+    assert "--disable-backgrounding-occluded-windows" in args
     assert not any(a.startswith("--window-position") for a in browser_args(edge, "u", Path("p"), None))
     assert TITLE == "draftbot pannello"
