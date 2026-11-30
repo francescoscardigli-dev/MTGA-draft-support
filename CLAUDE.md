@@ -5,7 +5,7 @@ punteggio, aiuta col mazzo finale. Formati: Premier Draft e Pick Two Draft. Set 
 foglio bonus SDS). Set per sviluppo e verifica delle statistiche: FRA (game data Premier e Pick Two); prior da
 FRA, HOB, MSH; test di generalita' su EOE (Premier) e OM1 (Pick Two).
 
-Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase17_report.md` (uno per fase),
+Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase18_report.md` (uno per fase),
 `docs/curve_report.md`, `docs/synergy_report.md`, `docs/interaction_report.md`. Guida d'uso: `docs/guida.md`.
 
 ## Modalita' di lavoro richiesta dall'utente
@@ -59,16 +59,22 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
    pick speculativi e terre di fixing. I forti li prendono poco piu' degli altri (+1/+5 punti percentuali); la
    speculativa finisce nel mazzo 1 volta su 4-6 e si accompagna a -0,5/-0,9 punti di win rate -> nessun bonus.
    Il motore prende le terre quanto i forti; ridurre il fixing peggiora il top-1 Premier (-0,26 a fattore 0) ->
-   `Projector.fix_scale` resta 1. Prossimo tema proposto dall'utente: campione fisso di draft di giocatori forti.
-3. **Prossimo draft dell'utente** con la versione nuova: chiedere il log, rifare la revisione (`review --log`) e
+   `Projector.fix_scale` resta 1.
+3. **Fase 18 (2026-11-30) da approvare** (`docs/phase18_report.md`, `engine/sample.py`): campione fisso in `samples/`
+   (forti >= 58%, dalla terza settimana, 1000 draft per set/formato, vittorie salvate: mazzi forti = Premier >= 5,
+   Pick Two = 4). Riferimento `sample-check` (300 draft, motore completo): FRA 56,2% / 42,1%, HOB 60,6% / 45,4%,
+   MSH 56,4% / 41,0%, EOE 64,3% (Premier / Pick Two). MSH Pick Two: colonne `pool_` di 17Lands con la sola prima
+   carta presa. TRK: da costruire quando ci sono dati dopo il 2026-11-24. Prossimo passo proposto: qualita' delle
+   carte dalle sole partite dei forti, misurata sul campione.
+4. **Prossimo draft dell'utente** con la versione nuova: chiedere il log, rifare la revisione (`review --log`) e
    controllare carte giocabili nei colori finali (nel draft del 2026-11-29: 23 giocabili RG su 42, 16 fuori colore).
-4. **TRK game data:** quando 17Lands li pubblica: `update-data TRK`, `connections TRK` (passa ai game data),
+5. **TRK game data:** quando 17Lands li pubblica: `update-data TRK`, `connections TRK` (passa ai game data),
    ricontrollare calibrazione; eventualmente `fit-deck-model`, `fit-imitation`.
-5. Payoff/enabler con peso ridotto o solo nel costruttore (Fase 11, punto aperto da tempo).
-6. Database del client Arena (`update-cards --arena-db`): non trovato su macOS con Arena da Steam.
-7. Splash: proposti nel 13-25% dei mazzi, reali 28-47% (costa 2-3 punti secondo i dati).
-8. Tag dei temi (`sets/*.tags.yaml`) generati a regole: rivedere cimitero e token.
-9. Minori: rarita' delle carte ospiti; `.app` vera per macOS.
+6. Payoff/enabler con peso ridotto o solo nel costruttore (Fase 11, punto aperto da tempo).
+7. Database del client Arena (`update-cards --arena-db`): non trovato su macOS con Arena da Steam.
+8. Splash: proposti nel 13-25% dei mazzi, reali 28-47% (costa 2-3 punti secondo i dati).
+9. Tag dei temi (`sets/*.tags.yaml`) generati a regole: rivedere cimitero e token.
+10. Minori: rarita' delle carte ospiti; `.app` vera per macOS.
 
 ## Storia dei draft dell'utente (Pick Two TRK)
 
@@ -99,7 +105,7 @@ fermare. Nei log macOS/Steam visti il nome utente non compare; non committare ma
 
 ```bash
 pip install -e .[dev,ui]
-python -m pytest                                  # 138 test
+python -m pytest                                  # 148 test
 python -m draftbot add-set TRK                    # e FRA, HOB, MSH (prior), EOE, OM1 (verifiche)
 python -m draftbot update-data TRK                # tutti i set: circa 10-15 minuti
 python -m draftbot recommend TRK --format pick_two --pack "..." --pool "..."
@@ -110,6 +116,7 @@ python -m draftbot backtest FRA --format pick_two --cutoff 2026-10-13 --prior-se
 python -m draftbot fit-imitation FRA:2026-10-13 EOE:2025-08-14 --format premier --prior-sets FRA HOB MSH
 python -m draftbot fit-imitation FRA:2026-10-13 OM1:2025-10-09 --format pick_two --prior-sets FRA HOB MSH
 python -m draftbot ui
+python -m draftbot sample-check FRA --format premier   # accordo con il campione di forti (2-3 min)
 ```
 
 ## Ambiente cloud
