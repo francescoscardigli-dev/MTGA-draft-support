@@ -5,8 +5,8 @@ almeno ``MIN_SHARE`` giocabili nella coppia guida) e nella busta c'e'
 
 - una carta **speculativa**: fuori dalla coppia di un solo colore, con al massimo 2 simboli di quel colore
   (giocabile in splash), oppure
-- una carta di **fixing**: terra non base che produce un colore della coppia e almeno uno fuori, oppure magia
-  giocabile nella coppia che produce mana di qualsiasi colore.
+- una carta di **fixing**: terra non base che produce un colore della coppia e almeno uno fuori. (Prima
+  versione: anche le magie con tesori o mana di ogni colore; tolte perche' includevano bombe come Vraska.)
 
 Per ogni situazione: qualita' della migliore carta nei colori (``q_on``), della migliore speculativa (``q_spec``)
 e del miglior fixing (``q_fix``); che cosa ha preso il giocatore (``on``, ``spec``, ``fix``, ``other``); se la
@@ -125,7 +125,8 @@ def situations(set_code: str, fmt: str, chunksize: int = 40_000, log=print) -> t
         spec = spell & (offn == 1) & (offpips <= MAX_SPLASH_PIPS)
         prod_in = pair @ MM.T
         prod_out = (1 - pair) @ MM.T
-        fix = (known & land & ~basic & (prod_in >= 1) & (prod_out >= 1)) | (on & anyc[None, :])
+        fix = known & land & ~basic & (prod_in >= 1) & (prod_out >= 1)   # solo terre (v2: le magie con
+        # tesori o mana di ogni colore includevano bombe come Vraska e falsavano il confronto)
         def best(mask):
             v = np.where(P & mask, q[None, :], -np.inf)
             return v.max(1)
@@ -316,7 +317,7 @@ def classify(pool, pack, anycolor: set[str]):
             ok = (not c.is_basic and any(x in pair for x in c.produces) and any(x not in pair for x in c.produces))
             cat[c.name] = "fix" if ok else "other"
         elif not off:
-            cat[c.name] = "fix" if c.name in anycolor else "on"
+            cat[c.name] = "on"
         elif len(off) == 1 and sum(c.pips.count(x) for x in off) <= MAX_SPLASH_PIPS:
             cat[c.name] = "spec"
         else:
@@ -407,7 +408,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--engine", type=int, default=0, help="confronto col motore su N draft di giocatori forti")
     a = ap.parse_args(argv)
-    cache = data_dir() / f"spec_{a.set_code}_{a.fmt}_v17.pkl"
+    cache = data_dir() / f"spec_{a.set_code}_{a.fmt}_v17b.pkl"
     if cache.is_file():
         S, T = pd.read_pickle(cache)
     else:
@@ -415,7 +416,7 @@ def main(argv=None) -> int:
         pd.to_pickle((S, T), cache)
     txt = report(S, T, a.set_code, a.fmt)
     if a.engine:
-        ec = data_dir() / f"spec_engine_{a.set_code}_{a.fmt}_{a.engine}_v17.pkl"
+        ec = data_dir() / f"spec_engine_{a.set_code}_{a.fmt}_{a.engine}_v17b.pkl"
         if ec.is_file():
             E = pd.read_pickle(ec)
         else:
