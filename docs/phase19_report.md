@@ -19,6 +19,9 @@ Senza dati futuri: qualità delle carte e valutatore di mazzo sono stimati fino 
 del formato. La verifica usa i draft successivi dei giocatori forti (fino a 1000 per caso), unendo il pool
 finale alla prima build giocata. Si tengono solo i mazzi reali con 2 colori principali.
 
+Il prior della qualità è stimato sugli altri set tra FRA, HOB e MSH (per EOE su tutti e tre): per esempio
+`python -m draftbot.engine.splashcheck FRA premier --prior-sets HOB MSH --drafts 1000`.
+
 Per ogni draft:
 - **margine**: punteggio della nostra migliore build con splash meno quella senza splash, con gli stessi due
   colori principali del giocatore. Positivo vuol dire che il costruttore farebbe splash;
