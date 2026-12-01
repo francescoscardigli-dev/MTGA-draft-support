@@ -115,6 +115,11 @@ def fit(tables: dict[str, Table], fmt: str, *, feature_set: str = DEFAULT_FEATUR
         raise ValueError("nessun set con game data sufficienti per stimare il prior")
     data = pd.concat(rows, ignore_index=True)
     x = features(data)[feats]
+    empty = [k for k in feats if x[k].isna().all()]
+    if empty:
+        # senza draft data (ATA/ALSA) il prior verrebbe NaN e tutte le qualita' 0 senza errori visibili
+        raise ValueError(f"prior: mancano i dati di pick ({', '.join(empty)}) per {', '.join(used)}: "
+                         f"esegui python -m draftbot update-data <SET> --kind draft")
     fill = x.mean().to_dict()
     x = x.fillna(fill)
     mean, std = x.mean(), x.std().replace(0, 1.0)
