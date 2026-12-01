@@ -1,7 +1,8 @@
 # Fase 21: copie multiple (engine/copies.py, docs/phase21_report.md). Penalita' per ogni copia in piu' di un
 # permanente leggendario, frazione di win rate, per formato. Nei pick peggiora un poco l'accordo con i forti
-# (FRA: Premier -0,1, Pick Two -0,3 punti di top-1): resta spenta. Nel costruttore e' neutra: in attesa dell'utente.
-active: false
+# (FRA: Premier -0,1, Pick Two -0,3 punti di top-1): resta spenta. Nel costruttore e' neutra: accesa su decisione
+# dell'utente (2026-12-01).
+active: true
 in_builder: true
 in_pick: false
 legend:

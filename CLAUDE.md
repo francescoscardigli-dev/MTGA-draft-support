@@ -32,6 +32,8 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
   valore del motore per carte popolari fuori colore; costa 0,4-1,1 punti di top-1, dimezza il valore perso.
 - **Magie di morso/lotta nel costruttore: termine attivo** (2026-11-30, Fase 20): +0,13 punti per carta per creatura
   oltre 13,8 (supporto +0,03); `priors/dependency.yaml`.
+- **Copie in piu' di leggendari: penalita' solo nel costruttore** (2026-12-01, Fase 21): -0,17 punti Premier,
+  -0,35 Pick Two per copia; nei pick spenta (peggiora il top-1). `priors/copies.yaml`.
 - Database degli archetipi TRK scritto a mano rivisto con l'utente: `reviewed: true`.
 
 ## Stato del motore (2026-11-29)
@@ -77,11 +79,11 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
    informazione, attive; (b) magie di morso/lotta valgono +0,13 punti per carta per creatura in piu' (15 set, 2 milioni
    di mazzi; 12 set su 15 positivi); termine nel costruttore in `priors/dependency.yaml`, **acceso** (decisione dell'utente
    2026-11-30); build-check FRA neutro. Per rifare la misura servono i game data dei 15 set (`update-data X --kind game`).
-5b. **Fase 21 (2026-12-01, in attesa di decisione)** (`docs/phase21_report.md`, `engine/copycheck.py`,
+5b. **Fase 21 (2026-12-01, approvata: solo nel costruttore)** (`docs/phase21_report.md`, `engine/copycheck.py`,
    `engine/copies.py`): copie multiple. Le seconde copie che restano fuori sono carte deboli (gia' gestito dalla
    qualita'); unico effetto: leggendarie -0,21 punti per copia in piu' (Premier -0,17, Pick Two -0,35). Nei pick
    peggiora il top-1 (-0,1 / -0,3) -> no; nel costruttore neutro -> proposta solo nel costruttore
-   (`priors/copies.yaml`, tutto spento). **Attenzione:** le verifiche con `--prior-sets HOB MSH` richiedono i
+   (`priors/copies.yaml`: `active: true`, `in_builder: true`, `in_pick: false`). **Attenzione:** le verifiche con `--prior-sets HOB MSH` richiedono i
    **draft data** di HOB e MSH (`update-data X --kind draft`); senza, il prior era NaN e le qualita' 0 (corretto:
    ora errore esplicito; build-check della Fase 20 rifatto: neutro come prima).
 6. **Draft dell'utente del 2026-11-30 sera (Windows, Pick Two TRK, primo uso del pannello compatto)**: fatto,

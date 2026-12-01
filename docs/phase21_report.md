@@ -94,7 +94,9 @@ termine della Fase 20.
   piccolo, e nei pick peggiora un poco l'accordo.
 - **Proposta:** penalità sulle leggendarie **solo nel costruttore di mazzi** (neutra nella verifica): con due
   leggendarie uguali di valore simile a un'altra carta, il costruttore preferisce l'altra. Nei pick resta spenta.
-  File: `priors/copies.yaml` (`active`, `in_builder`, `in_pick`). Oggi è tutto spento, in attesa della tua decisione.
+  File: `priors/copies.yaml` (`active`, `in_builder`, `in_pick`).
+
+**Decisione (2026-12-01):** l'utente ha scelto di accendere la penalità solo nel costruttore di mazzi.
 
 Correzione di metodo trovata in questa fase: senza i draft data di HOB e MSH il prior delle verifiche era vuoto. Vedi
 `docs/phase20_report.md`, sezione "Correzione".
