@@ -124,7 +124,8 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
 - 2026-12-01 mattina, **FRA Premier**: 88% top-1, 100% top-3, 0,31 punti persi. Pool RG (P1p1 Way of the Mind
   Sculptor blu finito fuori: splash U -1,7 punti). Build RG 60,5%: 2 Craftwork Crusher (7 mana, +4,1), 16 creature,
   2 Compel Brutality; curva 13 da 2, nessun 4. Risultato **3-3**: secondo l'utente mazzo piu' forte del precedente,
-  sconfitte per sfortuna e qualche errore di gioco suo. Pannello a schermo intero con i nuovi flag: da sentire.
+  sconfitte per sfortuna e qualche errore di gioco suo. Pannello: versione vecchia, Arena sempre in finestra ->
+  funzionava; i flag anti-occlusione restano da provare a schermo intero.
   Bilancio FRA Premier: 8-6 (57%), in linea con le win rate attese 57-60%.
 
 ## Installazione dell'utente
