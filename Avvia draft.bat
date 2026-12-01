@@ -9,8 +9,9 @@ if not exist .venv\Scripts\python.exe (
 call .venv\Scripts\activate.bat
 if not exist .venv\.draftbot-installato (
   echo Installo le dipendenze...
-  python -m pip install -q --upgrade pip > .venv\installazione.log 2>&1
-  python -m pip install -q -e ".[ui]" >> .venv\installazione.log 2>&1 || (echo Installazione non riuscita: dettagli in .venv\installazione.log & pause & exit /b 1)
+  echo Qualche minuto: qui sotto si vede l'avanzamento.
+  python -m pip install --upgrade pip --log .venv\installazione.log
+  python -m pip install -e ".[ui]" --progress-bar on --log .venv\installazione.log || (echo Installazione non riuscita: dettagli in .venv\installazione.log & pause & exit /b 1)
   echo ok> .venv\.draftbot-installato
 )
 echo.
