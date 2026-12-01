@@ -127,6 +127,10 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
   sconfitte per sfortuna e qualche errore di gioco suo. Pannello: versione vecchia, Arena sempre in finestra ->
   funzionava; i flag anti-occlusione restano da provare a schermo intero.
   Bilancio FRA Premier: 8-6 (57%), in linea con le win rate attese 57-60%.
+- 2026-12-01, **FRA Premier** (terzo): 88% top-1, 98% top-3, 0,19 punti persi. UB controllo con Jace (6 creature,
+  molte rimozioni e 2 Countersculpt); build UB + splash G (Vraska, Mind Meanderer) 63,1%, UB pulito 62,4%.
+  Terminal Criticism (solo blu/rosso, GIH su 265 partite) nel mazzo per il peso dell'interazione. Risultato,
+  installazione dello ZIP nuovo e pannello a schermo intero: da sentire.
 
 ## Installazione dell'utente
 
