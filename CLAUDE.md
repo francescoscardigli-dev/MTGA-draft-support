@@ -5,7 +5,7 @@ punteggio, aiuta col mazzo finale. Formati: Premier Draft e Pick Two Draft. Set 
 foglio bonus SDS). Set per sviluppo e verifica delle statistiche: FRA (game data Premier e Pick Two); prior da
 FRA, HOB, MSH; test di generalita' su EOE (Premier) e OM1 (Pick Two).
 
-Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase20_report.md` (uno per fase),
+Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase21_report.md` (uno per fase),
 `docs/curve_report.md`, `docs/synergy_report.md`, `docs/interaction_report.md`. Guida d'uso: `docs/guida.md`.
 
 ## Modalita' di lavoro richiesta dall'utente
@@ -77,6 +77,13 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
    informazione, attive; (b) magie di morso/lotta valgono +0,13 punti per carta per creatura in piu' (15 set, 2 milioni
    di mazzi; 12 set su 15 positivi); termine nel costruttore in `priors/dependency.yaml`, **acceso** (decisione dell'utente
    2026-11-30); build-check FRA neutro. Per rifare la misura servono i game data dei 15 set (`update-data X --kind game`).
+5b. **Fase 21 (2026-12-01, in attesa di decisione)** (`docs/phase21_report.md`, `engine/copycheck.py`,
+   `engine/copies.py`): copie multiple. Le seconde copie che restano fuori sono carte deboli (gia' gestito dalla
+   qualita'); unico effetto: leggendarie -0,21 punti per copia in piu' (Premier -0,17, Pick Two -0,35). Nei pick
+   peggiora il top-1 (-0,1 / -0,3) -> no; nel costruttore neutro -> proposta solo nel costruttore
+   (`priors/copies.yaml`, tutto spento). **Attenzione:** le verifiche con `--prior-sets HOB MSH` richiedono i
+   **draft data** di HOB e MSH (`update-data X --kind draft`); senza, il prior era NaN e le qualita' 0 (corretto:
+   ora errore esplicito; build-check della Fase 20 rifatto: neutro come prima).
 6. **Draft dell'utente del 2026-11-30 sera (Windows, Pick Two TRK, primo uso del pannello compatto)**: fatto,
    vedi storia dei draft; Windows verificato dal vivo. Note originali:
    **Prossimo draft dell'utente (sera del 2026-11-30, Windows, Pick Two TRK, primo uso del pannello compatto)**:

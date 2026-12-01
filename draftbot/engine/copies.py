@@ -11,8 +11,9 @@ from collections import Counter
 from typing import Sequence
 
 
-def load_copies(fmt: str, path=None) -> dict | None:
-    """{'legend': penalita' per copia in piu'} per il formato, o None se spento o assente."""
+def load_copies(fmt: str, path=None, where: str = "builder") -> dict | None:
+    """{'legend': penalita' per copia in piu'} per il formato, o None se spento o assente. ``where``: 'builder'
+    (costruttore di mazzi) o 'pick' (valore dei pick): ciascuno si accende a parte in ``priors/copies.yaml``."""
     from pathlib import Path
 
     import yaml
@@ -23,7 +24,7 @@ def load_copies(fmt: str, path=None) -> dict | None:
     if not p.is_file():
         return None
     d = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
-    if not d.get("active", False):
+    if not d.get("active", False) or not d.get(f"in_{where}", where == "builder"):
         return None
     leg = (d.get("legend") or {}).get(fmt)
     return {"legend": float(leg)} if leg else None

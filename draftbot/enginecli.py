@@ -158,7 +158,7 @@ def _projector(con, code: str, fmt: str, synergy: bool = False, connections: boo
     if synergy:
         proj.synergy = proj.synergy_info
     from .engine.copies import load_copies
-    proj.copies = load_copies(fmt)          # Fase 21: copie in piu' di leggendari
+    proj.copies = load_copies(fmt, where="pick")   # Fase 21: copie in piu' di leggendari (nei pick: spento)
     return proj
 
 
@@ -370,6 +370,7 @@ def run(args: argparse.Namespace) -> int:
     if args.command == "build":
         from .engine.build import Builder
         from .engine.dependency import load_dependency
+        from .engine.copies import load_copies
         code = load_set(args.code).code
         proj = _projector(con, code, args.fmt, synergy=args.synergy)
         if args.log is not None:
@@ -381,7 +382,7 @@ def run(args: argparse.Namespace) -> int:
         else:
             pool = _resolve(proj.book, [x.strip() for x in args.pool.split(";") if x.strip()])
         builds = Builder(proj.book, proj.model, proj.synergy, connections=proj.connections,
-                         dependency=load_dependency(), copies=proj.copies).best_builds(pool, k=args.k)
+                         dependency=load_dependency(), copies=load_copies(args.fmt)).best_builds(pool, k=args.k)
         if not builds:
             print("Nessuna build possibile: servono almeno 22 carte giocabili in 2-3 colori.")
             return 1

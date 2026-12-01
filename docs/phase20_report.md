@@ -87,14 +87,19 @@ forti dal 2026-10-14):
 
 | | stessi colori | stessa scelta di splash | magie in comune | stesse terre | 3 colori nostri |
 |---|---|---|---|---|---|
-| Premier, spento | 71% | 54% | 76% | 73% | 14% |
-| Premier, acceso | 73% | 53% | 76% | 72% | 16% |
-| Pick Two, spento | 63% | 56% | 77% | 78% | 21% |
-| Pick Two, acceso | 63% | 57% | 77% | 78% | 24% |
+| Premier, spento | 81% | 56% | 85% | 74% | 16% |
+| Premier, acceso | 80% | 56% | 85% | 74% | 17% |
+| Pick Two, spento | 65% | 56% | 82% | 78% | 18% |
+| Pick Two, acceso | 65% | 55% | 82% | 77% | 18% |
 
-Il test sui risultati non cambia, entro l'errore (±1,5-2,5 punti). L'accordo resta lo stesso: FRA ha poche carte di
+Il test sui risultati non cambia, entro l'errore (±1,4-3 punti). L'accordo resta lo stesso: FRA ha poche carte di
 morso (Compel Brutality, Flourishing Grapple, Vigorbloom Charm), quindi la verifica dice soprattutto che il termine
 **non peggiora** il costruttore, non che lo migliora.
+
+**Correzione (2026-12-01):** la prima versione di questa tabella era stata calcolata senza i draft data di HOB e
+MSH. Il prior stimato era quindi vuoto (NaN) e tutte le qualità delle carte valevano 0. I numeri sopra sono rifatti
+con i dati completi; la conclusione non cambia (neutro). Dal 2026-12-01 `stats.prior.fit` si ferma con un errore
+se mancano i dati di pick. La misura dell'effetto (sezione "Misura") usava il prior salvato e resta valida.
 
 **Sul draft dell'utente** (TRK Pick Two), con il termine acceso: entra Cleveland Booker ed esce un U.S.S. Cerritos.
 Il mazzo passa da 12 a 13 creature, i 3 Common Goal restano. Win rate attesa: 66,8% contro 67,5%. La differenza
