@@ -97,3 +97,14 @@ def test_dependency_term_prefers_creatures_with_bite_cards():
     assert abs(b.dependency_value(bite + spells + crea[:12]) - 3 * 0.0014 * (12 - 14)) < 1e-12
     assert b.dependency_value(spells + crea) == 0.0
     assert Builder(book(crea), model()).dependency_value(bite + crea) == 0.0
+
+
+def test_extra_legendary_copies_are_penalized():
+    import dataclasses
+    from draftbot.engine.copies import extra_legendary, penalty
+    leg = dataclasses.replace(card("Leg", 0.03, "W"), legendary=True)
+    other = card("Other", 0.03, "W")
+    cards = [leg, other, leg, other, leg]
+    assert extra_legendary(cards) == [False, False, True, False, True]
+    assert abs(penalty(cards, {"legend": -0.002}) - (-0.004)) < 1e-12
+    assert penalty(cards, None) == 0.0

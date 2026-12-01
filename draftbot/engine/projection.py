@@ -77,6 +77,7 @@ class Projector:
         # meno di inter_target, poi 0. None = lineare (come nel valutatore di mazzo)
         self.inter_target: float | None = INTER_TARGET
         self.shift: dict[str, float] = {}   # spostamento delle carte future per archetipo (segnali, signals.py)
+        self.copies: dict | None = None      # Fase 21: penalita' per le copie in piu' di leggendari (copies.py)
 
     # -- valore del mazzo proiettato -----------------------------------------------------------
     def future_values(self, n_pool: int) -> np.ndarray:
@@ -103,10 +104,19 @@ class Projector:
     def pool_values(self, pool: Sequence[Card], pair: str) -> np.ndarray:
         # solo magie: le terre non occupano i 23 posti delle magie, valgono per il fixing
         cx = self.connections
+        cards = [c for c in pool if not c.is_land and c.castable_in(pair)]
         if cx is not None and cx.use_pair:
-            return np.array([c.q + cx.dev(c.name, pair) for c in pool if not c.is_land and c.castable_in(pair)],
-                            dtype=float)
-        return np.array([c.q for c in pool if not c.is_land and c.castable_in(pair)], dtype=float)
+            vals = np.array([c.q + cx.dev(c.name, pair) for c in cards], dtype=float)
+        else:
+            vals = np.array([c.q for c in cards], dtype=float)
+        if self.copies and self.copies.get("legend") and len(cards):
+            # Fase 21: una copia in piu' di un leggendario vale meno; la penalita' (frazione di win rate) diventa
+            # qualita' di una carta su DECK_SLOTS con il coefficiente della qualita' media
+            from .copies import extra_legendary
+            extra = np.array(extra_legendary(cards))
+            if extra.any() and self.c_mean > 0:
+                vals = vals + extra * self.copies["legend"] * DECK_SLOTS / self.c_mean
+        return vals
 
     def fixing_value(self, cards: Sequence[Card], pair: str) -> float:
         """Valore delle terre di fixing nell'archetipo ``pair`` (Fase 10).
@@ -166,7 +176,7 @@ class Projector:
         out = {}
         for a in PAIRS:
             f = fut + self.shift.get(a, 0.0) if self.shift else fut
-            vals = np.concatenate([self.pool_values(pool, a), self.pool_values(extra, a), f])
+            vals = np.concatenate([self.pool_values(list(pool) + list(extra), a), f])
             out[a] = self.deck_value(vals, a) + self.fix_scale * self.fixing_value(list(pool) + list(extra), a)
             if self.synergy is not None or self.connections is not None or self.use_interaction or self.use_offcolor:
                 cs = [c for c in list(pool) + list(extra) if not c.is_basic and c.castable_in(a)]

@@ -37,6 +37,7 @@ class Card:
                              # le terre "di ogni colore" e per quelle che cercano una base)
     interaction: bool = False  # rimozione o contromagia (Fase 13, engine/interaction.py)
     needs: str = ""            # Fase 20: 'bite' / 'support' se ha bisogno di una propria creatura (engine/dependency.py)
+    legendary: bool = False    # Fase 21: permanente leggendario (la seconda copia vale meno)
 
     def fixes(self, colors: str) -> bool:
         """Terra di fixing per un mazzo di questi colori: produce almeno due dei suoi colori."""
@@ -147,6 +148,7 @@ def load_book(con: sqlite3.Connection, set_code: str, fmt: str, *, prior: PriorM
                            float(m["mv"] or 0), land, basic, bool(m["is_creature"]), m["rarity"] or "",
                            pips, _produces(m) if land and not basic else "",
                            (not land) and is_interaction(m["oracle_text"] or "", name, over),
-                           needs_creature(m["oracle_text"], m["type_line"], bool(m["is_creature"]), land))
+                           needs_creature(m["oracle_text"], m["type_line"], bool(m["is_creature"]), land),
+                           (not land) and "Legendary" in (m["type_line"] or ""))
     delta, share = _arch_stats(con, set_code, fmt, f)
     return CardBook(set_code, fmt, cards, t.baseline_gih or 0.0, delta, share, as_of)

@@ -369,7 +369,7 @@ class BacktestResult:
 def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], *,
         n_drafts: int = 300, n_fit_drafts: int = 1500, synergy: bool = True, connections: bool = False,
         draftfit: bool = False, quality_pool: bool = False,
-        interaction: bool = False, log=print) -> BacktestResult:
+        interaction: bool = False, copies: float | None = None, log=print) -> BacktestResult:
     from datetime import date, timedelta
 
     from ..stats.calibrate import estimate_drift
@@ -399,6 +399,9 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
     model = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
     log(f"modello del mazzo: {model.n_decks} mazzi fino al {cutoff}")
     projector = Projector(book, model, fmt_cfg)
+    if copies:
+        projector.copies = {"legend": copies}
+        log(f"Fase 21: penalita' per copia in piu' di un leggendario {copies * 100:+.2f} punti")
     fit_drafts = read_drafts(set_code, fmt, until=cutoff, max_drafts=n_fit_drafts, seed=1)
     projector.arch = fit_lambda(projector, archetype_samples(fit_drafts, final_colors(set_code, fmt), book))
     log(f"archetipi su {projector.arch.n_samples} pool di {len(fit_drafts)} draft: lambda "

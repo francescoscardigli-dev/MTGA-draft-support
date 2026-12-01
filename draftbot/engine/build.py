@@ -98,11 +98,12 @@ def _land_ok(c: Card, colors: str) -> bool:
 
 class Builder:
     def __init__(self, book: CardBook, model: DeckModel, synergy=None, player_wr: float = 0.55, connections=None,
-                 dependency: dict | None = None):
+                 dependency: dict | None = None, copies: dict | None = None):
         self.book, self.model, self.synergy, self.player_wr = book, model, synergy, player_wr
         self.connections = connections   # ConnectionsRuntime (Fase 11)
         # Fase 20: {'bite': coef, 'support': coef, 'c0': creature di riferimento}; valore per carta e per creatura
         self.dependency = dependency
+        self.copies = copies             # Fase 21: penalita' per le copie in piu' di leggendari
 
     def dependency_value(self, spells: Sequence[Card]) -> float:
         dep = self.dependency
@@ -130,7 +131,8 @@ class Builder:
                 syn += self.model.coef.get("mean_q", 0.0) * sum(cx.dev(c.name, main) for c in spells) / len(spells)
             # payoff ed enabler: nel mazzo finale contano tutte le magie scelte
             syn += cx.payoff_value(spells, main, castable_only=False)
-        return self.model.score(x) + syn + self.dependency_value(spells), syn, x
+        from .copies import penalty
+        return self.model.score(x) + syn + self.dependency_value(spells) + penalty(spells, self.copies), syn, x
 
     def _basics(self, spells: Sequence[Card], lands: Sequence[Card], n_lands: int, main: str, splash: str
                 ) -> dict[str, int]:

@@ -1,0 +1,6 @@
+# Fase 21: copie multiple (engine/copies.py, docs/phase21_report.md). Penalita' per ogni copia in piu' di un
+# permanente leggendario, frazione di win rate, per formato. Spento finche' le verifiche e l'utente non approvano.
+active: false
+legend:
+  premier: -0.0017
+  pick_two: -0.0035
