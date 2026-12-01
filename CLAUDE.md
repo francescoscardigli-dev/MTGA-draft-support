@@ -121,6 +121,9 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
   Risultato **5-3** (2026-12-01): secondo l'utente mazzo forte e sinergico, rimozioni giuste, terre e colori
   perfetti (mai problemi di mana). P1p1 Curse-Marred Demon (prima scelta anche del motore): mai giocato; GIH 55,3%,
   sotto la media dei pick alti (ATA 2,4), costo RR con il rosso colore minore.
+- 2026-12-01 mattina, **FRA Premier**: 88% top-1, 100% top-3, 0,31 punti persi. Pool RG (P1p1 Way of the Mind
+  Sculptor blu finito fuori: splash U -1,7 punti). Build RG 60,5%: 2 Craftwork Crusher (7 mana, +4,1), 16 creature,
+  2 Compel Brutality; curva 13 da 2, nessun 4. Risultato e pannello a schermo intero: da sentire.
 
 ## Installazione dell'utente
 
