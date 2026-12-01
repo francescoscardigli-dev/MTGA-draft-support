@@ -138,8 +138,10 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
   Bilancio FRA Premier: 8-6 (57%), in linea con le win rate attese 57-60%.
 - 2026-12-01, **FRA Premier** (terzo): 88% top-1, 98% top-3, 0,19 punti persi. UB controllo con Jace (6 creature,
   molte rimozioni e 2 Countersculpt); build UB + splash G (Vraska, Mind Meanderer) 63,1%, UB pulito 62,4%.
-  Terminal Criticism (solo blu/rosso, GIH su 265 partite) nel mazzo per il peso dell'interazione. Risultato,
-  installazione dello ZIP nuovo e pannello a schermo intero: da sentire.
+  Terminal Criticism (solo blu/rosso, GIH su 265 partite) nel mazzo per il peso dell'interazione. Risultato **2-3**:
+  secondo l'utente ottimo ma lento, solo avversari aggro, mancavano creature presto per bloccare; dal turno 5 "un
+  treno". Bilancio FRA Premier: 10-9. Idea collegata (proposta Fase 22): numero di creature nel valutatore di mazzo
+  (in Fase 20, Premier +0,15 punti per creatura oltre il valutatore, Pick Two -0,16).
 
 ## Installazione dell'utente
 
