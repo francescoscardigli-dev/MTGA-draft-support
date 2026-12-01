@@ -118,6 +118,9 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
   pick con Arena a schermo intero (Edge non ridisegnava la finestra coperta) -> aggiunti a `ui/panel.py` i flag
   `--disable-features=CalculateNativeWinOcclusion` ecc. (non verificato dal vivo). Revisione: 81% top-1, 95% top-3,
   0,55 punti persi; pool sparso (B con R/G, molte terre doppie): build proposta BRG 57,2%.
+  Risultato **5-3** (2026-12-01): secondo l'utente mazzo forte e sinergico, rimozioni giuste, terre e colori
+  perfetti (mai problemi di mana). P1p1 Curse-Marred Demon (prima scelta anche del motore): mai giocato; GIH 55,3%,
+  sotto la media dei pick alti (ATA 2,4), costo RR con il rosso colore minore.
 
 ## Installazione dell'utente
 
