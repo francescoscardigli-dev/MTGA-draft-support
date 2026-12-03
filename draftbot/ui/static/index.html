@@ -58,6 +58,22 @@
   #update button { background: var(--accent); color: #0d1117; border: 0; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; }
   #update button:disabled { opacity: .5; cursor: default; }
   #update.hidden { display: none; }   /* senza: lo stile di #update (display: flex) vince su .hidden */
+  #updModal { position: fixed; inset: 0; background: #000a; display: flex; align-items: center; justify-content: center; z-index: 50; }
+  #updModal.hidden { display: none; }
+  #updModal .box { background: var(--panel, #161b22); border: 1px solid var(--accent); border-radius: 10px; padding: 18px 22px; width: min(560px, 92vw); }
+  #updModal h3 { margin: 0 0 4px; }
+  #updModal ol { list-style: none; padding: 0; margin: 12px 0; }
+  #updModal li { padding: 5px 0; display: flex; gap: 10px; align-items: baseline; }
+  #updModal li .ic { width: 18px; text-align: center; flex: none; }
+  #updModal li.todo { color: var(--muted); }
+  #updModal li.run { font-weight: 600; }
+  #updModal li.ok .ic { color: var(--good); }
+  #updModal li.err, #updModal li.err .ic { color: var(--bad); }
+  #updModal li .det { color: var(--muted); font-size: 12px; font-weight: 400; margin-left: auto; text-align: right; }
+  #updModal .spin { display: inline-block; width: 11px; height: 11px; border: 2px solid var(--accent); border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #updModal .foot { display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); }
+  #updModal .foot button { margin-left: auto; }
   #setup { margin: 14px 18px 0; }
   #setup select, #setup input, #setup button { background: #23262d; color: var(--text); border: 1px solid var(--line);
     border-radius: 6px; padding: 6px 10px; font: inherit; margin-right: 8px; }
@@ -86,6 +102,12 @@
   </div>
   <button id="updBtn">Aggiorna ora</button>
 </div>
+<div id="updModal" class="hidden"><div class="box">
+  <h3 id="umTitle">Aggiornamento del tool</h3>
+  <div class="small" id="umSub">Non chiudere la finestra nera di "Avvia draft": il server si riavvia da solo.</div>
+  <ol id="umSteps"></ol>
+  <div class="foot"><span id="umTime"></span><span id="umNote"></span><button id="umClose" class="hidden">Chiudi</button></div>
+</div></div>
 <div id="qnote" class="qnote hidden"></div>
 <section id="setup">
   <h2>Prepara il draft</h2>
@@ -226,24 +248,118 @@ function showUpdate(info) {
 
 async function loadUpdate() {
   const u = await (await fetch("/api/update")).json();
-  if (serverVersion != null && u.version !== serverVersion) { location.reload(); return; }
+  if (serverVersion != null && u.version !== serverVersion) {
+    if (um && um.phase === "run") umStep("reload", "run", `versione ${u.version}`);
+    location.reload(); return;
+  }
   serverVersion = u.version;
+  umResume(u.version);
+  if (u.busy && !um) {  // aggiornamento partito da un'altra finestra o prima di una ricarica
+    umOpen(u.version);
+    (u.log || []).forEach((e) => umProgress({...e, type: "update_progress"}));
+  }
   showUpdate(u.info);
   if (u.busy) $("updBtn").disabled = true;
+}
+
+// finestra di avanzamento dell'aggiornamento: passi (updater.STEPS), tempo trascorso, riavvio e ricarica.
+// Lo stato sopravvive alla ricarica della pagina (sessionStorage), cosi' dopo il riavvio si vede l'esito.
+const UM_STEPS = [["download", "Scarico la nuova versione da GitHub"], ["check", "Controllo i file scaricati"],
+  ["backup", "Copia di sicurezza del codice attuale"], ["copy", "Installo i file nuovi"],
+  ["deps", "Dipendenze Python"], ["restart", "Riavvio del server"], ["reload", "Ricarico la pagina"]];
+let um = null, umTimer = null;
+const umSave = () => sessionStorage.setItem("draftbotUpdate", JSON.stringify(um));
+function umOpen(from) {
+  um = {from, start: Date.now(), st: {}, det: {}, phase: "run", downAt: null};
+  umSave(); umRender(); umTick();
+}
+function umTick() {
+  clearInterval(umTimer);
+  umTimer = setInterval(() => {
+    if (!um || um.phase !== "run") { clearInterval(umTimer); return; }
+    if (um.downAt && Date.now() - um.downAt > 120000 && !um.slow) {
+      um.slow = true;
+      um.note = "Il server non risponde da 2 minuti: guarda la finestra nera di \"Avvia draft\". Se si è chiusa, riaprila: la versione nuova è già installata.";
+    }
+    umRender();
+  }, 1000);
+}
+function umStep(step, state, det) {
+  if (!um) return;
+  const i = UM_STEPS.findIndex(([k]) => k === step);
+  UM_STEPS.slice(0, i).forEach(([k]) => { if (um.st[k] !== "err") um.st[k] = "ok"; });
+  if (!(um.st[step] === "ok" && state === "run")) um.st[step] = state;
+  if (det != null) um.det[step] = det;
+  umSave(); umRender();
+}
+function umRender() {
+  if (!um) { $("updModal").classList.add("hidden"); return; }
+  $("updModal").classList.remove("hidden");
+  const ic = {ok: "✓", err: "✗", todo: "·"};
+  $("umSteps").innerHTML = UM_STEPS.map(([k, label]) => {
+    const st = um.st[k] || "todo";
+    return `<li class="${st}"><span class="ic">${st === "run" ? '<span class="spin"></span>' : ic[st]}</span>
+      <span>${label}</span><span class="det">${esc(um.det[k] || "")}</span></li>`;
+  }).join("");
+  const sec = Math.round((Date.now() - um.start) / 1000);
+  $("umTime").textContent = um.phase === "run" ? `in corso da ${sec} s` : "";
+  $("umTitle").textContent = um.phase === "ok" ? `Aggiornamento completato: versione ${um.to}` :
+    um.phase === "err" ? "Aggiornamento non riuscito" : `Aggiornamento in corso (dalla versione ${um.from})`;
+  $("umSub").textContent = um.phase === "ok" ? "Tutto a posto: la pagina e il server sono alla versione nuova." :
+    um.phase === "err" ? "Il codice attuale resta com'era (copia in data/updates). Puoi riprovare più tardi." :
+    "Non chiudere la finestra nera di \"Avvia draft\": il server si riavvia da solo.";
+  $("umNote").textContent = um.note || "";
+  $("umClose").classList.toggle("hidden", um.phase === "run" && !um.slow);
+}
+$("umClose").onclick = () => { um = null; sessionStorage.removeItem("draftbotUpdate"); umRender(); };
+function umProgress(ev) {
+  if (!um) umOpen(serverVersion);
+  if (ev.error) {
+    um.phase = ev.manual ? "run" : "err";
+    if (ev.manual) { um.slow = true; um.note = "Chiudi la finestra nera e riapri \"Avvia draft\"."; }
+    umStep(ev.step, "err", ev.message);
+    return;
+  }
+  let det = null;
+  if (ev.step === "download" && ev.bytes != null)
+    det = ev.total ? `${(ev.bytes / 1e6).toFixed(1)} / ${(ev.total / 1e6).toFixed(1)} MB` : `${(ev.bytes / 1e6).toFixed(1)} MB`;
+  else if (ev.step === "restart") { um.to = ev.version; det = "attendo il server..."; }
+  else if (ev.message && ev.done) det = ev.message.replace(/^copia del codice attuale: .*[\\/]/, "");
+  umStep(ev.step, ev.done ? "ok" : "run", det);
+}
+// alla riconnessione: se la versione e' cambiata la pagina si ricarica e mostra l'esito
+function umResume(version) {
+  const saved = sessionStorage.getItem("draftbotUpdate");
+  if (!saved || um) return;
+  um = JSON.parse(saved);
+  if (um.phase === "run" && version > um.from) {
+    um.to = version; um.phase = "ok"; um.note = "";
+    UM_STEPS.forEach(([k]) => { if (um.st[k] !== "err") um.st[k] = "ok"; });
+    um.det.restart = "server ripartito"; um.det.reload = `versione ${version}`;
+    umSave();
+  } else if (um.phase === "run") umTick();
+  umRender();
 }
 
 $("updBtn").onclick = async () => {
   if (!confirm("Installo l'aggiornamento e riavvio il server? (non durante un draft)")) return;
   $("updBtn").disabled = true;
   $("updHint").textContent = "Aggiornamento in corso: la pagina si ricarica da sola al termine.";
+  umOpen(serverVersion);
+  umStep("download", "run", "contatto GitHub...");
   const r = await fetch("/api/update", {method: "POST"});
-  if (!r.ok) { $("updHint").textContent = (await r.json()).detail; $("updBtn").disabled = false; }
+  if (!r.ok) {
+    const d = (await r.json()).detail;
+    $("updHint").textContent = d; $("updBtn").disabled = false;
+    um.phase = "err"; umStep("download", "err", d);
+  }
 };
 
 function handle(ev) {
   if (ev.type === "setup") { setupLine(ev.message); return; }
   if (ev.type === "ready") { setupLine(ev.message); showReady(ev.set, ev.format, ev.message); loadSetup(); return; }
   if (ev.type === "update") { showUpdate(ev.info); return; }
+  if (ev.type === "update_progress") { umProgress(ev); return; }
   if (ev.type === "history" && !$("historyPane").classList.contains("hidden")) loadHistory();
   if (ev.type === "pick") { $("setup").classList.add("hidden"); renderPick(ev); }
   else if (ev.type === "build") renderBuilds(ev);
@@ -260,7 +376,11 @@ function handle(ev) {
 function connect() {
   const ws = new WebSocket(`ws://${location.host}/ws`);
   ws.onopen = () => { $("conn").classList.add("on"); $("connText").textContent = "connesso"; loadUpdate(); };
-  ws.onclose = () => { $("conn").classList.remove("on"); $("connText").textContent = "riconnessione..."; setTimeout(connect, 1500); };
+  ws.onclose = () => {
+    $("conn").classList.remove("on"); $("connText").textContent = "riconnessione...";
+    if (um && um.phase === "run" && !um.downAt) { um.downAt = Date.now(); umStep("restart", "run", "attendo il server..."); }
+    setTimeout(connect, 1500);
+  };
   ws.onmessage = (m) => handle(JSON.parse(m.data));
 }
 

@@ -72,7 +72,7 @@ def create_app(log_path: Path | None, set_code: str | None = None, fmt: str | No
     ``check_updates``: controlla all'avvio se c'e' un aggiornamento del tool; ``restart``: cosa fare dopo
     averlo installato (default: riavviare il processo con gli stessi argomenti)."""
     hub = Hub(echo=echo)
-    upd: dict = {"info": None, "busy": False}
+    upd: dict = {"info": None, "busy": False, "log": [], "start": 0.0, "last": None}
 
     def update_check() -> None:
         info = updater.check()
@@ -82,16 +82,29 @@ def create_app(log_path: Path | None, set_code: str | None = None, fmt: str | No
         elif echo and info.error:
             print(time.strftime("%H:%M:%S"), info.message(), flush=True)
 
+    def update_progress(step: str, message: str, **extra) -> None:
+        ev = {"type": "update_progress", "step": step, "message": message, **extra}
+        if message:  # i messaggi con il solo avanzamento del download non vanno nel registro
+            upd["log"].append({"step": step, "message": message, "done": bool(extra.get("done")),
+                               "error": bool(extra.get("error")), "t": round(time.time() - upd["start"], 1)})
+            if echo:
+                print(time.strftime("%H:%M:%S"), "aggiornamento:", message, flush=True)
+        upd["last"] = ev
+        hub.publish(ev)
+
     def update_install() -> None:
+        upd.update(start=time.time(), log=[], last=None)
         try:
-            hub.publish({"type": "status", "message": "aggiornamento: download e installazione..."})
-            v = updater.install(log=lambda m: hub.publish({"type": "status", "message": m}))
-            hub.publish({"type": "status", "message": f"versione {v} installata: riavvio del server..."})
+            v = updater.install(log=lambda m: None, progress=update_progress)
+            update_progress("restart", f"versione {v} installata: riavvio del server...", version=v)
             time.sleep(1.0)
             if (restart or restart_process)() is False:
-                hub.publish({"type": "status", "message": f"versione {v} installata: chiudi draftbot e riavvialo"})
+                update_progress("restart", f"versione {v} installata: chiudi draftbot e riavvialo", error=True,
+                                manual=True)
         except Exception as e:
             upd["busy"] = False
+            update_progress(upd["last"]["step"] if upd.get("last") else "download",
+                            f"aggiornamento non riuscito: {e}", error=True)
             hub.publish({"type": "error", "message": f"aggiornamento non riuscito: {e}"})
     sess = session or LiveSession(set_code, fmt)
     sess.on_event(hub.publish)
@@ -212,13 +225,20 @@ def create_app(log_path: Path | None, set_code: str | None = None, fmt: str | No
     def update_state() -> JSONResponse:
         info = upd["info"]
         return JSONResponse({"version": updater.read_manifest().get("version", 0), "busy": upd["busy"],
-                             "info": info.as_dict() if info else None})
+                             "info": info.as_dict() if info else None, "log": upd["log"],
+                             "elapsed": round(time.time() - upd["start"], 1) if upd["busy"] else None,
+                             "steps": [{"id": k, "label": v} for k, v in updater.STEPS]})
 
     @app.post("/api/update")
     def update_run() -> JSONResponse:
         info = upd["info"]
-        if info is None or not info.available:
-            raise HTTPException(400, "nessun aggiornamento disponibile")
+        if info is None or not info.available:  # il controllo dell'avvio puo' essere vecchio: si rifa' ora
+            info = upd["info"] = updater.check()
+        if info.error:
+            raise HTTPException(502, info.message())
+        if not info.available:
+            raise HTTPException(400, f"nessun aggiornamento disponibile (installata la versione {info.local}, "
+                                     f"su GitHub la {info.remote})")
         if not info.can_install:
             raise HTTPException(400, info.reason)
         if upd["busy"]:
