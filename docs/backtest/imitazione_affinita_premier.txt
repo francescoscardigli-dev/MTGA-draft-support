@@ -1,0 +1,9 @@
+temperatura (verosimiglianza dei pick di verifica): 0.96
+verifica fuori campione (coefficienti sui soli pick di stima): top-1 su tutti i pick / sui pick che contano, strato in uso -> strato con il modello
+  FRA premier (taglio 2026-10-13): 57.6% / 53.4% -> 64.4% / 58.6% (+5.3 [+4.4, +6.1] sui pick che contano)
+    calibrazione con la temperatura: 0%-40%: detta 33%, reale 35% (1845); 40%-60%: detta 50%, reale 51% (3447); 60%-80%: detta 69%, reale 66% (2678); 80%-90%: detta 85%, reale 79% (1103); 90%-100%: detta 95%, reale 91% (827)
+  EOE premier (taglio 2025-08-14): 64.9% / 59.6% -> 65.9% / 60.7% (+1.1 [+0.3, +1.9] sui pick che contano)
+    calibrazione con la temperatura: 0%-40%: detta 34%, reale 35% (1391); 40%-60%: detta 50%, reale 50% (2991); 60%-80%: detta 70%, reale 67% (2458); 80%-90%: detta 85%, reale 81% (1182); 90%-100%: detta 95%, reale 90% (978)
+coefficienti finali: value +1.560, q +0.014, pop -0.250, fit +1.472, rare +0.247, gold +0.506, land -0.425, value_early -1.098, q_early +0.229, pop_early +2.121, fit_early -0.848, pop_arch +0.050, affinity +0.876
+
+Dati: 17Lands (https://www.17lands.com), licenza CC BY 4.0
