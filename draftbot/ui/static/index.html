@@ -37,6 +37,11 @@
   .bar { height: 8px; border-radius: 4px; background: var(--accent); display: inline-block; vertical-align: middle; }
   .qbar { display: inline-block; width: 70px; height: 8px; background: #2a2e36; border-radius: 4px; position: relative; vertical-align: middle; }
   .qbar i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+  .qbar b { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: #ffffff22; }
+  .sd { color: var(--muted); font-size: 11px; margin-left: 3px; font-weight: 400; }
+  .qnote { border: 1px solid #c9a227; color: #e8c95a; border-radius: 8px; padding: 6px 10px; font-size: 12px; }
+  #qnote { margin: 12px 18px 0; }
+  #historyPane td, #historyPane th { white-space: nowrap; }
   .arch { display: grid; grid-template-columns: 62px 1fr 42px; gap: 6px; align-items: center; margin-bottom: 5px; }
   .pool span { display: inline-block; margin: 0 6px 4px 0; font-size: 12px; color: var(--muted); }
   .empty { color: var(--muted); padding: 20px 0; text-align: center; }
@@ -52,6 +57,7 @@
   #update .notes { color: var(--muted); font-size: 12px; margin: 4px 0 0; padding-left: 18px; }
   #update button { background: var(--accent); color: #0d1117; border: 0; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; }
   #update button:disabled { opacity: .5; cursor: default; }
+  #update.hidden { display: none; }   /* senza: lo stile di #update (display: flex) vince su .hidden */
   #setup { margin: 14px 18px 0; }
   #setup select, #setup input, #setup button { background: #23262d; color: var(--text); border: 1px solid var(--line);
     border-radius: 6px; padding: 6px 10px; font: inherit; margin-right: 8px; }
@@ -69,7 +75,7 @@
   <span class="where" id="where">in attesa del draft</span>
   <span class="muted" id="ctx"></span>
   <span style="flex:1"></span>
-  <nav><button id="tabLive" class="active">Draft</button> <button id="tabReview">Revisione</button></nav>
+  <nav><button id="tabLive" class="active">Draft</button> <button id="tabReview">Revisione</button> <button id="tabHistory">Storico</button></nav>
 </header>
 
 <div id="update" class="hidden">
@@ -80,6 +86,7 @@
   </div>
   <button id="updBtn">Aggiorna ora</button>
 </div>
+<div id="qnote" class="qnote hidden"></div>
 <section id="setup">
   <h2>Prepara il draft</h2>
   <div id="setupForm">
@@ -123,6 +130,17 @@
   <section id="builds" class="hidden">
     <h2>Mazzi proposti</h2>
     <div id="buildList"></div>
+  </section>
+</main>
+
+<main id="historyPane" class="hidden">
+  <section style="grid-column: 1 / -1">
+    <h2>Storico dei tuoi draft</h2>
+    <div id="historySummary"></div>
+    <div id="historyBody" class="small"></div>
+    <p class="small">Win rate attesa: stima del valutatore di mazzo per un giocatore medio, ± l'incertezza dovuta alle
+      qualità delle carte. Il risultato reale si confronta su molte partite: con poche l'intervallo è largo.
+      Lo storico si aggiorna da solo mentre la pagina è aperta e Arena scrive il log (anche dopo le partite).</p>
   </section>
 </main>
 
@@ -226,6 +244,7 @@ function handle(ev) {
   if (ev.type === "setup") { setupLine(ev.message); return; }
   if (ev.type === "ready") { setupLine(ev.message); showReady(ev.set, ev.format, ev.message); loadSetup(); return; }
   if (ev.type === "update") { showUpdate(ev.info); return; }
+  if (ev.type === "history" && !$("historyPane").classList.contains("hidden")) loadHistory();
   if (ev.type === "pick") { $("setup").classList.add("hidden"); renderPick(ev); }
   else if (ev.type === "build") renderBuilds(ev);
   else if (ev.type === "status" || ev.type === "error") {
@@ -276,10 +295,36 @@ async function loadReview(id) {
     <p class="small">Il valore è quello stimato dal modello (Fase 4), con i suoi limiti: va letto come indicazione, non come verdetto.</p>`;
 }
 
-$("tabLive").onclick = () => { $("live").classList.remove("hidden"); $("reviewPane").classList.add("hidden");
-  $("tabLive").classList.add("active"); $("tabReview").classList.remove("active"); };
-$("tabReview").onclick = () => { $("live").classList.add("hidden"); $("reviewPane").classList.remove("hidden");
-  $("tabReview").classList.add("active"); $("tabLive").classList.remove("active"); loadDrafts(); };
+const PANES = {tabLive: "live", tabReview: "reviewPane", tabHistory: "historyPane"};
+function showTab(id) {
+  for (const [t, p] of Object.entries(PANES)) {
+    $(p).classList.toggle("hidden", t !== id);
+    $(t).classList.toggle("active", t === id);
+  }
+  if (id === "tabReview") loadDrafts();
+  if (id === "tabHistory") loadHistory();
+}
+Object.keys(PANES).forEach((t) => $(t).onclick = () => showTab(t));
+
+const FMT_SHORT = {premier: "Premier", pick_two: "Pick Two"};
+async function loadHistory() {
+  const h = await (await fetch("/api/history")).json();
+  $("historySummary").innerHTML = (h.groups || []).filter((g) => g.games).map((g) => `<p>
+    <b>${esc(g.set)} ${FMT_SHORT[g.format] || g.format}</b>: ${g.wins}-${g.losses} in partite, win rate reale
+    <b>${pct(g.real_wr)}</b> (±${pct(g.real_wr_ci)}) contro attesa <b>${pct(g.expected_wr)}</b>${g.finished && g.expected_event_wins != null
+      ? ` · vittorie negli eventi finiti ${g.event_wins} contro ${g.expected_event_wins.toFixed(1)} attese` : ""}
+    ${g.game_data ? "" : '<span class="small loss">(qualità senza partite del set: stime non calibrate)</span>'}</p>`).join("")
+    || '<p class="small">Ancora nessun risultato: lo storico parte dai draft letti da questa versione del tool.</p>';
+  $("historyBody").innerHTML = (h.rows || []).length ? `<table><tr><th>Data</th><th>Set</th><th>Formato</th><th>Mazzo giocato</th>
+    <th class="num">Attesa</th><th class="num">Risultato</th><th>Migliore proposto</th></tr>` + h.rows.slice().reverse().map((r) => {
+      const best = (r.builds || [])[0];
+      return `<tr><td>${esc((r.first_seen || "").slice(0, 16))}</td><td>${esc(r.set_code)}</td><td>${FMT_SHORT[r.format] || esc(r.format)}</td>
+        <td>${esc(r.deck_label || "–")}</td>
+        <td class="num">${r.deck_wr != null ? pct(r.deck_wr, 1) + sdTxt(r.deck_wr_sd) : "–"}</td>
+        <td class="num">${r.wins != null ? `${r.wins}-${r.losses}${r.finished ? "" : " (in corso)"}` : "–"}</td>
+        <td>${best ? `${esc(best.label)} ${pct(best.expected_wr, 1)}` : "–"}</td></tr>`;
+    }).join("") + "</table>" : "";
+}
 
 $("where").onclick = () => $("setup").classList.remove("hidden");
 $("where").title = "clic: prepara un altro draft";

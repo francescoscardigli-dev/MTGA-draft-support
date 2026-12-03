@@ -14,3 +14,7 @@ best_of: 1
 # Qualita' delle carte anche dalle partite Premier dello stesso set (Fase 15): la GIH WR e' la stessa grandezza
 # nei due formati (FRA: correlazione 0,95, massimo atteso 0,96) e il Premier ha circa 3 volte le partite.
 quality_also_from: [premier]
+# Fine dell'evento: 4 vittorie o 2 sconfitte. Dai draft data 17Lands TRK (12.359 draft, 2026-12-03): massimi di
+# event_match_wins e event_match_losses. Servono allo storico dei draft (vittorie attese).
+event_max_wins: 4
+event_max_losses: 2

@@ -57,6 +57,9 @@
   .bar { height: 7px; border-radius: 4px; background: var(--accent); display: inline-block; vertical-align: middle; }
   .qbar { display: inline-block; width: 52px; height: 7px; background: #2a2e36; border-radius: 4px; position: relative; vertical-align: middle; }
   .qbar i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+  .qbar b { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: #ffffff22; }
+  .sd { color: var(--muted); font-size: 11px; margin-left: 3px; font-weight: 400; }
+  .qnote { border: 1px solid #c9a227; color: #e8c95a; border-radius: 8px; padding: 6px 10px; font-size: 12px; }
   .arch { display: grid; grid-template-columns: 52px 1fr 42px; gap: 6px; align-items: center; margin-bottom: 3px; }
   .pool span { display: inline-block; margin: 0 6px 3px 0; font-size: 11.5px; color: var(--muted); }
   .empty { color: var(--muted); padding: 20px 6px; text-align: center; }
@@ -88,6 +91,7 @@
     formato nella <a href="/" target="_blank" style="color:var(--accent)">pagina completa</a>, poi apri il draft in Arena.</div></div>
 </div>
 <div class="pane hidden" data-pane="1">
+  <div id="qnote" class="qnote hidden" style="margin-bottom:6px"></div>
   <div id="pack"><div class="empty">Nessuna busta ancora.</div></div>
 </div>
 <div class="pane hidden" data-pane="2">

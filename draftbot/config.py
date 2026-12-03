@@ -38,6 +38,9 @@ class FormatConfig:
     best_of: int
     # Fase 15: altri formati da cui prendere anche la qualita' delle carte (stessa grandezza: GIH WR)
     quality_also_from: tuple[str, ...] = ()
+    # fine dell'evento: vittorie o sconfitte massime (0 = sconosciute); servono allo storico dei draft
+    event_max_wins: int = 0
+    event_max_losses: int = 0
 
     def __post_init__(self) -> None:
         if self.pod_size < 2:
@@ -134,6 +137,8 @@ def load_format(name: str, formats_dir: Path = FORMATS_DIR) -> FormatConfig:
         pass_directions=tuple(d["pass_directions"]),
         best_of=int(d["best_of"]),
         quality_also_from=tuple(d.get("quality_also_from") or ()),
+        event_max_wins=int(d.get("event_max_wins") or 0),
+        event_max_losses=int(d.get("event_max_losses") or 0),
     )
 
 

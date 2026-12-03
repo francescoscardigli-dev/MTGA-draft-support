@@ -132,6 +132,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="testo da cancellare ovunque (es. il tuo nome utente); ripetibile")
     lc.add_argument("--keep-all", action="store_true",
                     help="tiene tutte le righe (ripulite) invece delle sole righe di draft")
+    hi = sub.add_parser("history", help="storico dei tuoi draft: mazzo, win rate attesa e risultato")
+    hi.add_argument("logs", nargs="*", type=Path, help="log da leggere (default: Player-prev.log e Player.log)")
     upd = sub.add_parser("update", help="controlla se c'e' un aggiornamento consigliato del tool")
     upd.add_argument("--install", action="store_true", help="scarica e installa l'aggiornamento (data/ resta)")
     from .statscli import add_parsers
@@ -152,6 +154,31 @@ def _import(code: str, args: argparse.Namespace) -> int:
     if kinds:
         print("Problemi: " + ", ".join(f"{k} {v}" for k, v in kinds.items())
               + f"  (dettagli: python -m draftbot issues {cfg.code})")
+    return 0
+
+
+def _history(logs: list[Path]) -> int:
+    """Aggiorna lo storico con i draft dei log e lo stampa."""
+    from . import history
+    from .arenalog import default_log_paths
+    from .arenalog.parser import LogParser, read_lines
+    from .live import load_engine
+    paths = logs or [p for p in default_log_paths() if p.is_file()]
+    con = db.connect()
+    engines: dict = {}
+
+    def engine_for(s: str, f: str):
+        key = (load_set(s).code, f)
+        if key not in engines:
+            print(f"carico il motore per {key[0]} {f}...")
+            engines[key] = load_engine(db.connect(), *key)
+        return engines[key]
+
+    for p in paths:
+        parser = LogParser().feed(read_lines(p))
+        n = history.record_all(con, parser.results(), engine_for)
+        print(f"{p}: {n} draft")
+    print(history.format_table(con))
     return 0
 
 
@@ -205,6 +232,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "update":
             return _update(args.install)
+        if args.command == "history":
+            return _history(args.logs)
         if args.command in ("tag-set", "synergy", "connections", "draftfit"):
             from .synergycli import run as run_synergy
             return run_synergy(args)

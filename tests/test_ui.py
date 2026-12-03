@@ -69,7 +69,10 @@ def test_tail_reports_missing_log_reads_prev_and_preloads(tmp_path, monkeypatch)
     app = create_app(cur, session=sess, poll=0.05, before=[prev])
     with TestClient(app) as client:
         deadline = _time.time() + 5
-        while _time.time() < deadline and not client.get("/api/state").json()["build"]:
+        while _time.time() < deadline:      # build e messaggio "log non trovato" arrivano in ordine qualsiasi
+            st = client.get("/api/state").json()
+            if st["build"] and any("log non trovato" in m for m in st["messages"]):
+                break
             _time.sleep(0.05)
         st = client.get("/api/state").json()
         assert loaded == [True]

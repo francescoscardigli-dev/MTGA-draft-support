@@ -1,10 +1,10 @@
 {
-  "version": 1,
+  "version": 2,
   "date": "2026-12-03",
   "channel": {"owner": "francescoscardigli-dev", "repo": "mtga-draft-support", "branch": "main"},
   "notes": [
-    "aggiornamento dal pulsante della UI o con: python -m draftbot update --install",
-    "update-data riconosce i file 17Lands ripubblicati",
-    "UI dal vivo: motore caricato all'avvio e messaggi di stato (pagina vuota al primo draft)"
+    "nuova scheda Storico: per ogni draft mazzo giocato, win rate attesa e risultato; confronto con i risultati reali",
+    "incertezza delle qualita' (±) nella busta e nei mazzi proposti; avviso quando il set non ha partite pubblicate",
+    "corretto: l'avviso di aggiornamento compariva anche senza aggiornamenti"
   ]
 }

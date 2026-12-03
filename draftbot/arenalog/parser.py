@@ -13,6 +13,10 @@ Messaggi riconosciuti (struttura da fonti non ufficiali, DA VERIFICARE sui log r
 - pick rifiutato: risposta di EventPlayerDraftMakePick con ``IsPickSuccessful: false`` o con ``TableInfo``;
                  il pick viene scartato e conta la richiesta ripresentata
 - fine draft:    ``IsPickingCompleted: true`` o ``DraftCompleteDraft``
+- risultati:     lo stesso oggetto del corso (``InternalEventName`` + ``CardPool``) ha ``CurrentWins``,
+                 ``CurrentLosses`` (assenti = 0), ``CurrentModule`` (``Complete`` a evento finito) e
+                 ``CourseDeck.MainDeck`` (il mazzo registrato: ``cardId`` e ``quantity``). Visti su log reali di
+                 macOS/Steam (2026-11-28); i corsi dopo le partite di un draft non ancora (``Draft.course``)
 - evento senza EventJoin: riga ``Entering table draft queue: <SET>_<Tipo>_Draft``, oppure un corso con
                  ``DraftId`` e ``InternalEventName`` (draft ripreso dopo un riavvio di Arena)
 
@@ -94,6 +98,21 @@ class Scheme:
 
 
 @dataclass
+class Course:
+    """Stato dell'evento del draft letto dall'ultimo record del corso nel log."""
+    wins: int
+    losses: int
+    module: str
+    deck: list[int]          # mazzo registrato (ID Arena, una voce per copia); vuoto se non ancora scelto
+    sideboard: list[int]
+    line: int
+
+    @property
+    def complete(self) -> bool:
+        return self.module.lower() == "complete"
+
+
+@dataclass
 class Draft:
     draft_id: str
     first_line: int
@@ -106,6 +125,7 @@ class Draft:
     pick_obs: list[PickObs] = field(default_factory=list)
     parse_warnings: list[str] = field(default_factory=list)
     completed: bool = False                 # Arena ha segnalato la fine dei pick
+    course: Course | None = None            # risultati e mazzo registrato (ultimo record del corso)
 
     # -- formato e set ------------------------------------------------------------------------
     def _with_set(self, f: FormatConfig) -> FormatConfig:
@@ -467,6 +487,8 @@ class LogParser:
             pool = _ids(d.get("cardpool")) if "cardpool" in d else None
             if pool:
                 self._set_pool(dr, pool)
+                if "currentmodule" in d and not (Counter(dr.picked_cards()) - Counter(pool)):
+                    self._set_course(dr, d)
             return "complete"
 
         # corso di un draft in corso (es. draft ripreso dopo un riavvio): lega draftId all'evento
@@ -522,7 +544,7 @@ class LogParser:
             self.current_event = d["eventname"]
             return "event_join"
 
-        # pool del corso
+        # pool del corso (e risultati dell'evento)
         ev = d.get("internaleventname")
         if isinstance(ev, str) and "cardpool" in d:
             pool = _ids(d.get("cardpool"))
@@ -530,6 +552,8 @@ class LogParser:
                 for dr in sorted(self.drafts.values(), key=lambda x: x.first_line, reverse=True):
                     if dr.event_name == ev:
                         self._set_pool(dr, pool)
+                        if not (Counter(dr.picked_cards()) - Counter(pool)):
+                            self._set_course(dr, d)
                         return "pool"
             return None
         return None
@@ -542,6 +566,23 @@ class LogParser:
                     return dr
         return drafts[0] if drafts else None
 
+    def _set_course(self, dr: Draft, d: dict[str, Any]) -> None:
+        deck = d.get("coursedeck")
+        main, side = [], []
+        if isinstance(deck, dict):
+            deck = _lower(deck)
+            main = _deck_ids(deck.get("maindeck"))
+            side = _deck_ids(deck.get("sideboard"))
+        old = dr.course
+        c = Course(_int(d.get("currentwins")) or 0, _int(d.get("currentlosses")) or 0,
+                   str(d.get("currentmodule") or ""), main, side, self.line_no)
+        if old is not None:
+            if (c.wins, c.losses) < (old.wins, old.losses) and not c.complete:
+                return                          # record piu' vecchio (log con righe ripetute)
+            if not c.deck:
+                c.deck, c.sideboard = old.deck, old.sideboard
+        dr.course = c
+
     def _set_pool(self, dr: Draft, pool: tuple[int, ...]) -> None:
         """Pool del corso: lo si tiene solo se contiene tutte le carte prese lette nel log."""
         picked = Counter(dr.picked_cards())
@@ -551,6 +592,18 @@ class LogParser:
             return
         if dr.pool is None or len(pool) >= len(dr.pool):
             dr.pool, dr.pool_line = list(pool), self.line_no
+
+
+def _deck_ids(v: Any) -> list[int]:
+    """``[{"cardId": 1, "quantity": 2}, ...]`` -> ``[1, 1]`` (chiavi gia' in minuscolo)."""
+    out: list[int] = []
+    for x in v or []:
+        if isinstance(x, dict):
+            x = _lower(x)
+            g, k = _int(x.get("cardid")), _int(x.get("quantity"))
+            if g is not None:
+                out += [g] * (k if k is not None else 1)
+    return out
 
 
 # --------------------------------------------------------------------------- funzioni comode
