@@ -62,3 +62,21 @@ def test_gradient_matches_finite_differences():
                 dn = af.loss_grad(params, d, ii, l2=0.01)[0] / len(ii) + 0.005 * sum((q ** 2).sum() for q in params)
                 P[idx] = old_v
                 assert abs((up - dn) / 2e-5 - grads[k][idx]) < 1e-5, (two, k, idx)
+
+
+def test_rerank_puts_basic_lands_last():
+    from draftbot.engine.book import Card
+    from draftbot.engine.imitation import FEATURES, ImitationModel, rerank
+    from draftbot.engine.pick import Option
+
+    def card(name, basic=False, q=-0.03):
+        c = Card.__new__(Card)
+        c.__dict__.update(name=name, q=0.0 if basic else q, colors="" if basic else "R", rarity="common",
+                          is_land=basic, is_basic=basic)
+        return c
+    opts = [Option((card("Mountain", basic=True),), 0.0, {}), Option((card("Weak Red Card"),), 0.0, {})]
+    m = ImitationModel(np.array([0.0, 1.0] + [0.0] * (len(FEATURES) - 2)))   # solo la qualita': la base vincerebbe
+    ranked = rerank(m, opts, {"WU": 1.0}, {}, 0.9)
+    assert ranked[0][0].names == ("Weak Red Card",) and ranked[1][1] == 0.0
+    only = rerank(m, opts[:1], {"WU": 1.0}, {}, 0.9)                         # solo basi: resta
+    assert only[0][1] == 1.0

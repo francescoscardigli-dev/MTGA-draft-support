@@ -8,7 +8,8 @@ abbassano il punteggio.
 Il modello leggero si stima su tutti i draft data del set tranne i draft usati per stimare i coefficienti dello
 strato; i coefficienti (13 variabili) si stimano su quei draft (cache della verifica, ``affinitycheck``).
 
-Uso: ``python -m draftbot.engine.affinityexamples FRA premier --log Player.log`` oppure ``--draft-17lands N``
+Uso: ``python -m draftbot.engine.affinityexamples FRA premier --cutoff 2026-10-13 --prior-sets HOB MSH
+--log Player.log`` oppure ``--draft-17lands N``
 (gli N draft dei forti piu' recenti nei draft data).
 """
 
@@ -145,8 +146,8 @@ def main(argv=None) -> None:
     ap.add_argument("fmt")
     ap.add_argument("--log", type=Path, nargs="*")
     ap.add_argument("--draft-17lands", type=int, default=0)
-    ap.add_argument("--cutoff", default="2026-10-13")
-    ap.add_argument("--prior-sets", nargs="+", default=["HOB", "MSH"])
+    ap.add_argument("--cutoff", required=True, help="taglio della verifica (cache di affinitycheck)")
+    ap.add_argument("--prior-sets", nargs="+", required=True)
     a = ap.parse_args(argv)
     from .. import db
     from ..live import load_engine

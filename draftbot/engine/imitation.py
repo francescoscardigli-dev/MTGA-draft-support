@@ -139,6 +139,14 @@ def rerank(model: ImitationModel, options: list[Option], probs: dict[str, float]
     if not options:
         return []
     p = model.probs(option_features(options, probs, pop, progress, arch_pop))
+    # Fase 22b: un'opzione con una terra base va in fondo se ce n'e' una senza (le basi non servono: se ne
+    # hanno quante se ne vuole). Lo strato le metteva prima in circa il 3% dei pick (fine busta: qualita' 0 per
+    # convenzione, popolarita' di ripiego, adatte a ogni archetipo); i forti le prendono in 12 pick su 12.600.
+    # FRA top-1 Premier +0,3 / Pick Two +0,2 punti sui pick che contano (docs/phase22_report.md).
+    has_basic = np.array([any(c.is_basic for c in o.cards) for o in options])
+    if has_basic.any() and not has_basic.all():
+        p = np.where(has_basic, 0.0, p)
+        p = p / p.sum()
     order = np.argsort(-p, kind="stable")
     return [(options[i], float(p[i])) for i in order]
 

@@ -131,3 +131,66 @@ pesare; è lo stesso tipo di scambio della rete di sicurezza (Fase 15).
 - `draftbot/engine/imitationcheck.py`, `backtest.py`: set senza game data (modello del mazzo salvato, colori finali
   dai draft data); pool e avanzamento salvati con le variabili (cache `*_v22.pkl`);
 - `tests/test_affinity.py`: dati sintetici e gradiente.
+
+---
+
+# Fase 22b — Ultimi pick di ogni busta, terre base, calibrazione
+
+Data: 2026-12-03, dopo gli esempi sul draft UB dell'utente (FRA Premier del 2026-12-01). Strumento:
+`draftbot/engine/latecheck.py` (stessi pick e stessa cache della Fase 22). "Pick che contano": tutti tranne gli
+ultimi 3 di ogni busta in Premier e gli ultimi 2 turni in Pick Two.
+
+## 1. Gli ultimi pick di ogni busta (ipotesi dell'utente)
+
+Quota di carte messe in mazzo dai giocatori forti, per posizione nella busta (draft data):
+
+| | 1 | 4 | 6 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| FRA Premier | 85% | 81% | 76% | 66% | 54% | 44% | 34% | 24% | 14% | 9% |
+| TRK Premier | 84% | 81% | 75% | 67% | 57% | 49% | 38% | 28% | 18% | 13% |
+
+Pick Two (turni 1-7): FRA 83%, 81%, 77%, 70%, 48%, **30%, 15%**; TRK 82%, 81%, 77%, 71%, 50%, **33%, 17%**.
+**Confermato**: negli ultimi pick si sceglie tra carte che quasi mai si giocano.
+
+Effetti:
+- **sull'accordo**: l'ultimo pick è sempre 100% (una carta sola) e gli ultimi gonfiano le percentuali. Sui soli
+  pick che contano i numeri scendono di 4-13 punti, ma il guadagno del modello leggero resta:
+
+| top-1 sui pick che contano | Strato | Strato + modello | Differenza (95%) |
+|---|---|---|---|
+| FRA Premier | 52,7% | 59,2% | +6,5 [+5,7, +7,4] |
+| FRA Pick Two | 29,2% | 36,2% | +7,0 [+5,7, +8,3] |
+| EOE Premier | 59,3% | 61,4% | +2,2 [+1,3, +2,9] |
+| OM1 Pick Two | 32,3% | 40,3% | +8,0 [+6,4, +9,5] |
+| TRK Premier | 50,2% | 56,3% | +6,0 [+5,0, +7,0] |
+| TRK Pick Two | 28,0% | 33,7% | +5,7 [+4,4, +7,1] |
+
+- **sulla stima** (togliere gli ultimi pick dai dati con cui si stimano strato e modello): sui pick che contano
+  da +0,0 a +0,5 punti, quasi sempre con l'intervallo che tocca lo 0. Effetto piccolo ma mai negativo.
+- **sul mazzo**: le carte degli ultimi pick finiscono raramente nel mazzo, quindi anche un errore li' costa poco.
+
+D'ora in poi le verifiche riportano anche l'accordo sui pick che contano.
+
+## 2. Terre base
+
+Lo strato in uso mette prima una terra base in circa il 3% dei pick (FRA Premier 357 su 12.600, Pick Two 190 su
+6.300; TRK 363 e 167), sempre a fine busta. Motivo: qualita' 0 per convenzione (le carte deboli sono negative),
+popolarita' di ripiego 0,5 (le basi non hanno ATA) e "adatte" a ogni archetipo. I forti prendono una base quando
+c'e' un'alternativa in 12 pick su 12.600 (FRA Premier).
+
+Regola: un'opzione con una terra base va in fondo se ce n'e' una senza. Pick che contano: +0,2/+0,3 punti in
+tutti i casi (intervalli sopra 0); ultimi pick FRA Premier 74% -> 84%. Il modello leggero da solo non mette mai
+prima una base (la regola non cambia nulla). **Attiva nel tool** (`imitation.rerank`), perche' migliora ovunque.
+
+## 3. Calibrazione ("scelta dei forti NN%")
+
+Fasce della probabilita' della prima scelta, sui pick che contano: probabilita' detta e frequenza reale.
+
+- **Strato in uso**: ben calibrato in Premier (FRA: detta 84% -> reale 86%, 95% -> 92%; TRK 84% -> 84%, 93% ->
+  89%); in Pick Two prudente su OM1 (detta 67% -> reale 82%), poche scelte sopra l'80%.
+- **Strato + modello**: in Premier ancora buono fino all'80%, un po' troppo sicuro sopra (FRA 85% -> 81%, 95% ->
+  91%; TRK 94% -> 88%). In **Pick Two troppo sicuro** sopra il 60%: FRA 94% -> 69%, TRK 94% -> 74%, 85% -> 62%.
+  Il 94% su Fatehold Annex nel draft dell'utente e' di questo tipo.
+
+Correzione da provare all'integrazione: una "temperatura" (si dividono i punteggi per un numero stimato sui dati di
+stima, separato per formato), che abbassa le probabilita' troppo alte senza cambiare l'ordine delle scelte.
