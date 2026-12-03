@@ -90,6 +90,9 @@ Note tecniche da ricordare:
   Rigenerazione: vedi `docs/guida.md` sezione 7 e `docs/phase10_report.md`.
 - `update-data` riscarica un file 17Lands se cambia la data dell'indice **o** la firma del file sul server
   (Last-Modified, dimensione): l'indice non sempre cambia data quando 17Lands ripubblica (FRA, 2026-12-03).
+- **Aggiornamento del tool per l'utente** (`draftbot/updater.py`, `update.json`): la UI e `draftbot update`
+  confrontano `update.json` locale con quello del branch del canale su GitHub. Quando una modifica va consigliata
+  all'utente: alzare `version`, aggiornare `date` e `notes`, e portare il commit sul branch del canale.
 - Le cache delle verifiche dello strato di imitazione stanno in `data/imitation/` (non versionate).
 
 Opzioni proposte all'utente per proseguire: (a) Fase 2 sulla struttura documentata, marcata come

@@ -31,6 +31,14 @@ messaggi del draft non vengono scritti nel log.
    ```
    In ogni nuovo Terminale ripeti `cd` e `source .venv/bin/activate`.
 
+**Aggiornare il tool.** Quando c'è un aggiornamento consigliato, all'avvio della UI compare un avviso in cima
+alla pagina (e nel Terminale) con il motivo e il pulsante **Aggiorna ora**: scarica la nuova versione da GitHub,
+sostituisce il codice e riavvia il server; la pagina si ricarica da sola. Non usarlo durante un draft.
+La cartella `data` (database e download) e la `.venv` non vengono toccate; una copia del codice precedente
+resta in `data/updates/`. Senza UI: `python -m draftbot update` (controlla) e
+`python -m draftbot update --install` (installa). Se hai una versione senza questa funzione, riscarica lo
+ZIP una volta a mano, sostituendo i file nella cartella e lasciando `data` e `.venv`.
+
 Il primo avvio del motore per un set impiega circa 30 secondi, anche di più su un Mac lento, perché
 prepara le cache; dopo ne bastano 2.
 
