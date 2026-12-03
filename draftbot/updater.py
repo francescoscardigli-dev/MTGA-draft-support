@@ -102,7 +102,8 @@ def install_blocker(root: Path = ROOT) -> str:
     return ""
 
 
-def check(root: Path = ROOT, fetch: Callable[[dict], dict] = fetch_remote_manifest) -> UpdateInfo:
+def check(root: Path = ROOT, fetch: Callable[[dict], dict] | None = None) -> UpdateInfo:
+    fetch = fetch or fetch_remote_manifest
     local = read_manifest(root)
     lv = int(local.get("version", 0))
     blocker = install_blocker(root)
