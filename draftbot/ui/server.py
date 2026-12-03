@@ -202,6 +202,12 @@ def create_app(log_path: Path | None, set_code: str | None = None, fmt: str | No
                              "version": updater.read_manifest().get("version", 0),
                              "attribution": ATTRIBUTION})
 
+    @app.get("/api/history")
+    def history_api() -> JSONResponse:
+        from .. import db, history
+        con = db.connect()
+        return JSONResponse({"rows": history.rows(con), **history.summary(con)})
+
     @app.get("/api/update")
     def update_state() -> JSONResponse:
         info = upd["info"]

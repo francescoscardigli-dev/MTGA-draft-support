@@ -10,3 +10,7 @@ pack_size: 14
 picks_per_turn: 1
 pass_directions: [left, right, left]
 best_of: 1
+# Fine dell'evento: 7 vittorie o 3 sconfitte. Dai draft data 17Lands TRK (23.785 draft, 2026-12-03): massimi di
+# event_match_wins e event_match_losses. Servono allo storico dei draft (vittorie attese).
+event_max_wins: 7
+event_max_losses: 3

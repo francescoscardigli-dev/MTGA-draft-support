@@ -185,6 +185,12 @@ dell'evento, usa `--set TRK --format premier`.
   pool il numero di interazioni prese; nei mazzi proposti il numero, con un avviso sotto 5. Il costruttore di
   mazzi conta circa mezzo punto di win rate per ogni interazione e preferisce splashare rimozioni; il valore dei
   pick invece non cambia (sui draft passati peggiorerebbe i consigli: `docs/phase13_report.md`).
+- **Incertezza** (dicembre 2026): accanto alla qualita' di ogni carta c'e' "±" (in punti, una deviazione standard)
+  e sulla barra una banda chiara della stessa ampiezza; nei mazzi proposti la win rate attesa ha accanto "±" (solo
+  l'incertezza delle qualita' delle carte). Due carte con qualita' che differiscono meno del loro "±" vanno lette
+  come quasi pari. Se il set non ha ancora partite pubblicate da 17Lands (TRK a inizio dicembre 2026) un riquadro
+  giallo lo dice: le qualita' vengono dal modello generico (±1,8 punti per carta in Premier, ±1,2 in Pick Two) e
+  la win rate attesa dei mazzi non e' calibrata su quel set.
 - Nei **mazzi proposti** compaiono le giocate da 2 mana, con un avviso sotto 6: sotto quella soglia i dati
   mostrano circa mezzo punto di win rate perso per ogni giocata mancante (`docs/curve_report.md`).
 
@@ -207,6 +213,18 @@ python -m draftbot review                                # pick per pick contro 
 
 Entrambi sono anche nella UI: il riquadro "Mazzi proposti" e la scheda "Revisione".
 
+**Storico** (scheda "Storico" della pagina, oppure `python -m draftbot history`): per ogni draft il mazzo che hai
+registrato in Arena con la sua win rate attesa (± incertezza), il migliore proposto dal motore e il risultato
+(vittorie-sconfitte, "in corso" finche' l'evento non finisce). In alto, per set e formato: win rate reale nelle
+partite contro quella attesa, e vittorie negli eventi finiti contro quelle attese (Premier: fino a 7 vittorie o 3
+sconfitte; Pick Two: 4 o 2, dai dati 17Lands). Serve a vedere se le stime del tool tornano con i tuoi risultati.
+- Lo storico si aggiorna da solo mentre la pagina e' aperta: tienila aperta anche mentre giochi le partite
+  dell'evento, oppure lancia `history` dopo (legge `Player.log` e `Player-prev.log`).
+- Arena riscrive il log a ogni avvio e tiene solo la sessione precedente: un draft giocato con il tool chiuso e
+  Arena riavviato due volte non e' piu' leggibile.
+- Con poche partite l'intervallo della win rate reale e' largo (con 10 partite circa ±30 punti): conta il
+  confronto su molti draft.
+
 ## 5. Comandi utili
 
 | Comando | A cosa serve |
@@ -215,6 +233,7 @@ Entrambi sono anche nella UI: il riquadro "Mazzi proposti" e la scheda "Revision
 | `stats TRK --format premier --colors WU` | per archetipo |
 | `recommend TRK --format premier --pack "A;B;C" --pool "D;E"` | consiglio da elenchi di carte |
 | `cards TRK --name Picard -v` | cercare una carta |
+| `history` | storico dei tuoi draft: mazzo, win rate attesa, risultato |
 | `log-drafts` | draft trovati nel log, con controlli di coerenza |
 | `log-clean <in> <out> --redact "<nome>"` | copia del log senza dati personali |
 | `sample-check FRA --format premier` | accordo del motore con il campione fisso di draft di giocatori forti (300 draft, pochi minuti; `--drafts 1000` per tutti) |

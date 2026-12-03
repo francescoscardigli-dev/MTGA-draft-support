@@ -65,6 +65,8 @@ class Engine:
     signal_model: object = None
     imitation: object = None
     hand_arch: dict | None = None     # Fase 14: database degli archetipi scritto a mano (spiegazioni)
+    game_data: bool = False           # il set ha game data (altrimenti qualita' dal solo modello generico)
+    q_sd: float = 0.0                 # incertezza tipica (mediana) della qualita' di una carta
 
 
 def load_engine(con, set_code: str, fmt: str) -> Engine:
@@ -77,6 +79,11 @@ def load_engine(con, set_code: str, fmt: str) -> Engine:
     eng = Engine(set_code, fmt, proj, Builder(proj.book, proj.model, proj.synergy, connections=proj.connections,
                                                      dependency=load_dependency(), copies=load_copies(fmt)),
                  db.arena_names(con, set_code))
+    import statistics
+    eng.game_data = bool(con.execute("SELECT COUNT(*) FROM stat_decks WHERE set_code=? AND format=?",
+                                     (set_code, fmt)).fetchone()[0])
+    sds = [c.q_sd for c in proj.book.cards.values() if not c.is_basic and c.q_sd > 0]
+    eng.q_sd = float(statistics.median(sds)) if sds else 0.0
     ex = load_extras(fmt)
     from .engine.imitation import load as load_imitation
     eng.imitation = load_imitation(fmt)
@@ -110,6 +117,8 @@ class LiveSession:
         self.seen: set[str] = set()
         self.warned: set[str] = set()
         self.last_event: dict | None = None
+        self.history_keys: dict[str, tuple] = {}         # draft -> stato gia' salvato nello storico
+        self.history_on = True
 
     def on_event(self, cb: Callable[[dict], None]) -> None:
         self.callbacks.append(cb)
@@ -148,10 +157,39 @@ class LiveSession:
         changed = False
         for ln in lines:
             kinds = self.parser.feed_line(ln)
-            if "pack" in kinds or "pool" in kinds or "pick" in kinds:
+            if "pack" in kinds or "pool" in kinds or "pick" in kinds or "complete" in kinds:
                 changed = True
         if changed:
             self.update()
+            self.update_history()
+
+    def update_history(self, builds: dict[str, list[dict]] | None = None) -> None:
+        """Salva nello storico i draft con novita' (risultati, mazzo registrato, build proposte). Non deve mai
+        fermare la lettura del log: gli errori diventano un messaggio."""
+        if not self.history_on:
+            return
+        from . import history
+        for d in self.parser.results():
+            if not d.set_code or not d.fmt:
+                continue
+            c = d.course
+            b = (builds or {}).get(d.draft_id)
+            key = (c.line if c else None, c.wins if c else None, c.losses if c else None, len(d.picks))
+            if b is None and self.history_keys.get(d.draft_id) == key:
+                continue
+            self.history_keys[d.draft_id] = key
+            try:
+                row = history.record(db.connect(), d, lambda s, f: self.engine(load_set(s).code, f), builds=b)
+            except Exception as e:
+                self.emit({"type": "error", "message": f"storico dei draft non aggiornato: {e}"})
+                continue
+            if row is not None and c is not None:
+                wr = f", attesa {row['deck_wr']:.0%}" if row.get("deck_wr") is not None else ""
+                msg = (f"storico: draft {d.draft_id[:8]} {row.get('deck_label') or 'mazzo non ancora registrato'}{wr}, risultato "
+                       f"{row.get('wins')}-{row.get('losses')}{' (finito)' if row.get('finished') else ''}")
+                self.emit({"type": "history", "message": msg, "draft_id": d.draft_id, "wins": row.get("wins"),
+                           "losses": row.get("losses"), "deck_label": row.get("deck_label"),
+                           "deck_wr": row.get("deck_wr"), "finished": row.get("finished")})
 
     def update(self) -> None:
         drafts = self.parser.results()
@@ -189,7 +227,9 @@ class LiveSession:
         full_pool = d.pool is not None and len(d.pool) >= fmt_cfg.pool_size
         if (total >= fmt_cfg.pool_size or d.completed or full_pool) and d.draft_id not in self.built:
             self.built.add(d.draft_id)
-            self.emit(self.build_event(eng, d))
+            ev = self.build_event(eng, d)
+            self.emit(ev)
+            self.update_history({d.draft_id: ev["builds"]})
 
     def _cards(self, eng: Engine, ids: list[int]):
         book = eng.projector.book
@@ -201,6 +241,17 @@ class LiveSession:
             else:
                 missing.append(g)
         return out, missing
+
+    @staticmethod
+    def quality_info(eng: Engine) -> dict:
+        """Da dove vengono le qualita' delle carte e quanto sono incerte (per l'avviso nella pagina)."""
+        if eng.game_data:
+            note = f"qualita' dalle partite del set (incertezza tipica ±{eng.q_sd * 100:.1f} punti per carta)"
+        else:
+            note = (f"{eng.set_code}: 17Lands non ha ancora pubblicato partite di questo set. Le qualita' vengono dal "
+                    f"modello generico (pick dei giocatori e set precedenti): incertezza tipica ±{eng.q_sd * 100:.1f} "
+                    f"punti per carta, e la win rate attesa dei mazzi non e' calibrata su questo set")
+        return {"game_data": eng.game_data, "q_sd": eng.q_sd, "note": note}
 
     def pick_event(self, eng: Engine, d, last, picks, fmt_cfg) -> dict:
         from .engine.pick import recommend
@@ -251,7 +302,9 @@ class LiveSession:
             "options": [{"cards": list(o.names), "value": o.value, "deck_gain": o.deck_gain,
                          "wheel_bonus": o.wheel_bonus, "explain": o.explain(), "p_strong": o.p_strong,
                          "themes": {n: info.roles(n) for n in o.names} if info else {}} for o in opts],
-            "pack_cards": [{"name": c.name, "q": None if c.is_basic else c.q, "colors": c.colors, "mv": c.mv,
+            "quality": self.quality_info(eng),
+            "pack_cards": [{"name": c.name, "q": None if c.is_basic else c.q, "q_sd": None if c.is_basic else c.q_sd,
+                            "colors": c.colors, "mv": c.mv,
                             "rarity": c.rarity, "wheel": wheel_probs.get(c.name), "links": links.get(c.name, [])}
                            for c in pack_order(pack)],
             "archetypes": dict(sorted(probs.items(), key=lambda kv: -kv[1])),
@@ -265,15 +318,18 @@ class LiveSession:
     def build_event(self, eng: Engine, d) -> dict:
         ids = d.pool if d.pool else d.picked_cards()
         pool, missing = self._cards(eng, ids)
+        from .history import build_uncertainty
         builds = eng.builder.best_builds(pool, k=3)
         return {"type": "build", "draft_id": d.draft_id, "set": eng.set_code, "format": eng.format,
+                "quality": self.quality_info(eng),
                 "builds": [{"label": b.label, "expected_wr": b.expected_wr, "score": b.score,
+                            "wr_sd": build_uncertainty(eng.builder, b),
                             "lands": b.n_lands, "basics": b.basics, "nonbasic_lands": [l.name for l in b.lands],
                             "curve": b.curve(), "notes": b.notes,
                             "alternatives": [{"card": a, "instead_of": o, "delta": d} for a, o, d in b.alternatives],
                             "two_drops": sum(c.mv == 2 for c in b.spells),
                             "interaction": sum(c.interaction for c in b.spells),
-                            "spells": [{"name": c.name, "q": c.q, "mv": c.mv} for c in b.spells]}
+                            "spells": [{"name": c.name, "q": c.q, "q_sd": c.q_sd, "mv": c.mv} for c in b.spells]}
                            for b in builds],
                 "unknown_ids": missing}
 
@@ -323,7 +379,15 @@ def print_event(ev: dict) -> None:
     elif t == "build":
         print(f"\nDraft finito: build proposte")
         for b in ev["builds"]:
-            print(f"  {b['label']}: win rate attesa {b['expected_wr']:.1%}, terre {b['lands']} {b['basics']}")
+            sd = f" ±{b['wr_sd']:.1%}" if b.get("wr_sd") is not None else ""
+            print(f"  {b['label']}: win rate attesa {b['expected_wr']:.1%}{sd}, terre {b['lands']} {b['basics']}")
+        q = ev.get("quality") or {}
+        if q and not q.get("game_data"):
+            print(f"  nota: {q['note']}")
+    elif t == "history":
+        wr = f", win rate attesa {ev['deck_wr']:.1%}" if ev.get("deck_wr") is not None else ""
+        print(f"[storico] draft {ev['draft_id'][:8]}: {ev.get('deck_label') or 'mazzo non ancora registrato'}{wr}, "
+              f"risultato {ev.get('wins')}-{ev.get('losses')}{' (finito)' if ev.get('finished') else ''}")
 
 
 def default_log() -> Path | None:

@@ -17,8 +17,12 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
   `sets/<CODICE>.tags.yaml`, `sets/<CODICE>.archetypes.yaml`, `formats/<nome>.yaml`.
 - Una modifica entra nel punteggio solo se le verifiche senza dati futuri non peggiorano (backtest su FRA,
   verifica dello strato di imitazione su FRA/EOE/OM1). Eccezioni decise con l'utente: vedi "Decisioni".
-- Branch di lavoro: quello assegnato alla sessione. Ultimo: `claude/eloquent-pasteur-kam3bb` (contiene tutto, anche `claude/funny-archimedes-nqmnao` e
-  `claude/sweet-wright-g3vo9g`).
+- Branch di lavoro: quello assegnato alla sessione. **Dal 2026-12-03 `main` contiene tutto** (PR #1: lavoro fino alla
+  Fase 21 + aggiornamento del tool). Ultimo branch: `claude/serene-lovelace-fkzitj` (storico e incertezza, da unire
+  su `main` con una PR dopo che l'utente ha provato l'aggiornamento automatico). Una nuova sessione parte da li'
+  (o da `main`, se la PR e' gia' unita).
+- `main` e' il canale degli aggiornamenti dell'utente: ci si arriva solo con pull request che l'utente unisce
+  (spesso da iPhone). Per consigliare l'aggiornamento: alzare `version` in `update.json` (vedi Note tecniche).
 
 ## Decisioni prese (approvate)
 
@@ -54,6 +58,33 @@ Numeri di riferimento (FRA, taglio 2026-10-13): motore top-1 Premier 51%, Pick T
 imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (91 al primo pick), non per dati peggiori.
 
 ## Cose da fare quando riprendiamo (in ordine)
+
+0. **Sessione del 2026-12-03** (branch `claude/serene-lovelace-fkzitj`, `update.json` versione 2):
+   - **Storico dei draft** (`draftbot/history.py`, tabella `my_drafts`; scheda "Storico" della UI; `draftbot history`):
+     mazzo registrato in Arena (`CourseDeck` del corso) con win rate attesa (valutatore, giocatore medio) e incertezza,
+     build proposte, vittorie e sconfitte (`CurrentWins`/`CurrentLosses`), fine evento (`CurrentModule: Complete` o
+     limiti del formato: Premier 7/3, Pick Two 4/2, dai draft data 17Lands TRK -> `formats/*.yaml`). Riepilogo per
+     set e formato: win rate reale (±95%) contro attesa, vittorie negli eventi finiti contro attese.
+     **Da verificare su un log reale con partite**: nei fixture ci sono solo i corsi fino alla scelta del mazzo
+     (0-0); che Arena riscriva il corso con le vittorie dopo ogni partita e' atteso ma non visto. Chiedere
+     all'utente il `Player.log` dopo il prossimo evento (ripulire con `log-clean`; `log-clean` tiene le righe dei corsi).
+   - **Incertezza** (proposta 4): `q_sd` di ogni carta nella busta (±, banda sulla barra), `wr_sd` dei mazzi (Monte
+     Carlo sulle qualita', 120 estrazioni, circa 0,1 s per mazzo qui), riquadro giallo se il set non ha game data
+     (`Engine.game_data`, `Engine.q_sd`). TRK oggi: ±1,8 punti per carta in Premier, ±1,2 in Pick Two (le qualita'
+     variano tra carte di circa ±3,3); mazzi circa ±1,4-1,5 punti. L'incertezza e' solo quella delle carte
+     (indipendenti): la calibrazione assoluta del set la dice lo storico.
+   - Corretto: su `main` (versione 1) l'avviso di aggiornamento resta visibile anche senza aggiornamenti
+     (`#update` display flex vinceva su `.hidden`); il pulsante risponde "nessun aggiornamento disponibile". Innocuo.
+   - **Prova dell'aggiornamento automatico su Windows** (mai fatta dal vivo): l'utente installa `main` (versione 1)
+     da ZIP, poi si unisce la PR di questo branch, e alla riapertura deve comparire "Aggiorna ora" (versione 2).
+     Controllare che `Avvia draft.bat` rilanci il server (codice d'uscita 75) e la pagina si ricarichi.
+   - Visto nei mazzi proposti (Fase 20, preesistente): tra le "quasi equivalenti" compaiono scambi con delta
+     **positivo** (es. +0,58): la ricerca locale del costruttore non trova sempre l'ottimo. Da guardare.
+   - Proposte fatte all'utente (2026-12-03), in attesa dopo queste: (2) creature presto nel valutatore (Fase 22),
+     (3) consiglio sul mulligan dai game data 17Lands (idea da mulligan_coach, MIT; serve leggere le partite dal
+     log), (5) database del client Arena su Windows, (6) modello di pick piu' flessibile (idea da RyanSaxe/mtg,
+     Apache-2.0). Scartate: Monte Carlo del mazzo, overlay che legge la memoria di Arena.
+   - Attivita' programmata (in questa sessione cloud): controllo giornaliero alle 11:17 dei game data TRK.
 
 1. **Fase 16 (2026-11-29, approvata 2026-11-30)** (`docs/phase16_report.md`): pannello "piano" nella UI (`engine/plan.py`:
    coppia che si costruisce, mazzo atteso, apertura per coppia, carte utilizzabili, avviso di cambio oltre 0,2 punti,
@@ -176,7 +207,9 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
 
 ```bash
 pip install -e .[dev,ui]
-python -m pytest                                  # 148 test
+python -m pytest                                  # 170 test
+python -m draftbot history                        # storico dei draft (legge Player.log e Player-prev.log)
+python -m draftbot update [--install]             # aggiornamento del tool da main
 python -m draftbot add-set TRK                    # e FRA, HOB, MSH (prior), EOE, OM1 (verifiche)
 python -m draftbot update-data TRK                # tutti i set: circa 10-15 minuti
 python -m draftbot recommend TRK --format pick_two --pack "..." --pool "..."
