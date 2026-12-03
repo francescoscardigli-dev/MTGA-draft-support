@@ -77,16 +77,32 @@ def name_map(con: sqlite3.Connection, set_code: str, names: list[str]) -> tuple[
 # --------------------------------------------------------------------------- download
 
 def cached_dataset(ds: seventeenlands.Dataset, *, force: bool = False, log: Callable[[str], None] = print) -> Path:
+    """Scarica il file del dataset, o riusa la copia locale se e' ancora quella pubblicata.
+
+    La copia locale vale se coincidono la data ``last_updated`` dell'indice e la firma del file sul
+    server (data di modifica e dimensione): 17Lands puo' ripubblicare un file senza cambiare la data
+    dell'indice. Se la firma non e' leggibile (rete), si decide con la sola data dell'indice; una copia
+    scaricata senza firma (versioni precedenti del tool) si riscarica una volta.
+    """
     d = raw_dir("17lands")
     path = d / ds.url.rsplit("/", 1)[-1]
     meta = path.with_suffix(path.suffix + ".json")
+    remote = seventeenlands.remote_signature(ds.url)
     if not force and path.exists() and meta.exists():
-        if json.loads(meta.read_text()).get("last_updated") == ds.last_updated:
+        old = json.loads(meta.read_text())
+        same_index = old.get("last_updated") == ds.last_updated
+        same_file = remote is None or old.get("remote") == remote
+        if same_index and same_file:
             log(f"  cache: {path.name} (aggiornato da 17Lands il {ds.last_updated[:10]})")
             return path
+        if same_index:
+            log(f"  {path.name}: file ripubblicato da 17Lands ({remote.get('last_modified') or 'nuova versione'})")
     log(f"  download: {ds.url}")
     seventeenlands.download(ds.url, path)
-    meta.write_text(json.dumps(seventeenlands.dataset_meta(ds)))
+    info = seventeenlands.dataset_meta(ds)
+    if remote is not None:
+        info["remote"] = remote
+    meta.write_text(json.dumps(info))
     return path
 
 

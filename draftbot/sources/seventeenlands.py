@@ -52,6 +52,21 @@ def download(url: str, dest: Path) -> Path:
     return dest
 
 
+def remote_signature(url: str) -> dict[str, str] | None:
+    """Data di modifica e dimensione del file sul server (richiesta HEAD), o None se non disponibili.
+
+    Serve a riconoscere un file ripubblicato: la data ``last_updated`` dell'indice non sempre cambia
+    quando 17Lands ricarica i file (verificato il 2026-12-03 su FRA).
+    """
+    try:
+        with net.request(url, method="HEAD", timeout=30, retries=1) as r:
+            sig = {"last_modified": r.headers.get("Last-Modified", ""),
+                   "content_length": r.headers.get("Content-Length", "")}
+    except (net.NetError, OSError):
+        return None
+    return sig if any(sig.values()) else None
+
+
 def read_cards_csv(path: Path) -> list[dict[str, str]]:
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))

@@ -25,14 +25,15 @@ def _throttle(host: str, min_interval: float) -> None:
 
 
 def request(url: str, *, data: bytes | None = None, headers: dict[str, str] | None = None,
-            min_interval: float = 0.0, retries: int = 3, timeout: float = 60.0):
+            min_interval: float = 0.0, retries: int = 3, timeout: float = 60.0,
+            method: str | None = None):
     host = urllib.parse.urlsplit(url).netloc
     h = {"User-Agent": USER_AGENT, "Accept": "*/*"}
     h.update(headers or {})
     for attempt in range(retries + 1):
         _throttle(host, min_interval)
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=timeout)
+            return urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h, method=method), timeout=timeout)
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
                 time.sleep(2 ** attempt)

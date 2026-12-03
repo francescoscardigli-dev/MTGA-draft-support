@@ -88,6 +88,8 @@ Note tecniche da ricordare:
   `format_for(formato, set)`, non `load_format`, dove il set e' noto.
 - Modelli generici in `priors/`: prior, mazzo (con fixing e splash), extras (wheel, flusso), imitazione.
   Rigenerazione: vedi `docs/guida.md` sezione 7 e `docs/phase10_report.md`.
+- `update-data` riscarica un file 17Lands se cambia la data dell'indice **o** la firma del file sul server
+  (Last-Modified, dimensione): l'indice non sempre cambia data quando 17Lands ripubblica (FRA, 2026-12-03).
 - Le cache delle verifiche dello strato di imitazione stanno in `data/imitation/` (non versionate).
 
 Opzioni proposte all'utente per proseguire: (a) Fase 2 sulla struttura documentata, marcata come

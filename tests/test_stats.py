@@ -185,3 +185,33 @@ def test_archetype_ratings_start_from_overall_estimate():
     assert (arch["prior_src"] == "carta, tutti i mazzi").all()
     # nel set finto tutti i mazzi sono WU: la stima per archetipo coincide con quella complessiva
     assert np.allclose(arch["gih_bayes"], overall["gih_bayes"], atol=1e-3)
+
+
+# ------------------------------------------------------------------ cache dei file 17Lands
+
+def test_cached_dataset_detects_republished_file(monkeypatch):
+    """Un file ripubblicato con la stessa data nell'indice si riscarica (firma del server cambiata)."""
+    from draftbot.sources import seventeenlands as sl
+
+    ds = sl.Dataset("XYZ", "PremierDraft", "game", "https://example.invalid/game_data_public.XYZ.csv.gz", "2026-11-26")
+    downloads = []
+    sig = {"last_modified": "Sun, 22 Nov 2026 18:52:20 GMT", "content_length": "100"}
+
+    def fake_download(url, dest):
+        downloads.append(url)
+        dest.write_bytes(b"x")
+        return dest
+
+    monkeypatch.setattr(sl, "download", fake_download)
+    monkeypatch.setattr(sl, "remote_signature", lambda url: dict(sig))
+    log = []
+    ing.cached_dataset(ds, log=log.append)
+    ing.cached_dataset(ds, log=log.append)
+    assert len(downloads) == 1                      # stessa firma: cache
+    sig["last_modified"] = "Thu, 03 Dec 2026 10:00:00 GMT"
+    ing.cached_dataset(ds, log=log.append)
+    assert len(downloads) == 2                      # ripubblicato: si riscarica
+    assert any("ripubblicato" in m for m in log)
+    monkeypatch.setattr(sl, "remote_signature", lambda url: None)
+    ing.cached_dataset(ds, log=log.append)
+    assert len(downloads) == 2                      # firma non leggibile: decide la data dell'indice
