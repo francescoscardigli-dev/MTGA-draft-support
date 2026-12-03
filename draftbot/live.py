@@ -67,6 +67,14 @@ class Engine:
     hand_arch: dict | None = None     # Fase 14: database degli archetipi scritto a mano (spiegazioni)
     game_data: bool = False           # il set ha game data (altrimenti qualita' dal solo modello generico)
     q_sd: float = 0.0                 # incertezza tipica (mediana) della qualita' di una carta
+    affinity: object = None           # Fase 22c: modello dei pick del set (preferenze e affinita' con il pool)
+
+    def imitation_args(self):
+        """Argomento ``imitation`` di ``recommend``: strato, popolarita', popolarita' per archetipo, modello dei pick."""
+        if self.imitation is None:
+            return None
+        cx = getattr(self.projector, "connections", None)
+        return (self.imitation, self.pop, cx.conn.pick_dev if cx is not None else None, self.affinity)
 
 
 def load_engine(con, set_code: str, fmt: str) -> Engine:
@@ -87,6 +95,12 @@ def load_engine(con, set_code: str, fmt: str) -> Engine:
     ex = load_extras(fmt)
     from .engine.imitation import load as load_imitation
     eng.imitation = load_imitation(fmt)
+    # Fase 22c: con il modello dei pick del set (stimato da Prepara sui draft data) lo strato con la variabile in piu'
+    from .engine import affinity as aff
+    am = aff.load(aff.model_path(set_code, fmt))
+    im_aff = load_imitation(fmt, affinity=True) if am is not None else None
+    if am is not None and im_aff is not None:
+        eng.affinity, eng.imitation = am, im_aff
     if eng.imitation is not None and not eng.pop:
         from .engine.phase7check import popularity
         eng.pop = popularity(con, set_code, fmt, None)
@@ -270,9 +284,7 @@ class LiveSession:
             sig_summary = st.colors_summary()
             pair_summary = st.pairs_summary()
         wheel_fn = (lambda rem: eng.wheel.survival(rem, fmt_cfg, eng.pop)) if eng.wheel is not None else None
-        cx0 = getattr(eng.projector, "connections", None)
-        imit = ((eng.imitation, eng.pop, cx0.conn.pick_dev if cx0 is not None else None)
-                if eng.imitation is not None else None)
+        imit = eng.imitation_args()
         opts, probs = recommend(eng.projector, pool, pack, k=self.k, extra_logits=xl, wheel=wheel_fn, shift=shift,
                                 imitation=imit)
         from .engine.plan import draft_plan
@@ -295,12 +307,22 @@ class LiveSession:
         for c in pack:   # Fase 13: interazione
             if c.interaction:
                 links.setdefault(c.name, []).insert(0, "interazione (rimozione o contromagia)")
+        pick_model = {}
+        if eng.affinity is not None and getattr(eng.imitation, "uses_affinity", False):   # Fase 22c
+            from .engine.affinity import explain as aff_explain
+            prog = min((len(pool) / fmt_cfg.picks_per_turn) / max(fmt_cfg.total_picks - 1, 1), 1.0)
+            pnames = [c.name for c in pool]
+            for o in opts:
+                for n in o.names:
+                    if n not in pick_model:
+                        pick_model[n] = aff_explain(eng.affinity, n, pnames, prog)
         return {
             "type": "pick", "draft_id": d.draft_id, "set": eng.set_code, "format": eng.format,
             "pack": last.pack + 1, "pick": last.pick + 1, "pool_size": len(pool),
             "wheel_possible": last.pick + fmt_cfg.pod_size < fmt_cfg.picks_per_pack,
             "options": [{"cards": list(o.names), "value": o.value, "deck_gain": o.deck_gain,
                          "wheel_bonus": o.wheel_bonus, "explain": o.explain(), "p_strong": o.p_strong,
+                         "pick_model": {n: pick_model.get(n) for n in o.names if pick_model.get(n)},
                          "themes": {n: info.roles(n) for n in o.names} if info else {}} for o in opts],
             "quality": self.quality_info(eng),
             "pack_cards": [{"name": c.name, "q": None if c.is_basic else c.q, "q_sd": None if c.is_basic else c.q_sd,

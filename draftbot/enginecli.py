@@ -67,6 +67,13 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     fi.add_argument("--train", type=int, default=400)
     fi.add_argument("--test", type=int, default=300)
     fi.add_argument("--out", type=Path, help="scrive qui il resoconto della verifica")
+    fi.add_argument("--affinity", action="store_true",
+                    help="Fase 22c: con il modello dei pick del set come variabile in piu' (file a parte)")
+
+    fa = sub.add_parser("fit-affinity", help="stima il modello dei pick del set dai draft data (Fase 22c)")
+    fa.add_argument("code")
+    fa.add_argument("--format", dest="fmt", help="un solo formato (default: tutti quelli del set)")
+    fa.add_argument("--force", action="store_true", help="ristima anche se i draft data non sono cambiati")
 
     lv = sub.add_parser("live", help="segue Player.log e suggerisce i pick in tempo reale")
     lv.add_argument("--log", type=Path, help="percorso di Player.log (default: quello standard)")
@@ -103,6 +110,8 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     sc.add_argument("code")
     sc.add_argument("--format", dest="fmt", required=True)
     sc.add_argument("--drafts", type=int, default=300, help="primi N draft del campione (300 rapido, 1000 tutti)")
+    sc.add_argument("--pick-model", choices=("campione", "off"), default="campione",
+                    help="modello dei pick del set (Fase 22c): stimato senza i draft del campione, oppure spento")
 
     rv = sub.add_parser("review", help="revisione post-draft di un draft letto da Player.log")
     rv.add_argument("--log", type=Path)
@@ -242,6 +251,30 @@ def run(args: argparse.Namespace) -> int:
         print(ATTRIBUTION)
         return 0
 
+    if args.command == "fit-affinity":
+        from .engine import affinity as aff
+        cfg = load_set(args.code)
+        fmts = [args.fmt] if args.fmt else list(cfg.formats)
+        for f in fmts:
+            try:
+                if not args.force and aff.is_current(cfg.code, f):
+                    print(f"{cfg.code} {f}: modello dei pick gia' aggiornato")
+                    continue
+                aff.fit_for_set(cfg.code, f)
+            except FileNotFoundError as e:
+                print(f"{cfg.code} {f}: {e}")
+        print(ATTRIBUTION)
+        return 0
+
+    if args.command == "fit-imitation" and args.affinity:
+        from .engine import imitation, imitationfit
+        m, lines = imitationfit.run(con, args.sets, args.fmt, args.prior_sets, imitation.load(args.fmt))
+        path = imitation.save(m, args.fmt, affinity=True)
+        print(f"Scritto: {path}")
+        if args.out:
+            args.out.write_text("\n".join(lines) + "\n\n" + ATTRIBUTION + "\n", encoding="utf-8")
+        return 0
+
     if args.command == "fit-imitation":
         from .engine import imitation, imitationcheck
         lines, allp = [], []
@@ -306,7 +339,7 @@ def run(args: argparse.Namespace) -> int:
 
     if args.command == "sample-check":
         from .engine.sample import check
-        check(args.code, args.fmt, args.drafts)
+        check(args.code, args.fmt, args.drafts, pick_model=args.pick_model)
         return 0
 
     if args.command == "review":
@@ -435,13 +468,19 @@ def run(args: argparse.Namespace) -> int:
         fmt_cfg = format_for(args.fmt, code)
         wheel_fn = lambda rem: ex.wheel.survival(rem, fmt_cfg, pop)
         wprobs = dict(zip((c.name for c in pack), ex.wheel.survival(pack, fmt_cfg, pop)))
+    from .engine import affinity as aff
     from .engine.imitation import load as load_imitation
     im = load_imitation(args.fmt)
+    am = aff.load(aff.model_path(code, args.fmt))       # Fase 22c: modello dei pick del set, se stimato
+    if am is not None and load_imitation(args.fmt, affinity=True) is not None:
+        im = load_imitation(args.fmt, affinity=True)
+    else:
+        am = None
     imit = None
     if im is not None and pack:
         from .engine.phase7check import popularity
         imit = (im, popularity(con, code, args.fmt, None),
-                proj.connections.conn.pick_dev if proj.connections is not None else None)
+                proj.connections.conn.pick_dev if proj.connections is not None else None, am)
     opts, probs = recommend(proj, pool, pack, k=args.k, wheel=wheel_fn, imitation=imit)
     if imit is not None:
         print("Ordine: probabilita' di scelta di un giocatore forte (strato di imitazione); il valore e' quello del motore")

@@ -36,7 +36,8 @@ from .book import Card
 from .pick import Option
 
 FEATURES = ("value", "q", "pop", "fit", "rare", "gold", "land",
-            "value_early", "q_early", "pop_early", "fit_early", "pop_arch")
+            "value_early", "q_early", "pop_early", "fit_early", "pop_arch", "affinity")
+BASE_FEATURES = FEATURES[:-1]   # senza il modello dei pick per set (Fase 22c): il file usato quando manca
 
 
 @dataclass
@@ -59,19 +60,27 @@ class ImitationModel:
     n_picks: int = 0
     loglik: float = 0.0
     notes: list[str] = field(default_factory=list)
+    temperature: float = 1.0   # Fase 22c: le probabilita' si calcolano con i punteggi divisi per questo numero
 
     def scores(self, X: np.ndarray) -> np.ndarray:
-        return X @ self.coef
+        # X puo' non avere la colonna del modello dei pick (coefficiente 0 nei modelli che non la usano)
+        k = min(X.shape[1], len(self.coef))
+        return X[:, :k] @ self.coef[:k]
 
     def probs(self, X: np.ndarray) -> np.ndarray:
-        s = self.scores(X)
+        s = self.scores(X) / self.temperature
         e = np.exp(s - s.max())
         return e / e.sum()
+
+    @property
+    def uses_affinity(self) -> bool:
+        return "affinity" in self.features and abs(self.coef[FEATURES.index("affinity")]) > 0
 
     # -- salvataggio ---------------------------------------------------------------------------
     def to_dict(self) -> dict:
         return {"features": list(self.features), "coef": [float(x) for x in self.coef], "l2": float(self.l2),
-                "n_picks": int(self.n_picks), "loglik": float(self.loglik), "notes": list(self.notes)}
+                "n_picks": int(self.n_picks), "loglik": float(self.loglik), "temperature": float(self.temperature),
+                "notes": list(self.notes)}
 
     @classmethod
     def from_dict(cls, d: dict) -> "ImitationModel":
@@ -83,21 +92,23 @@ class ImitationModel:
         saved = dict(zip(feats, d["coef"]))
         coef = np.array([float(saved.get(f, 0.0)) for f in FEATURES])
         return cls(coef, FEATURES, d.get("l2", 1.0), d.get("n_picks", 0),
-                   d.get("loglik", 0.0), list(d.get("notes", [])))
+                   d.get("loglik", 0.0), list(d.get("notes", [])), float(d.get("temperature", 1.0)))
 
 
-def model_path(fmt: str) -> Path:
-    return ROOT / "priors" / f"{fmt}_imitation.yaml"
+def model_path(fmt: str, affinity: bool = False) -> Path:
+    """``<formato>_imitation.yaml``: senza il modello dei pick (set con pochi draft data);
+    ``<formato>_imitation_affinity.yaml`` (Fase 22c): con il modello dei pick come variabile in piu'."""
+    return ROOT / "priors" / f"{fmt}_imitation{'_affinity' if affinity else ''}.yaml"
 
 
-def save(model: ImitationModel, fmt: str) -> Path:
-    p = model_path(fmt)
+def save(model: ImitationModel, fmt: str, affinity: bool = False) -> Path:
+    p = model_path(fmt, affinity)
     p.write_text(yaml.safe_dump(model.to_dict(), sort_keys=False, allow_unicode=True), encoding="utf-8")
     return p
 
 
-def load(fmt: str) -> ImitationModel | None:
-    p = model_path(fmt)
+def load(fmt: str, affinity: bool = False) -> ImitationModel | None:
+    p = model_path(fmt, affinity)
     if not p.is_file():
         return None
     return ImitationModel.from_dict(yaml.safe_load(p.read_text(encoding="utf-8")))
@@ -117,7 +128,10 @@ def arch_pop_value(cards, probs: dict[str, float], arch_pop: dict[str, dict[str,
 
 
 def option_features(options: Sequence[Option], probs: dict[str, float], pop: dict[str, float],
-                    progress: float, arch_pop: dict[str, dict[str, float]] | None = None) -> np.ndarray:
+                    progress: float, arch_pop: dict[str, dict[str, float]] | None = None,
+                    affinity: np.ndarray | None = None) -> np.ndarray:
+    """Variabili delle opzioni. Senza ``affinity`` (punteggi del modello dei pick, uno per opzione) le colonne
+    sono quelle di ``BASE_FEATURES``; con, quelle di ``FEATURES``."""
     early = 1.0 - progress
     rows = []
     for o in options:
@@ -130,15 +144,24 @@ def option_features(options: Sequence[Option], probs: dict[str, float], pop: dic
         land = sum(c.is_land and not c.is_basic for c in o.cards)
         pa = arch_pop_value(o.cards, probs, arch_pop)
         rows.append([v, q, pp, fit, rare, gold, land, v * early, q * early, pp * early, fit * early, pa])
-    return np.array(rows, dtype=float)
+    X = np.array(rows, dtype=float)
+    if affinity is not None:
+        X = np.column_stack([X, affinity])
+    return X
 
 
 def rerank(model: ImitationModel, options: list[Option], probs: dict[str, float], pop: dict[str, float],
-           progress: float, arch_pop: dict[str, dict[str, float]] | None = None) -> list[tuple[Option, float]]:
-    """Opzioni riordinate per probabilita' di scelta di un giocatore forte."""
+           progress: float, arch_pop: dict[str, dict[str, float]] | None = None, affinity=None,
+           pool: list[str] | None = None) -> list[tuple[Option, float]]:
+    """Opzioni riordinate per probabilita' di scelta di un giocatore forte. ``affinity``: modello dei pick del set
+    (Fase 22c), usato se il modello dello strato ha la variabile; ``pool``: nomi delle carte gia' prese."""
     if not options:
         return []
-    p = model.probs(option_features(options, probs, pop, progress, arch_pop))
+    aff = None
+    if affinity is not None and model.uses_affinity:
+        from .affinity import option_affinity
+        aff = option_affinity(affinity, [tuple(sorted(o.names)) for o in options], pool or [], progress)
+    p = model.probs(option_features(options, probs, pop, progress, arch_pop, aff))
     # Fase 22b: un'opzione con una terra base va in fondo se ce n'e' una senza (le basi non servono: se ne
     # hanno quante se ne vuole). Lo strato le metteva prima in circa il 3% dei pick (fine busta: qualita' 0 per
     # convenzione, popolarita' di ripiego, adatte a ogni archetipo); i forti le prendono in 12 pick su 12.600.
@@ -184,7 +207,7 @@ def fit(picks: Sequence[PickFeatures], l2: float = 1.0, iters: int = 50, cols: S
             break
     coef = np.zeros(k)
     coef[idx] = b / sd
-    feats = FEATURES + tuple(f"extra{i}" for i in range(k - len(FEATURES)))
+    feats = FEATURES[:k] + tuple(f"extra{i}" for i in range(k - len(FEATURES)))
     return ImitationModel(coef, feats, l2, len(picks), ll)
 
 

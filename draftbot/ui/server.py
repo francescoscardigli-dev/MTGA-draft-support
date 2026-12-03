@@ -379,6 +379,17 @@ def prepare_set(code: str, fmt: str, publish, update: bool = True) -> bool:
                 publish({"type": "error", "message": f"dati 17Lands di {real} {FORMAT_LABEL[fmt]} non disponibili"})
                 return False
             publish({"type": "setup", "message": "aggiornamento non riuscito: uso i dati gia' scaricati"})
+    # Fase 22c: modello dei pick del set dai draft data (solo se mancano o sono cambiati; 1-3 minuti). Se non
+    # riesce (pochi draft, niente draft data) lo strato di imitazione resta quello senza modello.
+    try:
+        from ..engine import affinity as aff
+        current = aff.is_current(real, fmt)
+    except Exception:
+        current = True      # niente draft data: niente da stimare
+    if not current and not _run_step(["fit-affinity", real, "--format", fmt], publish,
+                                     f"stimo il modello dei pick di {real} {FORMAT_LABEL[fmt]} dai draft data "
+                                     f"(1-3 minuti, solo quando i dati cambiano)..."):
+        publish({"type": "setup", "message": "modello dei pick non stimato: uso lo strato di imitazione senza"})
     publish({"type": "setup", "message": "preparo il motore (al primo uso puo' volerci qualche minuto)..."})
     return True
 

@@ -80,3 +80,56 @@ def test_rerank_puts_basic_lands_last():
     assert ranked[0][0].names == ("Weak Red Card",) and ranked[1][1] == 0.0
     only = rerank(m, opts[:1], {"WU": 1.0}, {}, 0.9)                         # solo basi: resta
     assert only[0][1] == 1.0
+
+
+def test_save_load_and_option_scores(tmp_path):
+    tr = _synthetic(seed=6)
+    m = af.fit(tr, dim=4, epochs=2, batch=64, log=lambda s: None)
+    p = af.save(m, tmp_path / "X_premier.npz", {"source": "firma", "drafts": 3000})
+    m2 = af.load(p)
+    assert m2.cards == m.cards and np.allclose(m2.U, m.U) and any("firma" in n for n in m2.notes)
+    sc = af.option_affinity(m2, [("c1",), ("c2",), ("c1", "c2"), ("sconosciuta",)], ["c0", "c2"], 0.3)
+    one = m2.score_names(["c1", "c2"], ["c0", "c2"], 0.3)
+    assert np.isclose(sc[2], one["c1"] + one["c2"]) and sc[3] == min(one.values())
+    ex = af.explain(m2, "c28", ["c0", "c2", "c4"], 0.5)
+    assert set(ex) == {"own", "phase", "affinity", "up", "down"}
+    assert af.explain(m2, "sconosciuta", [], 0.5) is None
+    assert af.load(tmp_path / "manca.npz") is None
+
+
+def test_imitation_model_with_affinity_and_temperature():
+    from draftbot.engine.imitation import BASE_FEATURES, FEATURES, ImitationModel
+    old = ImitationModel.from_dict({"features": list(BASE_FEATURES), "coef": [1.0] + [0.0] * 11})
+    assert not old.uses_affinity and len(old.coef) == len(FEATURES)
+    X12 = np.array([[1.0] + [0.0] * 11, [0.0] * 12])
+    assert np.allclose(old.scores(X12), [1.0, 0.0])                     # senza la colonna del modello
+    new = ImitationModel.from_dict({"features": list(FEATURES), "coef": [1.0] + [0.0] * 11 + [2.0],
+                                    "temperature": 2.0})
+    assert new.uses_affinity and new.temperature == 2.0
+    X13 = np.column_stack([X12, [0.0, 1.0]])
+    assert np.allclose(new.scores(X13), [1.0, 2.0])
+    p = new.probs(X13)
+    assert np.isclose(p[1] / p[0], np.exp(0.5))                          # (2 - 1) / temperatura 2
+    assert ImitationModel.from_dict(new.to_dict()).temperature == 2.0
+
+
+def test_rerank_uses_affinity_model_when_layer_has_it():
+    from draftbot.engine.imitation import FEATURES, ImitationModel, rerank
+    from draftbot.engine.pick import Option
+
+    class C:
+        def __init__(self, name):
+            self.name, self.q, self.colors, self.rarity = name, 0.0, "R", "common"
+            self.is_land = self.is_basic = False
+
+    tr = _synthetic(seed=1)
+    aff = af.fit(tr, dim=4, epochs=8, batch=64, lr=0.05, l2=1e-5, log=lambda s: None)
+    opts = [Option((C("c28"),), 0.0, {}), Option((C("c29"),), 0.0, {})]
+    coef = np.zeros(len(FEATURES))
+    coef[FEATURES.index("affinity")] = 1.0
+    layer = ImitationModel(coef)
+    even = rerank(layer, opts, {"WU": 1.0}, {}, 0.5, affinity=aff, pool=["c0", "c2", "c4"])
+    odd = rerank(layer, opts, {"WU": 1.0}, {}, 0.5, affinity=aff, pool=["c1", "c3", "c5"])
+    assert even[0][0].names == ("c28",) and odd[0][0].names == ("c29",)
+    same = rerank(layer, opts, {"WU": 1.0}, {}, 0.5)                    # senza modello: punteggi uguali
+    assert np.isclose(same[0][1], 0.5)

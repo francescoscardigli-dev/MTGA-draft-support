@@ -29,9 +29,7 @@ def review_draft(eng, draft) -> dict:
             continue
         pool, pack = cards(pool_ids), cards(p.pack_cards)
         taken = sorted(names.get(g, f"#{g}") for g in p.picked)
-        cx = getattr(eng.projector, "connections", None)
-        imit = ((eng.imitation, eng.pop, cx.conn.pick_dev if cx is not None else None)
-                if getattr(eng, "imitation", None) is not None else None)
+        imit = eng.imitation_args() if hasattr(eng, "imitation_args") else None
         opts, probs = recommend(eng.projector, pool, pack, k=10_000, wheel=wheel_fn, imitation=imit)
         ranking = [tuple(sorted(o.names)) for o in opts]
         rank = ranking.index(tuple(taken)) + 1 if tuple(taken) in ranking else None

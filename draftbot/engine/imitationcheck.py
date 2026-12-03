@@ -15,7 +15,7 @@ import numpy as np
 from ..config import format_for
 from ..paths import data_dir
 from .backtest import _cards, _phase, archetype_samples, final_colors, read_drafts
-from .imitation import FEATURES, PickFeatures, agreement, fit, option_features, paired_ci
+from .imitation import BASE_FEATURES, FEATURES, PickFeatures, agreement, fit, option_features, paired_ci
 from .pick import recommend
 from .projection import Projector, fit_lambda
 from .signals import SignalBaseline, SignalModel, SignalState, fit_future_shift, future_shift
@@ -125,12 +125,12 @@ def evaluate(train, test, log=print) -> dict:
     eng1, eng3, eng_pd = agreement(test, lambda p: p.X[:, vi])
     res = {"engine": (eng1, eng3)}
     log(f"motore: top-1 {eng1:.1%}, top-3 {eng3:.1%} ({len(test)} pick)")
-    old = [i for i, f in enumerate(FEATURES) if f != "pop_arch"]
+    old = [i for i, f in enumerate(BASE_FEATURES) if f != "pop_arch"]
     variants = {
         "valore + qualita' + popolarita'": [FEATURES.index(f) for f in ("value", "q", "pop")],
         "+ fit e carte": [FEATURES.index(f) for f in ("value", "q", "pop", "fit", "rare", "gold", "land")],
         "completo senza archetipo (Fase 10)": old,
-        "completo (con popolarita' per archetipo)": list(range(len(FEATURES))),
+        "completo (con popolarita' per archetipo)": list(range(len(BASE_FEATURES))),
     }
     models = {}
     for name, cols in variants.items():

@@ -17,8 +17,10 @@ un giorno di taglio. Nessun dato di un set nel codice: i parametri si stimano da
 
 from __future__ import annotations
 
+import json
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -28,6 +30,17 @@ from ..stats.ingest import tier_of
 from .backtest import _h, draft_data_path
 
 MAX_POOL = 45
+# Nel tool (Fase 22c): servono almeno MIN_DRAFTS draft (con 1.000 si ha circa tre quarti del guadagno); se ne usano
+# al massimo MAX_DRAFTS, per la memoria e il tempo sul computer dell'utente (FRA: 10.000 draft 64,1% contro 65,1%
+# con tutti).
+MIN_DRAFTS = 1000
+MAX_DRAFTS = 20000
+DIM = 12
+
+
+def late_turns(fmt_cfg) -> int:
+    """Turni finali di ogni busta 'di risulta' (Fase 22b: carte quasi mai giocate): Premier 3, Pick Two 2."""
+    return 3 if fmt_cfg.picks_per_turn == 1 else 2
 
 
 @dataclass
@@ -52,9 +65,11 @@ class PickData:
 
 def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str | None = None,
                tiers: tuple[str, ...] | None = None, max_drafts: int | None = None, seed: int = 0,
-               exclude: set[str] | None = None, chunksize: int = 50_000, log=print) -> PickData:
+               exclude: set[str] | None = None, skip_late: bool = False, chunksize: int = 50_000,
+               log=print) -> PickData:
     """Pick dei draft data 17Lands in forma compatta. ``max_drafts``: campione casuale riproducibile;
-    ``exclude``: draft id da lasciare fuori (es. quelli usati per stimare lo strato di imitazione)."""
+    ``exclude``: draft id da lasciare fuori (es. quelli usati per stimare lo strato di imitazione);
+    ``skip_late``: senza gli ultimi turni di ogni busta (``late_turns``)."""
     from .deckmodel import canonical_names
     path = draft_data_path(set_code, fmt)
     fcfg = format_for(fmt, set_code)
@@ -94,6 +109,8 @@ def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str 
             m &= tier.isin(tiers)
         if exclude:
             m &= ~ch["draft_id"].isin(exclude)
+        if skip_late:
+            m &= ch["pick_number"].astype(int) < fcfg.picks_per_pack - late_turns(fcfg)
         if max_drafts:
             hv = ch["draft_id"].map(lambda s: _h(s, seed) % 1_000_000 / 1_000_000)
             m &= hv < (frac if frac is not None else 1.0)
@@ -305,3 +322,113 @@ def evaluate(model: AffinityModel, data: PickData) -> tuple[float, float]:
         e = np.exp(s - best)
         ll += np.log(e[hit].sum() / e.sum())
     return t1 / len(data), ll / len(data)
+
+
+# --------------------------------------------------------------------------- nel tool (Fase 22c)
+
+def option_affinity(model: AffinityModel, keys: list[tuple[str, ...]], pool: list[str], progress: float
+                    ) -> np.ndarray:
+    """Punteggio del modello per ogni opzione (somma sulle sue carte: in Pick Two la coppia). Le carte che il
+    modello non conosce prendono il punteggio piu' basso della busta."""
+    names = sorted({n for k in keys for n in k})
+    sc = model.score_names(names, pool or [], progress)
+    lo = min(sc.values()) if sc else 0.0
+    return np.array([sum(sc.get(n, lo) for n in k) for k in keys])
+
+
+def explain(model: AffinityModel, card: str, pool: list[str], progress: float, top: int = 2) -> dict | None:
+    """Scomposizione del punteggio di una carta: preferenza propria, fase del draft, affinita' con il pool e le
+    carte del pool che la alzano o la abbassano di piu'."""
+    ix = model.index
+    if card not in ix:
+        return None
+    c = ix[card]
+    cnt: dict[str, int] = {}
+    for n in pool:
+        if n in ix:
+            cnt[n] = cnt.get(n, 0) + 1
+    n = max(sum(cnt.values()), 1)
+    contrib = {q: k * float(model.U[c] @ model.V[ix[q]]) / n for q, k in cnt.items()}
+    pos = sorted(((v, q) for q, v in contrib.items() if v > 0.02), reverse=True)[:top]
+    neg = sorted((v, q) for q, v in contrib.items() if v < -0.02)[:top]
+    return {"own": float(model.b[c]), "phase": float(model.g[c] * progress), "affinity": sum(contrib.values()),
+            "up": [(q, v) for v, q in pos], "down": [(q, v) for v, q in neg]}
+
+
+def model_path(set_code: str, fmt: str, tag: str = "") -> Path:
+    from ..paths import data_dir
+    return data_dir() / "affinity" / f"{set_code}_{fmt}{tag}.npz"
+
+
+def save(model: AffinityModel, path: Path, meta: dict) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp.npz")
+    np.savez(tmp, cards=np.array(model.cards), b=model.b, g=model.g, U=model.U, V=model.V,
+             meta=np.array(json.dumps(meta)))
+    tmp.replace(path)
+    return path
+
+
+def load(path: Path) -> AffinityModel | None:
+    if not path.is_file():
+        return None
+    z = np.load(path, allow_pickle=False)
+    meta = json.loads(str(z["meta"])) if "meta" in z else {}
+    return AffinityModel(list(z["cards"]), z["b"], z["g"], z["U"], z["V"],
+                         notes=[f"{k}: {v}" for k, v in meta.items()])
+
+
+def source_signature(set_code: str, fmt: str) -> str:
+    """Firma dei draft data da cui si stima (dimensione e data del file): se cambia, il modello va ristimato."""
+    p = draft_data_path(set_code, fmt)
+    st = p.stat()
+    return f"{p.name}:{st.st_size}:{int(st.st_mtime)}"
+
+
+def is_current(set_code: str, fmt: str) -> bool:
+    """True se non c'e' niente da stimare: modello gia' stimato su questi draft data, draft data assenti, oppure
+    draft troppo pochi per questi stessi draft data (segnato nel file ``.pochi.json``)."""
+    try:
+        sig = source_signature(set_code, fmt)
+    except FileNotFoundError:
+        return True
+    few = model_path(set_code, fmt).with_suffix(".pochi.json")
+    if few.is_file() and json.loads(few.read_text(encoding="utf-8")).get("source") == sig:
+        return True
+    path = model_path(set_code, fmt)
+    if not path.is_file():
+        return False
+    try:
+        z = np.load(path, allow_pickle=False)
+        return json.loads(str(z["meta"])).get("source") == sig
+    except (OSError, KeyError, ValueError):
+        return False
+
+
+def fit_for_set(set_code: str, fmt: str, *, until: str | None = None, exclude: set[str] | None = None,
+                path: Path | None = None, max_drafts: int = MAX_DRAFTS, log=print) -> AffinityModel | None:
+    """Stima e salva il modello del set (tutti i giocatori, senza gli ultimi pick di ogni busta). Con meno di
+    ``MIN_DRAFTS`` draft non si stima: lo strato di imitazione resta quello senza modello."""
+    try:
+        data = read_picks(set_code, fmt, until=until, exclude=exclude, skip_late=True, max_drafts=max_drafts,
+                          seed=17, log=log)
+        n_drafts = int(len(np.unique(data.draft)))
+    except ValueError:      # nessun pick utilizzabile
+        data, n_drafts = None, 0
+    if n_drafts < MIN_DRAFTS:
+        log(f"{set_code} {fmt}: solo {n_drafts} draft (ne servono {MIN_DRAFTS}): modello dei pick non stimato")
+        if path is None:   # nel tool: non ritentare finche' i draft data non cambiano
+            few = model_path(set_code, fmt).with_suffix(".pochi.json")
+            few.parent.mkdir(parents=True, exist_ok=True)
+            few.write_text(json.dumps({"source": source_signature(set_code, fmt), "drafts": n_drafts}),
+                           encoding="utf-8")
+        return None
+    t0 = time.time()
+    m = fit(data, dim=DIM, log=lambda s: None)
+    meta = {"set": set_code, "format": fmt, "drafts": n_drafts, "picks": int(len(data)),
+            "last_day": str(max(data.day)), "until": until or "", "source": source_signature(set_code, fmt),
+            "fitted": time.strftime("%Y-%m-%d %H:%M")}
+    save(m, path or model_path(set_code, fmt), meta)
+    log(f"{set_code} {fmt}: modello dei pick stimato su {n_drafts} draft ({time.time() - t0:.0f} s)")
+    m.notes = [f"{k}: {v}" for k, v in meta.items()]
+    return m

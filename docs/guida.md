@@ -160,6 +160,13 @@ dell'evento, usa `--set TRK --format premier`.
 - In Pick Two le opzioni sono coppie.
 - **Scelta dei forti**: le opzioni sono ordinate per probabilità che un giocatore forte le scelga (strato di
   imitazione, Fase 10), che combina il valore del motore con la popolarità della carta e i colori probabili.
+- **Dai pick dei giocatori** (dicembre 2026, Fase 22): per ogni set il tool impara dai draft data 17Lands come i
+  giocatori scelgono, con un piccolo modello: una preferenza per ogni carta e quanto ogni carta "va con" quelle
+  gia' prese. Entra nella scelta dei forti (accordo con i forti circa +6 punti sui pick che contano) e sotto
+  le opzioni compare "dai pick dei giocatori: con il tuo pool +1,20 (la alzano X, Y)". E' imitazione, non
+  win rate: il valore del motore resta visibile e i colori decisi restano protetti. Lo stima **Prepara** (1-3
+  minuti, solo quando i draft data cambiano; servono almeno 1.000 draft, altrimenti non c'e'). Le terre base non
+  vengono piu' consigliate se c'e' un'alternativa.
 - Le **terre doppie** nei propri colori valgono circa quanto una buona magia giocabile (Fase 10).
 - **Connessioni** (Fase 11), sotto il nome delle carte della busta:
   - "payoff ...: N enabler nel pool": la carta rende di piu' con piu' enabler. E' un'informazione per te: nel
@@ -279,6 +286,15 @@ python -m draftbot calibrate FRA --format premier --prior-sets HOB MSH
 python -m draftbot backtest FRA --format premier --cutoff 2026-10-13 --prior-sets HOB MSH
 python -m draftbot build-check FRA --format premier --cutoff 2026-10-13 --prior-sets HOB MSH
 python -m draftbot check-extras FRA --format premier --cutoff 2026-10-13 --prior-sets HOB MSH
+```
+
+Modello dei pick per set e strato con il modello (Fase 22):
+
+```bash
+python -m draftbot fit-affinity TRK                 # lo fa anche Prepara
+python -m draftbot fit-imitation FRA:2026-10-13 EOE:2025-08-14 --format premier --prior-sets FRA HOB MSH --affinity
+python -m draftbot fit-imitation FRA:2026-10-13 OM1:2025-10-09 --format pick_two --prior-sets FRA HOB MSH --affinity
+python -m draftbot sample-check FRA --format premier [--pick-model off]
 ```
 
 ## Dati e condizioni d'uso

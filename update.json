@@ -1,10 +1,10 @@
 {
-  "version": 2,
+  "version": 3,
   "date": "2026-12-03",
   "channel": {"owner": "francescoscardigli-dev", "repo": "mtga-draft-support", "branch": "main"},
   "notes": [
-    "nuova scheda Storico: per ogni draft mazzo giocato, win rate attesa e risultato; confronto con i risultati reali",
-    "incertezza delle qualita' (±) nella busta e nei mazzi proposti; avviso quando il set non ha partite pubblicate",
-    "corretto: l'avviso di aggiornamento compariva anche senza aggiornamenti"
+    "modello dei pick per set dai draft data 17Lands (Prepara lo stima in 1-3 minuti): consigli piu' vicini ai giocatori forti e riga 'dai pick dei giocatori' sotto le opzioni",
+    "le terre base non vengono piu' consigliate se c'e' un'alternativa",
+    "finestra di avanzamento durante l'aggiornamento; il pulsante ricontrolla se c'e' una versione nuova"
   ]
 }

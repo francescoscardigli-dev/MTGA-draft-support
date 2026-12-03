@@ -167,10 +167,13 @@ def load(set_code: str, fmt: str, path: Path | None = None) -> Sample:
     return Sample(raw["set"], raw["format"], raw["criteria"], drafts, wins, losses)
 
 
-def check(set_code: str, fmt: str, n_drafts: int = 300, log=print) -> dict:
+def check(set_code: str, fmt: str, n_drafts: int = 300, log=print, pick_model: str = "campione") -> dict:
     """Accordo top-1 del motore completo (come nella UI) con i giocatori del campione: tutti i forti e il
     sottogruppo dei mazzi forti. La qualita' delle carte viene da tutti i dati del set: il valore assoluto e'
-    un po' ottimista; i confronti tra versioni del motore sullo stesso campione sono corretti."""
+    un po' ottimista; i confronti tra versioni del motore sullo stesso campione sono corretti.
+
+    ``pick_model`` (Fase 22c): ``off`` = strato senza il modello dei pick del set; ``campione`` = con il modello
+    stimato sui draft data del set **senza i draft del campione** (quello del tool li contiene)."""
     from .. import db
     from ..live import load_engine
     from .backtest import _cards
@@ -179,12 +182,21 @@ def check(set_code: str, fmt: str, n_drafts: int = 300, log=print) -> dict:
     S = load(set_code, fmt)
     con = db.connect()
     eng = load_engine(con, S.set_code, fmt)
+    from . import affinity as aff
+    from .imitation import load as load_imitation
+    base_layer, aff_layer = load_imitation(fmt), load_imitation(fmt, affinity=True)
+    eng.affinity, eng.imitation = None, base_layer
+    if pick_model == "campione" and aff_layer is not None:
+        path = aff.model_path(S.set_code, fmt, "_campione")
+        am = aff.load(path) or aff.fit_for_set(S.set_code, fmt, exclude={d.draft_id for d in S.drafts}, path=path,
+                                               log=log)
+        if am is not None:
+            eng.affinity, eng.imitation = am, aff_layer
+    log(f"modello dei pick: {'attivo (stimato senza i draft del campione)' if eng.affinity is not None else 'spento'}")
     fmt_cfg = format_for(fmt, S.set_code)
     book = eng.projector.book
     wheel_fn = (lambda rem: eng.wheel.survival(rem, fmt_cfg, eng.pop)) if eng.wheel is not None else None
-    cx = getattr(eng.projector, "connections", None)
-    imit = ((eng.imitation, eng.pop, cx.conn.pick_dev if cx is not None else None)
-            if eng.imitation is not None else None)
+    imit = eng.imitation_args()
     drafts = S.drafts[:n_drafts]
     per_draft = []
     for d in drafts:

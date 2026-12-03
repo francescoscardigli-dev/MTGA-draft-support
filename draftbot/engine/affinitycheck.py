@@ -48,10 +48,8 @@ def picks_with_pool(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[
 
 def option_affinity(model: AffinityModel, p: PickFeatures) -> np.ndarray:
     """Punteggio del modello leggero per ogni opzione (somma sulle carte: in Pick Two la coppia)."""
-    names = sorted({n for k in p.keys for n in k})
-    sc = model.score_names(names, p.pool or [], p.progress)
-    lo = min(sc.values()) if sc else 0.0
-    return np.array([sum(sc.get(n, lo) for n in k) for k in p.keys])
+    from .affinity import option_affinity as scores
+    return scores(model, p.keys, p.pool or [], p.progress)
 
 
 def with_column(picks: list[PickFeatures], col: list[np.ndarray]) -> list[PickFeatures]:

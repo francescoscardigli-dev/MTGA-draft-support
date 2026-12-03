@@ -31,6 +31,17 @@ function qbar(q, sd) {
   return `<span class="qbar">${band}<i style="left:${left}%;width:${w}%;background:${x >= 0 ? "var(--good)" : "var(--bad)"}"></i></span>`;
 }
 
+// Fase 22c: dai pick dei giocatori (modello del set): affinita' con il pool e carte che la alzano o abbassano
+function pickModel(o) {
+  const parts = Object.entries(o.pick_model || {}).map(([n, m]) => {
+    const up = m.up.length ? ` (la alzano ${m.up.map(([c]) => esc(c)).join(", ")})` : "";
+    const down = m.down.length ? ` (la abbassano ${m.down.map(([c]) => esc(c)).join(", ")})` : "";
+    const who = Object.keys(o.pick_model).length > 1 ? `${esc(n)}: ` : "";
+    return `${who}con il tuo pool ${m.affinity >= 0 ? "+" : ""}${m.affinity.toFixed(2)}${up}${down}`;
+  });
+  return parts.length ? `<div class="why">dai pick dei giocatori: ${parts.join("; ")}</div>` : "";
+}
+
 function renderPick(ev) {
   qualityNote(ev);
   $("where").textContent = `P${ev.pack} p${ev.pick}`;
@@ -46,6 +57,7 @@ function renderPick(ev) {
       <div class="names">${i + 1}. ${o.cards.map(esc).join(" + ")}</div>
       <div class="why">mazzo ${pts(o.deck_gain)}${wheel}${strong}${i ? ` · ${pts(o.value - best)} dalla prima` : ""}</div>
       ${themes ? `<div class="why">temi: ${themes}</div>` : ""}
+      ${pickModel(o)}
     </div>`;
   }).join("") || '<div class="empty">Nessuna opzione</div>';
   const reco = new Set(ev.options.length ? ev.options[0].cards : []);

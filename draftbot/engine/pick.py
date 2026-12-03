@@ -57,7 +57,7 @@ def recommend(projector: Projector, pool: Sequence[Card], pack: Sequence[Card], 
     ``extra_logits``: segnali dei vicini per archetipo (signals.py).
     ``wheel``: funzione (carte rimaste) -> probabilita' di ritorno; se data, al valore di un'opzione
     si aggiunge il valore atteso della carta migliore che tornera' (vedi wheel_bonus).
-    ``imitation``: (ImitationModel, popolarita'); se dato, le opzioni si ordinano per probabilita' di
+    ``imitation``: (ImitationModel, popolarita'[, popolarita' per archetipo[, modello dei pick]]); se dato, le opzioni si ordinano per probabilita' di
     scelta di un giocatore forte, stimata dal valore e dalle altre variabili (imitation.py).
     """
     old_shift = projector.shift
@@ -72,7 +72,8 @@ def recommend(projector: Projector, pool: Sequence[Card], pack: Sequence[Card], 
         progress = min((len(pool) / n) / max(fmt.total_picks - 1, 1), 1.0)
         out = []
         arch_pop = imitation[2] if len(imitation) > 2 else None    # Fase 14: popolarita' per archetipo
-        ranked = rerank(imitation[0], opts, probs, imitation[1], progress, arch_pop)
+        aff = imitation[3] if len(imitation) > 3 else None         # Fase 22c: modello dei pick del set
+        ranked = rerank(imitation[0], opts, probs, imitation[1], progress, arch_pop, aff, [c.name for c in pool])
         ranked = guard_committed(ranked, probs, progress)
         for o, pr in ranked[:k]:
             o.p_strong = pr
