@@ -59,6 +59,23 @@ def with_column(picks: list[PickFeatures], col: list[np.ndarray]) -> list[PickFe
             for p, c in zip(picks, col)]
 
 
+def quality(picks: list[PickFeatures], score) -> tuple[float, float]:
+    """Valore perso medio secondo il motore (punti di win rate attesa: max valore - valore della scelta) e quota
+    di scelte con carte poco compatibili con gli archetipi probabili (fit per carta < 0,5) dopo il primo terzo
+    del draft. ``score`` e' la regola di scelta (per i giocatori: la loro scelta)."""
+    from .imitation import FEATURES
+    vi, fi = FEATURES.index("value"), FEATURES.index("fit")
+    loss, off, n_late = [], 0, 0
+    for p in picks:
+        top = int(np.argmax(score(p)))
+        v = p.X[:, vi]
+        loss.append(v.max() - v[top])
+        if p.progress > 1 / 3:
+            n_late += 1
+            off += p.X[top, fi] / max(len(p.keys[top]), 1) < 0.5
+    return float(np.mean(loss)), off / max(n_late, 1)
+
+
 def compare(train: list[PickFeatures], test: list[PickFeatures], model: AffinityModel, label: str, log=print
             ) -> dict:
     from .imitation import FEATURES
@@ -73,11 +90,18 @@ def compare(train: list[PickFeatures], test: list[PickFeatures], model: Affinity
     tr2, te2 = with_column(train, a_tr), with_column(test, a_te)
     full = fit_logit(tr2)
     comb = agreement(te2, lambda p: full.scores(p.X))
+    out_q = {"giocatori": quality(test, lambda p: -np.abs(np.arange(len(p.X)) - p.chosen).astype(float)),
+             "motore": quality(test, lambda p: p.X[:, vi]),
+             "strato": quality(test, lambda p: base.scores(p.X)),
+             "modello da solo": quality(test, lambda p, a=dict(zip(map(id, test), a_te)): a[id(p)]),
+             "strato + modello": quality(te2, lambda p: full.scores(p.X))}
+    log("  valore perso per pick secondo il motore (punti) / scelte fuori dai colori probabili dopo il primo terzo: "
+        + "; ".join(f"{k} {v:.3f} / {o:.1%}" for k, (v, o) in out_q.items()))
     ll_lay = float(np.mean([np.log(base.probs(p.X)[p.chosen]) for p in test]))
     ll_comb = float(np.mean([np.log(full.probs(p.X)[p.chosen]) for p in te2]))
     out = {"label": label, "engine": eng[:2], "layer": lay[:2], "alone": alone[:2], "combined": comb[:2],
            "alone_vs_layer": paired_ci(alone[2], lay[2]), "combined_vs_layer": paired_ci(comb[2], lay[2]),
-           "ll_layer": ll_lay, "ll_combined": ll_comb, "coef_aff": float(full.coef[-1])}
+           "quality": out_q, "ll_layer": ll_lay, "ll_combined": ll_comb, "coef_aff": float(full.coef[-1])}
     d1, l1, h1 = out["alone_vs_layer"]
     d2, l2, h2 = out["combined_vs_layer"]
     log(f"[{label}] motore {eng[0]:.1%} | strato {lay[0]:.1%} (top-3 {lay[1]:.1%}) | modello leggero da solo "
