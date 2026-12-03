@@ -83,7 +83,7 @@ def collect(proj: Projector, drafts, base, flow, wm, pop, arch_pop=None) -> list
             progress = (p.pack_number * fmt.picks_per_pack + p.pick_number) / max(fmt.total_picks - 1, 1)
             X = option_features(opts, probs, pop, progress, arch_pop)
             out.append(PickFeatures(X, keys.index(human), di, _phase(p.pick_number, fmt.picks_per_pack), keys,
-                                    dict(probs)))
+                                    dict(probs), list(p.pool), progress))
     return out
 
 

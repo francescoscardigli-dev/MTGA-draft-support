@@ -47,6 +47,8 @@ class PickFeatures:
     phase: str
     keys: list[tuple[str, ...]] = field(default_factory=list)
     probs: dict[str, float] | None = None   # archetipi al momento del pick (per ricalcolare variabili nuove)
+    pool: list[str] | None = None           # Fase 22: pool e avanzamento (per variabili per set)
+    progress: float = 0.0
 
 
 @dataclass
@@ -146,7 +148,7 @@ def rerank(model: ImitationModel, options: list[Option], probs: dict[str, float]
 def fit(picks: Sequence[PickFeatures], l2: float = 1.0, iters: int = 50, cols: Sequence[int] | None = None
         ) -> ImitationModel:
     """Logit condizionale per Newton. ``cols``: sottoinsieme di variabili (le altre a 0)."""
-    k = len(FEATURES)
+    k = picks[0].X.shape[1]  # anche con variabili in piu' (verifiche)
     idx = np.arange(k) if cols is None else np.array(cols)
     # scala delle variabili per una penalita' sensata
     allX = np.vstack([p.X[:, idx] for p in picks])
@@ -174,7 +176,8 @@ def fit(picks: Sequence[PickFeatures], l2: float = 1.0, iters: int = 50, cols: S
             break
     coef = np.zeros(k)
     coef[idx] = b / sd
-    return ImitationModel(coef, FEATURES, l2, len(picks), ll)
+    feats = FEATURES + tuple(f"extra{i}" for i in range(k - len(FEATURES)))
+    return ImitationModel(coef, feats, l2, len(picks), ll)
 
 
 def agreement(picks: Sequence[PickFeatures], score) -> tuple[float, float, np.ndarray]:

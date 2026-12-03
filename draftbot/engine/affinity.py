@@ -1,0 +1,307 @@
+"""Fase 22: modello di pick leggero per set (preferenze per carta e affinita' con il pool).
+
+Idea da RyanSaxe/mtg (Apache-2.0), che addestra per ogni set un transformer sui pick 17Lands. Qui una
+versione piccola, in numpy, senza nuove dipendenze. Per una carta ``c`` in busta, con il pool ``P``:
+
+    s(c | P) = b_c + g_c * avanzamento + u_c . media_{p in P} v_p
+
+- ``b_c``: quanto la carta e' presa in generale (al di la' di qualita' e popolarita' misurate altrove);
+- ``g_c``: quanto la preferenza cambia nel corso del draft (es. terre e carte da wheel);
+- ``u_c``, ``v_p``: vettori corti (``dim`` numeri) imparati, il cui prodotto e' l'affinita' tra la carta e
+  le carte gia' prese (colori, archetipo, sinergie viste dai giocatori).
+
+P(scelta) = softmax(s) sulle carte della busta; in Pick Two sulle coppie, con s(coppia) = s(c1) + s(c2).
+Stima per massima verosimiglianza (Adam, minibatch, penalita' L2) sui draft data 17Lands di un set fino a
+un giorno di taglio. Nessun dato di un set nel codice: i parametri si stimano dai file 17Lands.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+
+from ..config import format_for
+from ..stats.ingest import tier_of
+from .backtest import _h, draft_data_path
+
+MAX_POOL = 45
+
+
+@dataclass
+class PickData:
+    """Pick in forma compatta: indici delle carte (``-1`` = vuoto)."""
+    cards: list[str]
+    pack: np.ndarray      # n x carte per busta (int16)
+    pool: np.ndarray      # n x MAX_POOL (int16)
+    chosen: np.ndarray    # n x picks_per_turn (int16): indici delle carte prese
+    progress: np.ndarray  # n (float32), 0 = primo pick, 1 = ultimo
+    draft: np.ndarray     # n (int32): indice del draft
+    day: np.ndarray       # n (str): giorno del draft
+    tier: np.ndarray      # n (str)
+
+    def __len__(self) -> int:
+        return len(self.chosen)
+
+    def subset(self, m: np.ndarray) -> "PickData":
+        return PickData(self.cards, self.pack[m], self.pool[m], self.chosen[m], self.progress[m],
+                        self.draft[m], self.day[m], self.tier[m])
+
+
+def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str | None = None,
+               tiers: tuple[str, ...] | None = None, max_drafts: int | None = None, seed: int = 0,
+               exclude: set[str] | None = None, chunksize: int = 50_000, log=print) -> PickData:
+    """Pick dei draft data 17Lands in forma compatta. ``max_drafts``: campione casuale riproducibile;
+    ``exclude``: draft id da lasciare fuori (es. quelli usati per stimare lo strato di imitazione)."""
+    from .deckmodel import canonical_names
+    path = draft_data_path(set_code, fmt)
+    fcfg = format_for(fmt, set_code)
+    h = pd.read_csv(path, nrows=0).columns
+    pack_cols = [c for c in h if c.startswith("pack_card_")]
+    pool_cols = [c for c in h if c.startswith("pool_")]
+    names = canonical_names(set_code, [c[len("pack_card_"):] for c in pack_cols])
+    pool_names = canonical_names(set_code, [c[len("pool_"):] for c in pool_cols])
+    cards = sorted(set(names) | set(pool_names))
+    idx = {n: i for i, n in enumerate(cards)}
+    pack_map = np.array([idx[n] for n in names], dtype=np.int16)
+    pool_map = np.array([idx[n] for n in pool_names], dtype=np.int16)
+    raw_to_idx = {c[len("pack_card_"):]: idx[n] for c, n in zip(pack_cols, names)}
+    meta = ["draft_id", "draft_time", "pack_number", "pick_number", "pick", "user_game_win_rate_bucket"]
+    two = fcfg.picks_per_turn == 2  # i draft data Premier hanno anche pick_2, vuota
+    if two:
+        meta.append("pick_2")
+    n_turn = fcfg.picks_per_turn
+    dtypes = {c: np.int8 for c in pack_cols + pool_cols}
+    dtypes.update({m: str for m in meta})
+    frac = 1.0
+    if max_drafts:
+        frac = None  # deciso al primo pezzo: si tiene una quota dei draft per hash
+    out = {k: [] for k in ("pack", "pool", "chosen", "progress", "draft", "day", "tier")}
+    did: dict[str, int] = {}
+    t0 = time.time()
+    rows = 0
+    for ch in pd.read_csv(path, usecols=meta + pack_cols + pool_cols, dtype=dtypes, chunksize=chunksize):
+        day = ch["draft_time"].str[:10]
+        m = pd.Series(True, index=ch.index)
+        if since:
+            m &= day >= since
+        if until:
+            m &= day <= until
+        tier = tier_of(ch["user_game_win_rate_bucket"])
+        if tiers:
+            m &= tier.isin(tiers)
+        if exclude:
+            m &= ~ch["draft_id"].isin(exclude)
+        if max_drafts:
+            hv = ch["draft_id"].map(lambda s: _h(s, seed) % 1_000_000 / 1_000_000)
+            m &= hv < (frac if frac is not None else 1.0)
+        ch, day, tier = ch[m], day[m], tier[m]
+        if not len(ch):
+            continue
+        P = ch[pack_cols].to_numpy()
+        Q = ch[pool_cols].to_numpy()
+        n = len(ch)
+        pack = np.full((n, fcfg.pack_size), -1, dtype=np.int16)
+        pool = np.full((n, MAX_POOL), -1, dtype=np.int16)
+        for i in range(n):
+            jj = np.repeat(np.nonzero(P[i])[0], P[i][P[i] > 0])[: fcfg.pack_size]
+            pack[i, : len(jj)] = pack_map[jj]
+            kk = np.repeat(np.nonzero(Q[i])[0], Q[i][Q[i] > 0])[:MAX_POOL]
+            pool[i, : len(kk)] = pool_map[kk]
+        chosen = np.full((n, n_turn), -1, dtype=np.int16)
+        chosen[:, 0] = ch["pick"].map(lambda x: raw_to_idx.get(x, -1)).to_numpy()
+        if two:
+            chosen[:, 1] = ch["pick_2"].map(lambda x: raw_to_idx.get(x, -1) if isinstance(x, str) else -1).to_numpy()
+        pn = ch["pack_number"].astype(int).to_numpy()
+        kn = ch["pick_number"].astype(int).to_numpy()
+        prog = (pn * fcfg.picks_per_pack + kn) / max(fcfg.total_picks - 1, 1)
+        ids = ch["draft_id"].to_numpy()
+        dd = np.array([did.setdefault(x, len(did)) for x in ids], dtype=np.int32)
+        out["pack"].append(pack)
+        out["pool"].append(pool)
+        out["chosen"].append(chosen)
+        out["progress"].append(prog.astype(np.float32))
+        out["draft"].append(dd)
+        out["day"].append(day.to_numpy())
+        out["tier"].append(tier.astype(str).to_numpy())
+        rows += n
+        if max_drafts and frac is None:
+            frac = 1.0
+        if max_drafts and len(did) > 1.3 * max_drafts:
+            frac = max(frac * 0.7, 1e-4)
+    if not rows:
+        raise ValueError(f"nessun pick {set_code} {fmt} nel periodo richiesto")
+    data = PickData(cards, *(np.concatenate(out[k]) for k in ("pack", "pool", "chosen", "progress", "draft",
+                                                               "day", "tier")))
+    # pick validi: carte prese riconosciute e presenti in busta
+    ok = (data.chosen >= 0).all(1)
+    for j in range(data.chosen.shape[1]):
+        ok &= (data.pack == data.chosen[:, [j]]).any(1)
+    data = data.subset(ok)
+    if max_drafts:
+        keep = np.unique(data.draft)
+        keep = keep[np.argsort([_h(str(k), seed + 7) for k in keep])][:max_drafts]
+        data = data.subset(np.isin(data.draft, keep))
+    log(f"{set_code} {fmt}: {len(data)} pick da {len(np.unique(data.draft))} draft "
+        f"({time.time() - t0:.0f} s)")
+    return data
+
+
+# --------------------------------------------------------------------------- modello
+
+@dataclass
+class AffinityModel:
+    cards: list[str]
+    b: np.ndarray
+    g: np.ndarray
+    U: np.ndarray
+    V: np.ndarray
+    notes: list[str] = field(default_factory=list)
+
+    @property
+    def index(self) -> dict[str, int]:
+        return {n: i for i, n in enumerate(self.cards)}
+
+    def card_scores(self, pack_idx: np.ndarray, pool_idx: np.ndarray, progress: float) -> np.ndarray:
+        """Punteggi delle carte (indici, ``-1`` ignorati -> -inf) dato il pool."""
+        pool_idx = pool_idx[pool_idx >= 0]
+        m = self.V[pool_idx].mean(0) if len(pool_idx) else np.zeros(self.V.shape[1])
+        s = np.full(len(pack_idx), -np.inf)
+        ok = pack_idx >= 0
+        c = pack_idx[ok]
+        s[ok] = self.b[c] + self.g[c] * progress + self.U[c] @ m
+        return s
+
+    def score_names(self, pack: list[str], pool: list[str], progress: float) -> dict[str, float]:
+        ix = self.index
+        p = np.array([ix.get(n, -1) for n in pack])
+        q = np.array([ix.get(n, -1) for n in pool])
+        s = self.card_scores(p, q, progress)
+        return {n: float(v) for n, v in zip(pack, s) if np.isfinite(v)}
+
+
+def _pair_index(k: int) -> tuple[np.ndarray, np.ndarray]:
+    i, j = np.triu_indices(k, 1)
+    return i, j
+
+
+def loss_grad(params: list[np.ndarray], data: PickData, ii: np.ndarray, l2: float = 0.0
+              ) -> tuple[float, list[np.ndarray]]:
+    """Somma di -log P(scelta) sui pick ``ii`` e gradiente (media sul batch, piu' L2). Le copie uguali di una
+    carta (o le coppie uguali) contano come la stessa scelta: P = somma sulle copie."""
+    b, g, U, V = params
+    dim = U.shape[1]
+    K = data.pack.shape[1]
+    two = data.chosen.shape[1] == 2
+    C = data.pack[ii].astype(np.int64)                                  # B x K
+    mask = C >= 0
+    Cz = np.where(mask, C, 0)
+    Pp = data.pool[ii].astype(np.int64)
+    pm = Pp >= 0
+    npool = np.maximum(pm.sum(1), 1)
+    Pz = np.where(pm, Pp, 0)
+    Vm = (V[Pz] * pm[..., None]).sum(1) / npool[:, None]               # B x dim
+    prog = data.progress[ii][:, None].astype(float)
+    Uc = U[Cz]                                                          # B x K x dim
+    s = b[Cz] + g[Cz] * prog + (Uc * Vm[:, None, :]).sum(-1)           # B x K
+    if not two:
+        os_, omask = s, mask
+        hit = mask & (C == data.chosen[ii, :1])
+    else:
+        pi, pj = _pair_index(K)
+        os_ = s[:, pi] + s[:, pj]
+        omask = mask[:, pi] & mask[:, pj]  # due copie della stessa carta: coppia valida
+        a, c2 = data.chosen[ii, 0][:, None], data.chosen[ii, 1][:, None]
+        hit = omask & (((C[:, pi] == a) & (C[:, pj] == c2)) | ((C[:, pi] == c2) & (C[:, pj] == a)))
+    z = np.where(omask, os_, -np.inf)
+    z = z - z.max(1, keepdims=True)
+    e = np.exp(z)
+    p = e / e.sum(1, keepdims=True)
+    ph = np.where(hit, p, 0.0)
+    psum = ph.sum(1, keepdims=True)
+    loss = float(-np.log(psum + 1e-300).sum())
+    do = p - ph / np.maximum(psum, 1e-300)                              # dL/d(punteggio dell'opzione)
+    do = np.where(omask, do, 0.0)
+    ds = do if not two else _scatter_pairs(do, pi, pj, K)
+    ds = np.where(mask, ds, 0.0)
+    n_cards = len(b)
+    gb = np.zeros(n_cards)
+    gg = np.zeros(n_cards)
+    gU = np.zeros_like(U)
+    gV = np.zeros_like(V)
+    np.add.at(gb, Cz.ravel(), ds.ravel())
+    np.add.at(gg, Cz.ravel(), (ds * prog).ravel())
+    np.add.at(gU, Cz.ravel(), (ds[..., None] * Vm[:, None, :]).reshape(-1, dim))
+    dVm = (ds[..., None] * Uc).sum(1) / npool[:, None]                  # B x dim
+    np.add.at(gV, Pz.ravel(), (dVm[:, None, :] * pm[..., None]).reshape(-1, dim))
+    B = len(ii)
+    grads = [gb / B + l2 * b, gg / B + l2 * g, gU / B + l2 * U, gV / B + l2 * V]
+    return loss, grads
+
+
+def fit(data: PickData, dim: int = 12, l2: float = 1e-4, epochs: int = 6, batch: int = 512, lr: float = 0.02,
+        seed: int = 0, valid: PickData | None = None, log=print) -> AffinityModel:
+    """Stima per minibatch (Adam); il passo si dimezza a ogni epoca nella seconda meta'."""
+    rng = np.random.default_rng(seed)
+    n_cards = len(data.cards)
+    params = [np.zeros(n_cards), np.zeros(n_cards), rng.normal(0, 0.05, (n_cards, dim)),
+              rng.normal(0, 0.05, (n_cards, dim))]
+    mom = [np.zeros_like(p) for p in params]
+    vel = [np.zeros_like(p) for p in params]
+    step = 0
+    n = len(data)
+    for ep in range(epochs):
+        order = rng.permutation(n)
+        tot = 0.0
+        rate = lr * (0.5 ** max(0, ep + 1 - epochs // 2))
+        for s0 in range(0, n, batch):
+            loss, grads = loss_grad(params, data, order[s0:s0 + batch], l2)
+            tot += loss
+            step += 1
+            for p_, m_, v_, gr in zip(params, mom, vel, grads):
+                m_ *= 0.9
+                m_ += 0.1 * gr
+                v_ *= 0.999
+                v_ += 0.001 * gr * gr
+                p_ -= rate * (m_ / (1 - 0.9 ** step)) / (np.sqrt(v_ / (1 - 0.999 ** step)) + 1e-8)
+        msg = f"epoca {ep + 1}: log-verosimiglianza media {-tot / n:.3f}"
+        if valid is not None and len(valid):
+            t1, ll = evaluate(AffinityModel(data.cards, *[p.copy() for p in params]), valid)
+            msg += f"; verifica top-1 {t1:.1%}, log-ver. {ll:.3f}"
+        log(msg)
+    return AffinityModel(data.cards, *params, notes=[f"dim {dim}, l2 {l2}, {n} pick, {epochs} epoche"])
+
+
+def _scatter_pairs(dps: np.ndarray, pi: np.ndarray, pj: np.ndarray, K: int) -> np.ndarray:
+    A = np.zeros((len(pi), K))
+    A[np.arange(len(pi)), pi] = 1.0
+    A[np.arange(len(pj)), pj] = 1.0
+    return dps @ A
+
+
+def option_scores(model: AffinityModel, data: PickData, i: int) -> tuple[np.ndarray, np.ndarray]:
+    """Punteggi delle opzioni del pick ``i`` e maschera delle opzioni scelte (carte o coppie)."""
+    C = data.pack[i].astype(np.int64)
+    s = model.card_scores(C, data.pool[i].astype(np.int64), float(data.progress[i]))
+    if data.chosen.shape[1] == 1:
+        return s, C == data.chosen[i, 0]
+    pi, pj = _pair_index(len(C))
+    ok = np.isfinite(s[pi]) & np.isfinite(s[pj])
+    ps = np.where(ok, s[pi] + s[pj], -np.inf)
+    a, c2 = data.chosen[i]
+    hit = ok & (((C[pi] == a) & (C[pj] == c2)) | ((C[pi] == c2) & (C[pj] == a)))
+    return ps, hit
+
+
+def evaluate(model: AffinityModel, data: PickData) -> tuple[float, float]:
+    """Top-1 (le carte o coppie uguali contano come la stessa scelta) e log-verosimiglianza media."""
+    t1, ll = 0, 0.0
+    for i in range(len(data)):
+        s, hit = option_scores(model, data, i)
+        best = np.nanmax(s)
+        t1 += bool(hit[s == best].any())
+        e = np.exp(s - best)
+        ll += np.log(e[hit].sum() / e.sum())
+    return t1 / len(data), ll / len(data)
