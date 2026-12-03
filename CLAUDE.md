@@ -75,9 +75,11 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
      (indipendenti): la calibrazione assoluta del set la dice lo storico.
    - Corretto: su `main` (versione 1) l'avviso di aggiornamento resta visibile anche senza aggiornamenti
      (`#update` display flex vinceva su `.hidden`); il pulsante risponde "nessun aggiornamento disponibile". Innocuo.
-   - **Prova dell'aggiornamento automatico su Windows** (mai fatta dal vivo): l'utente installa `main` (versione 1)
-     da ZIP, poi si unisce la PR di questo branch, e alla riapertura deve comparire "Aggiorna ora" (versione 2).
-     Controllare che `Avvia draft.bat` rilanci il server (codice d'uscita 75) e la pagina si ricarichi.
+   - **Aggiornamento automatico su Windows: funziona** (2026-12-03, da versione 1 a 2, PR #2 unita). Primo tentativo
+     "nessun aggiornamento disponibile": il server era partito prima dell'unione e la versione 1 non ricontrolla.
+     Per la versione 3 (sul branch, `update.json` ancora a 2): finestra di avanzamento a passi nella pagina, passi
+     anche nella finestra nera, il pulsante rifa' il controllo. Alzare `version` a 3 e aprire la PR quando si chiude
+     il prossimo lavoro.
    - Visto nei mazzi proposti (Fase 20, preesistente): tra le "quasi equivalenti" compaiono scambi con delta
      **positivo** (es. +0,58): la ricerca locale del costruttore non trova sempre l'ottimo. Da guardare.
    - Proposte fatte all'utente (2026-12-03), in attesa dopo queste: (2) creature presto nel valutatore (Fase 22),
