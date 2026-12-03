@@ -1,0 +1,37 @@
+# Splash: HOB pick_two (modelli fino al 2026-08-24, verifica dal 2026-08-25)
+
+draft con mazzo reale a 2 colori principali: 802
+splash: giocatori 28%, costruttore (stessi colori principali) 25%
+
+margin            noi no  noi splash
+real_splash                         
+giocatore no         480         101
+giocatore splash     119         102
+
+## 1. Il valutatore stima bene i mazzi con splash? (residuo = reale - previsto, punti)
+mazzi reali senza splash             n   581  residuo -0.56 +- 1.11
+mazzi reali con splash               n   221  residuo +1.26 +- 1.79
+  splash di 1 carta                  n    36  residuo +4.98 +- 4.35
+  splash di 2 carte                  n    63  residuo +0.42 +- 3.36
+  splash di 3+ carte                 n   122  residuo +0.56 +- 2.41
+  splash con almeno una rimozione    n   100  residuo -3.67 +- 2.71
+differenza con splash - senza: +1.83 +- 2.10 punti
+(positiva = il valutatore fa pagare troppo lo splash)
+
+## 2. Quando il giocatore fa splash e il costruttore no: quanto e' netta la scelta?
+n 115; margine (splash - senza) in punti: p10 -2.09, p25 -1.59, mediana -0.90, p75 -0.49, p90 -0.26
+scelte quasi alla pari (margine sopra -0,5 punti): 26%
+residuo del loro mazzo con splash: +4.11 +- 2.45 punti
+
+## 3. Che splash fanno i giocatori e che splash proporrebbe il costruttore
+giocatori: carte splashate in media 2.8; qualita' della migliore +3.7 punti (mediana); con rimozioni 45%
+costruttore: carte splashate in media 2.2; qualita' della migliore +4.5 punti (mediana)
+
+## 4. Residuo per margine (splash del giocatore contro no-splash, a parita' di margine)
+margine    n splash  residuo splash   n no  residuo no
+< -2             15     +5.74+-7.29     75  +2.41+-2.98
+-2..-1           39     +9.62+-4.17    193  -0.22+-1.91
+-1..-0,5         31     +3.26+-4.51     74  +0.05+-3.13
+-0,5..0          30     -3.40+-4.95     47  +1.28+-4.03
+0..0,5           28     +1.89+-5.10     41  -2.58+-4.07
+> 0,5            74     -4.12+-3.12     60  -3.67+-3.67

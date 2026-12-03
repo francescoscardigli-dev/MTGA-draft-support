@@ -1,0 +1,33 @@
+# Splash: FRA premier (modelli fino al 2026-10-12, verifica dal 2026-10-13)
+
+draft con mazzo reale a 2 colori principali: 652
+splash: giocatori 52%, costruttore (stessi colori principali) 13%
+
+margin            noi no  noi splash
+real_splash                         
+giocatore no         299          13
+giocatore splash     269          71
+
+## 1. Il valutatore stima bene i mazzi con splash? (residuo = reale - previsto, punti)
+mazzi reali senza splash             n   312  residuo +0.61 +- 1.20
+mazzi reali con splash               n   340  residuo -0.63 +- 1.19
+  splash di 1 carta                  n    22  residuo +1.78 +- 4.66
+  splash di 2 carte                  n    70  residuo +1.43 +- 2.68
+  splash di 3+ carte                 n   248  residuo -1.39 +- 1.38
+  splash con almeno una rimozione    n   208  residuo -1.63 +- 1.52
+differenza con splash - senza: -1.24 +- 1.68 punti
+(positiva = il valutatore fa pagare troppo lo splash)
+
+## 2. Quando il giocatore fa splash e il costruttore no: quanto e' netta la scelta?
+n 264; margine (splash - senza) in punti: p10 -2.98, p25 -2.50, mediana -1.90, p75 -1.04, p90 -0.59
+scelte quasi alla pari (margine sopra -0,5 punti): 8%
+residuo del loro mazzo con splash: -1.13 +- 1.35 punti
+
+## 3. Che splash fanno i giocatori e che splash proporrebbe il costruttore
+giocatori: carte splashate in media 3.3; qualita' della migliore +3.5 punti (mediana); con rimozioni 61%
+costruttore: carte splashate in media 2.4; qualita' della migliore +6.1 punti (mediana)
+
+## 4. Residuo per margine (splash del giocatore contro no-splash, a parita' di margine)
+margine    n splash  residuo splash   n no  residuo no
+< -2            117     -1.44+-2.00    181  +0.18+-1.58
+-2..-1           83     +3.38+-2.39     63  -0.48+-2.65

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "draftbot"
+version = "0.0.1"
+description = "Assistente locale per i draft di MTG Arena (Premier e Pick Two)"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6", "numpy>=1.26", "pandas>=2.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "fastapi>=0.110", "uvicorn>=0.29", "websockets>=12"]
+ui = ["fastapi>=0.110", "uvicorn>=0.29", "websockets>=12"]   # websockets: senza, uvicorn rifiuta le connessioni /ws
+
+[tool.setuptools]
+packages = ["draftbot", "draftbot.sources", "draftbot.arenalog", "draftbot.stats", "draftbot.engine", "draftbot.synergy", "draftbot.ui"]
+
+[tool.setuptools.package-data]
+"draftbot.ui" = ["static/*.html", "static/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

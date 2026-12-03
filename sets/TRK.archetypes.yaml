@@ -1,0 +1,206 @@
+# Archetipi di TRK (coppie di colori) e adattamento delle carte, scritti a mano dal testo delle carte
+# (2026-11-29, Fase 14). Non sono dati: servono a spiegare i consigli e come prior dove i draft data
+# hanno poche osservazioni. Il valore usato dal motore viene dai draft data (quota di mazzi in cui la
+# carta e' giocata, per coppia di colori): vedi docs/phase14_report.md.
+#
+# Scala per carta e coppia: +2 pezzo dell'archetipo, +1 funziona bene, -1 funziona male,
+# -2 non funziona (manca il motore della carta). Coppie non elencate: 0 (neutra).
+# Le carte d'oro non sono elencate: si giocano solo nella loro coppia.
+set_code: TRK
+reviewed: true   # 2026-11-29: rivisto con l'utente (6 carte corrette), il resto approvato
+archetypes:
+  WU: Spacecraft e station (tappare le proprie creature), carte che si attivano quando si tappano
+  UB: dilemmi (carte modali, "choose one") e surveil
+  BR: Klingon, sacrificio, creature che muoiono, token con rapidita'
+  RG: landfall, terre che entrano, New Planet
+  WG: segnalini +1/+1
+  WB: Borg, creature artefatto
+  UR: magie non creatura
+  BG: cimitero (surveil, mill, carte che lasciano il cimitero, ritorni dal cimitero)
+  WR: attacco con forza totale 8 o piu', Officer
+  UG: 'strange new worlds (terre con nomi diversi), rampa, Planet'
+cards:
+  # --- incolori
+  Class-F Shuttlecraft: {WU: 1}
+  Crystalline Entity: {WB: 2}
+  Cybernetic Specialist: {BG: 2, WB: 1, note: toglie carte dal cimitero}
+  Deep Space 9: {UG: 1, BR: -1, WR: -1, note: rampa per arrivare a 9 mana}
+  Sickbay: {WG: 1}
+  Tricorder: {WR: 1, note: 'mazzi aggressivi: il surveil quando attacca sistema la pescata (rivisto con l''utente)'}
+  U.S.S. Cerritos, Following Up: {WU: 1, WR: 1}
+  U.S.S. Enterprise-D, Galaxy-Class: {WU: 1}
+  Warp Core: {WU: 1, UG: 1}
+  The Holodeck: {BG: 1}
+  # --- nero
+  A Good Day to Die: {BR: 1}
+  Assault Drone: {WB: 2, BR: -1, BG: -1, note: Borg}
+  Automated Warfare System: {WB: 2, note: creatura artefatto per il Borg}
+  Battle-Scarred Survivalist: {BR: 2, note: creature che muoiono}
+  Blastoneuron: {BG: 2, note: carte che lasciano il cimitero}
+  Cha'DIch Investigator: {BR: 1}
+  Collation Trimatrix: {WB: 2, UB: -2, BR: -2, BG: -2, note: serve un mazzo di creature artefatto}
+  Collective Drone: {WB: 2, UB: -2, BR: -2, BG: -2, note: serve un mazzo di creature artefatto}
+  Commander Raffi Musiker: {UB: 1, BG: 1}
+  D'Ghor Bloodletter: {UB: 1, BR: 1}
+  De-evolve: {BG: 1, note: soglia}
+  Death Is Irrelevant: {WB: 2, BG: 1}
+  Drivnod, Carnage Dominus: {BR: 2, BG: 1}
+  Eject the Warp Core: {BR: 1, WB: 1}
+  Elim Garak, Simple Tailor: {UB: 2, BR: -1, BG: -1, WB: -1, note: payoff dei dilemmi}
+  Gabriel Lorca, Mirror Menace: {UB: 1}
+  General Chang, Cold Warrior: {BR: 2, UB: -2, BG: -1, WB: -2, note: Klingon e sacrificio}
+  Grand Nagus Zek: {BR: 2}
+  Hive Mind Coprocessor: {WB: 2, UB: -1, BR: -1, BG: -1}
+  Impossible Choice: {UB: 1}
+  Khan, Vengeful Heart: {BR: 1, WB: 1}
+  Obsidian Order Operative: {UB: 2, BR: -1, BG: -1, WB: -1, note: payoff dei dilemmi}
+  Organic Avulsion Unit: {WB: 2, UB: -1, BR: -1, BG: -1}
+  Overflow Submatrix: {WB: 2, UB: -2, BR: -2, BG: -1}
+  Pattern Buffer Preservation: {BG: 1}
+  Relentless Drednok: {WB: 1, BG: 1}
+  Rogue Artificial Intelligence: {UB: 1, WB: 1}
+  Sela, Tal Shiar Paradox: {BG: 2}
+  Storied Veteran: {BR: 1, BG: 1}
+  Stray from History: {BG: 1, UB: 1}
+  Tal Shiar Operative: {UB: 1, BG: 1}
+  Tell Me What You See: {UB: 2}
+  Tenacious Drone: {WB: 2, BR: 1}
+  Test of Loyalty: {UB: 1, BG: 1}
+  U.S.S. Reliant, From Hell's Heart: {BG: 1}
+  Vengeance Mission: {BR: 2, UB: -1, WB: -1}
+  # --- verde
+  Adversary by Algorithm: {BG: 1}
+  Amok Time: {BG: 1}
+  Astute Terraformer: {UG: 2, RG: 1, WG: -1, BG: -1, note: terre con nomi diversi}
+  Branching Timeline: {UG: 1}
+  Bristly Bill, Spine Sower: {WG: 2, RG: 1}
+  Captain Kathryn Janeway: {RG: 1, UG: 1, WG: 1}
+  Captain Pike, Fullness of Time: {UG: 2, RG: 1}
+  Cold-Blooded Crew: {WG: 1}
+  Culber and Stamets, Star-Crossed: {WG: 1}
+  David and Carol Marcus, Creators: {UG: 2, RG: 1}
+  Dominion Assault Force: {BG: 1}
+  Dominion Supervisor: {WG: 2}
+  Dr. Joseph M'Benga: {WG: 2}
+  Dr. Leonard "Bones" McCoy: {BG: 1, WG: 1}
+  Final Frontier: {UG: 2, RG: 1, BG: 1}
+  First Contact: {BG: 2, RG: -1, WG: -1, note: milla e riprende un permanente}
+  Genesis Device: {UG: 1, RG: 1}
+  Hologram Stalker: {BG: 2, RG: -1, note: carte che lasciano il cimitero}
+  I'm a Doctor, Not a . . .: {WG: 1}
+  Jadzia Dax, Living Legacy: {WG: 1}
+  Jake Sisko, War Correspondent: {RG: 1, UG: 1}
+  Loot, Exuberant Explorer: {UG: 1, RG: 1}
+  Neelix, Moral Support: {WG: 1}
+  Photosynthetic Physician: {BG: 1}
+  Rishkar, Peema Renegade: {WG: 2}
+  Saurian Explorer: {RG: 2, UG: 1}
+  Species 8472: {UG: 1}
+  Stable Wormhole: {RG: 1, UG: 1}
+  Support Mission: {WG: 2}
+  Sylvia Tilly, Joy of Discovery: {BG: 2, WG: 1}
+  Syndicate Liquidators: {RG: 2, WG: 1}
+  Temporal Conqueror: {BG: 1, UG: 1}
+  U.S.S. Voyager, Lone Wanderer: {RG: 2, UG: 1}
+  Warp Speed: {UG: 1}
+  Xindi Surveyors: {RG: 2, WG: 1}
+  # --- rosso
+  Academy Instructor: {UR: 2, WR: 1}
+  Beckett Mariner, Impetuous Ensign: {WR: 1}
+  Boarding Action: {BR: 1, WR: 1}
+  Brazen Bluff: {UR: 1}
+  Cantankerous Captain: {WR: 2}
+  Captain Michael Burnham: {RG: 2}
+  Captain's Tutelage: {WR: 1}
+  D-7 Battle Cruiser: {BR: 1, WR: 1}
+  Dahar Master: {BR: 2}
+  Encounter the Unknown: {UR: 1}
+  Erica Ortegas, Plucky Pilot: {RG: 1}
+  Exploratory Mission: {RG: 2, BR: -1, UR: -1, WR: -1, note: landfall}
+  Genesis Effect: {RG: 1}
+  Infinite Diversity: {UR: 1}
+  La'An Noonien-Singh, Security: {WR: 2}
+  Munitions Enthusiast: {BR: 2}
+  Pah-Wraith: {RG: 1}
+  Planetary Bombardment: {BR: 1}
+  Planetary Patrol: {RG: 2, BR: -1, UR: -1, WR: -1, note: landfall}
+  Plasma Cascade: {UR: 1}
+  Ravenous Cosmozoan: {UR: 2, WR: -1, RG: -1}
+  Reckless Impulse: {UR: 1}
+  Red Alert!: {WR: 1}
+  Sarcophagus, Ship of the Dead: {BR: 2, WR: 1}
+  Starfleet Security: {BR: 2, WR: 1, RG: -1, UR: -1, note: muore e da' un Indizio}
+  Tal Shiar Analyst: {UR: 2}
+  Targ Wrangler: {BR: 1}
+  Test of Identity: {BR: 1, WR: 1, UR: 1}
+  Torbran, Thane of Red Fell: {WR: 1, BR: 1}
+  Will Riker, First in the Field: {RG: 2}
+  Worf, Intelligence Contractor: {BR: 2}
+  # --- blu
+  Anthropological Mission: {UR: 2}
+  Cetacean Ops: {UR: 2}
+  Cloak and Phaser: {UG: 2, WU: -1, UB: -1, UR: -1, note: terre con nomi diversi}
+  Cloistered Telepath: {UR: 1}
+  Consider the Prime Directive: {UB: 1, UR: 1}
+  Data, New Life: {UR: 1}
+  Deep Space Scan: {UG: 2, WU: -1, UB: -1, UR: -1}
+  Emergency Holographic Crew: {WU: 1, UB: 1}
+  Ensign Pavel Chekov: {UG: 1}
+  Enterprise NX-01: {WU: 1}
+  Federation Probe: {UB: 1, WU: 1}
+  H.M.S. Bounty, Unlikely Timeship: {WU: 1}
+  Highly Illogical: {UR: 1}
+  Jett Reno, Problem Solver: {UB: 2, WU: 1}
+  Lieutenant Commander Data: {UR: 2}
+  Lt. Cmdr. Geordi La Forge: {WU: 2, UB: -1, UR: -1, UG: -1}
+  Make It So: {UB: 1, UR: 1}
+  Melkotian Adjudicator: {UB: 2}
+  Open Communications: {UR: 1}
+  Romulan Bird-of-Prey: {UR: 2, WU: 1}
+  Scotty, Miracle Worker: {UR: 1}
+  Seven of Nine, Unassimilated: {UG: 2}
+  Starfleet Spanner Jockey: {UR: 2, WU: -2, UB: -2, UG: -2, note: serve lanciare magie non creatura}
+  Subcommander T'Pol: {UB: 1}
+  Suurok-Class Science Vessel: {WU: 1}
+  Suus Mahna Practitioner: {UG: 2}
+  Test of Priorities: {UB: 1, UR: 1}
+  The Caretaker: {UB: 2}
+  Those Old Scientists: {UR: 1}
+  V'Ger, the Intruder: {UB: 1}
+  Wesley Crusher, Starfleet Cadet: {UB: 1, UR: 1}
+  Zefram Cochrane, Warp Pioneer: {WU: 2}
+  # --- bianco
+  Andromedan Automatons: {WB: 1}
+  Antagonist Incorporator: {WB: 2, WU: -1, WR: -1, WG: -1}
+  Assembly Specialist: {WB: 2}
+  Brad Boimler, Eager Ensign: {WG: 2}
+  Captain Benjamin Sisko: {WU: 1, WB: 1}
+  Captain Jean-Luc Picard: {WR: 1, WU: 1}
+  Command Subadjunct: {WB: 2, WU: -1, WR: -1, WG: -1}
+  Conquest Mission: {WB: 2, WR: -1, WG: -1}
+  DOT-7 Repair Squad: {WB: 1}
+  Deanna Troi, Psychic Counsel: {WG: 2}
+  Dr. Beverly Crusher: {WG: 1, WB: 1}
+  Dr. McCoy, Surly Surgeon: {WG: 2}
+  Emergency Medical Hologram: {WG: 1, WB: 1}
+  Federation Field Medic: {WG: 2}
+  Federation Resupply: {WU: 1}
+  Free Borg Revolutionaries: {WB: 1}
+  Ghost of Illyria: {WU: 1}
+  Hologram Janeway: {WR: 2, WG: 1}
+  Mikaeus, the Lunarch: {WG: 2}
+  Miles O'Brien, Transporter Ops: {WU: 1}
+  Oberth-Class Starship: {WU: 1}
+  Pet Sehlat: {WR: 1}
+  Primary Unimatrix Adjunct: {WB: 2, WU: -1, WR: -1, WG: -1}
+  Pure Energy: {WG: 2}
+  Rutherford, Upgraded Ensign: {WU: 1, WB: 1}
+  Shields Up!: {WG: 1}
+  Shuttle Ace: {WU: 1}
+  Sulu, Space Swashbuckler: {WU: 1}
+  Tactical Officer: {WR: 2}
+  Test of Conviction: {WG: 1}
+  U.S.S. Enterprise-A, Free Spirit: {WU: 1}
+  U.S.S. Excelsior, Cutting Edge: {WU: 1}
+  Una Chin-Riley, Number One: {WR: 2}
+  Vexing Drone: {WB: 1}

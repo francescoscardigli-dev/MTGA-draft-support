@@ -1,0 +1,21 @@
+# Config del set SOS generata da 'draftbot add-set'. Rivedila a mano.
+# Draft data 17Lands disponibili per formato: {'pick_two': False, 'premier': True}
+# Meccaniche, archetipi e tag di sinergia vengono aggiunti nella fase delle sinergie.
+code: SOS
+name: Secrets of Strixhaven
+scryfall_sets:
+- sos
+- soa
+seventeenlands_expansion: SOS
+formats:
+- premier
+release_date: '2026-04-24'
+arena_id_sources:
+- arena_card_database
+- seventeenlands
+- scryfall
+name_aliases: {}
+mechanics: []
+archetypes: []
+synergy_tags_file: SOS.tags.yaml
+format_overrides: {}

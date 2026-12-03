@@ -1,0 +1,199 @@
+# Contesto per Claude Code
+
+Assistente locale (Python 3.11+) per i draft di MTG Arena: legge `Player.log`, suggerisce i pick spiegando il
+punteggio, aiuta col mazzo finale. Formati: Premier Draft e Pick Two Draft. Set di test: TRK (Star Trek, con il
+foglio bonus SDS). Set per sviluppo e verifica delle statistiche: FRA (game data Premier e Pick Two); prior da
+FRA, HOB, MSH; test di generalita' su EOE (Premier) e OM1 (Pick Two).
+
+Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase21_report.md` (uno per fase),
+`docs/curve_report.md`, `docs/synergy_report.md`, `docs/interaction_report.md`. Guida d'uso: `docs/guida.md`.
+
+## Modalita' di lavoro richiesta dall'utente
+
+- Si lavora in italiano.
+- Fase per fase: a fine fase test, esempio di output, poi **fermarsi per l'approvazione**.
+- Se un dato o una fonte non c'e', dirlo invece di inventarlo. Dire sempre quanto e' grande un effetto misurato.
+- Nessun dato specifico di un set nel codice (un test lo controlla): tutto in `sets/<CODICE>.yaml`,
+  `sets/<CODICE>.tags.yaml`, `sets/<CODICE>.archetypes.yaml`, `formats/<nome>.yaml`.
+- Una modifica entra nel punteggio solo se le verifiche senza dati futuri non peggiorano (backtest su FRA,
+  verifica dello strato di imitazione su FRA/EOE/OM1). Eccezioni decise con l'utente: vedi "Decisioni".
+- Branch di lavoro: quello assegnato alla sessione. Ultimo: `claude/eloquent-pasteur-kam3bb` (contiene tutto, anche `claude/funny-archimedes-nqmnao` e
+  `claude/sweet-wright-g3vo9g`).
+
+## Decisioni prese (approvate)
+
+- **Solo dati pubblici 17Lands** (CC BY 4.0): indice `https://www.17lands.com/api/public_datasets`, file su
+  `data.17landscapes.com`, `cards.csv`. **Non usare** `/api/card_data`, `/card_ratings/data`, `/color_ratings/data`.
+- UI web locale (FastAPI + WebSocket), avvio con doppio clic (`Avvia draft.command` / `.bat`). Modulo regole rinviato.
+- Premier: tavolo da 8, wheel al pick 9. Pick Two: tavolo da 4, 2 carte per pick, wheel al pick 5; si valutano coppie.
+- **Interazione al pick: spenta** (decisione dell'utente 2026-11-29, dopo i backtest della Fase 13). Resta nel
+  costruttore di mazzi.
+- **Rete di sicurezza dello strato di imitazione: attiva** (2026-11-29): con colori decisi non si scende sotto il
+  valore del motore per carte popolari fuori colore; costa 0,4-1,1 punti di top-1, dimezza il valore perso.
+- **Magie di morso/lotta nel costruttore: termine attivo** (2026-11-30, Fase 20): +0,13 punti per carta per creatura
+  oltre 13,8 (supporto +0,03); `priors/dependency.yaml`.
+- **Copie in piu' di leggendari: penalita' solo nel costruttore** (2026-12-01, Fase 21): -0,17 punti Premier,
+  -0,35 Pick Two per copia; nei pick spenta (peggiora il top-1). `priors/copies.yaml`.
+- Database degli archetipi TRK scritto a mano rivisto con l'utente: `reviewed: true`.
+
+## Stato del motore (2026-11-29)
+
+| Parte | Stato |
+|---|---|
+| Parser log (Fase 2) | verificato su log reali Premier e Pick Two TRK (macOS, Steam) |
+| Qualita' delle carte (3) | GIH WR bayesiana con prior da ATA/ALSA; **Pick Two anche dalle partite Premier** (Fase 15, neutra su FRA) |
+| Valutatore e costruttore di mazzo (4, 6) | con fixing, splash, `short2` (drop a due), interazione (`n_inter`, `splash_inter`) |
+| Pick (4) | valore atteso sul mazzo finale proiettato, probabilita' degli archetipi |
+| Wheel, flusso dei colori (7, 16) | attivi; flusso per colore e per coppia (Premier 0,10/0,10, Pick Two 0,06/0,12) |
+| Strato di imitazione (10) | attivo, con `pop_arch` (Fase 14) e rete di sicurezza (Fase 15); FRA+EOE / FRA+OM1 |
+| Qualita' per coppia (11, 14) | dai game data se ci sono, altrimenti dai **draft data** (TRK); vale uguale su FRA |
+| Payoff/enabler, sinergie (5, 11) | solo informazione nella UI (peggiorano il backtest) |
+| UI (8, 12, 16) | funziona dal vivo sul Mac dell'utente; pannello "piano" (Fase 16); pannello compatto a schede `/panel`, sempre in primo piano su Windows: ok con Arena in finestra; a schermo intero non si ridisegnava (flag anti-occlusione aggiunti il 2026-11-30, da riprovare) |
+
+Numeri di riferimento (FRA, taglio 2026-10-13): motore top-1 Premier 51%, Pick Two 36%; con lo strato di
+imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (91 al primo pick), non per dati peggiori.
+
+## Cose da fare quando riprendiamo (in ordine)
+
+1. **Fase 16 (2026-11-29, approvata 2026-11-30)** (`docs/phase16_report.md`): pannello "piano" nella UI (`engine/plan.py`:
+   coppia che si costruisce, mazzo atteso, apertura per coppia, carte utilizzabili, avviso di cambio oltre 0,2 punti,
+   riga di spiegazione); peso piu' alto in busta 1 **non** giustificato; **segnale per coppia attivo** (neutro
+   sull'accordo, migliora la previsione del mazzo; pesi Premier colore 0,10 / coppia 0,10, Pick Two 0,06 / 0,12).
+   Sul draft RG dell'utente l'avviso sarebbe comparso al P1p3 (verde aperto, rosso chiuso).
+2. **Fase 17 (2026-11-30, approvata la misura)** (`docs/phase17_report.md`, `engine/speccheck.py`, `engine/fixcheck.py`):
+   pick speculativi e terre di fixing. I forti li prendono poco piu' degli altri (+1/+5 punti percentuali); la
+   speculativa finisce nel mazzo 1 volta su 4-6 e si accompagna a -0,5/-0,9 punti di win rate -> nessun bonus.
+   Il motore prende le terre quanto i forti; ridurre il fixing peggiora il top-1 Premier (-0,26 a fattore 0) ->
+   `Projector.fix_scale` resta 1.
+3. **Fase 18 (2026-11-30, approvata)** (`docs/phase18_report.md`, `engine/sample.py`): campione fisso in `samples/`
+   (forti >= 58%, dalla terza settimana, 1000 draft per set/formato, vittorie salvate: mazzi forti = Premier >= 5,
+   Pick Two = 4). Riferimento `sample-check` (300 draft, motore completo): FRA 56,2% / 42,1%, HOB 60,6% / 45,4%,
+   MSH 56,4% / 41,0%, EOE 64,3% (Premier / Pick Two). MSH Pick Two: colonne `pool_` di 17Lands con la sola prima
+   carta presa. TRK: da costruire quando ci sono dati dopo il 2026-11-24. Prossimo passo proposto: qualita' delle
+   carte dalle sole partite dei forti: **scartata dall'utente** (correlazione 0,98 con tutti, +50-60% di rumore).
+4. **Fase 19 (2026-11-30, nessuna modifica al tool; solo lo strumento di analisi)** (`docs/phase19_report.md`, `engine/splashcheck.py`): splash nel costruttore.
+   Valutatore calibrato fuori campione: mazzi con splash - senza -0,3 +- 0,7 punti (6 casi); splash dei giocatori
+   contro il costruttore -0,0 +- 0,9 -> nessuna modifica. Pick Two +1,7 +- 1,6: da ricontrollare con i game data TRK.
+5. **Fase 20 (2026-11-30, approvata: termine acceso)** (`docs/phase20_report.md`, `engine/dependency.py`,
+   `engine/creaturecheck.py`): (a) alternative quasi equivalenti (entro 1 punto) sotto i mazzi proposti, solo
+   informazione, attive; (b) magie di morso/lotta valgono +0,13 punti per carta per creatura in piu' (15 set, 2 milioni
+   di mazzi; 12 set su 15 positivi); termine nel costruttore in `priors/dependency.yaml`, **acceso** (decisione dell'utente
+   2026-11-30); build-check FRA neutro. Per rifare la misura servono i game data dei 15 set (`update-data X --kind game`).
+5b. **Fase 21 (2026-12-01, approvata: solo nel costruttore)** (`docs/phase21_report.md`, `engine/copycheck.py`,
+   `engine/copies.py`): copie multiple. Le seconde copie che restano fuori sono carte deboli (gia' gestito dalla
+   qualita'); unico effetto: leggendarie -0,21 punti per copia in piu' (Premier -0,17, Pick Two -0,35). Nei pick
+   peggiora il top-1 (-0,1 / -0,3) -> no; nel costruttore neutro -> proposta solo nel costruttore
+   (`priors/copies.yaml`: `active: true`, `in_builder: true`, `in_pick: false`). **Attenzione:** le verifiche con `--prior-sets HOB MSH` richiedono i
+   **draft data** di HOB e MSH (`update-data X --kind draft`); senza, il prior era NaN e le qualita' 0 (corretto:
+   ora errore esplicito; build-check della Fase 20 rifatto: neutro come prima).
+6. **Draft dell'utente del 2026-11-30 sera (Windows, Pick Two TRK, primo uso del pannello compatto)**: fatto,
+   vedi storia dei draft; Windows verificato dal vivo. Note originali:
+   **Prossimo draft dell'utente (sera del 2026-11-30, Windows, Pick Two TRK, primo uso del pannello compatto)**:
+   l'utente manda `Player.log` (o `Player-prev.log` se ha riavviato Arena) e le impressioni sul mazzo.
+   - ripulire il log con `log-clean` prima di usarlo; non committare mai il log grezzo;
+   - rifare la revisione (`review --log`) e contare le carte giocabili nei colori finali (draft del 2026-11-29:
+     23 giocabili RG su 42, 16 fuori colore);
+   - pannello: chiedere se e' rimasto sopra Arena **a schermo intero** (non verificato: funziona solo se lo schermo
+     intero di Arena/Unity e' "senza bordi"; se no, Arena in finestra con Alt+Invio), posizione, leggibilita'.
+     Annotare l'esito nella guida (`docs/guida.md`, sezione 3, "Pannello compatto").
+   - primo uso su Windows in assoluto: il percorso del log (`arenalog/paths.py`, USERPROFILE) e l'avvio con
+     `Avvia draft.bat` non sono mai stati provati dal vivo; se qualcosa non va, partire da li'.
+7. **TRK game data:** quando 17Lands li pubblica: `update-data TRK`, `connections TRK` (passa ai game data),
+   ricontrollare calibrazione; eventualmente `fit-deck-model`, `fit-imitation`.
+8. Payoff/enabler con peso ridotto o solo nel costruttore (Fase 11, punto aperto da tempo).
+9. Database del client Arena (`update-cards --arena-db`): non trovato su macOS con Arena da Steam.
+10. ~~Splash~~: verificato in Fase 19, il costruttore e' corretto.
+11. Tag dei temi (`sets/*.tags.yaml`) generati a regole: rivedere cimitero e token.
+12. Minori: rarita' delle carte ospiti; `.app` vera per macOS.
+
+## Storia dei draft dell'utente (Pick Two TRK, poi FRA Premier)
+
+- 2026-11-28: BR, 2-2 (Fase 11: curva e Garak senza dilemmi).
+- 2026-11-29 notte: RG proposto 62,5%; risultato 0-2, secondo l'utente per le pescate.
+- 2026-11-29: RG, tutti i pick come il motore; pool con 16 carte fuori colore, mazzo RG da 23 giocabili esatte
+  (motivo: lo strato di imitazione prendeva rare fuori colore -> rete di sicurezza, Fase 15).
+- 2026-11-30 sera (primo draft su Windows, log letto senza problemi): RG, 20/21 pick come il motore (unica
+  differenza P1p1, 0,15 punti); pool con 6 carte fuori colore (contro 16) e 30 giocabili RG non terre; build
+  proposta RG 67,5% (12 creature, 3 Common Goal, Cleveland Booker escluso). Pannello sopra Arena in finestra:
+  perfetto, posizione ok. Corretto: le terre base nella scheda Busta finivano sopra carte deboli (qualita' 0 per
+  convenzione) -> ora in fondo e senza qualita' (`live.pack_order`). Risultato: **0-2** (partita 1: creatura
+  blu avversaria che macina e torna in gioco 5 volte; partita 2: avversario primo e in curva, nessuna rimozione
+  pescata con 9-10 nel mazzo). Bilancio TRK Pick Two dell'utente: circa 2-6 in partite, contro win rate attese
+  ~62-67%: la win rate attesa assoluta non e' calibrata su TRK (niente game data) -> ricontrollare quando escono.
+  Giocato il mazzo con Cleveland Booker; `Avvia draft.bat` e Prepara su Windows: **funzionano** (2026-11-30).
+  Partita 1 persa contro 2 Ensign Pavel Chekov (1/5) rigiocati con beam me up: i danni rossi del pool (2-4) non
+  uccidono una costituzione 5 da soli (solo Genesis Effect).
+- 2026-11-30 notte, **FRA Premier** (primo Premier dal vivo, parser ok: 42/42 pick): pannello fermo per i primi
+  pick con Arena a schermo intero (Edge non ridisegnava la finestra coperta) -> aggiunti a `ui/panel.py` i flag
+  `--disable-features=CalculateNativeWinOcclusion` ecc. (non verificato dal vivo). Revisione: 81% top-1, 95% top-3,
+  0,55 punti persi; pool sparso (B con R/G, molte terre doppie): build proposta BRG 57,2%.
+  Risultato **5-3** (2026-12-01): secondo l'utente mazzo forte e sinergico, rimozioni giuste, terre e colori
+  perfetti (mai problemi di mana). P1p1 Curse-Marred Demon (prima scelta anche del motore): mai giocato; GIH 55,3%,
+  sotto la media dei pick alti (ATA 2,4), costo RR con il rosso colore minore.
+- 2026-12-01 mattina, **FRA Premier**: 88% top-1, 100% top-3, 0,31 punti persi. Pool RG (P1p1 Way of the Mind
+  Sculptor blu finito fuori: splash U -1,7 punti). Build RG 60,5%: 2 Craftwork Crusher (7 mana, +4,1), 16 creature,
+  2 Compel Brutality; curva 13 da 2, nessun 4. Risultato **3-3**: secondo l'utente mazzo piu' forte del precedente,
+  sconfitte per sfortuna e qualche errore di gioco suo. Pannello: versione vecchia, Arena sempre in finestra ->
+  funzionava; i flag anti-occlusione restano da provare a schermo intero.
+  Bilancio FRA Premier: 8-6 (57%), in linea con le win rate attese 57-60%.
+- 2026-12-01, **FRA Premier** (terzo): 88% top-1, 98% top-3, 0,19 punti persi. UB controllo con Jace (6 creature,
+  molte rimozioni e 2 Countersculpt); build UB + splash G (Vraska, Mind Meanderer) 63,1%, UB pulito 62,4%.
+  Terminal Criticism (solo blu/rosso, GIH su 265 partite) nel mazzo per il peso dell'interazione. Risultato **2-3**:
+  secondo l'utente ottimo ma lento, solo avversari aggro, mancavano creature presto per bloccare; dal turno 5 "un
+  treno". Bilancio FRA Premier: 10-9. Idea collegata (proposta Fase 22): numero di creature nel valutatore di mazzo
+  (in Fase 20, Premier +0,15 punti per creatura oltre il valutatore, Pick Two -0,16).
+
+## Installazione dell'utente
+
+- **Windows (in uso dal 2026-11-30)**: Arena da Steam. Codice come ZIP del branch in una cartella nuova, avvio con
+  `Avvia draft.bat` (apre la pagina completa e il pannello compatto sempre in primo piano: `ui --open --panel`);
+  nella pagina TRK + Pick Two -> Prepara -> Pronto. Log: `%USERPROFILE%\AppData\LocalLow\Wizards Of The Coast\MTGA\Player.log`.
+- **macOS (usato fino al 2026-11-29)**: Monterey, MacBook Pro 2015 Intel, Python 3.14 da python.org, Arena da Steam,
+  `~/Documents/MTGA-draft-support`, `Avvia draft.command`. Sul Mac il pannello si apre solo nel browser
+  (`http://127.0.0.1:8765/panel`), senza "sempre in primo piano".
+- Per aggiornare: cartella nuova (non copiare sopra), spostare `data/`, doppio clic (guida sezione 0). Control+C
+  per fermare. Nei log macOS/Steam visti il nome utente non compare; non committare mai un log grezzo
+  (`log-clean` per le fixture).
+
+## Note tecniche
+
+- Set con buste diverse: `format_overrides` in `sets/<CODICE>.yaml` (EOE Premier 13 carte); usare `format_for`.
+- `priors/`: prior, mazzo, extras (wheel, flusso), imitazione, connessioni per set (`pair_dev`, `pick_dev`,
+  payoff), `draftfit_prior.yaml` (conversione draft data -> punti).
+- `update-data` riscarica un file 17Lands se cambia la data dell'indice **o** la firma del file sul server
+  (Last-Modified, dimensione): l'indice non sempre cambia data quando 17Lands ripubblica (FRA, 2026-12-03).
+- **Aggiornamento del tool per l'utente** (`draftbot/updater.py`, `update.json`, canale: branch `main`): la UI e
+  `draftbot update` confrontano `update.json` locale con quello su `main`; pulsante "Aggiorna ora" nella pagina.
+  Per consigliare una modifica all'utente: alzare `version`, aggiornare `date` e `notes`, portarla su `main`
+  (pull request che l'utente unisce). Dopo l'installazione il server esce con codice 75 e gli script di avvio lo
+  rilanciano; uno script di avvio cambiato arriva come `<nome>.nuovo` e si sostituisce al lancio successivo.
+- Cache non versionate in `data/`: `signal_baseline_<SET>_<fmt>_v16.json` (offerta attesa per colore e coppia), `draftfit/` (misure dai draft data, 2-4 min per set), `imitation/` (verifiche
+  dello strato, `*_v14.pkl`).
+- Analisi dei cambi di coppia: `python -m draftbot.engine.pivotcheck SET FORMATO`; segnali per taglio e per coppia:
+  `python -m draftbot.engine.signalcheck FRA pick_two 2026-10-13 HOB MSH`.
+
+## Comandi
+
+```bash
+pip install -e .[dev,ui]
+python -m pytest                                  # 148 test
+python -m draftbot add-set TRK                    # e FRA, HOB, MSH (prior), EOE, OM1 (verifiche)
+python -m draftbot update-data TRK                # tutti i set: circa 10-15 minuti
+python -m draftbot recommend TRK --format pick_two --pack "..." --pool "..."
+python -m draftbot review --log Player.log        # revisione di un draft
+python -m draftbot draftfit TRK --card "First Contact"
+python -m draftbot connections TRK                # qualita' per coppia, pick_dev, payoff
+python -m draftbot backtest FRA --format pick_two --cutoff 2026-10-13 --prior-sets HOB MSH [--draftfit] [--quality-pool]
+python -m draftbot fit-imitation FRA:2026-10-13 EOE:2025-08-14 --format premier --prior-sets FRA HOB MSH
+python -m draftbot fit-imitation FRA:2026-10-13 OM1:2025-10-09 --format pick_two --prior-sets FRA HOB MSH
+python -m draftbot ui
+python -m draftbot sample-check FRA --format premier   # accordo con il campione di forti (2-3 min)
+```
+
+## Ambiente cloud
+
+L'ambiente consente solo `api.scryfall.com`, `data.scryfall.io`, `www.17lands.com`, `data.17landscapes.com`
+(oltre ai gestori di pacchetti). `data/` non e' nel repository: in una sessione nuova rigenerarla con `add-set` e
+`update-data` (FRA, HOB, MSH, TRK; EOE e OM1 solo per ristimare lo strato di imitazione). Tutti i set: circa 30
+minuti. Le verifiche sul campione fisso (`sample-check`) non hanno bisogno dei dati grezzi 17Lands, ma del
+database delle carte e dei dati del set (`add-set` + `update-data`) per caricare il motore.

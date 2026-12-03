@@ -1,0 +1,20 @@
+# Config del set FDN generata da 'draftbot add-set'. Rivedila a mano.
+# Draft data 17Lands disponibili per formato: {'pick_two': False, 'premier': True}
+# Meccaniche, archetipi e tag di sinergia vengono aggiunti nella fase delle sinergie.
+code: FDN
+name: Foundations
+scryfall_sets:
+- fdn
+seventeenlands_expansion: FDN
+formats:
+- premier
+release_date: '2024-11-15'
+arena_id_sources:
+- arena_card_database
+- seventeenlands
+- scryfall
+name_aliases: {}
+mechanics: []
+archetypes: []
+synergy_tags_file: FDN.tags.yaml
+format_overrides: {}

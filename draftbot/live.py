@@ -1,0 +1,332 @@
+"""Lettura live di Player.log (Fase 7): consiglio a ogni nuova busta, build a fine draft.
+
+- ``LogTailer`` segue il file e gestisce la rotazione (al riavvio Arena rinomina Player.log in
+  Player-prev.log e ne crea uno nuovo: se il file si accorcia si riparte dall'inizio).
+- ``LiveSession`` passa le righe al parser della Fase 2. Quando arriva una busta del draft in corso
+  calcola il consiglio (pick, con wheel e segnali se disponibili) e produce un evento JSON; a draft
+  completo produce le build. Gli eventi vanno ai callback registrati (console, UI web della Fase 8).
+
+Gli eventi sono dizionari con ``type``: ``status`` | ``pick`` | ``build`` | ``error``.
+"""
+
+from __future__ import annotations
+
+import os
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable
+
+from . import db
+from .arenalog import LogParser
+from .config import format_for, load_format, load_set
+
+
+class LogTailer:
+    def __init__(self, path: Path, from_start: bool = True):
+        self.path = Path(path)
+        self.pos = 0
+        self.inode = None
+        self.buf = ""
+        if not from_start and self.path.exists():
+            self.pos = self.path.stat().st_size
+
+    def read_new(self) -> list[str]:
+        if not self.path.exists():
+            return []
+        st = self.path.stat()
+        ino = getattr(st, "st_ino", None)
+        if st.st_size < self.pos or (self.inode is not None and ino != self.inode):
+            self.pos, self.buf = 0, ""          # file ruotato o troncato
+        self.inode = ino
+        if st.st_size == self.pos:
+            return []
+        with self.path.open("r", encoding="utf-8", errors="replace") as fh:
+            fh.seek(self.pos)
+            data = fh.read()
+            self.pos = fh.tell()
+        data = self.buf + data
+        lines = data.split("\n")
+        self.buf = lines.pop()                  # ultima riga forse incompleta
+        return [ln.rstrip("\r") for ln in lines]
+
+
+@dataclass
+class Engine:
+    """Componenti del motore per un set e formato, caricati una volta."""
+    set_code: str
+    format: str
+    projector: object
+    builder: object
+    names: dict[int, str]
+    wheel: object = None
+    pop: dict[str, float] = field(default_factory=dict)
+    signal_base: object = None
+    signal_model: object = None
+    imitation: object = None
+    hand_arch: dict | None = None     # Fase 14: database degli archetipi scritto a mano (spiegazioni)
+
+
+def load_engine(con, set_code: str, fmt: str) -> Engine:
+    from .engine.build import Builder
+    from .engine.dependency import load_dependency
+    from .engine.copies import load_copies
+    from .enginecli import _projector
+    from .engine.extras import load_extras, signal_baseline
+    proj = _projector(con, set_code, fmt)
+    eng = Engine(set_code, fmt, proj, Builder(proj.book, proj.model, proj.synergy, connections=proj.connections,
+                                                     dependency=load_dependency(), copies=load_copies(fmt)),
+                 db.arena_names(con, set_code))
+    ex = load_extras(fmt)
+    from .engine.imitation import load as load_imitation
+    eng.imitation = load_imitation(fmt)
+    if eng.imitation is not None and not eng.pop:
+        from .engine.phase7check import popularity
+        eng.pop = popularity(con, set_code, fmt, None)
+    if ex is not None:
+        from .engine.phase7check import popularity
+        eng.wheel = ex.wheel
+        eng.pop = popularity(con, set_code, fmt, None)
+        if ex.signal is not None:
+            proj.arch.early_temp = ex.signal.early_temp
+            if ex.signal.g_same or ex.signal.g_other or ex.signal.future_shift:
+                eng.signal_model = ex.signal
+                pdev = proj.connections.conn.pair_dev if (proj.connections is not None and
+                                                          getattr(ex.signal, "future_shift_pair", 0.0)) else None
+                eng.signal_base = signal_baseline(con, set_code, fmt, proj.book, pair_dev=pdev)
+    return eng
+
+
+class LiveSession:
+    def __init__(self, set_code: str | None = None, fmt: str | None = None, k: int = 3):
+        self.parser = LogParser()
+        self.k = k
+        self.forced = (set_code, fmt)
+        self.preferred: tuple[str, str] | None = None   # scelto nella schermata iniziale (Fase 12)
+        self.engines: dict[tuple[str, str], Engine] = {}
+        self.callbacks: list[Callable[[dict], None]] = []
+        self.done: set[tuple[str, int, int]] = set()
+        self.built: set[str] = set()
+        self.seen: set[str] = set()
+        self.warned: set[str] = set()
+        self.last_event: dict | None = None
+
+    def on_event(self, cb: Callable[[dict], None]) -> None:
+        self.callbacks.append(cb)
+
+    def emit(self, ev: dict) -> None:
+        self.last_event = ev if ev.get("type") in ("pick", "build") else self.last_event
+        for cb in self.callbacks:
+            cb(ev)
+
+    def engine(self, set_code: str, fmt: str) -> Engine | None:
+        key = (set_code, fmt)
+        if key not in self.engines:
+            import time
+            # al primo uso di un formato il motore prepara delle cache: su un computer lento puo' volerci
+            # piu' di un minuto, e senza un messaggio la pagina sembra bloccata
+            self.emit({"type": "status", "message": f"carico il motore per {set_code} {fmt}: al primo avvio "
+                                                    f"puo' volerci qualche minuto..."})
+            t0 = time.time()
+            try:
+                # connessione nuova: la sessione puo' girare in un thread diverso da chi l'ha creata (UI)
+                self.engines[key] = load_engine(db.connect(), set_code, fmt)
+            except Exception as e:  # dati del set mancanti: lo si dice invece di fermarsi
+                self.emit({"type": "error", "message": f"motore non disponibile per {set_code} {fmt}: {e}"})
+                return None
+            self.emit({"type": "status", "message": f"motore pronto per {set_code} {fmt} "
+                                                    f"({time.time() - t0:.0f} s)"})
+        return self.engines[key]
+
+    def preload(self) -> None:
+        """Carica subito il motore se set e formato sono stati indicati (prima che inizi il draft)."""
+        set_code, fmt = self.forced
+        if set_code and fmt:
+            self.engine(load_set(set_code).code, fmt)
+
+    def feed(self, lines: list[str]) -> None:
+        changed = False
+        for ln in lines:
+            kinds = self.parser.feed_line(ln)
+            if "pack" in kinds or "pool" in kinds or "pick" in kinds:
+                changed = True
+        if changed:
+            self.update()
+
+    def update(self) -> None:
+        drafts = self.parser.results()
+        if not drafts:
+            return
+        d = drafts[-1]
+        if d.draft_id not in self.seen:
+            self.seen.add(d.draft_id)
+            self.emit({"type": "status", "message": f"draft trovato: {d.event_name or d.draft_id}"})
+        set_code = self.forced[0] or d.set_code
+        fmt = self.forced[1] or (d.fmt.name if d.fmt else None)
+        if self.preferred and d.draft_id not in self.warned:
+            # scelta della schermata iniziale: vale il draft letto dal log, ma se e' diverso lo si dice
+            ps, pf = self.preferred
+            if (set_code and load_set(set_code).code != ps) or (fmt and fmt != pf):
+                self.warned.add(d.draft_id)
+                self.emit({"type": "error", "message": f"il draft nel log e' {set_code} {fmt}, non {ps} {pf} come "
+                                                       f"scelto all'inizio: carico il motore per {set_code} {fmt}"})
+            set_code, fmt = set_code or ps, fmt or pf
+        if not set_code or not fmt:
+            self.emit({"type": "status", "message": f"draft {d.draft_id}: set o formato non riconosciuti "
+                                                      f"(evento: {d.event_name}); usa --set e --format"})
+            return
+        set_code = load_set(set_code).code
+        eng = self.engine(set_code, fmt)
+        if eng is None:
+            return
+        picks = d.picks
+        fmt_cfg = format_for(fmt, set_code)
+        last = next((p for p in reversed(picks) if p.pack_cards is not None and not p.picked), None)
+        if last is not None and (d.draft_id, last.pack, last.pick) not in self.done:
+            self.done.add((d.draft_id, last.pack, last.pick))
+            self.emit(self.pick_event(eng, d, last, picks, fmt_cfg))
+        total = sum(len(p.picked) for p in picks)
+        full_pool = d.pool is not None and len(d.pool) >= fmt_cfg.pool_size
+        if (total >= fmt_cfg.pool_size or d.completed or full_pool) and d.draft_id not in self.built:
+            self.built.add(d.draft_id)
+            self.emit(self.build_event(eng, d))
+
+    def _cards(self, eng: Engine, ids: list[int]):
+        book = eng.projector.book
+        out, missing = [], []
+        for g in ids:
+            n = eng.names.get(g)
+            if n and n in book.cards:
+                out.append(book.cards[n])
+            else:
+                missing.append(g)
+        return out, missing
+
+    def pick_event(self, eng: Engine, d, last, picks, fmt_cfg) -> dict:
+        from .engine.pick import recommend
+        from .engine.signals import SignalState, extra_logits, future_shift
+        pool, _ = self._cards(eng, [g for p in picks if (p.pack, p.pick) < (last.pack, last.pick) for g in p.picked])
+        pack, missing = self._cards(eng, last.pack_cards)
+        xl, sig_summary, shift, pair_summary = None, None, None, None
+        if eng.signal_model is not None:
+            st = SignalState()
+            for p in picks:
+                if p.pack_cards is not None and (p.pack, p.pick) <= (last.pack, last.pick):
+                    st.observe(p.pack, p.pick, self._cards(eng, p.pack_cards)[0], fmt_cfg, eng.signal_base)
+            xl = extra_logits(eng.signal_model, st, fmt_cfg.pass_directions[last.pack])
+            shift = future_shift(st, fmt_cfg, last.pack, last.pick, eng.signal_model.future_shift,
+                                 getattr(eng.signal_model, "future_shift_pair", 0.0))
+            sig_summary = st.colors_summary()
+            pair_summary = st.pairs_summary()
+        wheel_fn = (lambda rem: eng.wheel.survival(rem, fmt_cfg, eng.pop)) if eng.wheel is not None else None
+        cx0 = getattr(eng.projector, "connections", None)
+        imit = ((eng.imitation, eng.pop, cx0.conn.pick_dev if cx0 is not None else None)
+                if eng.imitation is not None else None)
+        opts, probs = recommend(eng.projector, pool, pack, k=self.k, extra_logits=xl, wheel=wheel_fn, shift=shift,
+                                imitation=imit)
+        from .engine.plan import draft_plan
+        plan = draft_plan(eng.projector, pool, probs, shift, sig_summary, pair_summary)   # Fase 16: piano del draft
+        wheel_probs = {}
+        if eng.wheel is not None and pack:
+            for c, w in zip(pack, eng.wheel.survival(pack, fmt_cfg, eng.pop)):
+                wheel_probs[c.name] = float(w)
+        info = getattr(eng.projector, "synergy_info", None)
+        cx = getattr(eng.projector, "connections", None)
+        pool_names = [c.name for c in pool]
+        if cx is not None:
+            from .synergy.connections import card_notes
+            if eng.hand_arch is None:
+                from .synergy.draftfit import load_archetypes
+                eng.hand_arch = load_archetypes(eng.set_code) or {}
+            links = {c.name: card_notes(cx.conn, c.name, pool_names, probs, eng.hand_arch) for c in pack}
+        else:
+            links = {}
+        for c in pack:   # Fase 13: interazione
+            if c.interaction:
+                links.setdefault(c.name, []).insert(0, "interazione (rimozione o contromagia)")
+        return {
+            "type": "pick", "draft_id": d.draft_id, "set": eng.set_code, "format": eng.format,
+            "pack": last.pack + 1, "pick": last.pick + 1, "pool_size": len(pool),
+            "wheel_possible": last.pick + fmt_cfg.pod_size < fmt_cfg.picks_per_pack,
+            "options": [{"cards": list(o.names), "value": o.value, "deck_gain": o.deck_gain,
+                         "wheel_bonus": o.wheel_bonus, "explain": o.explain(), "p_strong": o.p_strong,
+                         "themes": {n: info.roles(n) for n in o.names} if info else {}} for o in opts],
+            "pack_cards": [{"name": c.name, "q": None if c.is_basic else c.q, "colors": c.colors, "mv": c.mv,
+                            "rarity": c.rarity, "wheel": wheel_probs.get(c.name), "links": links.get(c.name, [])}
+                           for c in pack_order(pack)],
+            "archetypes": dict(sorted(probs.items(), key=lambda kv: -kv[1])),
+            "signals": sig_summary,
+            "plan": plan,
+            "pool": [c.name for c in pool],
+            "pool_interaction": [c.name for c in pool if c.interaction],
+            "unknown_ids": missing,
+        }
+
+    def build_event(self, eng: Engine, d) -> dict:
+        ids = d.pool if d.pool else d.picked_cards()
+        pool, missing = self._cards(eng, ids)
+        builds = eng.builder.best_builds(pool, k=3)
+        return {"type": "build", "draft_id": d.draft_id, "set": eng.set_code, "format": eng.format,
+                "builds": [{"label": b.label, "expected_wr": b.expected_wr, "score": b.score,
+                            "lands": b.n_lands, "basics": b.basics, "nonbasic_lands": [l.name for l in b.lands],
+                            "curve": b.curve(), "notes": b.notes,
+                            "alternatives": [{"card": a, "instead_of": o, "delta": d} for a, o, d in b.alternatives],
+                            "two_drops": sum(c.mv == 2 for c in b.spells),
+                            "interaction": sum(c.interaction for c in b.spells),
+                            "spells": [{"name": c.name, "q": c.q, "mv": c.mv} for c in b.spells]}
+                           for b in builds],
+                "unknown_ids": missing}
+
+
+def pack_order(pack):
+    """Carte della busta per qualita' decrescente, terre base in fondo: la loro qualita' e' 0 (la media del set)
+    solo per convenzione, e in una busta debole le metteva sopra carte vere."""
+    return sorted(pack, key=lambda c: (c.is_basic, -c.q))
+
+
+def run_console(path: Path, set_code: str | None, fmt: str | None, poll: float = 0.5,
+                once: bool = False, from_start: bool = False) -> int:
+    """Segue il log e stampa i consigli. ``once``: legge il file una volta ed esce (per prove)."""
+    sess = LiveSession(set_code, fmt)
+    sess.on_event(print_event)
+    tail = LogTailer(path, from_start=from_start or once)
+    print(f"In ascolto su {path} (Ctrl+C per uscire)" if not once else f"Lettura di {path}")
+    try:
+        while True:
+            lines = tail.read_new()
+            if lines:
+                sess.feed(lines)
+            if once:
+                return 0
+            time.sleep(poll)
+    except KeyboardInterrupt:
+        return 0
+
+
+def print_event(ev: dict) -> None:
+    t = ev.get("type")
+    if t in ("status", "error"):
+        print(f"[{t}] {ev['message']}")
+    elif t == "pick":
+        arch = ", ".join(f"{a} {p:.0%}" for a, p in list(ev["archetypes"].items())[:3])
+        print(f"\n{ev['set']} {ev['format']} P{ev['pack']}p{ev['pick']} (pool {ev['pool_size']}; {arch})")
+        for i, o in enumerate(ev["options"], 1):
+            wb = f", wheel {o['wheel_bonus'] * 100:+.2f}" if o["wheel_bonus"] else ""
+            ps = f", scelta dei forti {o['p_strong']:.0%}" if o.get("p_strong") is not None else ""
+            print(f"  {i}. {' + '.join(o['cards'])}  {o['value'] * 100:+.2f} punti{wb}{ps}")
+        wh = [f"{c['name']} {c['wheel']:.0%}" for c in ev["pack_cards"] if c.get("wheel") is not None]
+        if ev["wheel_possible"] and wh:
+            print("  probabilita' di ritorno: " + ", ".join(wh[:6]))
+        if ev.get("signals"):
+            print("  colori aperti (offerta in piu' del previsto per pick, punti): " +
+                  ", ".join(f"{c} {v * 100:+.1f}" for c, v in ev["signals"].items()))
+    elif t == "build":
+        print(f"\nDraft finito: build proposte")
+        for b in ev["builds"]:
+            print(f"  {b['label']}: win rate attesa {b['expected_wr']:.1%}, terre {b['lands']} {b['basics']}")
+
+
+def default_log() -> Path | None:
+    from .arenalog import default_log_paths
+    paths = default_log_paths()
+    return paths[-1] if paths else None

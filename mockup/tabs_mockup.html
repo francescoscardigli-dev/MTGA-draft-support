@@ -1,0 +1,78 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--bg:#14161a;--panel:#1d2026;--line:#2c3038;--text:#e6e8eb;--muted:#9aa1ab;--accent:#6cb4ff;--good:#5fd08a;--bad:#ef6f6c;
+--W:#f3eccf;--U:#6aa8e8;--B:#a58fb5;--R:#e8765d;--G:#6cbf7a;--C:#b9b9b9}
+*{box-sizing:border-box}
+body{margin:0;width:1280px;padding:24px 28px;background:#0d0f12;color:var(--text);font:13px/1.4 system-ui,"Segoe UI",sans-serif}
+h1{font-size:18px;margin:0 0 4px}.lead{color:var(--muted);margin:0 0 18px}
+.row{display:flex;gap:26px;align-items:flex-start}
+.col{width:390px}.cap{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;font-weight:600}
+.win{background:var(--panel);border:1px solid #6cb4ff66;border-radius:12px;box-shadow:0 10px 30px #000a;overflow:hidden;height:575px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:7px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.top b{color:var(--text);font-size:14px}.dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.top .ctl{margin-left:auto;display:flex;gap:4px}.top .ctl span{width:22px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#262a31}
+.tabs{display:flex;padding:8px 10px 0;gap:4px;border-bottom:1px solid var(--line)}
+.tab{flex:1;text-align:center;padding:7px 4px 8px;border-radius:7px 7px 0 0;color:var(--muted);border:1px solid transparent;border-bottom:none;position:relative;top:1px;font-weight:500}
+.tab.on{color:var(--text);background:var(--panel);border-color:var(--line);box-shadow:inset 0 2px 0 var(--accent)}
+.tab kbd{font:10px ui-monospace,monospace;color:#7d848e;border:1px solid #3a3f48;border-radius:3px;padding:0 4px;margin-left:5px}
+.body{padding:10px 12px;flex:1;overflow:hidden}
+.foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:6px 10px;color:var(--muted);font-size:11px}
+.nav{display:flex;gap:6px;align-items:center}.nav span.b{width:26px;height:22px;border:1px solid var(--line);border-radius:5px;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3a3f48;margin:0 2px}.dots i.on{background:var(--accent)}
+.opt{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:7px}.opt.first{border-color:var(--accent);background:#6cb4ff12}
+.names{font-weight:600;font-size:14px}.val{float:right;font-weight:700;font-variant-numeric:tabular-nums}
+.why{color:var(--muted);font-size:11.5px;margin-top:3px}
+.pip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:2px;vertical-align:-1px;border:1px solid #0006}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;padding:3px 4px;border-bottom:1px solid var(--line)}
+td{padding:3.5px 4px;border-bottom:1px solid #23262d;white-space:nowrap;font-size:12px}td.num,th.num{text-align:right}
+tr.reco td:first-child{color:var(--accent);font-weight:600}
+.qbar{display:inline-block;width:52px;height:7px;background:#2a2e36;border-radius:4px;position:relative;vertical-align:middle}
+.qbar i{position:absolute;top:0;bottom:0;border-radius:4px}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 6px;font-weight:600}h2:first-child{margin-top:0}
+.arch{display:grid;grid-template-columns:52px 1fr 40px;gap:6px;align-items:center;margin-bottom:3px;font-size:12px}
+.bar{height:7px;border-radius:4px;background:var(--accent);display:block}
+.small{font-size:11.5px;color:var(--muted)}.pool span{display:inline-block;margin:0 6px 3px 0;font-size:11.5px;color:var(--muted)}
+.notes{margin-top:20px;display:flex;gap:26px;color:var(--muted);font-size:12.5px}.notes div{width:390px}.notes b{color:var(--text)}
+</style></head><body>
+<h1>Pannello compatto · le tre schede</h1>
+<p class="lead">Stessa finestra, una scheda alla volta. Si cambia scheda con un clic sulle linguette, con i tasti 1 · 2 · 3 oppure con le frecce ◀ ▶ in basso.</p>
+<div class="row" id="row"></div>
+<div class="notes">
+ <div><b>Consigli</b>: le prime opzioni con valore, guadagno sul mazzo, ritorno atteso e scelta dei forti (come la colonna attuale). In Pick Two ogni opzione è una coppia di carte.</div>
+ <div><b>Busta</b>: tutte le carte della busta con qualità, costo e probabilità che tornino; la scelta consigliata è in blu.</div>
+ <div><b>Piano</b>: coppia da costruire, archetipi probabili, colori aperti e pool (la terza colonna attuale).</div>
+</div>
+<script>
+const pips=c=>c.split("").map(x=>`<span class="pip" style="background:var(--${x})"></span>`).join("");
+function q(v){const x=Math.max(-6,Math.min(12,v));const w=x>=0?x/12*67:-x/6*33;const l=x>=0?33:33-w;
+ return `<span class="qbar"><i style="left:${l}%;width:${w}%;background:${x>=0?"var(--good)":"var(--bad)"}"></i></span>`}
+const tabsDef=["Consigli","Busta","Piano"];
+const body=[
+`<div class="opt first"><span class="val">+2,14</span><div class="names">1. ${pips("R")} Furia di Brace</div>
+ <div class="why">mazzo +1,80 · ritorno atteso +0,34 · scelta dei forti 58%</div><div class="why">temi: rimozione</div></div>
+<div class="opt"><span class="val">+1,61</span><div class="names">2. ${pips("R")} Drago dei Picchi</div>
+ <div class="why">mazzo +1,61 · scelta dei forti 24% · −0,53 dalla prima</div></div>
+<div class="opt"><span class="val">+0,92</span><div class="names">3. ${pips("W")} Scudo di Fede</div>
+ <div class="why">mazzo +0,70 · ritorno atteso +0,22 · −1,22 dalla prima</div></div>
+<div class="opt"><span class="val">+0,55</span><div class="names">4. ${pips("RW")} Campione Bifronte</div>
+ <div class="why">mazzo +0,55 · −1,59 dalla prima</div></div>`,
+`<table><tr><th>Carta</th><th></th><th class="num">Qualità</th><th></th><th class="num">Costo</th><th class="num">Torna</th></tr>`+
+[["Furia di Brace","R",6.1,2,3,1],["Drago dei Picchi","R",5.4,5,1],["Campione Bifronte","RW",4.2,3,6],["Scudo di Fede","W",2.9,1,22],
+ ["Sussurro Fatale","B",2.5,2,18],["Marea Ritrovata","U",1.6,3,35],["Studioso Errante","U",0.8,2,48],["Lupo del Sottobosco","G",0.4,2,55],
+ ["Sentinella di Luce","W",-0.3,3,61],["Goblin Scavatore","R",-0.9,1,62],["Crescita Selvaggia","G",-1.4,1,74],["Patto Sepolto","B",-2.2,4,80],
+ ["Lanterna Antica","C",-3.5,2,88]].map((r,i)=>`<tr class="${i==0?"reco":""}"><td>${r[0]}</td><td>${pips(r[1])}</td><td class="num">${(r[2]>=0?"+":"")+r[2].toFixed(2).replace(".",",")}</td><td>${q(r[2])}</td><td class="num">${r[3]}</td><td class="num">${r[4]}%</td></tr>`).join("")+`</table>`,
+`<h2>Piano</h2><div class="small">costruisci <b style="color:var(--text)">${pips("RW")} RW</b>: 7 carte utilizzabili, apertura <span style="color:var(--good)">+0,41</span></div>
+<table style="margin-top:4px"><tr><th>Coppia</th><th class="num">Prob.</th><th class="num">Mazzo</th><th class="num">Apertura</th><th class="num">Util.</th></tr>
+<tr class="reco"><td>${pips("RW")} RW</td><td class="num">41%</td><td class="num">+3,20</td><td class="num" style="color:var(--good)">+0,41</td><td class="num">7</td></tr>
+<tr><td>${pips("RB")} RB</td><td class="num">26%</td><td class="num">+2,75</td><td class="num" style="color:var(--good)">+0,12</td><td class="num">5</td></tr>
+<tr><td>${pips("WU")} WU</td><td class="num">14%</td><td class="num">+2,10</td><td class="num" style="color:var(--bad)">−0,20</td><td class="num">4</td></tr></table>
+<h2>Archetipi probabili</h2>`+[["RW",41],["RB",26],["WU",14],["RG",9]].map(([a,p])=>`<div class="arch"><span>${pips(a)} <span class="small">${a}</span></span><span><span class="bar" style="width:${p*2}%"></span></span><span class="small" style="text-align:right">${p}%</span></div>`).join("")+
+`<h2>Colori aperti</h2>`+[["R",0.6],["W",0.3],["B",-0.2],["U",-0.4],["G",-0.5]].map(([c,v])=>`<div class="arch"><span>${pips(c)} <span class="small">${c}</span></span><span><span class="bar" style="width:${Math.abs(v)/0.6*100}%;background:${v>=0?"var(--good)":"var(--bad)"}"></span></span><span class="small" style="text-align:right">${(v>=0?"+":"−")+Math.abs(v).toFixed(2).replace(".",",")}</span></div>`).join("")+
+`<h2>Pool (2)</h2><div class="pool"><span>Lancia Ardente</span><span>Cavaliere dell'Alba</span></div>`];
+document.getElementById("row").innerHTML=[0,1,2].map(k=>`<div class="col"><div class="cap">Scheda ${k+1} · ${tabsDef[k]}</div><div class="win">
+<div class="top"><span class="dot"></span><b>draftbot</b> P1 p3 · Premier<span class="ctl"><span>—</span><span>✕</span></span></div>
+<div class="tabs">${tabsDef.map((t,j)=>`<div class="tab ${j==k?"on":""}">${t}<kbd>${j+1}</kbd></div>`).join("")}</div>
+<div class="body">${body[k]}</div>
+<div class="foot"><div class="nav"><span class="b">◀</span><span class="b">▶</span></div><span class="dots">${[0,1,2].map(j=>`<i class="${j==k?"on":""}"></i>`).join("")}</span><span>sempre in primo piano</span></div>
+</div></div>`).join("");
+</script></body></html>

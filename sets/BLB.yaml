@@ -1,0 +1,22 @@
+# Config del set BLB generata da 'draftbot add-set'. Rivedila a mano.
+# Draft data 17Lands disponibili per formato: {'pick_two': False, 'premier': True}
+# Meccaniche, archetipi e tag di sinergia vengono aggiunti nella fase delle sinergie.
+code: BLB
+name: Bloomburrow
+scryfall_sets:
+- blb
+seventeenlands_expansion: BLB
+formats:
+- premier
+release_date: '2024-08-02'
+arena_id_sources:
+- arena_card_database
+- seventeenlands
+- scryfall
+name_aliases: {}
+mechanics: []
+archetypes: []
+synergy_tags_file: BLB.tags.yaml
+format_overrides:
+  premier:
+    pack_size: 13

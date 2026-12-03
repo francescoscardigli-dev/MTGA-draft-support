@@ -1,0 +1,3 @@
+HOB pick_two: 300 draft del campione, 6300 pick
+  top-1 con i forti: 45.37% [44.02%, 46.78%]
+  top-1 con i forti con almeno 4 vittorie (113 draft): 47.11% [44.75%, 49.35%]

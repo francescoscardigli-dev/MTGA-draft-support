@@ -1,0 +1,20 @@
+# Config del set DSK generata da 'draftbot add-set'. Rivedila a mano.
+# Draft data 17Lands disponibili per formato: {'pick_two': False, 'premier': True}
+# Meccaniche, archetipi e tag di sinergia vengono aggiunti nella fase delle sinergie.
+code: DSK
+name: 'Duskmourn: House of Horror'
+scryfall_sets:
+- dsk
+seventeenlands_expansion: DSK
+formats:
+- premier
+release_date: '2024-09-27'
+arena_id_sources:
+- arena_card_database
+- seventeenlands
+- scryfall
+name_aliases: {}
+mechanics: []
+archetypes: []
+synergy_tags_file: DSK.tags.yaml
+format_overrides: {}
