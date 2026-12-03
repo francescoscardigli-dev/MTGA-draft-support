@@ -197,7 +197,8 @@ def pick_agreement(projector: Projector, drafts: list[DraftRec], ata: dict[str, 
             if signals is not None:
                 st.observe(p.pack_number, p.pick_number, pack, fmt, signals[0])
                 xl = extra_logits(signals[1], st, fmt.pass_directions[p.pack_number])
-                sh = future_shift(st, fmt, p.pack_number, p.pick_number, signals[1].future_shift)
+                sh = future_shift(st, fmt, p.pack_number, p.pick_number, signals[1].future_shift,
+                                  getattr(signals[1], "future_shift_pair", 0.0))
             if len(pack) < len(p.pack) or len(p.picked) != n_turn or len(pack) < n_turn:
                 continue
             human = tuple(sorted(p.picked))
@@ -360,10 +361,15 @@ class BacktestResult:
     mix: list[float] | None = None
     agreement_syn: list[Agreement] | None = None
     synergy_summary: str = ""
+    agreement_conn: dict[str, Agreement] | None = None     # Fase 11: varianti con le connessioni
+    agreement_inter: dict[str, Agreement] | None = None    # Fase 13: varianti con l'interazione al pick
+    connections_summary: str = ""
 
 
 def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], *,
-        n_drafts: int = 300, n_fit_drafts: int = 1500, synergy: bool = True, log=print) -> BacktestResult:
+        n_drafts: int = 300, n_fit_drafts: int = 1500, synergy: bool = True, connections: bool = False,
+        draftfit: bool = False, quality_pool: bool = False,
+        interaction: bool = False, copies: float | None = None, log=print) -> BacktestResult:
     from datetime import date, timedelta
 
     from ..stats.calibrate import estimate_drift
@@ -378,10 +384,24 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
     prior.half_life = saved.half_life if saved else None
     prior.drift_sd, _ = estimate_drift(con, prior_sets, fmt, prior.half_life)
     log(f"prior stimato su {', '.join(prior_sets)}; qualita' delle carte con i dati fino al {cutoff}")
-    book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life)
+    pool_with = []
+    if quality_pool:
+        # Fase 15: qualita' delle carte anche dagli altri formati del set (prior stimato sugli stessi set del prior)
+        for f2 in format_for(fmt, set_code).quality_also_from:
+            if f2 != fmt and f2 in load_set(set_code).formats:
+                p2 = fit(tables_for(con, prior_sets, f2), f2)
+                s2 = load_prior(f2)
+                p2.half_life = s2.half_life if s2 else None
+                p2.drift_sd, _ = estimate_drift(con, prior_sets, f2, p2.half_life)
+                pool_with.append((f2, p2))
+        log("qualita' delle carte anche da: " + ", ".join(f for f, _ in pool_with))
+    book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life, pool_with=pool_with)
     model = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
     log(f"modello del mazzo: {model.n_decks} mazzi fino al {cutoff}")
     projector = Projector(book, model, fmt_cfg)
+    if copies:
+        projector.copies = {"legend": copies}
+        log(f"Fase 21: penalita' per copia in piu' di un leggendario {copies * 100:+.2f} punti")
     fit_drafts = read_drafts(set_code, fmt, until=cutoff, max_drafts=n_fit_drafts, seed=1)
     projector.arch = fit_lambda(projector, archetype_samples(fit_drafts, final_colors(set_code, fmt), book))
     log(f"archetipi su {projector.arch.n_samples} pool di {len(fit_drafts)} draft: lambda "
@@ -413,9 +433,67 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
             projector.synergy = rt
             agreement_syn = pick_agreement(projector, test, ata)
             projector.synergy = None
+    agreement_inter = None
+    if interaction:
+        # Fase 13: il motore (sopra) non usa l'interazione al pick; qui le varianti con
+        log(f"interazione: coefficiente {projector.c_inter * 100:+.2f} punti per carta, splash "
+            f"{projector.c_splash_inter * 100:+.2f}")
+        agreement_inter = {}
+        for label, ui, uo, tgt in (("con interazione fino a 5", True, False, 5.0),
+                                   ("con interazione fino a 4", True, False, 4.0),
+                                   ("con interazione lineare", True, False, None)):
+            projector.use_interaction, projector.use_offcolor, projector.inter_target = ui, uo, tgt
+            a = pick_agreement(projector, test, ata)
+            agreement_inter[label] = next(x for x in a if x.label == "motore")
+            log(f"  {label}: top-1 {agreement_inter[label].top1:.1%}, top-3 {agreement_inter[label].top3:.1%}")
+        projector.use_interaction = projector.use_offcolor = False
+        projector.inter_target = 5.0
+    agreement_conn, conn_summary = None, ""
+    if connections:
+        # Fase 11: connessioni stimate con i dati fino al taglio (Premier dello stesso set)
+        from ..synergy.connections import ConnectionsRuntime, build_connections
+        conn = build_connections(con, set_code, as_of=cutoff)
+        conn_summary = "; ".join(conn.notes)
+        log("connessioni: " + conn_summary)
+        agreement_conn = {}
+        for label, up, uo in (("coppia", True, False), ("payoff", False, True), ("entrambe", True, True)):
+            projector.connections = ConnectionsRuntime(conn, book, up, uo)
+            a = pick_agreement(projector, test, ata)
+            agreement_conn[label] = next(x for x in a if x.label == "motore")
+            log(f"  {label}: top-1 {agreement_conn[label].top1:.1%}, top-3 {agreement_conn[label].top3:.1%}")
+        projector.connections = None
+    if draftfit:
+        # Fase 14: qualita' per coppia dai draft data (stimata fino al taglio), da sola o con quella dei game data
+        from ..synergy.connections import Connections, ConnectionsRuntime, build_connections
+        from ..synergy.draftfit import draft_pair_dev
+        dpd, notes = draft_pair_dev(con, set_code, as_of=cutoff)
+        gconn = build_connections(con, set_code, as_of=cutoff)
+        log("draftfit: " + "; ".join(notes))
+        conn_summary = (conn_summary + "; " if conn_summary else "") + "; ".join(notes)
+        agreement_conn = agreement_conn or {}
+
+        def mix(wg: float, wd: float) -> dict[str, dict[str, float]]:
+            out: dict[str, dict[str, float]] = {}
+            for src, w in ((gconn.pair_dev, wg), (dpd, wd)):
+                if not w:
+                    continue
+                for c, x in src.items():
+                    for p, v in x.items():
+                        out.setdefault(c, {})[p] = out.get(c, {}).get(p, 0.0) + w * v
+            return out
+        for label, wg, wd in (("coppia dai game data", 1.0, 0.0), ("coppia dai draft data", 0.0, 1.0),
+                              ("coppia dai draft data x2", 0.0, 2.0), ("coppia game + draft (media)", 0.5, 0.5),
+                              ("coppia game + draft (somma)", 1.0, 1.0)):
+            c = Connections(set_code, None, cutoff, mix(wg, wd), {})
+            projector.connections = ConnectionsRuntime(c, book, True, False)
+            a = pick_agreement(projector, test, ata)
+            agreement_conn[label] = next(x for x in a if x.label == "motore")
+            log(f"  {label}: top-1 {agreement_conn[label].top1:.1%}, top-3 {agreement_conn[label].top3:.1%}")
+        projector.connections = None
     return BacktestResult(set_code, fmt, cutoff, prior_sets, len(fit_drafts), agreement, deck, model,
                           projector.arch.lambdas, projector.arch.tiebreak, projector.arch.mix, agreement_syn,
-                          syn_summary)
+                          syn_summary, agreement_conn=agreement_conn, agreement_inter=agreement_inter,
+                          connections_summary=conn_summary)
 
 
 def format_result(r: BacktestResult) -> str:
@@ -433,6 +511,14 @@ def format_result(r: BacktestResult) -> str:
         a = next(x for x in r.agreement_syn if x.label == "motore")
         ov = f", carte in comune {a.overlap:.1%}" if a.overlap is not None else ""
         out.append(f"motore + sinergie: top-1 {a.top1:.1%}, top-3 {a.top3:.1%}{ov}")
+    if r.agreement_inter:
+        for k, a in r.agreement_inter.items():
+            out.append(f"motore {k} (Fase 13): top-1 {a.top1:.1%}, top-3 {a.top3:.1%}")
+    if r.agreement_conn:
+        out.append(f"Connessioni (Fase 11): {r.connections_summary}")
+        for k, a in r.agreement_conn.items():
+            ov = f", carte in comune {a.overlap:.1%}" if a.overlap is not None else ""
+            out.append(f"motore + connessioni ({k}): top-1 {a.top1:.1%}, top-3 {a.top3:.1%}{ov}")
     eng = next((a for a in r.agreement if a.label == "motore"), None)
     if eng and eng.diff_ci:
         out.append("Differenza di top-1 del motore (intervallo al 95%, bootstrap sui draft): " + "; ".join(

@@ -62,3 +62,49 @@ def test_three_colors_need_enough_cards_per_color():
            [card("B1", 0.03, "B")]
     builds = Builder(book(pool), model()).best_builds(pool, k=5)
     assert all(len(b.main) == 2 for b in builds)       # WUB con una sola carta nera non e' a tre colori
+
+
+def test_alternatives_list_near_equal_bench_cards_only():
+    # 23 carte WU nel mazzo; in panchina una quasi uguale all'ultima e una molto peggiore
+    pool = [card(f"W{i}", 0.03 - i * 0.001, "W", mv=3) for i in range(12)] + \
+           [card(f"U{i}", 0.02 - i * 0.001, "U", mv=3) for i in range(11)] + \
+           [card("Quasi", 0.0095, "U", mv=3), card("Scarsa", -0.30, "W", mv=3)]
+    b = Builder(book(pool), model()).best_builds(pool, k=1)[0]
+    names = {c.name for c in b.spells}
+    assert "Quasi" not in names and "Scarsa" not in names
+    alts = {a: (o, d) for a, o, d in b.alternatives}
+    assert "Quasi" in alts and "Scarsa" not in alts
+    assert alts["Quasi"][0] in names and -0.01 <= alts["Quasi"][1] <= 0
+
+
+def test_needs_creature_classification():
+    from draftbot.engine.dependency import needs_creature
+    bite = "One or two target creatures you control each deal damage equal to their power to target creature."
+    fight = "Target creature you control fights target creature you don't control."
+    assert needs_creature(bite, "Sorcery", False, False) == "bite"
+    assert needs_creature(fight, "Instant", False, False) == "bite"
+    assert needs_creature("Equipped creature gets +2/+0.", "Artifact — Equipment", False, False) == "support"
+    assert needs_creature("Deal 3 damage to target creature.", "Instant", False, False) == ""
+    assert needs_creature(fight, "Creature — Bear", True, False) == ""     # porta il proprio corpo
+
+
+def test_dependency_term_prefers_creatures_with_bite_cards():
+    import dataclasses
+    bite = [dataclasses.replace(card(f"Bite{i}", 0.02, "G"), is_creature=False, needs="bite") for i in range(3)]
+    spells = [dataclasses.replace(card(f"S{i}", 0.02, "G"), is_creature=False) for i in range(5)]
+    crea = [card(f"C{i}", 0.02, "G") for i in range(15)]
+    b = Builder(book(bite + spells + crea), model(), dependency={"bite": 0.0014, "support": 0.0, "c0": 14.0})
+    assert abs(b.dependency_value(bite + spells + crea[:12]) - 3 * 0.0014 * (12 - 14)) < 1e-12
+    assert b.dependency_value(spells + crea) == 0.0
+    assert Builder(book(crea), model()).dependency_value(bite + crea) == 0.0
+
+
+def test_extra_legendary_copies_are_penalized():
+    import dataclasses
+    from draftbot.engine.copies import extra_legendary, penalty
+    leg = dataclasses.replace(card("Leg", 0.03, "W"), legendary=True)
+    other = card("Other", 0.03, "W")
+    cards = [leg, other, leg, other, leg]
+    assert extra_legendary(cards) == [False, False, True, False, True]
+    assert abs(penalty(cards, {"legend": -0.002}) - (-0.004)) < 1e-12
+    assert penalty(cards, None) == 0.0

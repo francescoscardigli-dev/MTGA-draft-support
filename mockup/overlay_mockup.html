@@ -1,0 +1,82 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1600px;height:900px;font:14px/1.4 system-ui,"Segoe UI",sans-serif;overflow:hidden;position:relative;
+ background:radial-gradient(ellipse at 50% 40%,#3a2f22 0%,#1e1812 60%,#0f0c09 100%);}
+.game-title{position:absolute;top:28px;left:60px;color:#d9c9a8;font-size:26px;letter-spacing:.08em;font-weight:600}
+.game-sub{position:absolute;top:64px;left:60px;color:#a8977a;font-size:15px}
+.pack{position:absolute;top:120px;left:60px;display:grid;grid-template-columns:repeat(7,140px);gap:18px 16px}
+.card{width:140px;height:196px;border-radius:9px;position:relative;box-shadow:0 4px 10px #0008;border:3px solid #111;
+ display:flex;flex-direction:column;overflow:visible}
+.card .n{border-radius:6px 6px 0 0}
+.card .n{font-size:11px;font-weight:600;padding:5px 6px;background:#0005;color:#fff}
+.card .art{flex:1;margin:4px 6px;border-radius:3px;background:#0003}
+.card .t{font-size:10px;padding:2px 6px 8px;color:#fffc}
+.W{background:linear-gradient(#e9e2c8,#bfb595)}.W .n,.W .t{color:#222}.U{background:linear-gradient(#4f86c6,#2c5585)}
+.B{background:linear-gradient(#5d5163,#2f2833)}.R{background:linear-gradient(#d0644c,#8e3626)}
+.G{background:linear-gradient(#4f9a5c,#2a6034)}.M{background:linear-gradient(#d6b45a,#9a7a2a)}.C{background:linear-gradient(#9a9a9a,#666)}
+.hl{outline:4px solid #6cb4ff;outline-offset:3px;box-shadow:0 0 28px #6cb4ffaa}
+.badge{position:absolute;top:-14px;right:-14px;width:32px;height:32px;border-radius:50%;background:#6cb4ff;color:#0b1a2b;
+ font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid #0b1a2b;z-index:2}
+.badge.s{background:#9fd0ff;width:26px;height:26px;font-size:14px;top:-11px;right:-11px}
+.deck{position:absolute;bottom:0;left:0;right:0;height:150px;background:#0009;border-top:1px solid #5a4a33;padding:14px 60px;color:#a8977a}
+.deck .mini{display:inline-block;width:62px;height:86px;border-radius:5px;margin-right:8px;border:2px solid #111;vertical-align:top}
+.confirm{position:absolute;right:430px;bottom:175px;background:#b8862f;color:#1a1208;font-weight:700;padding:12px 30px;border-radius:6px;font-size:16px}
+/* overlay */
+.ov{position:absolute;top:24px;right:24px;width:360px;background:#1d2026ee;border:1px solid #6cb4ff88;border-radius:12px;
+ color:#e6e8eb;box-shadow:0 10px 40px #000c;backdrop-filter:blur(4px)}
+.ov header{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #2c3038;font-size:12px;color:#9aa1ab}
+.ov header b{color:#e6e8eb;font-size:15px}.dot{width:8px;height:8px;border-radius:50%;background:#5fd08a}
+.ov header .x{margin-left:auto;letter-spacing:4px}
+.ov .body{padding:10px 12px}
+.opt{border:1px solid #2c3038;border-radius:8px;padding:8px 10px;margin-bottom:7px}
+.opt.first{border-color:#6cb4ff;background:#6cb4ff14}
+.opt .row{display:flex;align-items:center;gap:8px}
+.num{width:22px;height:22px;border-radius:50%;background:#6cb4ff;color:#0b1a2b;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.opt:not(.first) .num{background:#9fd0ff}
+.nm{font-weight:600;font-size:15px}.v{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.pos{color:#6cb4ff;font-size:12px;margin:2px 0 0 30px}.why{color:#9aa1ab;font-size:12px;margin-left:30px}
+.pip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:2px;border:1px solid #0006}
+.sec{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#9aa1ab;margin:10px 0 5px}
+.arch{display:grid;grid-template-columns:56px 1fr 40px;gap:6px;align-items:center;font-size:12px;margin-bottom:3px}
+.bar{height:7px;border-radius:4px;background:#6cb4ff}
+.foot{font-size:11px;color:#9aa1ab;border-top:1px solid #2c3038;padding:7px 12px}
+.note{position:absolute;font-size:13px;color:#fff;background:#000b;border:1px dashed #6cb4ff;border-radius:6px;padding:6px 10px;max-width:260px}
+</style></head><body>
+<div class="game-title">DRAFT · Pacchetto 1 · Scelta 3</div>
+<div class="game-sub">Finestra di Arena (ricostruzione schematica)</div>
+<div class="pack">
+ <div class="card G"><div class="n">Lupo del Sottobosco</div><div class="art"></div><div class="t">Creatura</div></div>
+ <div class="card U"><div class="n">Marea Ritrovata</div><div class="art"></div><div class="t">Istantaneo</div></div>
+ <div class="card R hl"><span class="badge">1</span><div class="n">Furia di Brace</div><div class="art"></div><div class="t">Stregoneria</div></div>
+ <div class="card W"><div class="n">Sentinella di Luce</div><div class="art"></div><div class="t">Creatura</div></div>
+ <div class="card B"><div class="n">Patto Sepolto</div><div class="art"></div><div class="t">Incantesimo</div></div>
+ <div class="card C"><div class="n">Lanterna Antica</div><div class="art"></div><div class="t">Artefatto</div></div>
+ <div class="card U"><div class="n">Studioso Errante</div><div class="art"></div><div class="t">Creatura</div></div>
+ <div class="card M"><div class="n">Campione Bifronte</div><div class="art"></div><div class="t">Creatura</div></div>
+ <div class="card G"><div class="n">Crescita Selvaggia</div><div class="art"></div><div class="t">Istantaneo</div></div>
+ <div class="card R"><div class="n">Goblin Scavatore</div><div class="art"></div><div class="t">Creatura</div></div>
+ <div class="card B"><div class="n">Sussurro Fatale</div><div class="art"></div><div class="t">Istantaneo</div></div>
+ <div class="card W hl" style="outline-color:#9fd0ff;box-shadow:0 0 18px #9fd0ff88"><span class="badge s">3</span><div class="n">Scudo di Fede</div><div class="art"></div><div class="t">Istantaneo</div></div>
+ <div class="card R hl" style="outline-color:#9fd0ff;box-shadow:0 0 18px #9fd0ff88"><span class="badge s">2</span><div class="n">Drago dei Picchi</div><div class="art"></div><div class="t">Creatura</div></div>
+</div>
+<div class="confirm">CONFERMA SCELTA</div>
+<div class="deck">Carte scelte (2)<br><br><span class="mini R"></span><span class="mini W"></span></div>
+
+<div class="ov">
+ <header><span class="dot"></span><b>draftbot</b> P1 · p3 · Premier<span class="x">— ⤢ ✕</span></header>
+ <div class="body">
+  <div class="opt first"><div class="row"><span class="num">1</span><span class="nm"><span class="pip" style="background:#e8765d"></span>Furia di Brace</span><span class="v">+1,8%</span></div>
+   <div class="pos">▸ riga 1 · 3ª carta</div><div class="why">rimozione, GIH WR 61,2% · in linea con il rosso</div></div>
+  <div class="opt"><div class="row"><span class="num">2</span><span class="nm"><span class="pip" style="background:#e8765d"></span>Drago dei Picchi</span><span class="v">+1,3%</span></div>
+   <div class="pos">▸ riga 2 · 6ª carta</div></div>
+  <div class="opt"><div class="row"><span class="num">3</span><span class="nm"><span class="pip" style="background:#f3eccf"></span>Scudo di Fede</span><span class="v">+0,6%</span></div>
+   <div class="pos">▸ riga 2 · 5ª carta</div></div>
+  <div class="sec">Coppie probabili</div>
+  <div class="arch"><span>RW</span><div class="bar" style="width:78%"></div><span>41%</span></div>
+  <div class="arch"><span>RB</span><div class="bar" style="width:50%"></div><span>26%</span></div>
+  <div class="arch"><span>WU</span><div class="bar" style="width:28%"></div><span>14%</span></div>
+ </div>
+ <div class="foot">Torna al giro: Goblin Scavatore (62%) · solo lettura, nessun clic</div>
+</div>
+<div class="note" style="top:440px;right:60px">Pannello compatto del tool: sempre in primo piano, semi-trasparente, si sposta e si riduce</div>
+<div class="note" style="top:570px;left:620px">Opzionale: evidenziazione sulle carte (velo trasparente, i clic passano ad Arena)</div>
+</body></html>

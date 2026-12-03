@@ -1,0 +1,3 @@
+HOB premier: 300 draft del campione, 12599 pick
+  top-1 con i forti: 60.57% [59.50%, 61.63%]
+  top-1 con i forti con almeno 5 vittorie (115 draft): 61.90% [59.96%, 63.67%]

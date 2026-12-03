@@ -28,6 +28,8 @@ from .book import PAIRS, Card, CardBook
 from .deckmodel import DECK_SLOTS, FIX_CAP, DeckModel
 
 N_BUCKETS = 10
+PICK_INTERACTION = False   # Fase 13: interazione nel valore dei pick (vedi docs/phase13_report.md)
+INTER_TARGET = 5.0         # obiettivo di interazioni nel mazzo per il valore al pick
 
 
 @dataclass
@@ -61,7 +63,21 @@ class Projector:
         self.c_arch = model.coef["arch"]
         self.synergy = None      # SynergyRuntime opzionale (Fase 5): entra nel punteggio
         self.synergy_info = None  # SynergyRuntime solo per spiegare (temi delle carte)
+        self.connections = None   # ConnectionsRuntime (Fase 11): qualita' per coppia, payoff ed enabler
+        self.fix_scale = 1.0      # Fase 17: fattore sul valore delle terre di fixing al pick (verifica in fixcheck)
+        # Fase 13: interazione (rimozioni, contromagie) nel mazzo proiettato, con il coefficiente del valutatore
+        self.c_inter = max(model.coef.get("n_inter", 0.0), 0.0)
+        self.c_splash_inter = max(model.coef.get("splash_inter", 0.0), 0.0)
+        # al pick l'interazione peggiora l'accordo con i giocatori forti (Fase 13: FRA Premier top-1 da 50,6% a
+        # 44,5%, Pick Two da 35,8% a 33,4%): resta nel costruttore di mazzi, qui solo su richiesta
+        self.use_interaction = PICK_INTERACTION and self.c_inter > 0
+        self.use_offcolor = PICK_INTERACTION and self.c_inter > 0
+        self._inter_rate: dict[str, float] | None = None
+        # obiettivo di interazioni (idea dell'utente): una rimozione vale c_inter finche' il mazzo proiettato ne ha
+        # meno di inter_target, poi 0. None = lineare (come nel valutatore di mazzo)
+        self.inter_target: float | None = INTER_TARGET
         self.shift: dict[str, float] = {}   # spostamento delle carte future per archetipo (segnali, signals.py)
+        self.copies: dict | None = None      # Fase 21: penalita' per le copie in piu' di leggendari (copies.py)
 
     # -- valore del mazzo proiettato -----------------------------------------------------------
     def future_values(self, n_pool: int) -> np.ndarray:
@@ -87,7 +103,20 @@ class Projector:
 
     def pool_values(self, pool: Sequence[Card], pair: str) -> np.ndarray:
         # solo magie: le terre non occupano i 23 posti delle magie, valgono per il fixing
-        return np.array([c.q for c in pool if not c.is_land and c.castable_in(pair)], dtype=float)
+        cx = self.connections
+        cards = [c for c in pool if not c.is_land and c.castable_in(pair)]
+        if cx is not None and cx.use_pair:
+            vals = np.array([c.q + cx.dev(c.name, pair) for c in cards], dtype=float)
+        else:
+            vals = np.array([c.q for c in cards], dtype=float)
+        if self.copies and self.copies.get("legend") and len(cards):
+            # Fase 21: una copia in piu' di un leggendario vale meno; la penalita' (frazione di win rate) diventa
+            # qualita' di una carta su DECK_SLOTS con il coefficiente della qualita' media
+            from .copies import extra_legendary
+            extra = np.array(extra_legendary(cards))
+            if extra.any() and self.c_mean > 0:
+                vals = vals + extra * self.copies["legend"] * DECK_SLOTS / self.c_mean
+        return vals
 
     def fixing_value(self, cards: Sequence[Card], pair: str) -> float:
         """Valore delle terre di fixing nell'archetipo ``pair`` (Fase 10).
@@ -108,6 +137,37 @@ class Projector:
         return (share.get("2c", 0.0) * c2 * n2
                 + (share.get("splash", 0.0) * cs + share.get("3c", 0.0) * c3) * n3)
 
+    def inter_rate(self, pair: str) -> float:
+        """Quota di interazione tra le carte giocabili in ``pair`` (pesate per frequenza di rarita')."""
+        if self._inter_rate is None:
+            w = {"common": 10.0, "uncommon": 3.0, "rare": 1.0, "mythic": 0.5}
+            cards = [c for c in self.book.cards.values() if not c.is_land]
+            self._inter_rate = {}
+            for a in PAIRS:
+                ok = [c for c in cards if c.castable_in(a)]
+                tot = sum(w.get(c.rarity, 3.0) for c in ok) or 1.0
+                self._inter_rate[a] = sum(w.get(c.rarity, 3.0) for c in ok if c.interaction) / tot
+        return self._inter_rate[pair]
+
+    def interaction_value(self, cards: Sequence[Card], pair: str, n_future: float, scale: float) -> float:
+        """Rimozioni e contromagie nel mazzo proiettato (Fase 13), piu' quelle fuori colore giocabili in splash."""
+        v = 0.0
+        if self.use_interaction:
+            n = sum(c.interaction for c in cards if not c.is_land and c.castable_in(pair))
+            proj = n * scale + n_future * self.inter_rate(pair)
+            v += self.c_inter * (min(proj, self.inter_target) if self.inter_target else proj)
+        if self.use_offcolor:
+            # rimozione fuori colore: giocabile con uno splash di un colore (al massimo 2 simboli); vale per la
+            # probabilita' di finire con uno splash (quota dei mazzi del formato), al piu' 2 carte
+            share = (self.model.type_share or {}).get("splash", 0.0)
+            off = sorted((c for c in cards if c.interaction and not c.is_land and not c.castable_in(pair)
+                          and len(set(c.colors) - set(pair)) == 1
+                          and sum(c.pips.count(x) for x in set(c.colors) - set(pair)) <= 2),
+                         key=lambda c: -c.q)[:2]
+            for c in off:
+                v += share * max(self.c_inter + self.c_splash_inter + self.c_mean * c.q / DECK_SLOTS, 0.0)
+        return v
+
     def arch_values(self, pool: Sequence[Card], extra: Sequence[Card] = (), n_cards: int | None = None
                     ) -> dict[str, float]:
         """``n_cards``: carte nel pool da usare per i pick futuri (default: pool + extra)."""
@@ -116,12 +176,18 @@ class Projector:
         out = {}
         for a in PAIRS:
             f = fut + self.shift.get(a, 0.0) if self.shift else fut
-            vals = np.concatenate([self.pool_values(pool, a), self.pool_values(extra, a), f])
-            out[a] = self.deck_value(vals, a) + self.fixing_value(list(pool) + list(extra), a)
-            if self.synergy is not None:
+            vals = np.concatenate([self.pool_values(list(pool) + list(extra), a), f])
+            out[a] = self.deck_value(vals, a) + self.fix_scale * self.fixing_value(list(pool) + list(extra), a)
+            if self.synergy is not None or self.connections is not None or self.use_interaction or self.use_offcolor:
                 cs = [c for c in list(pool) + list(extra) if not c.is_basic and c.castable_in(a)]
                 total = len(cs) + len(fut)
-                out[a] += self.synergy.value(cs, len(fut), min(1.0, DECK_SLOTS / total) if total else 1.0)
+                scale = min(1.0, DECK_SLOTS / total) if total else 1.0
+                if self.use_interaction or self.use_offcolor:
+                    out[a] += self.interaction_value(list(pool) + list(extra), a, len(fut), scale)
+                if self.synergy is not None:
+                    out[a] += self.synergy.value(cs, len(fut), scale)
+                if self.connections is not None:
+                    out[a] += self.connections.payoff_value(cs, a, len(fut), scale)
         return out
 
     # -- archetipi -----------------------------------------------------------------------------

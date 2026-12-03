@@ -1,0 +1,27 @@
+# Generato da 'python -m draftbot draftfit --fit-prior'. Non modificare a mano.
+fitted_at: '2026-11-29'
+sets:
+- FRA
+- HOB
+- MSH
+coef:
+  md: 0.03012
+  pk: 0.02804
+corr_fit: 0.498
+per_set:
+  FRA:
+    cells: 696
+    corr_md: 0.548
+    corr_pk: 0.513
+  HOB:
+    cells: 442
+    corr_md: 0.486
+    corr_pk: 0.429
+  MSH:
+    cells: 747
+    corr_md: 0.422
+    corr_pk: 0.413
+notes:
+- pair_dev (frazione di win rate) = somma coef[k] * deviazione ristretta k dai draft
+  data
+- 'target: qualita'' per coppia dai game data Premier (gia'' ristretta)'

@@ -47,6 +47,8 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bc.add_argument("--cutoff", required=True)
     bc.add_argument("--prior-sets", nargs="+", required=True)
     bc.add_argument("--drafts", type=int, default=300)
+    bc.add_argument("--connections", choices=["coppia", "payoff", "entrambe"],
+                    help="usa le connessioni della Fase 11 nel costruttore")
     bc.add_argument("--out", type=Path)
 
     fx = sub.add_parser("fit-extras", help="stima wheel e segnali (Fase 7) su un set con game data")
@@ -87,6 +89,20 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     ui.add_argument("--format", dest="fmt")
     ui.add_argument("--port", type=int, default=8765)
     ui.add_argument("--new-only", action="store_true", help="ignora quanto gia' scritto nel log")
+    ui.add_argument("--open", action="store_true", help="apre la pagina nel browser")
+    ui.add_argument("--panel", action="store_true",
+                    help="apre anche il pannello compatto (su Windows sempre in primo piano, sopra Arena)")
+    pn = sub.add_parser("panel", help="apre il pannello compatto di una UI gia' avviata (python -m draftbot ui)")
+    pn.add_argument("--port", type=int, default=8765)
+
+    sb = sub.add_parser("sample-build", help="campione fisso di draft di giocatori forti (samples/, Fase 18)")
+    sb.add_argument("code")
+    sb.add_argument("--format", dest="fmt", required=True)
+    sb.add_argument("--n", type=int, default=1000)
+    sc = sub.add_parser("sample-check", help="accordo del motore con il campione di giocatori forti (Fase 18)")
+    sc.add_argument("code")
+    sc.add_argument("--format", dest="fmt", required=True)
+    sc.add_argument("--drafts", type=int, default=300, help="primi N draft del campione (300 rapido, 1000 tutti)")
 
     rv = sub.add_parser("review", help="revisione post-draft di un draft letto da Player.log")
     rv.add_argument("--log", type=Path)
@@ -101,15 +117,30 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bt.add_argument("--prior-sets", nargs="+", required=True)
     bt.add_argument("--drafts", type=int, default=300, help="draft di verifica")
     bt.add_argument("--fit-drafts", type=int, default=1500, help="draft per stimare lambda")
+    bt.add_argument("--interaction", action="store_true",
+                    help="confronta anche le varianti senza interazione (Fase 13)")
+    bt.add_argument("--connections", action="store_true",
+                    help="confronta anche le varianti con le connessioni della Fase 11 (coppia, payoff, entrambe)")
+    bt.add_argument("--copies", type=float, default=None, metavar="PUNTI",
+                    help="Fase 21: penalita' per copia in piu' di un leggendario (frazione, es. -0.0017)")
+    bt.add_argument("--draftfit", action="store_true",
+                    help="confronta la qualita' per coppia dai draft data con quella dei game data (Fase 14)")
+    bt.add_argument("--quality-pool", action="store_true",
+                    help="qualita' delle carte anche dagli altri formati del set (Fase 15)")
     bt.add_argument("--out", type=Path, help="scrive il report anche in questo file")
 
 
-def _projector(con, code: str, fmt: str, synergy: bool = False) -> Projector:
+CONNECTIONS_DEFAULT = True   # Fase 11: qualita' per coppia nel punteggio; payoff/enabler solo come informazione
+
+
+def _projector(con, code: str, fmt: str, synergy: bool = False, connections: bool | None = None) -> Projector:
     prior = load_prior(fmt)
     model = load_deck_model(fmt)
     if model is None:
         raise SystemExit(f"Modello del mazzo assente: esegui python -m draftbot fit-deck-model --format {fmt} --sets ...")
-    book = load_book(con, code, fmt, prior=prior, half_life=prior.half_life if prior else None)
+    pool_with = [(f2, load_prior(f2)) for f2 in format_for(fmt, code).quality_also_from
+                 if f2 != fmt and f2 in load_set(code).formats]
+    book = load_book(con, code, fmt, prior=prior, half_life=prior.half_life if prior else None, pool_with=pool_with)
     arch = ArchetypeModel(model.lambdas, mix=model.arch_mix, tiebreak=model.tiebreak) if model.lambdas else None
     proj = Projector(book, model, format_for(fmt, code), arch)
     # sinergie: solo se misurate sui game data di questo set (i temi cambiano da set a set)
@@ -118,9 +149,16 @@ def _projector(con, code: str, fmt: str, synergy: bool = False) -> Projector:
     from .synergy.tags import load_tags
     sm, tags = load_synergy(code, fmt), load_tags(code)
     proj.synergy_info = SynergyRuntime.build(sm, tags, book) if sm is not None and tags is not None else None
+    # connessioni (Fase 11): qualita' per coppia e payoff/enabler dal file priors/<SET>_connections.yaml
+    if CONNECTIONS_DEFAULT if connections is None else connections:
+        from .synergy.connections import runtime_for
+        # payoff/enabler fuori dal punteggio: nel backtest peggiorano l'accordo (docs/phase11_report.md)
+        proj.connections = runtime_for(con, book, code, use_payoffs=False)
     # nel punteggio solo su richiesta: nel backtest su FRA le sinergie peggiorano l'accordo (Fase 5)
     if synergy:
         proj.synergy = proj.synergy_info
+    from .engine.copies import load_copies
+    proj.copies = load_copies(fmt, where="pick")   # Fase 21: copie in piu' di leggendari (nei pick: spento)
     return proj
 
 
@@ -194,7 +232,9 @@ def run(args: argparse.Namespace) -> int:
         from .engine import backtest as bt
         code = load_set(args.code).code
         r = bt.run(con, code, args.fmt, args.cutoff, [load_set(s).code for s in args.prior_sets],
-                   n_drafts=args.drafts, n_fit_drafts=args.fit_drafts)
+                   n_drafts=args.drafts, n_fit_drafts=args.fit_drafts, connections=args.connections,
+                   interaction=args.interaction, draftfit=args.draftfit,
+                   quality_pool=args.quality_pool, copies=args.copies)
         text = bt.format_result(r)
         print(text)
         if args.out:
@@ -212,7 +252,7 @@ def run(args: argparse.Namespace) -> int:
             lines.append(f"## {code} {args.fmt} (taglio {cutoff}, prior {' '.join(prior_sets)})")
             r = imitationcheck.run(con, code, args.fmt, cutoff, prior_sets, args.train, args.test,
                                    log=lambda m: (print(m), lines.append(m)))
-            train, test = imitationcheck.cached(f"{code}_{args.fmt}_{cutoff}", lambda: None)
+            train, test = imitationcheck.cached(f"{code}_{args.fmt}_{cutoff}_v14", lambda: None)
             allp += list(train) + list(test)
         m = imitation.fit(allp)
         m.notes = [f"stimato su {len(allp)} pick di giocatori forti: {', '.join(args.sets)}"]
@@ -247,9 +287,27 @@ def run(args: argparse.Namespace) -> int:
         # senza --log si legge prima Player-prev.log: dopo un riavvio di Arena il draft appena fatto e' li'
         before = [] if args.log else [p for p in default_log_paths() if p != path]
         if path is None:
-            print("Percorso di Player.log sconosciuto su questo sistema: usa --log")
-            return 1
-        return serve(path, args.live_set, args.fmt, args.port, from_start=not args.new_only, before=before)
+            # la pagina parte comunque (preparazione dei dati); per seguire il draft serve --log
+            print("Percorso di Player.log sconosciuto su questo sistema: la pagina parte, ma per seguire il "
+                  "draft riavvia con --log <percorso di Player.log>")
+        return serve(path, args.live_set, args.fmt, args.port, from_start=not args.new_only, before=before,
+                     open_browser=args.open, panel=args.panel)
+
+    if args.command == "panel":
+        from .paths import data_dir
+        from .ui.panel import open_panel
+        open_panel(f"http://127.0.0.1:{args.port}/panel", data_dir() / "panel-browser", background=False)
+        return 0
+
+    if args.command == "sample-build":
+        from .engine.sample import build
+        build(args.code, args.fmt, args.n)
+        return 0
+
+    if args.command == "sample-check":
+        from .engine.sample import check
+        check(args.code, args.fmt, args.drafts)
+        return 0
 
     if args.command == "review":
         from .arenalog import parse_files
@@ -301,7 +359,8 @@ def run(args: argparse.Namespace) -> int:
     if args.command == "build-check":
         from .engine import buildcheck as bc
         code = load_set(args.code).code
-        c = bc.run(con, code, args.fmt, args.cutoff, [load_set(x).code for x in args.prior_sets], args.drafts)
+        c = bc.run(con, code, args.fmt, args.cutoff, [load_set(x).code for x in args.prior_sets], args.drafts,
+                   connections=args.connections or "")
         text = bc.format_check(code, args.fmt, args.cutoff, c)
         print(text)
         if args.out:
@@ -310,6 +369,8 @@ def run(args: argparse.Namespace) -> int:
 
     if args.command == "build":
         from .engine.build import Builder
+        from .engine.dependency import load_dependency
+        from .engine.copies import load_copies
         code = load_set(args.code).code
         proj = _projector(con, code, args.fmt, synergy=args.synergy)
         if args.log is not None:
@@ -320,7 +381,8 @@ def run(args: argparse.Namespace) -> int:
             print(f"Dal log: pool del draft {where}")
         else:
             pool = _resolve(proj.book, [x.strip() for x in args.pool.split(";") if x.strip()])
-        builds = Builder(proj.book, proj.model, proj.synergy).best_builds(pool, k=args.k)
+        builds = Builder(proj.book, proj.model, proj.synergy, connections=proj.connections,
+                         dependency=load_dependency(), copies=load_copies(args.fmt)).best_builds(pool, k=args.k)
         if not builds:
             print("Nessuna build possibile: servono almeno 22 carte giocabili in 2-3 colori.")
             return 1
@@ -336,6 +398,9 @@ def run(args: argparse.Namespace) -> int:
                 print(f"   sinergie: {b.synergy * 100:+.2f} punti")
             for n in b.notes:
                 print(f"   {n}")
+            if b.alternatives:
+                print("   quasi equivalenti (entro 1 punto, scegli tu): " + "; ".join(
+                    f"{a} al posto di {o} ({d * 100:+.2f})" for a, o, d in b.alternatives))
             by_mv: dict[int, list[str]] = {}
             for c in b.spells:
                 by_mv.setdefault(min(int(c.mv), 6), []).append(f"{c.name} ({c.q * 100:+.1f})")
@@ -375,7 +440,8 @@ def run(args: argparse.Namespace) -> int:
     imit = None
     if im is not None and pack:
         from .engine.phase7check import popularity
-        imit = (im, popularity(con, code, args.fmt, None))
+        imit = (im, popularity(con, code, args.fmt, None),
+                proj.connections.conn.pick_dev if proj.connections is not None else None)
     opts, probs = recommend(proj, pool, pack, k=args.k, wheel=wheel_fn, imitation=imit)
     if imit is not None:
         print("Ordine: probabilita' di scelta di un giocatore forte (strato di imitazione); il valore e' quello del motore")

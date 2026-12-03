@@ -1,0 +1,5965 @@
+# Connessioni tra carte generate da 'python -m draftbot connections'. Non modificare a mano:
+# i temi si correggono in sets/<SET>.tags.yaml e poi si rigenera questo file.
+set_code: MSH
+source_format: premier
+as_of: null
+pair_dev:
+  A.I.M. Labs:
+    BG: -0.00535
+    BR: -0.00535
+    UB: 0.01007
+    UG: -0.0065
+    UR: -0.00364
+    WB: -0.00448
+    WU: -0.00447
+  A.I.M. Scientists:
+    BG: 0.00329
+    UG: 0.0088
+    UR: -0.00419
+    WB: 0.00167
+    WG: -0.00369
+    WU: -0.00321
+  A.I.M. Synthoids:
+    BG: 0.0143
+    BR: -0.00317
+    RG: -0.00621
+    UB: 0.00214
+    UG: -0.00639
+    UR: 0.00804
+    WB: 0.00703
+    WG: -0.00447
+    WR: -0.00416
+    WU: -0.01054
+  Abomination, Terrifying Titan:
+    BG: 0.00776
+    BR: -0.00789
+    RG: 0.00186
+    WG: 0.00534
+    WR: -0.01221
+  Absorbing Man:
+    BG: -0.00269
+    UB: -0.00228
+    UG: 0.00178
+    WG: -0.00301
+    WU: 0.00361
+  Aerial Doombot:
+    UB: -0.00341
+    UG: -0.00474
+    UR: 0.00271
+    WU: 0.00193
+  Agent 13, Sharon Carter:
+    WB: 0.00751
+    WR: -0.00412
+    WU: -0.00214
+  Agent Maria Hill:
+    WB: 0.01252
+    WG: -0.00378
+    WR: -0.00255
+    WU: -0.00249
+  Agent Phil Coulson:
+    WB: -0.01078
+    WG: 0.00393
+    WR: 0.00795
+    WU: -0.00138
+  Agent of Atlas:
+    WB: 0.00462
+    WU: -0.00178
+  Agents of HYDRA:
+    BG: 0.00646
+    UB: 0.00183
+    WB: -0.00953
+  Agents of S.H.I.E.L.D.:
+    WB: 0.00302
+    WG: -0.00236
+    WR: 0.01043
+    WU: -0.00458
+  Alien Invasion:
+    BR: -0.00693
+    RG: 0.00799
+    UR: -0.00171
+    WG: -0.00366
+    WR: 0.001
+  Ant-Man's Army:
+    BG: -0.0078
+    UG: 0.00938
+    WG: -0.00217
+  Ant-Man, Colony Commander:
+    RG: -0.00511
+    UG: 0.00557
+    WG: -0.00596
+    WU: -0.00386
+  Ares, God of War:
+    BG: -0.0063
+    BR: 0.00396
+    UB: -0.00188
+    WB: 0.00102
+  Arnim Zola, Bio-Fanatic:
+    BG: -0.00287
+    BR: 0.00775
+    UB: 0.00325
+    WB: -0.01081
+  Asgardian Citadel:
+    BR: -0.00908
+    RG: 0.00262
+    UR: 0.00638
+    WB: -0.00445
+    WG: 0.00604
+    WR: -0.00633
+    WU: 0.00446
+  Atlantean Cavalry:
+    UB: 0.00176
+    UG: -0.00833
+    UR: -0.00133
+    WU: 0.00373
+  Atlantis Attacks:
+    UB: -0.00496
+    UG: 0.00656
+    UR: -0.0084
+    WU: 0.00206
+  Attuma, Atlantean Warlord:
+    UB: 0.00809
+    UR: -0.00113
+    WU: -0.00639
+  Avengers Assemble!:
+    WB: -0.00371
+    WG: 0.00605
+    WR: -0.00615
+    WU: 0.00139
+  Avengers Disassembled:
+    BR: 0.00901
+    RG: 0.00319
+    UR: -0.00778
+    WR: -0.00416
+  Avengers Hangar:
+    UB: -0.0126
+    UG: 0.00226
+    UR: 0.00222
+    WB: -0.00134
+    WG: -0.00854
+    WU: 0.00339
+  Avengers Tower:
+    BG: 0.0042
+    RG: 0.00272
+    UB: -0.00196
+    UG: -0.00446
+    UR: -0.00808
+    WB: 0.00658
+    WG: 0.01148
+    WR: 0.0042
+    WU: -0.0087
+  'Avengers: Under Siege':
+    BG: -0.0054
+    BR: 0.01427
+    UB: -0.00444
+    UR: -0.00629
+    WB: -0.00991
+  Baron Helmut Zemo:
+    WB: -0.00148
+  Baron Strucker, HYDRA Overlord:
+    BG: -0.00334
+    BR: 0.01554
+    WB: -0.01812
+  Baxter Building:
+    BG: 0.00377
+    BR: -0.00609
+    RG: -0.00124
+    UB: -0.00601
+    UG: 0.0051
+    WB: -0.00618
+    WG: 0.01105
+    WR: -0.00437
+    WU: -0.00189
+  Beast, Erudite Aerialist:
+    RG: -0.00229
+    UG: -0.00499
+    WG: 0.00708
+    WU: -0.00136
+  Birnin Zana Plaza:
+    BG: 0.0019
+    RG: 0.00232
+    UG: 0.00517
+    WB: 0.00886
+    WG: -0.00414
+    WR: -0.00333
+    WU: -0.00183
+  Black Panther, Vanguard:
+    RG: -0.00231
+    UG: -0.0059
+    WB: 0.0023
+    WG: 0.0048
+    WR: -0.00128
+    WU: -0.00962
+  Black Widow, Double Agent:
+    BG: -0.00328
+    BR: -0.00116
+    UB: -0.0055
+    WB: 0.00734
+    WG: -0.00224
+    WU: -0.014
+  Black Widow, Super Spy:
+    BG: 0.00637
+    BR: -0.0017
+    WB: -0.00445
+  Blazing Crescendo:
+    BR: -0.00436
+    RG: 0.00544
+  Bold Biochemist:
+    UB: 0.00205
+    UR: -0.00227
+  Borough Backup:
+    UB: -0.00284
+    UG: -0.00382
+    UR: 0.00641
+    WB: -0.00273
+    WG: -0.00285
+    WU: 0.00248
+  Brave Brawler:
+    WB: 0.00436
+    WG: -0.00417
+    WR: -0.00554
+    WU: 0.00207
+  Bruce Banner // The Incredible Hulk:
+    RG: -0.00557
+    UB: 0.00577
+    UR: -0.00579
+    WU: 0.00413
+  Bullseye, Death Dealer:
+    BG: 0.00634
+    BR: 0.00566
+    RG: -0.00534
+    UB: 0.00353
+    UR: -0.00633
+    WR: -0.00987
+  Call Damage Control:
+    BG: 0.0109
+    RG: -0.00603
+    UG: -0.00194
+    WG: -0.00373
+  Captain America's Shield:
+    BG: 0.0021
+    BR: 0.00271
+    RG: -0.00176
+    UB: -0.00408
+    UG: -0.00361
+    WB: 0.00667
+    WG: 0.00347
+    WR: -0.00421
+    WU: -0.00187
+  Captain America, Living Legend:
+    UG: -0.00252
+    UR: -0.00305
+    WB: -0.00445
+    WG: -0.00924
+    WU: 0.00296
+  Captain America, Super-Soldier:
+    WB: -0.00321
+    WG: -0.00741
+    WR: -0.00415
+    WU: 0.01021
+  Captain America, Wings of Freedom:
+    UG: -0.00207
+    WB: 0.00466
+    WG: -0.00133
+    WR: 0.00527
+    WU: -0.00361
+  Captain Mar-Vell, Space-Born:
+    WB: 0.00497
+    WG: -0.00371
+  Captain Marvel, Earth's Protector:
+    WR: -0.00274
+    WU: 0.00132
+  Castle Doom:
+    BR: 0.00448
+    UB: -0.00459
+    UR: 0.00327
+    WU: -0.00438
+  Claim the Kingdom:
+    BG: -0.00469
+    UG: 0.00301
+  Cloak and Dagger, Entwined:
+    BG: 0.00116
+    BR: -0.00584
+    UB: 0.0022
+    WB: 0.00744
+    WU: -0.00958
+  Colleen Wing, Street Samurai:
+    WB: -0.00755
+    WG: -0.0015
+    WR: 0.00479
+    WU: 0.00186
+  Construct a Cosmic Cube:
+    BG: -0.00286
+    BR: -0.00492
+    UB: 0.00889
+    WB: -0.00603
+  Cosmic Cube:
+    BR: -0.00169
+    RG: -0.00312
+    UB: -0.01214
+    UG: 0.00382
+    UR: -0.00536
+    WB: 0.00602
+    WG: 0.00365
+    WR: 0.00226
+    WU: 0.00505
+  Crimson Operative:
+    BR: 0.00381
+    RG: 0.00636
+    UR: -0.00152
+    WR: -0.00604
+  Crossbones, Malicious Mercenary:
+    BG: -0.00525
+    BR: 0.0137
+    UB: -0.00337
+    WB: -0.00759
+  Crowd of True Believers:
+    WB: 0.00385
+    WG: -0.01333
+    WU: 0.00457
+  Cruel Alliance:
+    BG: 0.0043
+    BR: -0.00414
+    RG: 0.00359
+    UB: 0.00196
+    UG: 0.00247
+    UR: -0.00122
+    WB: -0.00164
+    WG: -0.00175
+    WU: -0.00557
+  Daredevil, Man Without Fear:
+    RG: 0.00293
+    WB: -0.00806
+    WG: 0.00461
+    WR: 0.00494
+    WU: -0.00663
+  Dark Deed:
+    BG: -0.01007
+    UB: 0.00795
+    UG: 0.00345
+    UR: -0.004
+    WB: -0.00227
+    WG: 0.00512
+    WU: -0.00165
+  Dark Fortress:
+    BG: 0.00116
+    BR: -0.00174
+    RG: 0.00246
+    UB: -0.00225
+    UR: 0.00249
+    WR: -0.00183
+  Death to Our Enemies:
+    BR: -0.0053
+    RG: -0.00291
+    UR: 0.00408
+    WR: 0.00308
+  Decoy Ploy:
+    BG: 0.01226
+    BR: -0.01698
+    UB: -0.00336
+    WB: 0.00412
+  Dependable Quinjet:
+    BG: 0.00619
+    BR: -0.00403
+    RG: 0.0114
+    UB: 0.00263
+    UR: 0.00682
+    WB: -0.01034
+    WG: 0.00621
+    WR: -0.00151
+    WU: -0.01474
+  Depower:
+    UB: 0.00179
+    UG: -0.00649
+    UR: 0.01281
+    WU: -0.00337
+  Doc Samson, Super Psychiatrist:
+    BG: -0.00409
+    UG: 0.00883
+    WG: -0.00461
+  Doctor Doom:
+    BG: 0.00792
+    BR: 0.00444
+    UB: -0.01679
+    WB: 0.01004
+    WU: -0.00449
+  Doom Reigns Supreme:
+    BG: -0.01043
+    BR: 0.01221
+    UB: -0.00127
+    WB: -0.0024
+  Earth's Mightiest Heroes:
+    BG: -0.00431
+    UG: 0.00374
+  Echo, Perceptive Prodigy:
+    UB: 0.01263
+    UG: -0.00893
+    UR: 0.00123
+    WU: -0.00314
+  Elektra, Daughter of the Hand:
+    BR: -0.00252
+    UB: 0.00539
+    WB: -0.00422
+  Epic Fight:
+    BG: -0.0075
+    RG: 0.00237
+    WG: 0.00394
+  Falcon's Wing Harness:
+    UB: -0.00556
+    UG: 0.00334
+    UR: -0.0022
+    WU: 0.00202
+  Falcon, Winged Wonder:
+    UB: -0.00989
+    UG: -0.00308
+    UR: -0.00785
+    WU: 0.00713
+  Fin Fang Foom:
+    RG: -0.00186
+    UR: 0.00516
+    WR: -0.00373
+  Fisk Tower:
+    BG: 0.00642
+    BR: -0.00446
+    UB: -0.00384
+    WB: -0.002
+    WG: 0.00243
+    WU: 0.00387
+  Frozen in Ice:
+    UB: -0.00337
+    UG: -0.00135
+    UR: 0.00116
+    WG: -0.01117
+    WU: 0.00275
+  Futurist Forge:
+    UG: -0.0016
+    UR: 0.00344
+    WU: -0.00133
+  Gathering Place:
+    BG: -0.00302
+    UG: -0.00396
+    WG: 0.00378
+    WR: -0.00106
+  Ghost, Spectral Saboteur:
+    BG: -0.0019
+    BR: 0.00372
+    UB: 0.00175
+    UG: -0.01114
+    UR: -0.00113
+    WB: 0.00379
+    WU: 0.00159
+  Giant Growth:
+    UG: 0.00206
+    WG: -0.0015
+  Giant-Sized Flying Ant:
+    UG: -0.00784
+    WU: 0.00226
+  Gleaming Bastion:
+    UG: -0.00186
+    WB: -0.00186
+    WG: 0.00297
+    WR: -0.00264
+    WU: 0.00122
+  Go Nuts!:
+    BG: -0.00371
+    RG: -0.00776
+    UG: -0.00328
+    WG: 0.00702
+    WU: 0.00181
+  Grim Reaper, Lethal Legionnaire:
+    BR: 0.00391
+    UB: -0.00293
+    WB: -0.002
+  Guerrilla Gorilla:
+    RG: -0.00873
+    UG: 0.00219
+    WG: 0.00226
+  H.E.R.B.I.E. Scout Unit:
+    BG: 0.0065
+    BR: -0.0058
+    RG: -0.0029
+    UB: 0.00235
+    UG: 0.00105
+    UR: -0.00268
+    WG: 0.00408
+    WR: -0.00275
+    WU: -0.00121
+  HULK SMASH!:
+    BR: -0.00966
+    RG: 0.00221
+    UR: 0.00159
+    WG: 0.00196
+    WR: 0.00681
+    WU: -0.01055
+  HYDRA Assault Robot:
+    BR: -0.0011
+    RG: -0.00786
+    UR: 0.00535
+    WR: -0.00822
+  HYDRA Infiltration:
+    BR: -0.00868
+    UB: 0.00137
+    WB: 0.00308
+  HYDRA Troopers:
+    BG: 0.0016
+    BR: 0.00916
+    UB: -0.00487
+    WB: -0.00822
+  Hawkeye's Bow:
+    BR: 0.00488
+    RG: 0.00121
+    UR: -0.00531
+    WR: 0.00127
+  Hawkeye, Master Marksman:
+    BR: -0.0027
+    RG: 0.00676
+    UR: -0.00707
+    WR: 0.00724
+    WU: -0.00604
+  Hawkeye, Young Avenger:
+    BR: -0.00534
+    UR: 0.00516
+    WR: -0.00129
+  Helicarrier Strike:
+    WB: -0.00221
+    WG: -0.00259
+    WR: 0.00189
+    WU: 0.0015
+  Hell's Kitchen:
+    BG: 0.00323
+    BR: -0.00298
+    RG: 0.00126
+    UB: 0.01135
+    UR: -0.00509
+    WB: -0.00363
+    WR: -0.00549
+  Hellcat, Undying Vigilante:
+    BG: 0.0041
+    UG: -0.00245
+  Hercules, Prince of Power:
+    RG: 0.00252
+    UG: 0.00883
+    WG: -0.00716
+  Hero in Training:
+    UG: -0.00169
+    WB: 0.00441
+    WG: -0.00329
+  Heroic Feast:
+    RG: 0.00207
+    UG: -0.00192
+  Hex Magic:
+    BR: 0.00276
+    WR: -0.00237
+  Hidden Lair:
+    BG: -0.00424
+    BR: -0.00222
+    UB: 0.003
+    UG: 0.00487
+    UR: 0.00324
+    WB: -0.0099
+    WU: 0.00277
+  Hire a Crew:
+    BR: -0.00294
+    WR: 0.0033
+  Hour of Defeat:
+    BG: 0.00728
+    BR: 0.00301
+    RG: -0.00178
+    UB: -0.00208
+    UG: 0.00129
+    WB: -0.00208
+    WG: -0.00138
+    WU: -0.01074
+  Hulk, Gamma Goliath:
+    BG: 0.00761
+    RG: 0.00225
+    UG: 0.00507
+    WG: -0.00842
+    WR: -0.008
+  Hulkling, Burgeoning Bruiser:
+    BG: 0.00105
+    RG: 0.004
+    UG: -0.00907
+    WG: 0.00305
+  Human Torch, Johnny Storm:
+    BR: -0.00562
+    RG: -0.00227
+    UR: -0.00213
+    WR: 0.00647
+  Hydraulic Helper:
+    UB: 0.00645
+    UG: -0.0019
+    UR: 0.0095
+    WU: -0.01662
+  I Am Iron Man:
+    UB: -0.00745
+    UG: 0.00938
+  Invisible Woman, Sue Storm:
+    WB: 0.00244
+    WG: -0.00276
+    WR: 0.00344
+    WU: -0.00165
+  Iron Fist, Living Weapon:
+    BR: -0.0023
+    RG: 0.00389
+    UR: -0.00339
+  Iron Lad, Diverging Destiny:
+    UB: -0.0017
+    UG: -0.01243
+    UR: 0.01166
+    WU: -0.00503
+  Iron Man Armor:
+    UB: -0.00292
+    UG: 0.00158
+    UR: -0.00166
+    WB: 0.00125
+    WG: 0.00134
+  Iron Man, Master of Machines:
+    UB: 0.00113
+    UR: 0.00224
+    WU: -0.00671
+  Ironheart, Clever Champion:
+    UB: 0.00603
+    UG: -0.00412
+    UR: 0.00856
+    WU: -0.01167
+  Jennifer Walters // The Sensational She-Hulk:
+    WB: -0.00129
+    WG: 0.00983
+    WR: -0.00511
+    WU: -0.00559
+  Jessica Jones, Private Eye:
+    BR: 0.00333
+    RG: -0.00476
+    UB: -0.00105
+    WG: -0.01039
+    WR: 0.00835
+    WU: -0.0074
+  Justice, Vance Astrovik:
+    UB: -0.00703
+    UR: -0.00364
+    WG: -0.00372
+    WU: 0.00453
+  K'un-Lun Warrior:
+    BR: 0.00191
+    RG: -0.00509
+    UR: -0.00657
+    WR: 0.00693
+  Ka-Zar of the Savage Land:
+    BG: 0.00241
+    RG: -0.00184
+    UB: -0.00397
+    UG: -0.00262
+    UR: -0.00413
+    WB: 0.00188
+    WG: 0.00555
+    WU: -0.00622
+  Kang the Conqueror:
+    UB: -0.00701
+    UG: -0.00332
+    UR: -0.00557
+    WU: 0.01122
+  Kang, Temporal Tyrant:
+    BG: 0.00404
+    BR: -0.00718
+    UB: 0.0052
+    UG: -0.00407
+    WB: -0.0077
+    WU: -0.00402
+  Kid Loki:
+    UB: 0.00929
+    UG: -0.00255
+    UR: -0.00536
+    WU: -0.00521
+  Killmonger, Scourge of Wakanda:
+    BG: 0.00819
+    BR: -0.00317
+    RG: 0.00215
+    UG: -0.00421
+    WG: -0.01326
+  King T'Challa // Black Panther, Hope Enduring:
+    UB: -0.00238
+    UG: -0.01011
+    WG: -0.00613
+    WU: 0.01017
+  Kingpin's Enforcers:
+    BG: 0.00531
+    BR: 0.00172
+    WB: -0.00728
+  Klaw, Sonic Subjugator:
+    BG: -0.00497
+    BR: 0.00593
+    UB: 0.00346
+    WB: -0.0052
+  Knight of Wundagore:
+    RG: 0.00386
+    UG: 0.00326
+    WG: -0.00466
+  Kree Commandos:
+    WB: -0.00171
+    WG: 0.00178
+    WR: 0.00341
+    WU: -0.00259
+  Kree Sentinel:
+    BG: -0.00124
+    BR: -0.00373
+    RG: 0.00259
+    UB: 0.005
+    UG: 0.00603
+    UR: -0.00119
+    WB: 0.0056
+    WG: -0.00581
+    WR: -0.00363
+    WU: 0.00498
+  Leader, Super-Genius:
+    UB: 0.00531
+    UG: 0.00182
+    UR: 0.00288
+    WU: -0.00646
+  Lightning Strike:
+    BG: 0.00133
+    BR: 0.00337
+    RG: -0.00281
+    UB: -0.00331
+    UG: -0.00267
+    UR: 0.00432
+    WG: -0.01203
+    WR: 0.00148
+    WU: -0.00836
+  Loki Laufeyson:
+    BR: -0.00542
+    RG: 0.00263
+    UR: 0.00189
+    WR: 0.00198
+  Loki, God of Mischief:
+    UB: -0.00677
+    UG: -0.00775
+    UR: -0.00454
+    WU: 0.01061
+  Los Diablos Missile Base:
+    BG: 0.00118
+    BR: 0.00165
+    RG: -0.00683
+    UG: 0.00625
+    UR: -0.00793
+    WG: 0.00736
+    WU: -0.0056
+  Luke Cage, Power Man:
+    WB: 0.00821
+    WG: -0.00388
+    WU: -0.00367
+  M.O.D.O.K.:
+    BG: 0.00386
+    BR: -0.00351
+    UB: -0.00292
+    WB: 0.00291
+  Machinesmith Automaton:
+    BR: -0.01083
+    UR: 0.00646
+    WR: -0.00924
+  Madame Hydra:
+    BG: -0.00864
+    BR: 0.00793
+    UB: -0.00628
+    WB: -0.00494
+  Madame Masque:
+    UB: 0.00484
+    UG: -0.00119
+    WB: -0.0059
+  Mister Fantastic, Reed Richards:
+    UB: -0.00369
+    UG: 0.008
+    UR: -0.00685
+  Mister Hyde, Monster Within:
+    BG: -0.00668
+    RG: -0.00715
+    UG: -0.00174
+    WG: 0.01175
+  Misty Knight, Hero for Hire:
+    BR: -0.00844
+    WR: 0.00619
+  Mjölnir, Hammer of Thor:
+    BR: 0.00663
+    RG: -0.00537
+    WU: -0.00219
+  Mockingbird, Ace Agent:
+    WB: 0.00728
+    WG: 0.00935
+    WR: -0.00929
+    WU: -0.00569
+  Mole Man, Moloid Master:
+    BG: 0.00723
+    RG: -0.00363
+    WG: -0.00377
+  Monica Rambeau // Photon, Living Light:
+    WB: -0.00785
+    WG: 0.00856
+    WU: -0.00151
+  Moon Girl and Devil Dinosaur:
+    UB: -0.00275
+    UG: 0.00572
+    UR: 0.0021
+    WU: -0.00915
+  Moonstone, Harsh Mistress:
+    BG: -0.00223
+    BR: 0.00419
+    UB: -0.00431
+    WB: 0.00349
+  Ms. Marvel, Kamala Khan:
+    UB: -0.00608
+    UG: 0.00452
+    UR: -0.00226
+    WU: 0.0025
+  Multiversal Incursion:
+    UB: 0.00538
+    UR: -0.0055
+  Murdock's Crusade:
+    UB: -0.0011
+    UG: -0.00175
+    WB: -0.00226
+    WG: -0.00387
+    WR: 0.00678
+    WU: 0.0012
+  Namor the Sub-Mariner:
+    UB: -0.00224
+    UG: 0.00186
+    UR: -0.00129
+    WU: 0.00155
+  Nick Fury, Agent of S.H.I.E.L.D.:
+    WB: 0.00158
+    WG: 0.00675
+    WR: -0.00172
+    WU: -0.00529
+  Night Nurse, Healer of Heroes:
+    WB: 0.00173
+    WG: -0.00472
+    WR: -0.00993
+    WU: 0.00527
+  Ninja of the Hand:
+    BG: -0.00131
+    BR: 0.00928
+    UB: -0.00101
+    WB: -0.00675
+  Okoye, Dora Milaje Leader:
+    WB: 0.00366
+    WG: -0.00784
+    WR: -0.00157
+    WU: 0.00334
+  Origin of the Avengers:
+    WB: 0.00159
+    WU: -0.00115
+  Panther Pounce:
+    WB: -0.00293
+    WG: 0.0061
+    WR: 0.00867
+    WU: -0.00959
+  Patriot, Shield Wielder:
+    WB: -0.0025
+    WG: 0.00522
+    WR: 0.00142
+    WU: -0.00226
+  Pet Avengers:
+    BG: 0.00433
+    RG: -0.00343
+    UG: -0.00419
+    WG: 0.00196
+    WU: 0.00106
+  Photon Blast Barrage:
+    BR: -0.00185
+    RG: 0.01248
+    UR: -0.01017
+    WR: 0.00246
+  Political Triumph:
+    WB: -0.00829
+    WU: 0.00357
+  Powerful Broker:
+    UG: 0.00225
+    WG: -0.00233
+  Project Deathlok Soldier:
+    BG: 0.00924
+    BR: -0.00905
+    UB: 0.00109
+  Punishing Punch:
+    BG: -0.00641
+    RG: 0.00239
+    UG: -0.00232
+    WG: 0.00455
+  Pym Particles:
+    UB: -0.004
+    UG: -0.00144
+    UR: 0.00154
+    WU: 0.00283
+  Pym Technologies:
+    BG: -0.01188
+    RG: -0.00434
+    UB: 0.00896
+    UG: 0.0067
+    UR: -0.00403
+    WG: -0.00338
+    WU: -0.00208
+  Quake, Agent of S.H.I.E.L.D.:
+    WB: 0.00365
+    WR: 0.00847
+    WU: -0.00661
+  Quicksilver, Brash Blur:
+    RG: -0.00216
+    WR: 0.00155
+  Raft Security Officer:
+    WB: -0.00236
+    WG: -0.00529
+    WR: 0.00164
+    WU: 0.00266
+  Rapid Rescue:
+    RG: 0.0011
+    UG: 0.01024
+    WG: -0.00828
+  Red Guardian, Super-Soldier:
+    WB: -0.00243
+    WR: -0.00265
+    WU: 0.00185
+  Red Hulk:
+    BR: -0.01093
+    RG: 0.00803
+    WR: 0.00492
+  Red Room Recruit:
+    BG: -0.00734
+    UB: 0.00515
+  Reptil, Dinomorpher:
+    BG: 0.00154
+    UG: -0.00462
+    WG: 0.00266
+  Repulsor Blast:
+    BR: -0.00523
+    RG: 0.00116
+    UG: 0.00649
+    WR: 0.00379
+    WU: -0.0042
+  Restorative Technique:
+    BG: 0.00303
+    RG: 0.00274
+    UG: -0.00367
+    WG: -0.00121
+  Rewrite History:
+    UB: 0.0053
+    WU: -0.00588
+  Rick Jones, Destined Sidekick:
+    BG: -0.00263
+    RG: -0.00278
+    UG: 0.00589
+  Robot Domination:
+    BG: 0.00522
+    UB: -0.00168
+    WB: -0.00397
+  Ronin, Shadow Stalker:
+    BR: -0.00568
+    UB: -0.00411
+    WB: 0.00585
+  Roxxon Brutes:
+    BG: 0.00806
+    BR: -0.00765
+    UB: 0.00214
+    UG: 0.00235
+    WB: -0.00335
+    WU: -0.00185
+  S.H.I.E.L.D. Deployment Drone:
+    UB: -0.00155
+    UG: -0.00597
+    UR: -0.00473
+    WU: 0.00395
+  S.H.I.E.L.D. Flying Car:
+    UB: -0.00205
+    UG: -0.00303
+    UR: 0.0037
+  S.H.I.E.L.D. Helicarrier:
+    UB: 0.00405
+    UG: -0.0033
+    UR: -0.00207
+    WB: -0.00149
+    WG: 0.00608
+    WR: -0.00332
+  S.H.I.E.L.D. Spy Kit:
+    WB: 0.01532
+    WG: -0.01334
+    WU: -0.00115
+  Savage Land Dinosaur:
+    RG: 0.00131
+    WG: 0.00176
+    WU: -0.00784
+  Secret Invasion:
+    UB: 0.00264
+    UG: -0.00844
+    UR: 0.00432
+  Serpent Specialist:
+    BG: 0.00526
+    RG: -0.00226
+    WG: -0.00349
+  Shang-Chi, Master of Kung Fu:
+    BG: -0.00502
+    RG: -0.00222
+    UG: 0.0065
+  She-Hulk, Jade Defender:
+    RG: 0.00288
+    WG: 0.0012
+    WU: -0.00888
+  Shuri, Wakandan Inventor:
+    UB: -0.00874
+    UG: -0.00485
+    UR: 0.00958
+    WU: -0.00326
+  Speed, Young Avenger:
+    BR: 0.00105
+    RG: -0.00319
+    UR: 0.00575
+    WR: -0.00228
+  Speedball, New Warrior:
+    UR: 0.00554
+    WU: -0.00446
+  Spider-Man, To the Rescue:
+    RG: 0.00168
+    UG: 0.00127
+    WB: 0.00178
+    WG: 0.00344
+    WR: -0.00167
+    WU: -0.00475
+  Spider-Woman, Secret Agent:
+    UB: 0.00461
+    UR: -0.01055
+    WB: 0.00584
+    WG: 0.00848
+    WU: -0.00465
+  Stark Industries:
+    BR: 0.00115
+    UB: 0.00487
+    UG: 0.0066
+    UR: -0.00194
+    WR: -0.00514
+    WU: -0.00264
+  Stark Industries Executive:
+    BR: -0.00188
+    RG: 0.00413
+    UR: 0.00637
+    WR: -0.01236
+  Stature, Size Shifter:
+    UB: -0.00846
+    UG: -0.00907
+    WU: 0.0063
+  Stolen Stark Tech:
+    BG: -0.0109
+    BR: -0.00365
+    UB: -0.0103
+    WB: 0.01491
+  Storm, Windrider:
+    WB: -0.00917
+    WG: 0.01193
+    WR: -0.00186
+    WU: -0.01072
+  Subterranean Cavern:
+    BG: -0.01084
+    BR: 0.0092
+    RG: 0.00608
+    UB: 0.00124
+    UG: 0.00602
+    WB: 0.00553
+    WG: -0.00358
+  Super Intelligence:
+    UB: 0.00256
+    UG: 0.00388
+    UR: -0.00696
+  Super Speed:
+    UR: -0.00816
+    WR: 0.00713
+  Super Strength:
+    BG: -0.00242
+    RG: 0.00191
+  Super Suit:
+    UB: -0.00238
+    UR: 0.00512
+    WU: -0.00164
+  Super Villain Lockup:
+    WB: -0.00928
+    WG: -0.00368
+    WR: -0.00478
+    WU: 0.00915
+  Super-Adaptoid:
+    BR: -0.00189
+    RG: -0.00103
+    UB: 0.00295
+    UG: -0.00485
+    UR: 0.00255
+    WB: 0.00527
+    WG: 0.00115
+    WR: 0.00221
+    WU: -0.00564
+  Super-Skrull:
+    BG: 0.00488
+    BR: 0.00243
+    UB: -0.00711
+    WB: 0.00142
+  Super-Soldier Serum:
+    WB: -0.00253
+    WG: -0.00177
+    WR: 0.00473
+  Surveillance Room:
+    BR: -0.0096
+    RG: 0.00179
+    UB: 0.00537
+    UG: -0.00315
+    UR: -0.00379
+    WB: 0.00565
+    WG: 0.0017
+    WR: -0.00142
+  Swordsman, Sharp Scoundrel:
+    BG: -0.01181
+    UB: 0.00432
+    WB: 0.00276
+  Take Up the Shield:
+    WB: -0.00653
+    WR: 0.0011
+    WU: 0.00167
+  Taskmaster, Mercenary Mimic:
+    BR: -0.00229
+    UG: 0.00425
+    WB: -0.00349
+  Team Tactics:
+    BR: -0.00443
+    RG: 0.00437
+    UR: -0.0024
+    WR: 0.00149
+  Thanos, the Mad Titan:
+    WB: 0.00487
+    WR: -0.00533
+  The Astonishing Ant-Man:
+    UG: 0.00344
+    WG: -0.00237
+    WU: -0.00435
+  The Coming of Galactus:
+    BG: 0.00419
+    UG: -0.0016
+    WB: -0.00308
+    WG: -0.00123
+  The Kingpin of Crime:
+    BG: -0.00832
+    BR: -0.00386
+    UB: -0.00401
+    WB: 0.00747
+  The Masters of Evil:
+    BG: 0.00111
+    BR: 0.00715
+    UB: -0.00475
+    WB: -0.00426
+  The Mighty Thor, Jane Foster:
+    UB: -0.00862
+    UG: -0.00833
+    UR: -0.00915
+    WG: 0.00165
+    WU: 0.00716
+  The Mind Stone:
+    WB: -0.00163
+    WG: -0.00444
+    WR: 0.00475
+    WU: 0.00143
+  The Ruinous Wrecking Crew:
+    BG: 0.00639
+    RG: 0.00201
+    UB: 0.00251
+    UR: -0.00527
+    WB: -0.00326
+    WR: -0.00387
+  The Scarlet Witch:
+    UR: 0.00351
+    WR: -0.00365
+  The Sentry, Golden Guardian:
+    WG: 0.00484
+    WU: -0.00362
+  The Super Hero Civil War:
+    BG: -0.00216
+    BR: -0.00341
+    RG: 0.00325
+    UG: 0.00197
+    WB: -0.00855
+    WG: 0.00525
+    WR: 0.0092
+    WU: -0.00654
+  The Thing, Ben Grimm:
+    BG: -0.0046
+    RG: 0.00397
+    UG: -0.00208
+    WG: 0.00163
+  The Unbeatable Squirrel Girl:
+    RG: -0.00111
+  The Vision:
+    BG: 0.00239
+    BR: -0.0041
+    UB: -0.00432
+    UG: 0.00179
+    UR: -0.00247
+    WB: 0.00207
+    WG: 0.00317
+    WR: 0.00247
+  The Wondrous Wasp:
+    UB: -0.00505
+    UG: 0.00289
+    UR: -0.00407
+    WU: 0.00321
+  Thirst for Knowledge:
+    UB: 0.00605
+    UG: -0.00105
+    UR: -0.00285
+    WU: -0.00149
+  Thor Odinson:
+    RG: -0.0014
+    UR: -0.00475
+    WB: -0.00323
+    WG: 0.00125
+    WR: 0.00813
+    WU: -0.00916
+  Thor, God of Thunder:
+    BR: 0.00339
+    UR: -0.00198
+    WU: -0.00261
+  Thunderbolts Conspiracy:
+    BG: -0.00468
+    BR: 0.00499
+    WB: -0.00155
+  Tigra, Feline Fury:
+    BG: -0.00325
+    RG: 0.00193
+    UG: -0.00485
+    WG: 0.00332
+  Titania, Rugged Rumbler:
+    BG: 0.00212
+    BR: 0.00569
+    UB: -0.01021
+    UG: 0.00495
+    WG: -0.00198
+  Tony Stark // The Invincible Iron Man:
+    UB: -0.00392
+    UG: -0.00183
+    UR: 0.00844
+    WU: -0.00435
+  Too Evil to Stay Dead:
+    BG: 0.00214
+    UB: 0.00621
+    WB: -0.01014
+  Training Compound:
+    BG: 0.00204
+    BR: -0.00506
+    RG: -0.0044
+    UG: 0.00132
+    WG: 0.00551
+    WR: 0.00107
+  Training Regimen:
+    BG: -0.00276
+    UG: 0.00371
+  Trickster's Stratagem:
+    UB: -0.00418
+    UG: 0.00637
+    UR: -0.00358
+    WB: -0.00784
+    WG: 0.00419
+  Truck Toss:
+    BR: -0.01019
+    UR: 0.00391
+    WR: 0.00594
+  U.S.Agent, John Walker:
+    BG: -0.00855
+    UB: 0.00117
+    WB: 0.00994
+    WG: -0.00547
+    WR: -0.01182
+    WU: 0.00343
+  Ultron Drone:
+    BG: -0.0034
+    BR: -0.0058
+    UB: 0.00526
+    UR: 0.00838
+    WB: 0.00338
+    WG: -0.00466
+    WR: -0.0057
+    WU: -0.00484
+  Ultron, Artificial Malevolence:
+    BR: -0.00577
+    UB: 0.00145
+    UR: 0.00715
+    WU: -0.00432
+  Undercover Skrull:
+    BG: -0.0011
+    RG: -0.00558
+    UG: 0.00369
+  Unliving Legionnaire:
+    BG: 0.00243
+    BR: 0.00207
+    WB: -0.00461
+  Vibranium Energy Daggers:
+    BR: 0.00327
+    UR: 0.00108
+    WB: -0.00117
+    WG: 0.0027
+    WR: -0.00166
+    WU: -0.00243
+  Villainous Hideout:
+    BG: 0.00699
+    BR: 0.00672
+    UB: -0.00413
+    UG: 0.00225
+    UR: -0.00216
+    WB: -0.00549
+    WG: -0.00498
+    WU: -0.00147
+  Vision Quest:
+    BR: -0.00492
+    UB: 0.00169
+    UG: 0.00494
+    UR: 0.00877
+    WR: -0.00252
+    WU: -0.0117
+  Vision of Love:
+    RG: 0.00139
+    WR: -0.00164
+  Visions of Villainy:
+    BG: 0.00274
+    BR: 0.00237
+    UB: 0.00146
+    WB: -0.00682
+  Viv Vision, Teen Synthezoid:
+    BR: 0.0016
+    RG: -0.00413
+    UB: -0.00288
+    UG: -0.0025
+    UR: 0.00113
+    WR: -0.00276
+    WU: 0.00549
+  Volcanic Villain:
+    BR: 0.01069
+    RG: -0.0072
+    UR: -0.00311
+    WR: -0.00292
+  Wakandan Drone Flock:
+    WB: 0.00922
+    WG: -0.00308
+    WR: -0.00402
+    WU: -0.00101
+  Wakandan Royal Guard:
+    BG: -0.00475
+    RG: -0.00457
+    UG: -0.00392
+    WG: 0.0055
+  War Machine, Legacy of Iron:
+    BR: -0.00267
+    UR: -0.00681
+    WB: 0.00137
+    WG: 0.0033
+    WR: -0.00358
+    WU: 0.00569
+  We Say Thee Nay!:
+    UB: 0.00159
+    UG: -0.00732
+    UR: -0.00848
+    WU: 0.00431
+  Web Up:
+    BG: -0.00328
+    UB: -0.00509
+    UG: -0.00757
+    WB: 0.00162
+    WG: 0.00671
+    WR: -0.00354
+    WU: -0.00126
+  Whiplash, Vengeful Engineer:
+    BG: -0.01152
+    BR: 0.00603
+    WB: 0.00132
+  White Tiger, Ava Ayala:
+    BG: -0.00392
+    RG: 0.00254
+    UG: -0.00521
+    WG: 0.00477
+  White Widow, Free Agent:
+    WB: 0.00405
+    WG: -0.01239
+    WR: -0.00127
+    WU: 0.00541
+  Wiccan, Rising Magician:
+    UB: -0.00567
+    UG: 0.00282
+    UR: -0.00726
+    WU: 0.00457
+  Widow's Bite:
+    BR: -0.00733
+    UB: 0.00764
+    WG: 0.00252
+    WU: -0.0114
+  Wolverine, Fierce Fighter:
+    BG: -0.00405
+    RG: 0.00198
+    UG: 0.00321
+    WR: -0.00297
+  Wonder Man, Hollywood Hero:
+    BR: 0.00182
+    RG: 0.00333
+    UR: -0.00748
+    WR: 0.00141
+  World War Hulk:
+    BG: -0.00269
+    UG: 0.00784
+    WG: -0.00542
+  Yellowjacket, Heartless Marauder:
+    BG: -0.00824
+    BR: 0.01302
+    UB: -0.00202
+    WB: -0.00488
+payoffs:
+  Armor Wars:
+  - theme: artifacts
+    enablers:
+    - A.I.M. Synthoids
+    - Aerial Doombot
+    - Ant-Man's Army
+    - Arc Reactor
+    - Arnim Zola, Bio-Fanatic
+    - 'Avengers: Under Siege'
+    - Captain America's Shield
+    - Castle Doom
+    - Cosmic Cube
+    - Crimson Operative
+    - Cyberdrive Awakener
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Dependable Quinjet
+    - Doctor Doom
+    - Falcon's Wing Harness
+    - Futurist Forge
+    - H.E.R.B.I.E. Scout Unit
+    - HYDRA Assault Robot
+    - Hawkeye's Bow
+    - Heroic Feast
+    - Horn of Greed
+    - Hydraulic Helper
+    - Iron Lad, Diverging Destiny
+    - Iron Man Armor
+    - Iron Man, Master of Machines
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Kree Sentinel
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Mjölnir, Hammer of Thor
+    - Project Deathlok Soldier
+    - Roaming Throne
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Flying Car
+    - S.H.I.E.L.D. Helicarrier
+    - S.H.I.E.L.D. Spy Kit
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Stolen Stark Tech
+    - Super Suit
+    - Super-Adaptoid
+    - Sword of Fire and Ice
+    - The Mind Stone
+    - The Ten Rings
+    - The Vision
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Vibranium Energy Daggers
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Drone Flock
+    - War Machine, Legacy of Iron
+    slope: 0.0021038182972798773
+    e0: 12.54054054054054
+    measured: true
+    raw_slope_iwd: 0.00967451184999984
+    z: 1.692641154618295
+  Castle Doom:
+  - theme: artifacts
+    enablers:
+    - A.I.M. Synthoids
+    - Aerial Doombot
+    - Ant-Man's Army
+    - Arc Reactor
+    - Arnim Zola, Bio-Fanatic
+    - 'Avengers: Under Siege'
+    - Captain America's Shield
+    - Cosmic Cube
+    - Crimson Operative
+    - Cyberdrive Awakener
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Dependable Quinjet
+    - Doctor Doom
+    - Falcon's Wing Harness
+    - Futurist Forge
+    - H.E.R.B.I.E. Scout Unit
+    - HYDRA Assault Robot
+    - Hawkeye's Bow
+    - Heroic Feast
+    - Horn of Greed
+    - Hydraulic Helper
+    - Iron Lad, Diverging Destiny
+    - Iron Man Armor
+    - Iron Man, Master of Machines
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Kree Sentinel
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Mjölnir, Hammer of Thor
+    - Project Deathlok Soldier
+    - Roaming Throne
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Flying Car
+    - S.H.I.E.L.D. Helicarrier
+    - S.H.I.E.L.D. Spy Kit
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Stolen Stark Tech
+    - Super Suit
+    - Super-Adaptoid
+    - Sword of Fire and Ice
+    - The Mind Stone
+    - The Ten Rings
+    - The Vision
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Vibranium Energy Daggers
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Drone Flock
+    - War Machine, Legacy of Iron
+    slope: 0.0014800916108516624
+    e0: 8.920693200176236
+    measured: true
+    raw_slope_iwd: 0.002899001705158281
+    z: 0.9578416325333967
+  - theme: sacrifice
+    enablers:
+    - Agents of HYDRA
+    - Alien Invasion
+    - Ant-Man's Army
+    - Ant-Man, Colony Commander
+    - Arnim Zola, Bio-Fanatic
+    - Atlantis Attacks
+    - 'Avengers: Under Siege'
+    - Beast Within
+    - Black Panther, Vanguard
+    - Borough Backup
+    - Construct a Cosmic Cube
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Doctor Doom
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hellcat, Undying Vigilante
+    - Heroic Feast
+    - Hire a Crew
+    - Invisible Woman, Sue Storm
+    - Iron Man, Titan of Innovation
+    - Ka-Zar of the Savage Land
+    - Madame Hydra
+    - Madame Masque
+    - Mechanized Production
+    - Mole Man, Moloid Master
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Namor the Sub-Mariner
+    - Okoye, Dora Milaje Leader
+    - Pet Avengers
+    - Primal Vigor
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Helicarrier
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Super-Skrull
+    - The Astonishing Ant-Man
+    - The Coming of Galactus
+    - The Sentry, Golden Guardian
+    - The Unbeatable Squirrel Girl
+    - Three Steps Ahead
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - White Tiger, Ava Ayala
+    slope: 0.0001641893577525509
+    e0: 3.425613159054193
+    measured: true
+    raw_slope_iwd: -0.006531736202054063
+    z: -0.9369719880520166
+  HYDRA Assault Robot:
+  - theme: artifacts
+    enablers:
+    - A.I.M. Synthoids
+    - Aerial Doombot
+    - Ant-Man's Army
+    - Arc Reactor
+    - Arnim Zola, Bio-Fanatic
+    - 'Avengers: Under Siege'
+    - Captain America's Shield
+    - Castle Doom
+    - Cosmic Cube
+    - Crimson Operative
+    - Cyberdrive Awakener
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Dependable Quinjet
+    - Doctor Doom
+    - Falcon's Wing Harness
+    - Futurist Forge
+    - H.E.R.B.I.E. Scout Unit
+    - Hawkeye's Bow
+    - Heroic Feast
+    - Horn of Greed
+    - Hydraulic Helper
+    - Iron Lad, Diverging Destiny
+    - Iron Man Armor
+    - Iron Man, Master of Machines
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Kree Sentinel
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Mjölnir, Hammer of Thor
+    - Project Deathlok Soldier
+    - Roaming Throne
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Flying Car
+    - S.H.I.E.L.D. Helicarrier
+    - S.H.I.E.L.D. Spy Kit
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Stolen Stark Tech
+    - Super Suit
+    - Super-Adaptoid
+    - Sword of Fire and Ice
+    - The Mind Stone
+    - The Ten Rings
+    - The Vision
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Vibranium Energy Daggers
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Drone Flock
+    - War Machine, Legacy of Iron
+    slope: 0.0014778917874743985
+    e0: 7.689751531883375
+    measured: true
+    raw_slope_iwd: 0.002315428243130497
+    z: 1.5984916932571995
+  - theme: type:Villain
+    enablers:
+    - A.I.M. Scientists
+    - A.I.M. Synthoids
+    - Abomination, Terrifying Titan
+    - Absorbing Man
+    - Aerial Doombot
+    - Agents of HYDRA
+    - Ares, God of War
+    - Arnim Zola, Bio-Fanatic
+    - Attuma, Atlantean Warlord
+    - Baron Helmut Zemo
+    - Baron Strucker, HYDRA Overlord
+    - Black Widow, Double Agent
+    - Bullseye, Death Dealer
+    - Crimson Operative
+    - Crossbones, Malicious Mercenary
+    - Doctor Doom
+    - Elektra, Daughter of the Hand
+    - Fin Fang Foom
+    - Ghost, Spectral Saboteur
+    - Grim Reaper, Lethal Legionnaire
+    - HYDRA Troopers
+    - Kang the Conqueror
+    - Kang, Temporal Tyrant
+    - Kid Loki
+    - Killmonger, Scourge of Wakanda
+    - Kingpin's Enforcers
+    - Klaw, Sonic Subjugator
+    - Knight of Wundagore
+    - Kree Commandos
+    - Kree Sentinel
+    - Leader, Super-Genius
+    - Loki Laufeyson
+    - Loki, God of Mischief
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Madame Hydra
+    - Madame Masque
+    - Mister Hyde, Monster Within
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Namor the Sub-Mariner
+    - Ninja of the Hand
+    - Powerful Broker
+    - Red Guardian, Super-Soldier
+    - Red Hulk
+    - Red Room Recruit
+    - Roxxon Brutes
+    - Scientist Supreme of A.I.M.
+    - Serpent Specialist
+    - Super-Adaptoid
+    - Super-Skrull
+    - Swordsman, Sharp Scoundrel
+    - Taskmaster, Mercenary Mimic
+    - Thanos, the Mad Titan
+    - The Kingpin of Crime
+    - The Masters of Evil
+    - The Ruinous Wrecking Crew
+    - The Serpent Society
+    - Titania, Rugged Rumbler
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Undercover Skrull
+    - Unliving Legionnaire
+    - Volcanic Villain
+    - Whiplash, Vengeful Engineer
+    - White Widow, Free Agent
+    - Winter Soldier, Icy Assassin
+    - Yellowjacket, Heartless Marauder
+    slope: 0.0004300537787356562
+    e0: 7.700020200659888
+    measured: true
+    raw_slope_iwd: -0.00018562250452456902
+    z: -0.12183254110681167
+  Hydraulic Helper:
+  - theme: artifacts
+    enablers:
+    - A.I.M. Synthoids
+    - Aerial Doombot
+    - Ant-Man's Army
+    - Arc Reactor
+    - Arnim Zola, Bio-Fanatic
+    - 'Avengers: Under Siege'
+    - Captain America's Shield
+    - Castle Doom
+    - Cosmic Cube
+    - Crimson Operative
+    - Cyberdrive Awakener
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Dependable Quinjet
+    - Doctor Doom
+    - Falcon's Wing Harness
+    - Futurist Forge
+    - H.E.R.B.I.E. Scout Unit
+    - HYDRA Assault Robot
+    - Hawkeye's Bow
+    - Heroic Feast
+    - Horn of Greed
+    - Iron Lad, Diverging Destiny
+    - Iron Man Armor
+    - Iron Man, Master of Machines
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Kree Sentinel
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Mjölnir, Hammer of Thor
+    - Project Deathlok Soldier
+    - Roaming Throne
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Flying Car
+    - S.H.I.E.L.D. Helicarrier
+    - S.H.I.E.L.D. Spy Kit
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Stolen Stark Tech
+    - Super Suit
+    - Super-Adaptoid
+    - Sword of Fire and Ice
+    - The Mind Stone
+    - The Ten Rings
+    - The Vision
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Vibranium Energy Daggers
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Drone Flock
+    - War Machine, Legacy of Iron
+    slope: 0.0014926457051571084
+    e0: 8.301959890610757
+    measured: true
+    raw_slope_iwd: 0.0026572959444084877
+    z: 1.686665502302592
+  Iron Man Armor:
+  - theme: artifacts
+    enablers:
+    - A.I.M. Synthoids
+    - Aerial Doombot
+    - Ant-Man's Army
+    - Arc Reactor
+    - Arnim Zola, Bio-Fanatic
+    - 'Avengers: Under Siege'
+    - Captain America's Shield
+    - Castle Doom
+    - Cosmic Cube
+    - Crimson Operative
+    - Cyberdrive Awakener
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Dependable Quinjet
+    - Doctor Doom
+    - Falcon's Wing Harness
+    - Futurist Forge
+    - H.E.R.B.I.E. Scout Unit
+    - HYDRA Assault Robot
+    - Hawkeye's Bow
+    - Heroic Feast
+    - Horn of Greed
+    - Hydraulic Helper
+    - Iron Lad, Diverging Destiny
+    - Iron Man, Master of Machines
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Kree Sentinel
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Mjölnir, Hammer of Thor
+    - Project Deathlok Soldier
+    - Roaming Throne
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Flying Car
+    - S.H.I.E.L.D. Helicarrier
+    - S.H.I.E.L.D. Spy Kit
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Stolen Stark Tech
+    - Super Suit
+    - Super-Adaptoid
+    - Sword of Fire and Ice
+    - The Mind Stone
+    - The Ten Rings
+    - The Vision
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Vibranium Energy Daggers
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Drone Flock
+    - War Machine, Legacy of Iron
+    slope: 0.0018225924631996768
+    e0: 5.1726089979143905
+    measured: true
+    raw_slope_iwd: 0.00466894249693226
+    z: 1.6389582004195973
+  Iron Man, Master of Machines:
+  - theme: artifacts
+    enablers:
+    - A.I.M. Synthoids
+    - Aerial Doombot
+    - Ant-Man's Army
+    - Arc Reactor
+    - Arnim Zola, Bio-Fanatic
+    - 'Avengers: Under Siege'
+    - Captain America's Shield
+    - Castle Doom
+    - Cosmic Cube
+    - Crimson Operative
+    - Cyberdrive Awakener
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Dependable Quinjet
+    - Doctor Doom
+    - Falcon's Wing Harness
+    - Futurist Forge
+    - H.E.R.B.I.E. Scout Unit
+    - HYDRA Assault Robot
+    - Hawkeye's Bow
+    - Heroic Feast
+    - Horn of Greed
+    - Hydraulic Helper
+    - Iron Lad, Diverging Destiny
+    - Iron Man Armor
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Kree Sentinel
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Mjölnir, Hammer of Thor
+    - Project Deathlok Soldier
+    - Roaming Throne
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Flying Car
+    - S.H.I.E.L.D. Helicarrier
+    - S.H.I.E.L.D. Spy Kit
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Stolen Stark Tech
+    - Super Suit
+    - Super-Adaptoid
+    - Sword of Fire and Ice
+    - The Mind Stone
+    - The Ten Rings
+    - The Vision
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Vibranium Energy Daggers
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Drone Flock
+    - War Machine, Legacy of Iron
+    slope: 0.0028578341733928835
+    e0: 10.148236867026906
+    measured: true
+    raw_slope_iwd: 0.007560992051611998
+    z: 3.2515724513130455
+  Machinesmith Automaton:
+  - theme: artifacts
+    enablers:
+    - A.I.M. Synthoids
+    - Aerial Doombot
+    - Ant-Man's Army
+    - Arc Reactor
+    - Arnim Zola, Bio-Fanatic
+    - 'Avengers: Under Siege'
+    - Captain America's Shield
+    - Castle Doom
+    - Cosmic Cube
+    - Crimson Operative
+    - Cyberdrive Awakener
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Dependable Quinjet
+    - Doctor Doom
+    - Falcon's Wing Harness
+    - Futurist Forge
+    - H.E.R.B.I.E. Scout Unit
+    - HYDRA Assault Robot
+    - Hawkeye's Bow
+    - Heroic Feast
+    - Horn of Greed
+    - Hydraulic Helper
+    - Iron Lad, Diverging Destiny
+    - Iron Man Armor
+    - Iron Man, Master of Machines
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Kree Sentinel
+    - M.O.D.O.K.
+    - Mjölnir, Hammer of Thor
+    - Project Deathlok Soldier
+    - Roaming Throne
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Flying Car
+    - S.H.I.E.L.D. Helicarrier
+    - S.H.I.E.L.D. Spy Kit
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Stolen Stark Tech
+    - Super Suit
+    - Super-Adaptoid
+    - Sword of Fire and Ice
+    - The Mind Stone
+    - The Ten Rings
+    - The Vision
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Vibranium Energy Daggers
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Drone Flock
+    - War Machine, Legacy of Iron
+    slope: 0.0019513042184329723
+    e0: 10.332502522105512
+    measured: true
+    raw_slope_iwd: 0.003350912296270449
+    z: 1.4003311499384319
+  Moon Girl and Devil Dinosaur:
+  - theme: artifacts
+    enablers:
+    - A.I.M. Synthoids
+    - Aerial Doombot
+    - Ant-Man's Army
+    - Arc Reactor
+    - Arnim Zola, Bio-Fanatic
+    - 'Avengers: Under Siege'
+    - Captain America's Shield
+    - Castle Doom
+    - Cosmic Cube
+    - Crimson Operative
+    - Cyberdrive Awakener
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Dependable Quinjet
+    - Doctor Doom
+    - Falcon's Wing Harness
+    - Futurist Forge
+    - H.E.R.B.I.E. Scout Unit
+    - HYDRA Assault Robot
+    - Hawkeye's Bow
+    - Heroic Feast
+    - Horn of Greed
+    - Hydraulic Helper
+    - Iron Lad, Diverging Destiny
+    - Iron Man Armor
+    - Iron Man, Master of Machines
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Kree Sentinel
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Mjölnir, Hammer of Thor
+    - Project Deathlok Soldier
+    - Roaming Throne
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Flying Car
+    - S.H.I.E.L.D. Helicarrier
+    - S.H.I.E.L.D. Spy Kit
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Stolen Stark Tech
+    - Super Suit
+    - Super-Adaptoid
+    - Sword of Fire and Ice
+    - The Mind Stone
+    - The Ten Rings
+    - The Vision
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Vibranium Energy Daggers
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Drone Flock
+    - War Machine, Legacy of Iron
+    slope: 0.0014691387123861627
+    e0: 5.711475092072107
+    measured: true
+    raw_slope_iwd: 0.002506448984484256
+    z: 0.8265186666758226
+  Shuri, Wakandan Inventor:
+  - theme: artifacts
+    enablers:
+    - A.I.M. Synthoids
+    - Aerial Doombot
+    - Ant-Man's Army
+    - Arc Reactor
+    - Arnim Zola, Bio-Fanatic
+    - 'Avengers: Under Siege'
+    - Captain America's Shield
+    - Castle Doom
+    - Cosmic Cube
+    - Crimson Operative
+    - Cyberdrive Awakener
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Dependable Quinjet
+    - Doctor Doom
+    - Falcon's Wing Harness
+    - Futurist Forge
+    - H.E.R.B.I.E. Scout Unit
+    - HYDRA Assault Robot
+    - Hawkeye's Bow
+    - Heroic Feast
+    - Horn of Greed
+    - Hydraulic Helper
+    - Iron Lad, Diverging Destiny
+    - Iron Man Armor
+    - Iron Man, Master of Machines
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Kree Sentinel
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Mjölnir, Hammer of Thor
+    - Project Deathlok Soldier
+    - Roaming Throne
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Flying Car
+    - S.H.I.E.L.D. Helicarrier
+    - S.H.I.E.L.D. Spy Kit
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Stolen Stark Tech
+    - Super Suit
+    - Super-Adaptoid
+    - Sword of Fire and Ice
+    - The Mind Stone
+    - The Ten Rings
+    - The Vision
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Vibranium Energy Daggers
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Drone Flock
+    - War Machine, Legacy of Iron
+    slope: 0.0018253364248020964
+    e0: 8.860720290239803
+    measured: true
+    raw_slope_iwd: 0.0039827320908552896
+    z: 2.2527928760923315
+  Ultron, Artificial Malevolence:
+  - theme: artifacts
+    enablers:
+    - A.I.M. Synthoids
+    - Aerial Doombot
+    - Ant-Man's Army
+    - Arc Reactor
+    - Arnim Zola, Bio-Fanatic
+    - 'Avengers: Under Siege'
+    - Captain America's Shield
+    - Castle Doom
+    - Cosmic Cube
+    - Crimson Operative
+    - Cyberdrive Awakener
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Dependable Quinjet
+    - Doctor Doom
+    - Falcon's Wing Harness
+    - Futurist Forge
+    - H.E.R.B.I.E. Scout Unit
+    - HYDRA Assault Robot
+    - Hawkeye's Bow
+    - Heroic Feast
+    - Horn of Greed
+    - Hydraulic Helper
+    - Iron Lad, Diverging Destiny
+    - Iron Man Armor
+    - Iron Man, Master of Machines
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Kree Sentinel
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Mjölnir, Hammer of Thor
+    - Project Deathlok Soldier
+    - Roaming Throne
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Flying Car
+    - S.H.I.E.L.D. Helicarrier
+    - S.H.I.E.L.D. Spy Kit
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Stolen Stark Tech
+    - Super Suit
+    - Super-Adaptoid
+    - Sword of Fire and Ice
+    - The Mind Stone
+    - The Ten Rings
+    - The Vision
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Vibranium Energy Daggers
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Drone Flock
+    - War Machine, Legacy of Iron
+    slope: 0.0022740548677158035
+    e0: 8.36139534883721
+    measured: true
+    raw_slope_iwd: 0.007247215130523283
+    z: 2.191938212760557
+  Alien Invasion:
+  - theme: counters
+    enablers:
+    - Abomination, Terrifying Titan
+    - Aerial Doombot
+    - Agent Maria Hill
+    - Agent Phil Coulson
+    - Ant-Man, Colony Commander
+    - Archangel of Thune
+    - Atlantean Cavalry
+    - Beast, Erudite Aerialist
+    - Black Panther, Wakandan King
+    - Black Widow, Super Spy
+    - Bold Biochemist
+    - Brave Brawler
+    - Bruce Banner // The Incredible Hulk
+    - Captain Marvel, Earth's Protector
+    - Claim the Kingdom
+    - Colleen Wing, Street Samurai
+    - Crossbones, Malicious Mercenary
+    - Fin Fang Foom
+    - Go Nuts!
+    - Hercules, Prince of Power
+    - Heroic Feast
+    - Hulkling, Burgeoning Bruiser
+    - Human Torch, Johnny Storm
+    - Invisible Woman, Sue Storm
+    - Justice, Vance Astrovik
+    - Ka-Zar of the Savage Land
+    - Kang the Conqueror
+    - Kid Loki
+    - Knight of Wundagore
+    - Light of Promise
+    - Loki Laufeyson
+    - Machinesmith Automaton
+    - Mister Hyde, Monster Within
+    - Mockingbird, Ace Agent
+    - Monica Rambeau // Photon, Living Light
+    - Nick Fury, Agent of S.H.I.E.L.D.
+    - Ninja of the Hand
+    - Origin of the Avengers
+    - Pet Avengers
+    - Political Triumph
+    - Quicksilver, Brash Blur
+    - Red Hulk
+    - Restorative Technique
+    - Roxxon Brutes
+    - Serpent Specialist
+    - She-Hulk, Jade Defender
+    - Stature, Size Shifter
+    - Take Up the Shield
+    - Thanos, the Mad Titan
+    - The Astonishing Ant-Man
+    - The Ruinous Wrecking Crew
+    - The Thing, Ben Grimm
+    - Tigra, Feline Fury
+    - Training Regimen
+    - Ultron Drone
+    - Unliving Legionnaire
+    - Viv Vision, Teen Synthezoid
+    - Volcanic Villain
+    - Wakandan Royal Guard
+    - White Tiger, Ava Ayala
+    - White Widow, Free Agent
+    - Wolverine, Best There Is
+    - Wonder Man, Hollywood Hero
+    - World War Hulk
+    slope: 0.0006892821851918554
+    e0: 6.473451828370882
+    measured: true
+    raw_slope_iwd: 0.0032984390798978993
+    z: 0.9077507845298511
+  Origin of the Avengers:
+  - theme: counters
+    enablers:
+    - Abomination, Terrifying Titan
+    - Aerial Doombot
+    - Agent Maria Hill
+    - Agent Phil Coulson
+    - Alien Invasion
+    - Ant-Man, Colony Commander
+    - Archangel of Thune
+    - Atlantean Cavalry
+    - Beast, Erudite Aerialist
+    - Black Panther, Wakandan King
+    - Black Widow, Super Spy
+    - Bold Biochemist
+    - Brave Brawler
+    - Bruce Banner // The Incredible Hulk
+    - Captain Marvel, Earth's Protector
+    - Claim the Kingdom
+    - Colleen Wing, Street Samurai
+    - Crossbones, Malicious Mercenary
+    - Fin Fang Foom
+    - Go Nuts!
+    - Hercules, Prince of Power
+    - Heroic Feast
+    - Hulkling, Burgeoning Bruiser
+    - Human Torch, Johnny Storm
+    - Invisible Woman, Sue Storm
+    - Justice, Vance Astrovik
+    - Ka-Zar of the Savage Land
+    - Kang the Conqueror
+    - Kid Loki
+    - Knight of Wundagore
+    - Light of Promise
+    - Loki Laufeyson
+    - Machinesmith Automaton
+    - Mister Hyde, Monster Within
+    - Mockingbird, Ace Agent
+    - Monica Rambeau // Photon, Living Light
+    - Nick Fury, Agent of S.H.I.E.L.D.
+    - Ninja of the Hand
+    - Pet Avengers
+    - Political Triumph
+    - Quicksilver, Brash Blur
+    - Red Hulk
+    - Restorative Technique
+    - Roxxon Brutes
+    - Serpent Specialist
+    - She-Hulk, Jade Defender
+    - Stature, Size Shifter
+    - Take Up the Shield
+    - Thanos, the Mad Titan
+    - The Astonishing Ant-Man
+    - The Ruinous Wrecking Crew
+    - The Thing, Ben Grimm
+    - Tigra, Feline Fury
+    - Training Regimen
+    - Ultron Drone
+    - Unliving Legionnaire
+    - Viv Vision, Teen Synthezoid
+    - Volcanic Villain
+    - Wakandan Royal Guard
+    - White Tiger, Ava Ayala
+    - White Widow, Free Agent
+    - Wolverine, Best There Is
+    - Wonder Man, Hollywood Hero
+    - World War Hulk
+    slope: 0.0002213599729812488
+    e0: 5.3020229633679605
+    measured: true
+    raw_slope_iwd: 0.00019488304327394874
+    z: 0.06965602754826361
+  The Ruinous Wrecking Crew:
+  - theme: counters
+    enablers:
+    - Abomination, Terrifying Titan
+    - Aerial Doombot
+    - Agent Maria Hill
+    - Agent Phil Coulson
+    - Alien Invasion
+    - Ant-Man, Colony Commander
+    - Archangel of Thune
+    - Atlantean Cavalry
+    - Beast, Erudite Aerialist
+    - Black Panther, Wakandan King
+    - Black Widow, Super Spy
+    - Bold Biochemist
+    - Brave Brawler
+    - Bruce Banner // The Incredible Hulk
+    - Captain Marvel, Earth's Protector
+    - Claim the Kingdom
+    - Colleen Wing, Street Samurai
+    - Crossbones, Malicious Mercenary
+    - Fin Fang Foom
+    - Go Nuts!
+    - Hercules, Prince of Power
+    - Heroic Feast
+    - Hulkling, Burgeoning Bruiser
+    - Human Torch, Johnny Storm
+    - Invisible Woman, Sue Storm
+    - Justice, Vance Astrovik
+    - Ka-Zar of the Savage Land
+    - Kang the Conqueror
+    - Kid Loki
+    - Knight of Wundagore
+    - Light of Promise
+    - Loki Laufeyson
+    - Machinesmith Automaton
+    - Mister Hyde, Monster Within
+    - Mockingbird, Ace Agent
+    - Monica Rambeau // Photon, Living Light
+    - Nick Fury, Agent of S.H.I.E.L.D.
+    - Ninja of the Hand
+    - Origin of the Avengers
+    - Pet Avengers
+    - Political Triumph
+    - Quicksilver, Brash Blur
+    - Red Hulk
+    - Restorative Technique
+    - Roxxon Brutes
+    - Serpent Specialist
+    - She-Hulk, Jade Defender
+    - Stature, Size Shifter
+    - Take Up the Shield
+    - Thanos, the Mad Titan
+    - The Astonishing Ant-Man
+    - The Thing, Ben Grimm
+    - Tigra, Feline Fury
+    - Training Regimen
+    - Ultron Drone
+    - Unliving Legionnaire
+    - Viv Vision, Teen Synthezoid
+    - Volcanic Villain
+    - Wakandan Royal Guard
+    - White Tiger, Ava Ayala
+    - White Widow, Free Agent
+    - Wolverine, Best There Is
+    - Wonder Man, Hollywood Hero
+    - World War Hulk
+    slope: 0.00023421191148519904
+    e0: 3.943667320716501
+    measured: true
+    raw_slope_iwd: 8.182436331551665e-05
+    z: 0.023387142308399927
+  Thunderbolts Conspiracy:
+  - theme: counters
+    enablers:
+    - Abomination, Terrifying Titan
+    - Aerial Doombot
+    - Agent Maria Hill
+    - Agent Phil Coulson
+    - Alien Invasion
+    - Ant-Man, Colony Commander
+    - Archangel of Thune
+    - Atlantean Cavalry
+    - Beast, Erudite Aerialist
+    - Black Panther, Wakandan King
+    - Black Widow, Super Spy
+    - Bold Biochemist
+    - Brave Brawler
+    - Bruce Banner // The Incredible Hulk
+    - Captain Marvel, Earth's Protector
+    - Claim the Kingdom
+    - Colleen Wing, Street Samurai
+    - Crossbones, Malicious Mercenary
+    - Fin Fang Foom
+    - Go Nuts!
+    - Hercules, Prince of Power
+    - Heroic Feast
+    - Hulkling, Burgeoning Bruiser
+    - Human Torch, Johnny Storm
+    - Invisible Woman, Sue Storm
+    - Justice, Vance Astrovik
+    - Ka-Zar of the Savage Land
+    - Kang the Conqueror
+    - Kid Loki
+    - Knight of Wundagore
+    - Light of Promise
+    - Loki Laufeyson
+    - Machinesmith Automaton
+    - Mister Hyde, Monster Within
+    - Mockingbird, Ace Agent
+    - Monica Rambeau // Photon, Living Light
+    - Nick Fury, Agent of S.H.I.E.L.D.
+    - Ninja of the Hand
+    - Origin of the Avengers
+    - Pet Avengers
+    - Political Triumph
+    - Quicksilver, Brash Blur
+    - Red Hulk
+    - Restorative Technique
+    - Roxxon Brutes
+    - Serpent Specialist
+    - She-Hulk, Jade Defender
+    - Stature, Size Shifter
+    - Take Up the Shield
+    - Thanos, the Mad Titan
+    - The Astonishing Ant-Man
+    - The Ruinous Wrecking Crew
+    - The Thing, Ben Grimm
+    - Tigra, Feline Fury
+    - Training Regimen
+    - Ultron Drone
+    - Unliving Legionnaire
+    - Viv Vision, Teen Synthezoid
+    - Volcanic Villain
+    - Wakandan Royal Guard
+    - White Tiger, Ava Ayala
+    - White Widow, Free Agent
+    - Wolverine, Best There Is
+    - Wonder Man, Hollywood Hero
+    - World War Hulk
+    slope: 0.00036629921587017774
+    e0: 4.010593852581319
+    measured: true
+    raw_slope_iwd: 0.0012552344557965449
+    z: 0.2137392147931358
+  - theme: type:Villain
+    enablers:
+    - A.I.M. Scientists
+    - A.I.M. Synthoids
+    - Abomination, Terrifying Titan
+    - Absorbing Man
+    - Aerial Doombot
+    - Agents of HYDRA
+    - Ares, God of War
+    - Arnim Zola, Bio-Fanatic
+    - Attuma, Atlantean Warlord
+    - Baron Helmut Zemo
+    - Baron Strucker, HYDRA Overlord
+    - Black Widow, Double Agent
+    - Bullseye, Death Dealer
+    - Crimson Operative
+    - Crossbones, Malicious Mercenary
+    - Doctor Doom
+    - Elektra, Daughter of the Hand
+    - Fin Fang Foom
+    - Ghost, Spectral Saboteur
+    - Grim Reaper, Lethal Legionnaire
+    - HYDRA Assault Robot
+    - HYDRA Troopers
+    - Kang the Conqueror
+    - Kang, Temporal Tyrant
+    - Kid Loki
+    - Killmonger, Scourge of Wakanda
+    - Kingpin's Enforcers
+    - Klaw, Sonic Subjugator
+    - Knight of Wundagore
+    - Kree Commandos
+    - Kree Sentinel
+    - Leader, Super-Genius
+    - Loki Laufeyson
+    - Loki, God of Mischief
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Madame Hydra
+    - Madame Masque
+    - Mister Hyde, Monster Within
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Namor the Sub-Mariner
+    - Ninja of the Hand
+    - Powerful Broker
+    - Red Guardian, Super-Soldier
+    - Red Hulk
+    - Red Room Recruit
+    - Roxxon Brutes
+    - Scientist Supreme of A.I.M.
+    - Serpent Specialist
+    - Super-Adaptoid
+    - Super-Skrull
+    - Swordsman, Sharp Scoundrel
+    - Taskmaster, Mercenary Mimic
+    - Thanos, the Mad Titan
+    - The Kingpin of Crime
+    - The Masters of Evil
+    - The Ruinous Wrecking Crew
+    - The Serpent Society
+    - Titania, Rugged Rumbler
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Undercover Skrull
+    - Unliving Legionnaire
+    - Volcanic Villain
+    - Whiplash, Vengeful Engineer
+    - White Widow, Free Agent
+    - Winter Soldier, Icy Assassin
+    - Yellowjacket, Heartless Marauder
+    slope: 0.0009158079508375914
+    e0: 12.075947478364668
+    measured: true
+    raw_slope_iwd: -0.0025730852310769533
+    z: -0.5514542890495101
+  Training Regimen:
+  - theme: counters
+    enablers:
+    - Abomination, Terrifying Titan
+    - Aerial Doombot
+    - Agent Maria Hill
+    - Agent Phil Coulson
+    - Alien Invasion
+    - Ant-Man, Colony Commander
+    - Archangel of Thune
+    - Atlantean Cavalry
+    - Beast, Erudite Aerialist
+    - Black Panther, Wakandan King
+    - Black Widow, Super Spy
+    - Bold Biochemist
+    - Brave Brawler
+    - Bruce Banner // The Incredible Hulk
+    - Captain Marvel, Earth's Protector
+    - Claim the Kingdom
+    - Colleen Wing, Street Samurai
+    - Crossbones, Malicious Mercenary
+    - Fin Fang Foom
+    - Go Nuts!
+    - Hercules, Prince of Power
+    - Heroic Feast
+    - Hulkling, Burgeoning Bruiser
+    - Human Torch, Johnny Storm
+    - Invisible Woman, Sue Storm
+    - Justice, Vance Astrovik
+    - Ka-Zar of the Savage Land
+    - Kang the Conqueror
+    - Kid Loki
+    - Knight of Wundagore
+    - Light of Promise
+    - Loki Laufeyson
+    - Machinesmith Automaton
+    - Mister Hyde, Monster Within
+    - Mockingbird, Ace Agent
+    - Monica Rambeau // Photon, Living Light
+    - Nick Fury, Agent of S.H.I.E.L.D.
+    - Ninja of the Hand
+    - Origin of the Avengers
+    - Pet Avengers
+    - Political Triumph
+    - Quicksilver, Brash Blur
+    - Red Hulk
+    - Restorative Technique
+    - Roxxon Brutes
+    - Serpent Specialist
+    - She-Hulk, Jade Defender
+    - Stature, Size Shifter
+    - Take Up the Shield
+    - Thanos, the Mad Titan
+    - The Astonishing Ant-Man
+    - The Ruinous Wrecking Crew
+    - The Thing, Ben Grimm
+    - Tigra, Feline Fury
+    - Ultron Drone
+    - Unliving Legionnaire
+    - Viv Vision, Teen Synthezoid
+    - Volcanic Villain
+    - Wakandan Royal Guard
+    - White Tiger, Ava Ayala
+    - White Widow, Free Agent
+    - Wolverine, Best There Is
+    - Wonder Man, Hollywood Hero
+    - World War Hulk
+    slope: 0.0009380826048634948
+    e0: 8.480874316939891
+    measured: true
+    raw_slope_iwd: 0.0042510204361753574
+    z: 1.3839303766511732
+  Vision Quest:
+  - theme: counters
+    enablers:
+    - Abomination, Terrifying Titan
+    - Aerial Doombot
+    - Agent Maria Hill
+    - Agent Phil Coulson
+    - Alien Invasion
+    - Ant-Man, Colony Commander
+    - Archangel of Thune
+    - Atlantean Cavalry
+    - Beast, Erudite Aerialist
+    - Black Panther, Wakandan King
+    - Black Widow, Super Spy
+    - Bold Biochemist
+    - Brave Brawler
+    - Bruce Banner // The Incredible Hulk
+    - Captain Marvel, Earth's Protector
+    - Claim the Kingdom
+    - Colleen Wing, Street Samurai
+    - Crossbones, Malicious Mercenary
+    - Fin Fang Foom
+    - Go Nuts!
+    - Hercules, Prince of Power
+    - Heroic Feast
+    - Hulkling, Burgeoning Bruiser
+    - Human Torch, Johnny Storm
+    - Invisible Woman, Sue Storm
+    - Justice, Vance Astrovik
+    - Ka-Zar of the Savage Land
+    - Kang the Conqueror
+    - Kid Loki
+    - Knight of Wundagore
+    - Light of Promise
+    - Loki Laufeyson
+    - Machinesmith Automaton
+    - Mister Hyde, Monster Within
+    - Mockingbird, Ace Agent
+    - Monica Rambeau // Photon, Living Light
+    - Nick Fury, Agent of S.H.I.E.L.D.
+    - Ninja of the Hand
+    - Origin of the Avengers
+    - Pet Avengers
+    - Political Triumph
+    - Quicksilver, Brash Blur
+    - Red Hulk
+    - Restorative Technique
+    - Roxxon Brutes
+    - Serpent Specialist
+    - She-Hulk, Jade Defender
+    - Stature, Size Shifter
+    - Take Up the Shield
+    - Thanos, the Mad Titan
+    - The Astonishing Ant-Man
+    - The Ruinous Wrecking Crew
+    - The Thing, Ben Grimm
+    - Tigra, Feline Fury
+    - Training Regimen
+    - Ultron Drone
+    - Unliving Legionnaire
+    - Viv Vision, Teen Synthezoid
+    - Volcanic Villain
+    - Wakandan Royal Guard
+    - White Tiger, Ava Ayala
+    - White Widow, Free Agent
+    - Wolverine, Best There Is
+    - Wonder Man, Hollywood Hero
+    - World War Hulk
+    slope: 0.00033122192039072374
+    e0: 4.251107000728659
+    measured: true
+    raw_slope_iwd: 0.0006145307224472305
+    z: 0.17756750713077396
+  Wakandan Royal Guard:
+  - theme: counters
+    enablers:
+    - Abomination, Terrifying Titan
+    - Aerial Doombot
+    - Agent Maria Hill
+    - Agent Phil Coulson
+    - Alien Invasion
+    - Ant-Man, Colony Commander
+    - Archangel of Thune
+    - Atlantean Cavalry
+    - Beast, Erudite Aerialist
+    - Black Panther, Wakandan King
+    - Black Widow, Super Spy
+    - Bold Biochemist
+    - Brave Brawler
+    - Bruce Banner // The Incredible Hulk
+    - Captain Marvel, Earth's Protector
+    - Claim the Kingdom
+    - Colleen Wing, Street Samurai
+    - Crossbones, Malicious Mercenary
+    - Fin Fang Foom
+    - Go Nuts!
+    - Hercules, Prince of Power
+    - Heroic Feast
+    - Hulkling, Burgeoning Bruiser
+    - Human Torch, Johnny Storm
+    - Invisible Woman, Sue Storm
+    - Justice, Vance Astrovik
+    - Ka-Zar of the Savage Land
+    - Kang the Conqueror
+    - Kid Loki
+    - Knight of Wundagore
+    - Light of Promise
+    - Loki Laufeyson
+    - Machinesmith Automaton
+    - Mister Hyde, Monster Within
+    - Mockingbird, Ace Agent
+    - Monica Rambeau // Photon, Living Light
+    - Nick Fury, Agent of S.H.I.E.L.D.
+    - Ninja of the Hand
+    - Origin of the Avengers
+    - Pet Avengers
+    - Political Triumph
+    - Quicksilver, Brash Blur
+    - Red Hulk
+    - Restorative Technique
+    - Roxxon Brutes
+    - Serpent Specialist
+    - She-Hulk, Jade Defender
+    - Stature, Size Shifter
+    - Take Up the Shield
+    - Thanos, the Mad Titan
+    - The Astonishing Ant-Man
+    - The Ruinous Wrecking Crew
+    - The Thing, Ben Grimm
+    - Tigra, Feline Fury
+    - Training Regimen
+    - Ultron Drone
+    - Unliving Legionnaire
+    - Viv Vision, Teen Synthezoid
+    - Volcanic Villain
+    - White Tiger, Ava Ayala
+    - White Widow, Free Agent
+    - Wolverine, Best There Is
+    - Wonder Man, Hollywood Hero
+    - World War Hulk
+    slope: 0.000783953657494146
+    e0: 7.638647806281467
+    measured: true
+    raw_slope_iwd: 0.00228398975317689
+    z: 1.2033030367514552
+  Arnim Zola, Bio-Fanatic:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0008212094590762011
+    e0: 2.758146424037241
+    measured: true
+    raw_slope_iwd: -0.00016392388680191614
+    z: -0.03833409679192962
+  Baron Helmut Zemo:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0006342701061280658
+    e0: 2.926254281684465
+    measured: true
+    raw_slope_iwd: -0.00914616450479332
+    z: -1.1574257331782178
+  Call Damage Control:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0011375648491316265
+    e0: 1.7987983477281262
+    measured: true
+    raw_slope_iwd: 0.0031149891834260503
+    z: 0.5498292686652626
+  Decoy Ploy:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0007689573145771367
+    e0: 2.3269947971821905
+    measured: true
+    raw_slope_iwd: -0.00038995522635993046
+    z: -0.09135714704932688
+  Grim Reaper, Lethal Legionnaire:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0013467890001511793
+    e0: 2.6741888853196274
+    measured: true
+    raw_slope_iwd: 0.005002292874809602
+    z: 0.962945532842104
+  HYDRA Troopers:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0005190717733892965
+    e0: 2.282293289349094
+    measured: true
+    raw_slope_iwd: -0.002108436276849683
+    z: -0.5654099899407926
+  Killmonger, Scourge of Wakanda:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0012564415454593037
+    e0: 2.293677570778935
+    measured: true
+    raw_slope_iwd: 0.002525531947478473
+    z: 0.7537768128120071
+  - theme: sacrifice
+    enablers:
+    - Agents of HYDRA
+    - Alien Invasion
+    - Ant-Man's Army
+    - Ant-Man, Colony Commander
+    - Arnim Zola, Bio-Fanatic
+    - Atlantis Attacks
+    - 'Avengers: Under Siege'
+    - Beast Within
+    - Black Panther, Vanguard
+    - Borough Backup
+    - Castle Doom
+    - Construct a Cosmic Cube
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Doctor Doom
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hellcat, Undying Vigilante
+    - Heroic Feast
+    - Hire a Crew
+    - Invisible Woman, Sue Storm
+    - Iron Man, Titan of Innovation
+    - Ka-Zar of the Savage Land
+    - Madame Hydra
+    - Madame Masque
+    - Mechanized Production
+    - Mole Man, Moloid Master
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Namor the Sub-Mariner
+    - Okoye, Dora Milaje Leader
+    - Pet Avengers
+    - Primal Vigor
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Helicarrier
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Super-Skrull
+    - The Astonishing Ant-Man
+    - The Coming of Galactus
+    - The Sentry, Golden Guardian
+    - The Unbeatable Squirrel Girl
+    - Three Steps Ahead
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - White Tiger, Ava Ayala
+    slope: 0.00015618511193362384
+    e0: 4.229074372891301
+    measured: true
+    raw_slope_iwd: -0.0009000306100502815
+    z: -0.31668659567360985
+  Klaw, Sonic Subjugator:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0008707532976669322
+    e0: 2.426589177465102
+    measured: true
+    raw_slope_iwd: 0.000726223115214548
+    z: 0.22621965140487885
+  Mole Man, Moloid Master:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0010873235343713968
+    e0: 1.674342105263158
+    measured: true
+    raw_slope_iwd: 0.002686203706228059
+    z: 0.381504880511377
+  - theme: lands
+    enablers:
+    - A.I.M. Scientists
+    - Borough Backup
+    - Escape to the Wilds
+    - H.E.R.B.I.E. Scout Unit
+    - Kree Sentinel
+    - Roxxon Brutes
+    - Savage Land Dinosaur
+    slope: 0.0005123561739902013
+    e0: 1.3817982456140352
+    measured: true
+    raw_slope_iwd: -0.005086743617208058
+    z: -0.5502897347734285
+  Moonstone, Harsh Mistress:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0005300315511387691
+    e0: 2.5603120492985445
+    measured: true
+    raw_slope_iwd: -0.004018929657745114
+    z: -0.8048129126411417
+  Night Nurse, Healer of Heroes:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0020555344804427957
+    e0: 0.9928020666942752
+    measured: true
+    raw_slope_iwd: 0.009119464611789451
+    z: 2.20088257013573
+  Project Deathlok Soldier:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0009430652016633755
+    e0: 2.792086252189142
+    measured: true
+    raw_slope_iwd: 0.0005919465197173761
+    z: 0.13951717482972337
+  Punishing Punch:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0008839858235531627
+    e0: 1.3824853837541984
+    measured: true
+    raw_slope_iwd: 0.0005948676002271788
+    z: 0.16092426524722384
+  Rewrite History:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0015295927580045877
+    e0: 1.5551013455970022
+    measured: true
+    raw_slope_iwd: 0.013660817856205085
+    z: 1.467340883085264
+  Thor, God of Thunder:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0017885601859342242
+    e0: 1.9057226705796038
+    measured: true
+    raw_slope_iwd: 0.016026451728630764
+    z: 2.226329653885356
+  - theme: spells
+    enablers:
+    - Atlantis Attacks
+    - Avengers Disassembled
+    - Beast Within
+    - Blazing Crescendo
+    - Borough Backup
+    - Call Damage Control
+    - Chaos Warp
+    - Counterspell
+    - Cruel Alliance
+    - Dark Deed
+    - Deadly Dispute
+    - Decoy Ploy
+    - Depower
+    - Dig Through Time
+    - Don't Move
+    - Earth's Mightiest Heroes
+    - Ephemerate
+    - Epic Fight
+    - Escape to the Wilds
+    - Evil's Thrall
+    - Extinction Event
+    - Fight to the Death
+    - Final Act
+    - Final Showdown
+    - Force of Vigor
+    - Fury of the Horde
+    - Giant Growth
+    - Go Nuts!
+    - HULK SMASH!
+    - Helicarrier Strike
+    - Heroic Intervention
+    - Hex Magic
+    - Hire a Crew
+    - Hour of Defeat
+    - I Am Iron Man
+    - Lightning Strike
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Murdock's Crusade
+    - Narset's Reversal
+    - Panther Pounce
+    - Path to Exile
+    - Photon Blast Barrage
+    - Punishing Punch
+    - Pym Particles
+    - Rapid Rescue
+    - Repulsor Blast
+    - Restorative Technique
+    - Return to the Ranks
+    - Righteous Fury
+    - Seize the Day
+    - Show and Tell
+    - Steelshaper's Gift
+    - Sundering Growth
+    - Take Up the Shield
+    - Team Tactics
+    - Teferi's Protection
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Too Evil to Stay Dead
+    - Trickster's Stratagem
+    - Truck Toss
+    - Vision Quest
+    - Vision of Love
+    - Visions of Villainy
+    - We Say Thee Nay!
+    - Widow's Bite
+    - Worlds Within Worlds
+    slope: 0.0006802141741643122
+    e0: 6.300195646857422
+    measured: true
+    raw_slope_iwd: 0.004483398465125389
+    z: 0.7745641094069236
+  Too Evil to Stay Dead:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0015663140693263783
+    e0: 2.69924882629108
+    measured: true
+    raw_slope_iwd: 0.00795758707840899
+    z: 1.375769910834071
+  Undercover Skrull:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.001776618705091364
+    e0: 1.5014463225676626
+    measured: true
+    raw_slope_iwd: 0.004099343754546354
+    z: 1.5975058327442468
+  Unliving Legionnaire:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0014363092389149507
+    e0: 2.5630893014289904
+    measured: true
+    raw_slope_iwd: 0.0042896535418871645
+    z: 1.100467634118476
+  White Widow, Free Agent:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.001774903178777153
+    e0: 1.0111690852763737
+    measured: true
+    raw_slope_iwd: 0.008701003765154468
+    z: 1.8104516824562187
+  Winter Soldier, Icy Assassin:
+  - theme: graveyard
+    enablers:
+    - A.I.M. Synthoids
+    - Bullseye, Death Dealer
+    - Earth's Mightiest Heroes
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hawkeye, Master Marksman
+    - Hour of Defeat
+    - K'un-Lun Warrior
+    - Misty Knight, Hero for Hire
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Rapid Rescue
+    - Rewrite History
+    - Rick Jones, Destined Sidekick
+    - Surveillance Room
+    - The Ruinous Wrecking Crew
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Titania, Rugged Rumbler
+    - Vision of Love
+    slope: 0.0006405737680345403
+    e0: 1.53663112164297
+    measured: true
+    raw_slope_iwd: -0.00874658290570783
+    z: -1.1299502694952293
+  - theme: type:Equipment
+    enablers:
+    - Captain America's Shield
+    - Falcon's Wing Harness
+    - Hawkeye's Bow
+    - Iron Man Armor
+    - Mjölnir, Hammer of Thor
+    - S.H.I.E.L.D. Spy Kit
+    - Stolen Stark Tech
+    - Super Suit
+    - Sword of Fire and Ice
+    - Vibranium Energy Daggers
+    slope: 0.002007329477277934
+    e0: 1.815560821484992
+    measured: true
+    raw_slope_iwd: 0.011123974266923678
+    z: 1.383628677705493
+  Agent Maria Hill:
+  - theme: kw:Teamwork
+    enablers:
+    - Atlantis Attacks
+    - Cruel Alliance
+    - Earth's Mightiest Heroes
+    - Go Nuts!
+    - HULK SMASH!
+    - Helicarrier Strike
+    - Murdock's Crusade
+    - Repulsor Blast
+    - Team Tactics
+    - Too Evil to Stay Dead
+    - We Say Thee Nay!
+    - Widow's Bite
+    slope: 0.004258326115876465
+    e0: 2.7525991040486857
+    measured: true
+    raw_slope_iwd: 0.013411849296048124
+    z: 4.038937904738837
+  Claim the Kingdom:
+  - theme: lands
+    enablers:
+    - A.I.M. Scientists
+    - Borough Backup
+    - Escape to the Wilds
+    - H.E.R.B.I.E. Scout Unit
+    - Kree Sentinel
+    - Roxxon Brutes
+    - Savage Land Dinosaur
+    slope: 0.00044399693433813464
+    e0: 1.1946443773701725
+    measured: true
+    raw_slope_iwd: -0.006061921543224238
+    z: -0.7171421387858699
+  Ka-Zar of the Savage Land:
+  - theme: lands
+    enablers:
+    - A.I.M. Scientists
+    - Borough Backup
+    - Escape to the Wilds
+    - H.E.R.B.I.E. Scout Unit
+    - Kree Sentinel
+    - Roxxon Brutes
+    - Savage Land Dinosaur
+    slope: 0.000859445131124504
+    e0: 1.5283169146929365
+    measured: true
+    raw_slope_iwd: 0.002291688141711415
+    z: 0.5853507507485671
+  Heroic Feast:
+  - theme: lifegain
+    enablers:
+    - A.I.M. Labs
+    - Archangel of Thune
+    - Asgardian Citadel
+    - Avengers Hangar
+    - Birnin Zana Plaza
+    - Brave Brawler
+    - Captain Marvel, Earth's Protector
+    - Cloak and Dagger, Entwined
+    - Crowd of True Believers
+    - Cruel Alliance
+    - Doom Reigns Supreme
+    - Fisk Tower
+    - HYDRA Infiltration
+    - Hell's Kitchen
+    - Hero in Training
+    - Invisible Woman, Sue Storm
+    - Kang, Temporal Tyrant
+    - Kingpin's Enforcers
+    - Los Diablos Missile Base
+    - M.O.D.O.K.
+    - Night Nurse, Healer of Heroes
+    - Pym Technologies
+    - Rapid Rescue
+    - Righteous Fury
+    - Stark Industries
+    - Subterranean Cavern
+    - Super-Adaptoid
+    - Take Up the Shield
+    - Thanos, the Mad Titan
+    - Yellowjacket, Heartless Marauder
+    slope: 0.002898793917046518
+    e0: 4.34015625
+    measured: true
+    raw_slope_iwd: 0.009619440120004366
+    z: 1.916459196685695
+  Tigra, Feline Fury:
+  - theme: lifegain
+    enablers:
+    - A.I.M. Labs
+    - Archangel of Thune
+    - Asgardian Citadel
+    - Avengers Hangar
+    - Birnin Zana Plaza
+    - Brave Brawler
+    - Captain Marvel, Earth's Protector
+    - Cloak and Dagger, Entwined
+    - Crowd of True Believers
+    - Cruel Alliance
+    - Doom Reigns Supreme
+    - Fisk Tower
+    - HYDRA Infiltration
+    - Hell's Kitchen
+    - Hero in Training
+    - Invisible Woman, Sue Storm
+    - Kang, Temporal Tyrant
+    - Kingpin's Enforcers
+    - Los Diablos Missile Base
+    - M.O.D.O.K.
+    - Night Nurse, Healer of Heroes
+    - Pym Technologies
+    - Rapid Rescue
+    - Righteous Fury
+    - Stark Industries
+    - Subterranean Cavern
+    - Super-Adaptoid
+    - Take Up the Shield
+    - Thanos, the Mad Titan
+    - Yellowjacket, Heartless Marauder
+    slope: 0.003162944897306991
+    e0: 3.9948483482516584
+    measured: true
+    raw_slope_iwd: 0.009381167739875981
+    z: 2.710211484460765
+  Bullseye, Death Dealer:
+  - theme: sacrifice
+    enablers:
+    - Agents of HYDRA
+    - Alien Invasion
+    - Ant-Man's Army
+    - Ant-Man, Colony Commander
+    - Arnim Zola, Bio-Fanatic
+    - Atlantis Attacks
+    - 'Avengers: Under Siege'
+    - Beast Within
+    - Black Panther, Vanguard
+    - Borough Backup
+    - Castle Doom
+    - Construct a Cosmic Cube
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Doctor Doom
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hellcat, Undying Vigilante
+    - Heroic Feast
+    - Hire a Crew
+    - Invisible Woman, Sue Storm
+    - Iron Man, Titan of Innovation
+    - Ka-Zar of the Savage Land
+    - Madame Hydra
+    - Madame Masque
+    - Mechanized Production
+    - Mole Man, Moloid Master
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Namor the Sub-Mariner
+    - Okoye, Dora Milaje Leader
+    - Pet Avengers
+    - Primal Vigor
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Helicarrier
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Super-Skrull
+    - The Astonishing Ant-Man
+    - The Coming of Galactus
+    - The Sentry, Golden Guardian
+    - The Unbeatable Squirrel Girl
+    - Three Steps Ahead
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - White Tiger, Ava Ayala
+    slope: 0.0008651103707699688
+    e0: 3.497066506787718
+    measured: true
+    raw_slope_iwd: 0.002890308439552674
+    z: 0.821572447739792
+  K'un-Lun Warrior:
+  - theme: sacrifice
+    enablers:
+    - Agents of HYDRA
+    - Alien Invasion
+    - Ant-Man's Army
+    - Ant-Man, Colony Commander
+    - Arnim Zola, Bio-Fanatic
+    - Atlantis Attacks
+    - 'Avengers: Under Siege'
+    - Beast Within
+    - Black Panther, Vanguard
+    - Borough Backup
+    - Castle Doom
+    - Construct a Cosmic Cube
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Doctor Doom
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hellcat, Undying Vigilante
+    - Heroic Feast
+    - Hire a Crew
+    - Invisible Woman, Sue Storm
+    - Iron Man, Titan of Innovation
+    - Ka-Zar of the Savage Land
+    - Madame Hydra
+    - Madame Masque
+    - Mechanized Production
+    - Mole Man, Moloid Master
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Namor the Sub-Mariner
+    - Okoye, Dora Milaje Leader
+    - Pet Avengers
+    - Primal Vigor
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Helicarrier
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Super-Skrull
+    - The Astonishing Ant-Man
+    - The Coming of Galactus
+    - The Sentry, Golden Guardian
+    - The Unbeatable Squirrel Girl
+    - Three Steps Ahead
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - White Tiger, Ava Ayala
+    slope: 0.0005760094059181054
+    e0: 2.6746761106379164
+    measured: true
+    raw_slope_iwd: 0.0009583304348762008
+    z: 0.24875499574959364
+  Kingpin's Enforcers:
+  - theme: sacrifice
+    enablers:
+    - Agents of HYDRA
+    - Alien Invasion
+    - Ant-Man's Army
+    - Ant-Man, Colony Commander
+    - Arnim Zola, Bio-Fanatic
+    - Atlantis Attacks
+    - 'Avengers: Under Siege'
+    - Beast Within
+    - Black Panther, Vanguard
+    - Borough Backup
+    - Castle Doom
+    - Construct a Cosmic Cube
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Doctor Doom
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hellcat, Undying Vigilante
+    - Heroic Feast
+    - Hire a Crew
+    - Invisible Woman, Sue Storm
+    - Iron Man, Titan of Innovation
+    - Ka-Zar of the Savage Land
+    - Madame Hydra
+    - Madame Masque
+    - Mechanized Production
+    - Mole Man, Moloid Master
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Namor the Sub-Mariner
+    - Okoye, Dora Milaje Leader
+    - Pet Avengers
+    - Primal Vigor
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Helicarrier
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Super-Skrull
+    - The Astonishing Ant-Man
+    - The Coming of Galactus
+    - The Sentry, Golden Guardian
+    - The Unbeatable Squirrel Girl
+    - Three Steps Ahead
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - White Tiger, Ava Ayala
+    slope: 0.0008062319757128923
+    e0: 3.74198268503841
+    measured: true
+    raw_slope_iwd: 0.0021511891484947516
+    z: 0.7258227353335295
+  Vision of Love:
+  - theme: sacrifice
+    enablers:
+    - Agents of HYDRA
+    - Alien Invasion
+    - Ant-Man's Army
+    - Ant-Man, Colony Commander
+    - Arnim Zola, Bio-Fanatic
+    - Atlantis Attacks
+    - 'Avengers: Under Siege'
+    - Beast Within
+    - Black Panther, Vanguard
+    - Borough Backup
+    - Castle Doom
+    - Construct a Cosmic Cube
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Doctor Doom
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Hellcat, Undying Vigilante
+    - Heroic Feast
+    - Hire a Crew
+    - Invisible Woman, Sue Storm
+    - Iron Man, Titan of Innovation
+    - Ka-Zar of the Savage Land
+    - Madame Hydra
+    - Madame Masque
+    - Mechanized Production
+    - Mole Man, Moloid Master
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Namor the Sub-Mariner
+    - Okoye, Dora Milaje Leader
+    - Pet Avengers
+    - Primal Vigor
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Helicarrier
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Super-Skrull
+    - The Astonishing Ant-Man
+    - The Coming of Galactus
+    - The Sentry, Golden Guardian
+    - The Unbeatable Squirrel Girl
+    - Three Steps Ahead
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - White Tiger, Ava Ayala
+    slope: 0.0007063772784953464
+    e0: 3.1053638253638254
+    measured: true
+    raw_slope_iwd: 0.0025908737774553384
+    z: 0.49658253475387687
+  Agent of Atlas:
+  - theme: spells
+    enablers:
+    - Atlantis Attacks
+    - Avengers Disassembled
+    - Beast Within
+    - Blazing Crescendo
+    - Borough Backup
+    - Call Damage Control
+    - Chaos Warp
+    - Counterspell
+    - Cruel Alliance
+    - Dark Deed
+    - Deadly Dispute
+    - Decoy Ploy
+    - Depower
+    - Dig Through Time
+    - Don't Move
+    - Earth's Mightiest Heroes
+    - Ephemerate
+    - Epic Fight
+    - Escape to the Wilds
+    - Evil's Thrall
+    - Extinction Event
+    - Fight to the Death
+    - Final Act
+    - Final Showdown
+    - Force of Vigor
+    - Fury of the Horde
+    - Giant Growth
+    - Go Nuts!
+    - HULK SMASH!
+    - Helicarrier Strike
+    - Heroic Intervention
+    - Hex Magic
+    - Hire a Crew
+    - Hour of Defeat
+    - I Am Iron Man
+    - Lightning Strike
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Murdock's Crusade
+    - Narset's Reversal
+    - Panther Pounce
+    - Path to Exile
+    - Photon Blast Barrage
+    - Punishing Punch
+    - Pym Particles
+    - Rapid Rescue
+    - Repulsor Blast
+    - Restorative Technique
+    - Return to the Ranks
+    - Righteous Fury
+    - Seize the Day
+    - Show and Tell
+    - Steelshaper's Gift
+    - Sundering Growth
+    - Take Up the Shield
+    - Team Tactics
+    - Teferi's Protection
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Too Evil to Stay Dead
+    - Trickster's Stratagem
+    - Truck Toss
+    - Vision Quest
+    - Vision of Love
+    - Visions of Villainy
+    - We Say Thee Nay!
+    - Widow's Bite
+    - Worlds Within Worlds
+    slope: 0.0004675841895751724
+    e0: 5.431212375219081
+    measured: true
+    raw_slope_iwd: 0.0009375654162952627
+    z: 0.44419846516249234
+  Crimson Operative:
+  - theme: spells
+    enablers:
+    - Atlantis Attacks
+    - Avengers Disassembled
+    - Beast Within
+    - Blazing Crescendo
+    - Borough Backup
+    - Call Damage Control
+    - Chaos Warp
+    - Counterspell
+    - Cruel Alliance
+    - Dark Deed
+    - Deadly Dispute
+    - Decoy Ploy
+    - Depower
+    - Dig Through Time
+    - Don't Move
+    - Earth's Mightiest Heroes
+    - Ephemerate
+    - Epic Fight
+    - Escape to the Wilds
+    - Evil's Thrall
+    - Extinction Event
+    - Fight to the Death
+    - Final Act
+    - Final Showdown
+    - Force of Vigor
+    - Fury of the Horde
+    - Giant Growth
+    - Go Nuts!
+    - HULK SMASH!
+    - Helicarrier Strike
+    - Heroic Intervention
+    - Hex Magic
+    - Hire a Crew
+    - Hour of Defeat
+    - I Am Iron Man
+    - Lightning Strike
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Murdock's Crusade
+    - Narset's Reversal
+    - Panther Pounce
+    - Path to Exile
+    - Photon Blast Barrage
+    - Punishing Punch
+    - Pym Particles
+    - Rapid Rescue
+    - Repulsor Blast
+    - Restorative Technique
+    - Return to the Ranks
+    - Righteous Fury
+    - Seize the Day
+    - Show and Tell
+    - Steelshaper's Gift
+    - Sundering Growth
+    - Take Up the Shield
+    - Team Tactics
+    - Teferi's Protection
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Too Evil to Stay Dead
+    - Trickster's Stratagem
+    - Truck Toss
+    - Vision Quest
+    - Vision of Love
+    - Visions of Villainy
+    - We Say Thee Nay!
+    - Widow's Bite
+    - Worlds Within Worlds
+    slope: 0.0006605434272627575
+    e0: 5.942413863613128
+    measured: true
+    raw_slope_iwd: 0.0016361040291636686
+    z: 0.6043588762933705
+  Fin Fang Foom:
+  - theme: spells
+    enablers:
+    - Atlantis Attacks
+    - Avengers Disassembled
+    - Beast Within
+    - Blazing Crescendo
+    - Borough Backup
+    - Call Damage Control
+    - Chaos Warp
+    - Counterspell
+    - Cruel Alliance
+    - Dark Deed
+    - Deadly Dispute
+    - Decoy Ploy
+    - Depower
+    - Dig Through Time
+    - Don't Move
+    - Earth's Mightiest Heroes
+    - Ephemerate
+    - Epic Fight
+    - Escape to the Wilds
+    - Evil's Thrall
+    - Extinction Event
+    - Fight to the Death
+    - Final Act
+    - Final Showdown
+    - Force of Vigor
+    - Fury of the Horde
+    - Giant Growth
+    - Go Nuts!
+    - HULK SMASH!
+    - Helicarrier Strike
+    - Heroic Intervention
+    - Hex Magic
+    - Hire a Crew
+    - Hour of Defeat
+    - I Am Iron Man
+    - Lightning Strike
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Murdock's Crusade
+    - Narset's Reversal
+    - Panther Pounce
+    - Path to Exile
+    - Photon Blast Barrage
+    - Punishing Punch
+    - Pym Particles
+    - Rapid Rescue
+    - Repulsor Blast
+    - Restorative Technique
+    - Return to the Ranks
+    - Righteous Fury
+    - Seize the Day
+    - Show and Tell
+    - Steelshaper's Gift
+    - Sundering Growth
+    - Take Up the Shield
+    - Team Tactics
+    - Teferi's Protection
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Too Evil to Stay Dead
+    - Trickster's Stratagem
+    - Truck Toss
+    - Vision Quest
+    - Vision of Love
+    - Visions of Villainy
+    - We Say Thee Nay!
+    - Widow's Bite
+    - Worlds Within Worlds
+    slope: 3.4744638180394684e-05
+    e0: 6.144707992824397
+    measured: true
+    raw_slope_iwd: -0.003754924392841365
+    z: -0.688229692456264
+  Kree Commandos:
+  - theme: spells
+    enablers:
+    - Atlantis Attacks
+    - Avengers Disassembled
+    - Beast Within
+    - Blazing Crescendo
+    - Borough Backup
+    - Call Damage Control
+    - Chaos Warp
+    - Counterspell
+    - Cruel Alliance
+    - Dark Deed
+    - Deadly Dispute
+    - Decoy Ploy
+    - Depower
+    - Dig Through Time
+    - Don't Move
+    - Earth's Mightiest Heroes
+    - Ephemerate
+    - Epic Fight
+    - Escape to the Wilds
+    - Evil's Thrall
+    - Extinction Event
+    - Fight to the Death
+    - Final Act
+    - Final Showdown
+    - Force of Vigor
+    - Fury of the Horde
+    - Giant Growth
+    - Go Nuts!
+    - HULK SMASH!
+    - Helicarrier Strike
+    - Heroic Intervention
+    - Hex Magic
+    - Hire a Crew
+    - Hour of Defeat
+    - I Am Iron Man
+    - Lightning Strike
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Murdock's Crusade
+    - Narset's Reversal
+    - Panther Pounce
+    - Path to Exile
+    - Photon Blast Barrage
+    - Punishing Punch
+    - Pym Particles
+    - Rapid Rescue
+    - Repulsor Blast
+    - Restorative Technique
+    - Return to the Ranks
+    - Righteous Fury
+    - Seize the Day
+    - Show and Tell
+    - Steelshaper's Gift
+    - Sundering Growth
+    - Take Up the Shield
+    - Team Tactics
+    - Teferi's Protection
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Too Evil to Stay Dead
+    - Trickster's Stratagem
+    - Truck Toss
+    - Vision Quest
+    - Vision of Love
+    - Visions of Villainy
+    - We Say Thee Nay!
+    - Widow's Bite
+    - Worlds Within Worlds
+    slope: 0.0006996559826639148
+    e0: 5.478331527627303
+    measured: true
+    raw_slope_iwd: 0.0029932718281479834
+    z: 0.6963342700249784
+  Loki Laufeyson:
+  - theme: spells
+    enablers:
+    - Atlantis Attacks
+    - Avengers Disassembled
+    - Beast Within
+    - Blazing Crescendo
+    - Borough Backup
+    - Call Damage Control
+    - Chaos Warp
+    - Counterspell
+    - Cruel Alliance
+    - Dark Deed
+    - Deadly Dispute
+    - Decoy Ploy
+    - Depower
+    - Dig Through Time
+    - Don't Move
+    - Earth's Mightiest Heroes
+    - Ephemerate
+    - Epic Fight
+    - Escape to the Wilds
+    - Evil's Thrall
+    - Extinction Event
+    - Fight to the Death
+    - Final Act
+    - Final Showdown
+    - Force of Vigor
+    - Fury of the Horde
+    - Giant Growth
+    - Go Nuts!
+    - HULK SMASH!
+    - Helicarrier Strike
+    - Heroic Intervention
+    - Hex Magic
+    - Hire a Crew
+    - Hour of Defeat
+    - I Am Iron Man
+    - Lightning Strike
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Murdock's Crusade
+    - Narset's Reversal
+    - Panther Pounce
+    - Path to Exile
+    - Photon Blast Barrage
+    - Punishing Punch
+    - Pym Particles
+    - Rapid Rescue
+    - Repulsor Blast
+    - Restorative Technique
+    - Return to the Ranks
+    - Righteous Fury
+    - Seize the Day
+    - Show and Tell
+    - Steelshaper's Gift
+    - Sundering Growth
+    - Take Up the Shield
+    - Team Tactics
+    - Teferi's Protection
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Too Evil to Stay Dead
+    - Trickster's Stratagem
+    - Truck Toss
+    - Vision Quest
+    - Vision of Love
+    - Visions of Villainy
+    - We Say Thee Nay!
+    - Widow's Bite
+    - Worlds Within Worlds
+    slope: 0.000462339304975611
+    e0: 6.474797030347762
+    measured: true
+    raw_slope_iwd: 0.001169474993650279
+    z: 0.3154820177205838
+  Monica Rambeau // Photon, Living Light:
+  - theme: spells
+    enablers:
+    - Atlantis Attacks
+    - Avengers Disassembled
+    - Beast Within
+    - Blazing Crescendo
+    - Borough Backup
+    - Call Damage Control
+    - Chaos Warp
+    - Counterspell
+    - Cruel Alliance
+    - Dark Deed
+    - Deadly Dispute
+    - Decoy Ploy
+    - Depower
+    - Dig Through Time
+    - Don't Move
+    - Earth's Mightiest Heroes
+    - Ephemerate
+    - Epic Fight
+    - Escape to the Wilds
+    - Evil's Thrall
+    - Extinction Event
+    - Fight to the Death
+    - Final Act
+    - Final Showdown
+    - Force of Vigor
+    - Fury of the Horde
+    - Giant Growth
+    - Go Nuts!
+    - HULK SMASH!
+    - Helicarrier Strike
+    - Heroic Intervention
+    - Hex Magic
+    - Hire a Crew
+    - Hour of Defeat
+    - I Am Iron Man
+    - Lightning Strike
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Murdock's Crusade
+    - Narset's Reversal
+    - Panther Pounce
+    - Path to Exile
+    - Photon Blast Barrage
+    - Punishing Punch
+    - Pym Particles
+    - Rapid Rescue
+    - Repulsor Blast
+    - Restorative Technique
+    - Return to the Ranks
+    - Righteous Fury
+    - Seize the Day
+    - Show and Tell
+    - Steelshaper's Gift
+    - Sundering Growth
+    - Take Up the Shield
+    - Team Tactics
+    - Teferi's Protection
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Too Evil to Stay Dead
+    - Trickster's Stratagem
+    - Truck Toss
+    - Vision Quest
+    - Vision of Love
+    - Visions of Villainy
+    - We Say Thee Nay!
+    - Widow's Bite
+    - Worlds Within Worlds
+    slope: 0.0006227707652173935
+    e0: 5.661081281244214
+    measured: true
+    raw_slope_iwd: 0.002873345288330266
+    z: 0.5726384167197117
+  Namor the Sub-Mariner:
+  - theme: spells
+    enablers:
+    - Atlantis Attacks
+    - Avengers Disassembled
+    - Beast Within
+    - Blazing Crescendo
+    - Borough Backup
+    - Call Damage Control
+    - Chaos Warp
+    - Counterspell
+    - Cruel Alliance
+    - Dark Deed
+    - Deadly Dispute
+    - Decoy Ploy
+    - Depower
+    - Dig Through Time
+    - Don't Move
+    - Earth's Mightiest Heroes
+    - Ephemerate
+    - Epic Fight
+    - Escape to the Wilds
+    - Evil's Thrall
+    - Extinction Event
+    - Fight to the Death
+    - Final Act
+    - Final Showdown
+    - Force of Vigor
+    - Fury of the Horde
+    - Giant Growth
+    - Go Nuts!
+    - HULK SMASH!
+    - Helicarrier Strike
+    - Heroic Intervention
+    - Hex Magic
+    - Hire a Crew
+    - Hour of Defeat
+    - I Am Iron Man
+    - Lightning Strike
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Murdock's Crusade
+    - Narset's Reversal
+    - Panther Pounce
+    - Path to Exile
+    - Photon Blast Barrage
+    - Punishing Punch
+    - Pym Particles
+    - Rapid Rescue
+    - Repulsor Blast
+    - Restorative Technique
+    - Return to the Ranks
+    - Righteous Fury
+    - Seize the Day
+    - Show and Tell
+    - Steelshaper's Gift
+    - Sundering Growth
+    - Take Up the Shield
+    - Team Tactics
+    - Teferi's Protection
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Too Evil to Stay Dead
+    - Trickster's Stratagem
+    - Truck Toss
+    - Vision Quest
+    - Vision of Love
+    - Visions of Villainy
+    - We Say Thee Nay!
+    - Widow's Bite
+    - Worlds Within Worlds
+    slope: 0.0002920969221636786
+    e0: 5.73224043715847
+    measured: true
+    raw_slope_iwd: -0.001237507183201545
+    z: -0.19317688349961326
+  Quake, Agent of S.H.I.E.L.D.:
+  - theme: spells
+    enablers:
+    - Atlantis Attacks
+    - Avengers Disassembled
+    - Beast Within
+    - Blazing Crescendo
+    - Borough Backup
+    - Call Damage Control
+    - Chaos Warp
+    - Counterspell
+    - Cruel Alliance
+    - Dark Deed
+    - Deadly Dispute
+    - Decoy Ploy
+    - Depower
+    - Dig Through Time
+    - Don't Move
+    - Earth's Mightiest Heroes
+    - Ephemerate
+    - Epic Fight
+    - Escape to the Wilds
+    - Evil's Thrall
+    - Extinction Event
+    - Fight to the Death
+    - Final Act
+    - Final Showdown
+    - Force of Vigor
+    - Fury of the Horde
+    - Giant Growth
+    - Go Nuts!
+    - HULK SMASH!
+    - Helicarrier Strike
+    - Heroic Intervention
+    - Hex Magic
+    - Hire a Crew
+    - Hour of Defeat
+    - I Am Iron Man
+    - Lightning Strike
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Murdock's Crusade
+    - Narset's Reversal
+    - Panther Pounce
+    - Path to Exile
+    - Photon Blast Barrage
+    - Punishing Punch
+    - Pym Particles
+    - Rapid Rescue
+    - Repulsor Blast
+    - Restorative Technique
+    - Return to the Ranks
+    - Righteous Fury
+    - Seize the Day
+    - Show and Tell
+    - Steelshaper's Gift
+    - Sundering Growth
+    - Take Up the Shield
+    - Team Tactics
+    - Teferi's Protection
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Too Evil to Stay Dead
+    - Trickster's Stratagem
+    - Truck Toss
+    - Vision Quest
+    - Vision of Love
+    - Visions of Villainy
+    - We Say Thee Nay!
+    - Widow's Bite
+    - Worlds Within Worlds
+    slope: 0.001114018946316429
+    e0: 5.48064341225375
+    measured: true
+    raw_slope_iwd: 0.004915938027126938
+    z: 1.5122072695422353
+  The Vision:
+  - theme: spells
+    enablers:
+    - Atlantis Attacks
+    - Avengers Disassembled
+    - Beast Within
+    - Blazing Crescendo
+    - Borough Backup
+    - Call Damage Control
+    - Chaos Warp
+    - Counterspell
+    - Cruel Alliance
+    - Dark Deed
+    - Deadly Dispute
+    - Decoy Ploy
+    - Depower
+    - Dig Through Time
+    - Don't Move
+    - Earth's Mightiest Heroes
+    - Ephemerate
+    - Epic Fight
+    - Escape to the Wilds
+    - Evil's Thrall
+    - Extinction Event
+    - Fight to the Death
+    - Final Act
+    - Final Showdown
+    - Force of Vigor
+    - Fury of the Horde
+    - Giant Growth
+    - Go Nuts!
+    - HULK SMASH!
+    - Helicarrier Strike
+    - Heroic Intervention
+    - Hex Magic
+    - Hire a Crew
+    - Hour of Defeat
+    - I Am Iron Man
+    - Lightning Strike
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Murdock's Crusade
+    - Narset's Reversal
+    - Panther Pounce
+    - Path to Exile
+    - Photon Blast Barrage
+    - Punishing Punch
+    - Pym Particles
+    - Rapid Rescue
+    - Repulsor Blast
+    - Restorative Technique
+    - Return to the Ranks
+    - Righteous Fury
+    - Seize the Day
+    - Show and Tell
+    - Steelshaper's Gift
+    - Sundering Growth
+    - Take Up the Shield
+    - Team Tactics
+    - Teferi's Protection
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Too Evil to Stay Dead
+    - Trickster's Stratagem
+    - Truck Toss
+    - Vision Quest
+    - Vision of Love
+    - Visions of Villainy
+    - We Say Thee Nay!
+    - Widow's Bite
+    - Worlds Within Worlds
+    slope: 0.00025660177505295364
+    e0: 5.673252643161269
+    measured: true
+    raw_slope_iwd: -0.00020565015403504656
+    z: -0.0556083275662817
+  Wiccan, Rising Magician:
+  - theme: spells
+    enablers:
+    - Atlantis Attacks
+    - Avengers Disassembled
+    - Beast Within
+    - Blazing Crescendo
+    - Borough Backup
+    - Call Damage Control
+    - Chaos Warp
+    - Counterspell
+    - Cruel Alliance
+    - Dark Deed
+    - Deadly Dispute
+    - Decoy Ploy
+    - Depower
+    - Dig Through Time
+    - Don't Move
+    - Earth's Mightiest Heroes
+    - Ephemerate
+    - Epic Fight
+    - Escape to the Wilds
+    - Evil's Thrall
+    - Extinction Event
+    - Fight to the Death
+    - Final Act
+    - Final Showdown
+    - Force of Vigor
+    - Fury of the Horde
+    - Giant Growth
+    - Go Nuts!
+    - HULK SMASH!
+    - Helicarrier Strike
+    - Heroic Intervention
+    - Hex Magic
+    - Hire a Crew
+    - Hour of Defeat
+    - I Am Iron Man
+    - Lightning Strike
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Murdock's Crusade
+    - Narset's Reversal
+    - Panther Pounce
+    - Path to Exile
+    - Photon Blast Barrage
+    - Punishing Punch
+    - Pym Particles
+    - Rapid Rescue
+    - Repulsor Blast
+    - Restorative Technique
+    - Return to the Ranks
+    - Righteous Fury
+    - Seize the Day
+    - Show and Tell
+    - Steelshaper's Gift
+    - Sundering Growth
+    - Take Up the Shield
+    - Team Tactics
+    - Teferi's Protection
+    - Thirst for Knowledge
+    - Three Steps Ahead
+    - Too Evil to Stay Dead
+    - Trickster's Stratagem
+    - Truck Toss
+    - Vision Quest
+    - Vision of Love
+    - Visions of Villainy
+    - We Say Thee Nay!
+    - Widow's Bite
+    - Worlds Within Worlds
+    slope: 0.00033702896478268653
+    e0: 5.402463863337713
+    measured: true
+    raw_slope_iwd: 0.00041949448549163536
+    z: 0.13500608948562692
+  Hire a Crew:
+  - theme: tokens
+    enablers:
+    - Agents of HYDRA
+    - Alien Invasion
+    - Ant-Man's Army
+    - Ant-Man, Colony Commander
+    - Arnim Zola, Bio-Fanatic
+    - Atlantis Attacks
+    - 'Avengers: Under Siege'
+    - Beast Within
+    - Black Panther, Vanguard
+    - Borough Backup
+    - Castle Doom
+    - Construct a Cosmic Cube
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Doctor Doom
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Heroic Feast
+    - Invisible Woman, Sue Storm
+    - Iron Man, Titan of Innovation
+    - Ka-Zar of the Savage Land
+    - Madame Hydra
+    - Madame Masque
+    - Mechanized Production
+    - Mole Man, Moloid Master
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Namor the Sub-Mariner
+    - Okoye, Dora Milaje Leader
+    - Pet Avengers
+    - Primal Vigor
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Helicarrier
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Super-Skrull
+    - The Astonishing Ant-Man
+    - The Coming of Galactus
+    - The Sentry, Golden Guardian
+    - The Unbeatable Squirrel Girl
+    - Three Steps Ahead
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - White Tiger, Ava Ayala
+    slope: 0.0009148929847517038
+    e0: 3.1118457300275484
+    measured: true
+    raw_slope_iwd: 0.002682230087970339
+    z: 0.3131622842879377
+  Hulkling, Burgeoning Bruiser:
+  - theme: tokens
+    enablers:
+    - Agents of HYDRA
+    - Alien Invasion
+    - Ant-Man's Army
+    - Ant-Man, Colony Commander
+    - Arnim Zola, Bio-Fanatic
+    - Atlantis Attacks
+    - 'Avengers: Under Siege'
+    - Beast Within
+    - Black Panther, Vanguard
+    - Borough Backup
+    - Castle Doom
+    - Construct a Cosmic Cube
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Doctor Doom
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Heroic Feast
+    - Hire a Crew
+    - Invisible Woman, Sue Storm
+    - Iron Man, Titan of Innovation
+    - Ka-Zar of the Savage Land
+    - Madame Hydra
+    - Madame Masque
+    - Mechanized Production
+    - Mole Man, Moloid Master
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Namor the Sub-Mariner
+    - Okoye, Dora Milaje Leader
+    - Pet Avengers
+    - Primal Vigor
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Helicarrier
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Super-Skrull
+    - The Astonishing Ant-Man
+    - The Coming of Galactus
+    - The Sentry, Golden Guardian
+    - The Unbeatable Squirrel Girl
+    - Three Steps Ahead
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - White Tiger, Ava Ayala
+    slope: 0.0003463436848633272
+    e0: 3.8045990428388
+    measured: true
+    raw_slope_iwd: -0.0021636539694218308
+    z: -0.5086867261314625
+  Mister Fantastic, Reed Richards:
+  - theme: tokens
+    enablers:
+    - Agents of HYDRA
+    - Alien Invasion
+    - Ant-Man's Army
+    - Ant-Man, Colony Commander
+    - Arnim Zola, Bio-Fanatic
+    - Atlantis Attacks
+    - 'Avengers: Under Siege'
+    - Beast Within
+    - Black Panther, Vanguard
+    - Borough Backup
+    - Castle Doom
+    - Construct a Cosmic Cube
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Doctor Doom
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Heroic Feast
+    - Hire a Crew
+    - Invisible Woman, Sue Storm
+    - Iron Man, Titan of Innovation
+    - Ka-Zar of the Savage Land
+    - Madame Hydra
+    - Madame Masque
+    - Mechanized Production
+    - Mole Man, Moloid Master
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Namor the Sub-Mariner
+    - Okoye, Dora Milaje Leader
+    - Pet Avengers
+    - Primal Vigor
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Helicarrier
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Super-Skrull
+    - The Astonishing Ant-Man
+    - The Coming of Galactus
+    - The Sentry, Golden Guardian
+    - The Unbeatable Squirrel Girl
+    - Three Steps Ahead
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - White Tiger, Ava Ayala
+    slope: 0.0011293496125834533
+    e0: 4.496478873239437
+    measured: true
+    raw_slope_iwd: 0.004159245508547808
+    z: 0.8936928080787852
+  Okoye, Dora Milaje Leader:
+  - theme: tokens
+    enablers:
+    - Agents of HYDRA
+    - Alien Invasion
+    - Ant-Man's Army
+    - Ant-Man, Colony Commander
+    - Arnim Zola, Bio-Fanatic
+    - Atlantis Attacks
+    - 'Avengers: Under Siege'
+    - Beast Within
+    - Black Panther, Vanguard
+    - Borough Backup
+    - Castle Doom
+    - Construct a Cosmic Cube
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Doctor Doom
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Heroic Feast
+    - Hire a Crew
+    - Invisible Woman, Sue Storm
+    - Iron Man, Titan of Innovation
+    - Ka-Zar of the Savage Land
+    - Madame Hydra
+    - Madame Masque
+    - Mechanized Production
+    - Mole Man, Moloid Master
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Namor the Sub-Mariner
+    - Pet Avengers
+    - Primal Vigor
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Helicarrier
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Super-Skrull
+    - The Astonishing Ant-Man
+    - The Coming of Galactus
+    - The Sentry, Golden Guardian
+    - The Unbeatable Squirrel Girl
+    - Three Steps Ahead
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - White Tiger, Ava Ayala
+    slope: 0.0013649786292851407
+    e0: 2.813190086161047
+    measured: true
+    raw_slope_iwd: 0.004057773158304256
+    z: 1.4855902560400087
+  Political Triumph:
+  - theme: tokens
+    enablers:
+    - Agents of HYDRA
+    - Alien Invasion
+    - Ant-Man's Army
+    - Ant-Man, Colony Commander
+    - Arnim Zola, Bio-Fanatic
+    - Atlantis Attacks
+    - 'Avengers: Under Siege'
+    - Beast Within
+    - Black Panther, Vanguard
+    - Borough Backup
+    - Castle Doom
+    - Construct a Cosmic Cube
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Doctor Doom
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Heroic Feast
+    - Hire a Crew
+    - Invisible Woman, Sue Storm
+    - Iron Man, Titan of Innovation
+    - Ka-Zar of the Savage Land
+    - Madame Hydra
+    - Madame Masque
+    - Mechanized Production
+    - Mole Man, Moloid Master
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Namor the Sub-Mariner
+    - Okoye, Dora Milaje Leader
+    - Pet Avengers
+    - Primal Vigor
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Helicarrier
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Super-Skrull
+    - The Astonishing Ant-Man
+    - The Coming of Galactus
+    - The Sentry, Golden Guardian
+    - The Unbeatable Squirrel Girl
+    - Three Steps Ahead
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - White Tiger, Ava Ayala
+    slope: 0.0019475455814530953
+    e0: 3.0514997672201654
+    measured: true
+    raw_slope_iwd: 0.006758471630763206
+    z: 2.4684589788065567
+  The Super Hero Civil War:
+  - theme: tokens
+    enablers:
+    - Agents of HYDRA
+    - Alien Invasion
+    - Ant-Man's Army
+    - Ant-Man, Colony Commander
+    - Arnim Zola, Bio-Fanatic
+    - Atlantis Attacks
+    - 'Avengers: Under Siege'
+    - Beast Within
+    - Black Panther, Vanguard
+    - Borough Backup
+    - Castle Doom
+    - Construct a Cosmic Cube
+    - Deadly Dispute
+    - Death to Our Enemies
+    - Doctor Doom
+    - Falcon, Winged Wonder
+    - HYDRA Troopers
+    - Heroic Feast
+    - Hire a Crew
+    - Invisible Woman, Sue Storm
+    - Iron Man, Titan of Innovation
+    - Ka-Zar of the Savage Land
+    - Madame Hydra
+    - Madame Masque
+    - Mechanized Production
+    - Mole Man, Moloid Master
+    - Monstrous Rage
+    - Multiversal Incursion
+    - Namor the Sub-Mariner
+    - Okoye, Dora Milaje Leader
+    - Pet Avengers
+    - Primal Vigor
+    - Robot Domination
+    - S.H.I.E.L.D. Deployment Drone
+    - S.H.I.E.L.D. Helicarrier
+    - Simulacrum Synthesizer
+    - Stark Industries Executive
+    - Super-Skrull
+    - The Astonishing Ant-Man
+    - The Coming of Galactus
+    - The Sentry, Golden Guardian
+    - The Unbeatable Squirrel Girl
+    - Three Steps Ahead
+    - U.S.Agent, John Walker
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - White Tiger, Ava Ayala
+    slope: 0.0005439064083177162
+    e0: 3.0255419530646277
+    measured: true
+    raw_slope_iwd: -0.00015326361431249275
+    z: -0.04423858994534904
+  Super-Soldier Serum:
+  - theme: type:Equipment
+    enablers:
+    - Captain America's Shield
+    - Falcon's Wing Harness
+    - Hawkeye's Bow
+    - Iron Man Armor
+    - Mjölnir, Hammer of Thor
+    - S.H.I.E.L.D. Spy Kit
+    - Stolen Stark Tech
+    - Super Suit
+    - Sword of Fire and Ice
+    - Vibranium Energy Daggers
+    slope: 0.001446687924117461
+    e0: 0.9719567404426559
+    measured: true
+    raw_slope_iwd: -0.00078736598281282
+    z: -0.07238863149700359
+  Swordsman, Sharp Scoundrel:
+  - theme: type:Equipment
+    enablers:
+    - Captain America's Shield
+    - Falcon's Wing Harness
+    - Hawkeye's Bow
+    - Iron Man Armor
+    - Mjölnir, Hammer of Thor
+    - S.H.I.E.L.D. Spy Kit
+    - Stolen Stark Tech
+    - Super Suit
+    - Sword of Fire and Ice
+    - Vibranium Energy Daggers
+    slope: 0.0024736473926551417
+    e0: 1.7572331971570876
+    measured: true
+    raw_slope_iwd: 0.01668136771628475
+    z: 2.5337584210597703
+  - theme: type:Villain
+    enablers:
+    - A.I.M. Scientists
+    - A.I.M. Synthoids
+    - Abomination, Terrifying Titan
+    - Absorbing Man
+    - Aerial Doombot
+    - Agents of HYDRA
+    - Ares, God of War
+    - Arnim Zola, Bio-Fanatic
+    - Attuma, Atlantean Warlord
+    - Baron Helmut Zemo
+    - Baron Strucker, HYDRA Overlord
+    - Black Widow, Double Agent
+    - Bullseye, Death Dealer
+    - Crimson Operative
+    - Crossbones, Malicious Mercenary
+    - Doctor Doom
+    - Elektra, Daughter of the Hand
+    - Fin Fang Foom
+    - Ghost, Spectral Saboteur
+    - Grim Reaper, Lethal Legionnaire
+    - HYDRA Assault Robot
+    - HYDRA Troopers
+    - Kang the Conqueror
+    - Kang, Temporal Tyrant
+    - Kid Loki
+    - Killmonger, Scourge of Wakanda
+    - Kingpin's Enforcers
+    - Klaw, Sonic Subjugator
+    - Knight of Wundagore
+    - Kree Commandos
+    - Kree Sentinel
+    - Leader, Super-Genius
+    - Loki Laufeyson
+    - Loki, God of Mischief
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Madame Hydra
+    - Madame Masque
+    - Mister Hyde, Monster Within
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Namor the Sub-Mariner
+    - Ninja of the Hand
+    - Powerful Broker
+    - Red Guardian, Super-Soldier
+    - Red Hulk
+    - Red Room Recruit
+    - Roxxon Brutes
+    - Scientist Supreme of A.I.M.
+    - Serpent Specialist
+    - Super-Adaptoid
+    - Super-Skrull
+    - Taskmaster, Mercenary Mimic
+    - Thanos, the Mad Titan
+    - The Kingpin of Crime
+    - The Masters of Evil
+    - The Ruinous Wrecking Crew
+    - The Serpent Society
+    - Titania, Rugged Rumbler
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Undercover Skrull
+    - Unliving Legionnaire
+    - Volcanic Villain
+    - Whiplash, Vengeful Engineer
+    - White Widow, Free Agent
+    - Winter Soldier, Icy Assassin
+    - Yellowjacket, Heartless Marauder
+    slope: 0.0006320631665737783
+    e0: 8.733728804074095
+    measured: true
+    raw_slope_iwd: -0.00020796338232694173
+    z: -0.09395628073058727
+  The Mighty Thor, Jane Foster:
+  - theme: type:Equipment
+    enablers:
+    - Captain America's Shield
+    - Falcon's Wing Harness
+    - Hawkeye's Bow
+    - Iron Man Armor
+    - Mjölnir, Hammer of Thor
+    - S.H.I.E.L.D. Spy Kit
+    - Stolen Stark Tech
+    - Super Suit
+    - Sword of Fire and Ice
+    - Vibranium Energy Daggers
+    slope: 0.002694653820047151
+    e0: 1.125752414726331
+    measured: true
+    raw_slope_iwd: 0.020026471697181577
+    z: 3.023639622211439
+  Agent Phil Coulson:
+  - theme: type:Hero
+    enablers:
+    - Agent 13, Sharon Carter
+    - Agent Maria Hill
+    - Agent of Atlas
+    - Agents of S.H.I.E.L.D.
+    - Ant-Man, Colony Commander
+    - Beast, Erudite Aerialist
+    - Black Panther, Vanguard
+    - Black Panther, Wakandan King
+    - Black Widow, Double Agent
+    - Black Widow, Super Spy
+    - Brave Brawler
+    - Bruce Banner // The Incredible Hulk
+    - Captain America, First Avenger
+    - Captain America, Living Legend
+    - Captain America, Super-Soldier
+    - Captain America, Wings of Freedom
+    - Captain Mar-Vell, Space-Born
+    - Captain Marvel, Earth's Protector
+    - Cloak and Dagger, Entwined
+    - Colleen Wing, Street Samurai
+    - Daredevil, Man Without Fear
+    - Doc Samson, Super Psychiatrist
+    - Echo, Perceptive Prodigy
+    - Falcon, Winged Wonder
+    - Guerrilla Gorilla
+    - Hawkeye, Master Marksman
+    - Hawkeye, Young Avenger
+    - Hellcat, Undying Vigilante
+    - Hercules, Prince of Power
+    - Hero in Training
+    - Hulk, Gamma Goliath
+    - Hulkling, Burgeoning Bruiser
+    - Human Torch, Johnny Storm
+    - Invisible Woman, Sue Storm
+    - Iron Fist, Living Weapon
+    - Iron Lad, Diverging Destiny
+    - Iron Man, Master of Machines
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Jennifer Walters // The Sensational She-Hulk
+    - Jessica Jones, Private Eye
+    - Justice, Vance Astrovik
+    - K'un-Lun Warrior
+    - Ka-Zar of the Savage Land
+    - Kid Loki
+    - King T'Challa // Black Panther, Hope Enduring
+    - Luke Cage, Power Man
+    - Mister Fantastic, Reed Richards
+    - Misty Knight, Hero for Hire
+    - Mockingbird, Ace Agent
+    - Monica Rambeau // Photon, Living Light
+    - Moon Girl and Devil Dinosaur
+    - Ms. Marvel, Kamala Khan
+    - Nick Fury, Agent of S.H.I.E.L.D.
+    - Night Nurse, Healer of Heroes
+    - Okoye, Dora Milaje Leader
+    - Patriot, Shield Wielder
+    - Pet Avengers
+    - Quake, Agent of S.H.I.E.L.D.
+    - Quicksilver, Brash Blur
+    - Reptil, Dinomorpher
+    - Ronin, Shadow Stalker
+    - Shang-Chi, Master of Kung Fu
+    - She-Hulk, Jade Defender
+    - Shuri, Wakandan Inventor
+    - Speed, Young Avenger
+    - Speedball, New Warrior
+    - Spider-Man, To the Rescue
+    - Spider-Woman, Secret Agent
+    - Stature, Size Shifter
+    - Storm, Force of Nature
+    - Storm, Windrider
+    - Swordsman, Sharp Scoundrel
+    - The Astonishing Ant-Man
+    - The Mighty Thor, Jane Foster
+    - The Scarlet Witch
+    - The Sentry, Golden Guardian
+    - The Thing, Ben Grimm
+    - The Unbeatable Squirrel Girl
+    - The Vision
+    - The Wondrous Wasp
+    - Thor Odinson
+    - Thor, God of Thunder
+    - Tigra, Feline Fury
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Royal Guard
+    - War Machine, Legacy of Iron
+    - White Tiger, Ava Ayala
+    - White Widow, Free Agent
+    - Wiccan, Rising Magician
+    - Wolverine, Best There Is
+    - Wolverine, Fierce Fighter
+    - Wonder Man, Hollywood Hero
+    slope: 0.003318417349560252
+    e0: 9.299433758763257
+    measured: true
+    raw_slope_iwd: 0.010877431677502596
+    z: 4.254125974294593
+  Black Panther, Vanguard:
+  - theme: type:Hero
+    enablers:
+    - Agent 13, Sharon Carter
+    - Agent Maria Hill
+    - Agent Phil Coulson
+    - Agent of Atlas
+    - Agents of S.H.I.E.L.D.
+    - Ant-Man, Colony Commander
+    - Beast, Erudite Aerialist
+    - Black Panther, Wakandan King
+    - Black Widow, Double Agent
+    - Black Widow, Super Spy
+    - Brave Brawler
+    - Bruce Banner // The Incredible Hulk
+    - Captain America, First Avenger
+    - Captain America, Living Legend
+    - Captain America, Super-Soldier
+    - Captain America, Wings of Freedom
+    - Captain Mar-Vell, Space-Born
+    - Captain Marvel, Earth's Protector
+    - Cloak and Dagger, Entwined
+    - Colleen Wing, Street Samurai
+    - Daredevil, Man Without Fear
+    - Doc Samson, Super Psychiatrist
+    - Echo, Perceptive Prodigy
+    - Falcon, Winged Wonder
+    - Guerrilla Gorilla
+    - Hawkeye, Master Marksman
+    - Hawkeye, Young Avenger
+    - Hellcat, Undying Vigilante
+    - Hercules, Prince of Power
+    - Hero in Training
+    - Hulk, Gamma Goliath
+    - Hulkling, Burgeoning Bruiser
+    - Human Torch, Johnny Storm
+    - Invisible Woman, Sue Storm
+    - Iron Fist, Living Weapon
+    - Iron Lad, Diverging Destiny
+    - Iron Man, Master of Machines
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Jennifer Walters // The Sensational She-Hulk
+    - Jessica Jones, Private Eye
+    - Justice, Vance Astrovik
+    - K'un-Lun Warrior
+    - Ka-Zar of the Savage Land
+    - Kid Loki
+    - King T'Challa // Black Panther, Hope Enduring
+    - Luke Cage, Power Man
+    - Mister Fantastic, Reed Richards
+    - Misty Knight, Hero for Hire
+    - Mockingbird, Ace Agent
+    - Monica Rambeau // Photon, Living Light
+    - Moon Girl and Devil Dinosaur
+    - Ms. Marvel, Kamala Khan
+    - Nick Fury, Agent of S.H.I.E.L.D.
+    - Night Nurse, Healer of Heroes
+    - Okoye, Dora Milaje Leader
+    - Patriot, Shield Wielder
+    - Pet Avengers
+    - Quake, Agent of S.H.I.E.L.D.
+    - Quicksilver, Brash Blur
+    - Reptil, Dinomorpher
+    - Ronin, Shadow Stalker
+    - Shang-Chi, Master of Kung Fu
+    - She-Hulk, Jade Defender
+    - Shuri, Wakandan Inventor
+    - Speed, Young Avenger
+    - Speedball, New Warrior
+    - Spider-Man, To the Rescue
+    - Spider-Woman, Secret Agent
+    - Stature, Size Shifter
+    - Storm, Force of Nature
+    - Storm, Windrider
+    - Swordsman, Sharp Scoundrel
+    - The Astonishing Ant-Man
+    - The Mighty Thor, Jane Foster
+    - The Scarlet Witch
+    - The Sentry, Golden Guardian
+    - The Thing, Ben Grimm
+    - The Unbeatable Squirrel Girl
+    - The Vision
+    - The Wondrous Wasp
+    - Thor Odinson
+    - Thor, God of Thunder
+    - Tigra, Feline Fury
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Royal Guard
+    - War Machine, Legacy of Iron
+    - White Tiger, Ava Ayala
+    - White Widow, Free Agent
+    - Wiccan, Rising Magician
+    - Wolverine, Best There Is
+    - Wolverine, Fierce Fighter
+    - Wonder Man, Hollywood Hero
+    slope: 0.0025310561912300464
+    e0: 9.788194564652935
+    measured: true
+    raw_slope_iwd: 0.0073020212432837114
+    z: 2.953324961308433
+  Captain America, Wings of Freedom:
+  - theme: type:Hero
+    enablers:
+    - Agent 13, Sharon Carter
+    - Agent Maria Hill
+    - Agent Phil Coulson
+    - Agent of Atlas
+    - Agents of S.H.I.E.L.D.
+    - Ant-Man, Colony Commander
+    - Beast, Erudite Aerialist
+    - Black Panther, Vanguard
+    - Black Panther, Wakandan King
+    - Black Widow, Double Agent
+    - Black Widow, Super Spy
+    - Brave Brawler
+    - Bruce Banner // The Incredible Hulk
+    - Captain America, First Avenger
+    - Captain America, Living Legend
+    - Captain America, Super-Soldier
+    - Captain Mar-Vell, Space-Born
+    - Captain Marvel, Earth's Protector
+    - Cloak and Dagger, Entwined
+    - Colleen Wing, Street Samurai
+    - Daredevil, Man Without Fear
+    - Doc Samson, Super Psychiatrist
+    - Echo, Perceptive Prodigy
+    - Falcon, Winged Wonder
+    - Guerrilla Gorilla
+    - Hawkeye, Master Marksman
+    - Hawkeye, Young Avenger
+    - Hellcat, Undying Vigilante
+    - Hercules, Prince of Power
+    - Hero in Training
+    - Hulk, Gamma Goliath
+    - Hulkling, Burgeoning Bruiser
+    - Human Torch, Johnny Storm
+    - Invisible Woman, Sue Storm
+    - Iron Fist, Living Weapon
+    - Iron Lad, Diverging Destiny
+    - Iron Man, Master of Machines
+    - Iron Man, Titan of Innovation
+    - Ironheart, Clever Champion
+    - Jennifer Walters // The Sensational She-Hulk
+    - Jessica Jones, Private Eye
+    - Justice, Vance Astrovik
+    - K'un-Lun Warrior
+    - Ka-Zar of the Savage Land
+    - Kid Loki
+    - King T'Challa // Black Panther, Hope Enduring
+    - Luke Cage, Power Man
+    - Mister Fantastic, Reed Richards
+    - Misty Knight, Hero for Hire
+    - Mockingbird, Ace Agent
+    - Monica Rambeau // Photon, Living Light
+    - Moon Girl and Devil Dinosaur
+    - Ms. Marvel, Kamala Khan
+    - Nick Fury, Agent of S.H.I.E.L.D.
+    - Night Nurse, Healer of Heroes
+    - Okoye, Dora Milaje Leader
+    - Patriot, Shield Wielder
+    - Pet Avengers
+    - Quake, Agent of S.H.I.E.L.D.
+    - Quicksilver, Brash Blur
+    - Reptil, Dinomorpher
+    - Ronin, Shadow Stalker
+    - Shang-Chi, Master of Kung Fu
+    - She-Hulk, Jade Defender
+    - Shuri, Wakandan Inventor
+    - Speed, Young Avenger
+    - Speedball, New Warrior
+    - Spider-Man, To the Rescue
+    - Spider-Woman, Secret Agent
+    - Stature, Size Shifter
+    - Storm, Force of Nature
+    - Storm, Windrider
+    - Swordsman, Sharp Scoundrel
+    - The Astonishing Ant-Man
+    - The Mighty Thor, Jane Foster
+    - The Scarlet Witch
+    - The Sentry, Golden Guardian
+    - The Thing, Ben Grimm
+    - The Unbeatable Squirrel Girl
+    - The Vision
+    - The Wondrous Wasp
+    - Thor Odinson
+    - Thor, God of Thunder
+    - Tigra, Feline Fury
+    - Tony Stark // The Invincible Iron Man
+    - U.S.Agent, John Walker
+    - Viv Vision, Teen Synthezoid
+    - Wakandan Royal Guard
+    - War Machine, Legacy of Iron
+    - White Tiger, Ava Ayala
+    - White Widow, Free Agent
+    - Wiccan, Rising Magician
+    - Wolverine, Best There Is
+    - Wolverine, Fierce Fighter
+    - Wonder Man, Hollywood Hero
+    slope: 0.0013285660823804158
+    e0: 8.469805194805195
+    measured: true
+    raw_slope_iwd: 0.0023340143169615934
+    z: 0.9506954668448957
+  'Avengers: Under Siege':
+  - theme: type:Villain
+    enablers:
+    - A.I.M. Scientists
+    - A.I.M. Synthoids
+    - Abomination, Terrifying Titan
+    - Absorbing Man
+    - Aerial Doombot
+    - Agents of HYDRA
+    - Ares, God of War
+    - Arnim Zola, Bio-Fanatic
+    - Attuma, Atlantean Warlord
+    - Baron Helmut Zemo
+    - Baron Strucker, HYDRA Overlord
+    - Black Widow, Double Agent
+    - Bullseye, Death Dealer
+    - Crimson Operative
+    - Crossbones, Malicious Mercenary
+    - Doctor Doom
+    - Elektra, Daughter of the Hand
+    - Fin Fang Foom
+    - Ghost, Spectral Saboteur
+    - Grim Reaper, Lethal Legionnaire
+    - HYDRA Assault Robot
+    - HYDRA Troopers
+    - Kang the Conqueror
+    - Kang, Temporal Tyrant
+    - Kid Loki
+    - Killmonger, Scourge of Wakanda
+    - Kingpin's Enforcers
+    - Klaw, Sonic Subjugator
+    - Knight of Wundagore
+    - Kree Commandos
+    - Kree Sentinel
+    - Leader, Super-Genius
+    - Loki Laufeyson
+    - Loki, God of Mischief
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Madame Hydra
+    - Madame Masque
+    - Mister Hyde, Monster Within
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Namor the Sub-Mariner
+    - Ninja of the Hand
+    - Powerful Broker
+    - Red Guardian, Super-Soldier
+    - Red Hulk
+    - Red Room Recruit
+    - Roxxon Brutes
+    - Scientist Supreme of A.I.M.
+    - Serpent Specialist
+    - Super-Adaptoid
+    - Super-Skrull
+    - Swordsman, Sharp Scoundrel
+    - Taskmaster, Mercenary Mimic
+    - Thanos, the Mad Titan
+    - The Kingpin of Crime
+    - The Masters of Evil
+    - The Ruinous Wrecking Crew
+    - The Serpent Society
+    - Titania, Rugged Rumbler
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Undercover Skrull
+    - Unliving Legionnaire
+    - Volcanic Villain
+    - Whiplash, Vengeful Engineer
+    - White Widow, Free Agent
+    - Winter Soldier, Icy Assassin
+    - Yellowjacket, Heartless Marauder
+    slope: 0.002882793618601436
+    e0: 10.537882719252725
+    measured: true
+    raw_slope_iwd: 0.008358485318953836
+    z: 3.6358521301724656
+  Baron Strucker, HYDRA Overlord:
+  - theme: type:Villain
+    enablers:
+    - A.I.M. Scientists
+    - A.I.M. Synthoids
+    - Abomination, Terrifying Titan
+    - Absorbing Man
+    - Aerial Doombot
+    - Agents of HYDRA
+    - Ares, God of War
+    - Arnim Zola, Bio-Fanatic
+    - Attuma, Atlantean Warlord
+    - Baron Helmut Zemo
+    - Black Widow, Double Agent
+    - Bullseye, Death Dealer
+    - Crimson Operative
+    - Crossbones, Malicious Mercenary
+    - Doctor Doom
+    - Elektra, Daughter of the Hand
+    - Fin Fang Foom
+    - Ghost, Spectral Saboteur
+    - Grim Reaper, Lethal Legionnaire
+    - HYDRA Assault Robot
+    - HYDRA Troopers
+    - Kang the Conqueror
+    - Kang, Temporal Tyrant
+    - Kid Loki
+    - Killmonger, Scourge of Wakanda
+    - Kingpin's Enforcers
+    - Klaw, Sonic Subjugator
+    - Knight of Wundagore
+    - Kree Commandos
+    - Kree Sentinel
+    - Leader, Super-Genius
+    - Loki Laufeyson
+    - Loki, God of Mischief
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Madame Hydra
+    - Madame Masque
+    - Mister Hyde, Monster Within
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Namor the Sub-Mariner
+    - Ninja of the Hand
+    - Powerful Broker
+    - Red Guardian, Super-Soldier
+    - Red Hulk
+    - Red Room Recruit
+    - Roxxon Brutes
+    - Scientist Supreme of A.I.M.
+    - Serpent Specialist
+    - Super-Adaptoid
+    - Super-Skrull
+    - Swordsman, Sharp Scoundrel
+    - Taskmaster, Mercenary Mimic
+    - Thanos, the Mad Titan
+    - The Kingpin of Crime
+    - The Masters of Evil
+    - The Ruinous Wrecking Crew
+    - The Serpent Society
+    - Titania, Rugged Rumbler
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Undercover Skrull
+    - Unliving Legionnaire
+    - Volcanic Villain
+    - Whiplash, Vengeful Engineer
+    - White Widow, Free Agent
+    - Winter Soldier, Icy Assassin
+    - Yellowjacket, Heartless Marauder
+    slope: 0.004036397017572713
+    e0: 10.839252603052346
+    measured: true
+    raw_slope_iwd: 0.011733200278499957
+    z: 5.4760948737700454
+  Crossbones, Malicious Mercenary:
+  - theme: type:Villain
+    enablers:
+    - A.I.M. Scientists
+    - A.I.M. Synthoids
+    - Abomination, Terrifying Titan
+    - Absorbing Man
+    - Aerial Doombot
+    - Agents of HYDRA
+    - Ares, God of War
+    - Arnim Zola, Bio-Fanatic
+    - Attuma, Atlantean Warlord
+    - Baron Helmut Zemo
+    - Baron Strucker, HYDRA Overlord
+    - Black Widow, Double Agent
+    - Bullseye, Death Dealer
+    - Crimson Operative
+    - Doctor Doom
+    - Elektra, Daughter of the Hand
+    - Fin Fang Foom
+    - Ghost, Spectral Saboteur
+    - Grim Reaper, Lethal Legionnaire
+    - HYDRA Assault Robot
+    - HYDRA Troopers
+    - Kang the Conqueror
+    - Kang, Temporal Tyrant
+    - Kid Loki
+    - Killmonger, Scourge of Wakanda
+    - Kingpin's Enforcers
+    - Klaw, Sonic Subjugator
+    - Knight of Wundagore
+    - Kree Commandos
+    - Kree Sentinel
+    - Leader, Super-Genius
+    - Loki Laufeyson
+    - Loki, God of Mischief
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Madame Hydra
+    - Madame Masque
+    - Mister Hyde, Monster Within
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Namor the Sub-Mariner
+    - Ninja of the Hand
+    - Powerful Broker
+    - Red Guardian, Super-Soldier
+    - Red Hulk
+    - Red Room Recruit
+    - Roxxon Brutes
+    - Scientist Supreme of A.I.M.
+    - Serpent Specialist
+    - Super-Adaptoid
+    - Super-Skrull
+    - Swordsman, Sharp Scoundrel
+    - Taskmaster, Mercenary Mimic
+    - Thanos, the Mad Titan
+    - The Kingpin of Crime
+    - The Masters of Evil
+    - The Ruinous Wrecking Crew
+    - The Serpent Society
+    - Titania, Rugged Rumbler
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Undercover Skrull
+    - Unliving Legionnaire
+    - Volcanic Villain
+    - Whiplash, Vengeful Engineer
+    - White Widow, Free Agent
+    - Winter Soldier, Icy Assassin
+    - Yellowjacket, Heartless Marauder
+    slope: 0.0014609342270273723
+    e0: 10.926778735226256
+    measured: true
+    raw_slope_iwd: 0.0028292706447798762
+    z: 1.1708370496758498
+  Doom Reigns Supreme:
+  - theme: type:Villain
+    enablers:
+    - A.I.M. Scientists
+    - A.I.M. Synthoids
+    - Abomination, Terrifying Titan
+    - Absorbing Man
+    - Aerial Doombot
+    - Agents of HYDRA
+    - Ares, God of War
+    - Arnim Zola, Bio-Fanatic
+    - Attuma, Atlantean Warlord
+    - Baron Helmut Zemo
+    - Baron Strucker, HYDRA Overlord
+    - Black Widow, Double Agent
+    - Bullseye, Death Dealer
+    - Crimson Operative
+    - Crossbones, Malicious Mercenary
+    - Doctor Doom
+    - Elektra, Daughter of the Hand
+    - Fin Fang Foom
+    - Ghost, Spectral Saboteur
+    - Grim Reaper, Lethal Legionnaire
+    - HYDRA Assault Robot
+    - HYDRA Troopers
+    - Kang the Conqueror
+    - Kang, Temporal Tyrant
+    - Kid Loki
+    - Killmonger, Scourge of Wakanda
+    - Kingpin's Enforcers
+    - Klaw, Sonic Subjugator
+    - Knight of Wundagore
+    - Kree Commandos
+    - Kree Sentinel
+    - Leader, Super-Genius
+    - Loki Laufeyson
+    - Loki, God of Mischief
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Madame Hydra
+    - Madame Masque
+    - Mister Hyde, Monster Within
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Namor the Sub-Mariner
+    - Ninja of the Hand
+    - Powerful Broker
+    - Red Guardian, Super-Soldier
+    - Red Hulk
+    - Red Room Recruit
+    - Roxxon Brutes
+    - Scientist Supreme of A.I.M.
+    - Serpent Specialist
+    - Super-Adaptoid
+    - Super-Skrull
+    - Swordsman, Sharp Scoundrel
+    - Taskmaster, Mercenary Mimic
+    - Thanos, the Mad Titan
+    - The Kingpin of Crime
+    - The Masters of Evil
+    - The Ruinous Wrecking Crew
+    - The Serpent Society
+    - Titania, Rugged Rumbler
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Undercover Skrull
+    - Unliving Legionnaire
+    - Volcanic Villain
+    - Whiplash, Vengeful Engineer
+    - White Widow, Free Agent
+    - Winter Soldier, Icy Assassin
+    - Yellowjacket, Heartless Marauder
+    slope: 0.002310330171689606
+    e0: 12.055606853390787
+    measured: true
+    raw_slope_iwd: 0.008641229240765401
+    z: 2.256834846151392
+  Evil's Thrall:
+  - theme: type:Villain
+    enablers:
+    - A.I.M. Scientists
+    - A.I.M. Synthoids
+    - Abomination, Terrifying Titan
+    - Absorbing Man
+    - Aerial Doombot
+    - Agents of HYDRA
+    - Ares, God of War
+    - Arnim Zola, Bio-Fanatic
+    - Attuma, Atlantean Warlord
+    - Baron Helmut Zemo
+    - Baron Strucker, HYDRA Overlord
+    - Black Widow, Double Agent
+    - Bullseye, Death Dealer
+    - Crimson Operative
+    - Crossbones, Malicious Mercenary
+    - Doctor Doom
+    - Elektra, Daughter of the Hand
+    - Fin Fang Foom
+    - Ghost, Spectral Saboteur
+    - Grim Reaper, Lethal Legionnaire
+    - HYDRA Assault Robot
+    - HYDRA Troopers
+    - Kang the Conqueror
+    - Kang, Temporal Tyrant
+    - Kid Loki
+    - Killmonger, Scourge of Wakanda
+    - Kingpin's Enforcers
+    - Klaw, Sonic Subjugator
+    - Knight of Wundagore
+    - Kree Commandos
+    - Kree Sentinel
+    - Leader, Super-Genius
+    - Loki Laufeyson
+    - Loki, God of Mischief
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Madame Hydra
+    - Madame Masque
+    - Mister Hyde, Monster Within
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Namor the Sub-Mariner
+    - Ninja of the Hand
+    - Powerful Broker
+    - Red Guardian, Super-Soldier
+    - Red Hulk
+    - Red Room Recruit
+    - Roxxon Brutes
+    - Scientist Supreme of A.I.M.
+    - Serpent Specialist
+    - Super-Adaptoid
+    - Super-Skrull
+    - Swordsman, Sharp Scoundrel
+    - Taskmaster, Mercenary Mimic
+    - Thanos, the Mad Titan
+    - The Kingpin of Crime
+    - The Masters of Evil
+    - The Ruinous Wrecking Crew
+    - The Serpent Society
+    - Titania, Rugged Rumbler
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Undercover Skrull
+    - Unliving Legionnaire
+    - Volcanic Villain
+    - Whiplash, Vengeful Engineer
+    - White Widow, Free Agent
+    - Winter Soldier, Icy Assassin
+    - Yellowjacket, Heartless Marauder
+    slope: 0.001152577011276966
+    e0: 9.814146197099733
+    measured: true
+    raw_slope_iwd: 0.0004449652924199595
+    z: 0.10984321596648866
+  The Masters of Evil:
+  - theme: type:Villain
+    enablers:
+    - A.I.M. Scientists
+    - A.I.M. Synthoids
+    - Abomination, Terrifying Titan
+    - Absorbing Man
+    - Aerial Doombot
+    - Agents of HYDRA
+    - Ares, God of War
+    - Arnim Zola, Bio-Fanatic
+    - Attuma, Atlantean Warlord
+    - Baron Helmut Zemo
+    - Baron Strucker, HYDRA Overlord
+    - Black Widow, Double Agent
+    - Bullseye, Death Dealer
+    - Crimson Operative
+    - Crossbones, Malicious Mercenary
+    - Doctor Doom
+    - Elektra, Daughter of the Hand
+    - Fin Fang Foom
+    - Ghost, Spectral Saboteur
+    - Grim Reaper, Lethal Legionnaire
+    - HYDRA Assault Robot
+    - HYDRA Troopers
+    - Kang the Conqueror
+    - Kang, Temporal Tyrant
+    - Kid Loki
+    - Killmonger, Scourge of Wakanda
+    - Kingpin's Enforcers
+    - Klaw, Sonic Subjugator
+    - Knight of Wundagore
+    - Kree Commandos
+    - Kree Sentinel
+    - Leader, Super-Genius
+    - Loki Laufeyson
+    - Loki, God of Mischief
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Madame Hydra
+    - Madame Masque
+    - Mister Hyde, Monster Within
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Namor the Sub-Mariner
+    - Ninja of the Hand
+    - Powerful Broker
+    - Red Guardian, Super-Soldier
+    - Red Hulk
+    - Red Room Recruit
+    - Roxxon Brutes
+    - Scientist Supreme of A.I.M.
+    - Serpent Specialist
+    - Super-Adaptoid
+    - Super-Skrull
+    - Swordsman, Sharp Scoundrel
+    - Taskmaster, Mercenary Mimic
+    - Thanos, the Mad Titan
+    - The Kingpin of Crime
+    - The Ruinous Wrecking Crew
+    - The Serpent Society
+    - Titania, Rugged Rumbler
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Undercover Skrull
+    - Unliving Legionnaire
+    - Volcanic Villain
+    - Whiplash, Vengeful Engineer
+    - White Widow, Free Agent
+    - Winter Soldier, Icy Assassin
+    - Yellowjacket, Heartless Marauder
+    slope: 0.0013964961853231903
+    e0: 11.05975202065084
+    measured: true
+    raw_slope_iwd: 0.0024599750648463545
+    z: 1.0371120679813814
+  Villainous Hideout:
+  - theme: type:Villain
+    enablers:
+    - A.I.M. Scientists
+    - A.I.M. Synthoids
+    - Abomination, Terrifying Titan
+    - Absorbing Man
+    - Aerial Doombot
+    - Agents of HYDRA
+    - Ares, God of War
+    - Arnim Zola, Bio-Fanatic
+    - Attuma, Atlantean Warlord
+    - Baron Helmut Zemo
+    - Baron Strucker, HYDRA Overlord
+    - Black Widow, Double Agent
+    - Bullseye, Death Dealer
+    - Crimson Operative
+    - Crossbones, Malicious Mercenary
+    - Doctor Doom
+    - Elektra, Daughter of the Hand
+    - Fin Fang Foom
+    - Ghost, Spectral Saboteur
+    - Grim Reaper, Lethal Legionnaire
+    - HYDRA Assault Robot
+    - HYDRA Troopers
+    - Kang the Conqueror
+    - Kang, Temporal Tyrant
+    - Kid Loki
+    - Killmonger, Scourge of Wakanda
+    - Kingpin's Enforcers
+    - Klaw, Sonic Subjugator
+    - Knight of Wundagore
+    - Kree Commandos
+    - Kree Sentinel
+    - Leader, Super-Genius
+    - Loki Laufeyson
+    - Loki, God of Mischief
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Madame Hydra
+    - Madame Masque
+    - Mister Hyde, Monster Within
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Namor the Sub-Mariner
+    - Ninja of the Hand
+    - Powerful Broker
+    - Red Guardian, Super-Soldier
+    - Red Hulk
+    - Red Room Recruit
+    - Roxxon Brutes
+    - Scientist Supreme of A.I.M.
+    - Serpent Specialist
+    - Super-Adaptoid
+    - Super-Skrull
+    - Swordsman, Sharp Scoundrel
+    - Taskmaster, Mercenary Mimic
+    - Thanos, the Mad Titan
+    - The Kingpin of Crime
+    - The Masters of Evil
+    - The Ruinous Wrecking Crew
+    - The Serpent Society
+    - Titania, Rugged Rumbler
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Undercover Skrull
+    - Unliving Legionnaire
+    - Volcanic Villain
+    - Whiplash, Vengeful Engineer
+    - White Widow, Free Agent
+    - Winter Soldier, Icy Assassin
+    - Yellowjacket, Heartless Marauder
+    slope: 0.001811251879298129
+    e0: 10.176750048477798
+    measured: true
+    raw_slope_iwd: 0.004026731781093658
+    z: 2.4567120380182783
+  Yellowjacket, Heartless Marauder:
+  - theme: type:Villain
+    enablers:
+    - A.I.M. Scientists
+    - A.I.M. Synthoids
+    - Abomination, Terrifying Titan
+    - Absorbing Man
+    - Aerial Doombot
+    - Agents of HYDRA
+    - Ares, God of War
+    - Arnim Zola, Bio-Fanatic
+    - Attuma, Atlantean Warlord
+    - Baron Helmut Zemo
+    - Baron Strucker, HYDRA Overlord
+    - Black Widow, Double Agent
+    - Bullseye, Death Dealer
+    - Crimson Operative
+    - Crossbones, Malicious Mercenary
+    - Doctor Doom
+    - Elektra, Daughter of the Hand
+    - Fin Fang Foom
+    - Ghost, Spectral Saboteur
+    - Grim Reaper, Lethal Legionnaire
+    - HYDRA Assault Robot
+    - HYDRA Troopers
+    - Kang the Conqueror
+    - Kang, Temporal Tyrant
+    - Kid Loki
+    - Killmonger, Scourge of Wakanda
+    - Kingpin's Enforcers
+    - Klaw, Sonic Subjugator
+    - Knight of Wundagore
+    - Kree Commandos
+    - Kree Sentinel
+    - Leader, Super-Genius
+    - Loki Laufeyson
+    - Loki, God of Mischief
+    - M.O.D.O.K.
+    - Machinesmith Automaton
+    - Madame Hydra
+    - Madame Masque
+    - Mister Hyde, Monster Within
+    - Mole Man, Moloid Master
+    - Moonstone, Harsh Mistress
+    - Namor the Sub-Mariner
+    - Ninja of the Hand
+    - Powerful Broker
+    - Red Guardian, Super-Soldier
+    - Red Hulk
+    - Red Room Recruit
+    - Roxxon Brutes
+    - Scientist Supreme of A.I.M.
+    - Serpent Specialist
+    - Super-Adaptoid
+    - Super-Skrull
+    - Swordsman, Sharp Scoundrel
+    - Taskmaster, Mercenary Mimic
+    - Thanos, the Mad Titan
+    - The Kingpin of Crime
+    - The Masters of Evil
+    - The Ruinous Wrecking Crew
+    - The Serpent Society
+    - Titania, Rugged Rumbler
+    - Ultron Drone
+    - Ultron, Artificial Malevolence
+    - Undercover Skrull
+    - Unliving Legionnaire
+    - Volcanic Villain
+    - Whiplash, Vengeful Engineer
+    - White Widow, Free Agent
+    - Winter Soldier, Icy Assassin
+    slope: 0.0024420175110108203
+    e0: 10.444657544351418
+    measured: true
+    raw_slope_iwd: 0.0060620696941581734
+    z: 2.9801308451723165
+tau: 0.010587538578422732
+notes:
+- 'qualita'' per coppia da MSH premier: 1360 celle carta x coppia (>= 150 partite
+  in mano); correlazione giorni pari/dispari +0.25; tau 1.06 punti; restringimento
+  medio 0.39'
+- 'payoff misurati in MSH premier: 92 (tema, payoff) con >= 3000 partite'
+fitted_at: '2026-11-28'

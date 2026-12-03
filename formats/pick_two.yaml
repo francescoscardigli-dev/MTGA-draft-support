@@ -11,3 +11,6 @@ pack_size: 14
 picks_per_turn: 2
 pass_directions: [left, right, left]
 best_of: 1
+# Qualita' delle carte anche dalle partite Premier dello stesso set (Fase 15): la GIH WR e' la stessa grandezza
+# nei due formati (FRA: correlazione 0,95, massimo atteso 0,96) e il Premier ha circa 3 volte le partite.
+quality_also_from: [premier]

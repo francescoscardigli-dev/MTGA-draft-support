@@ -1,0 +1,23 @@
+# Prior delle connessioni per i set senza game data. Generato da 'connections --fit-prior'.
+sets:
+- FRA
+- HOB
+- MSH
+format: premier
+kind_slope_iwd:
+  artifacts: 0.0037410791594942963
+  counters: 0.0015595722183602975
+  graveyard: 0.0
+  lands: 0.005123250120641916
+  lifegain: 0.005048875719640187
+  sacrifice: 0.003614252424791703
+  spells: 0.0016050977063416605
+  tokens: 0.0
+  type: 0.0032516446199513794
+  kw: 0.0032516446199513794
+in_hand: 0.48838076748884357
+notes:
+- pendenza ristretta (IWD per enabler, al netto delle altre carte) media per tipo
+  di tema; negativa -> 0
+- 'in_hand: quota di partite con il payoff in mano'
+fitted_at: '2026-11-28'

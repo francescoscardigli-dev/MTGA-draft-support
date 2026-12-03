@@ -6,6 +6,8 @@ arriva da ``sets/<codice>.yaml`` e ``formats/<nome>.yaml``.
 
 from __future__ import annotations
 
+import re
+
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -34,6 +36,8 @@ class FormatConfig:
     picks_per_turn: int
     pass_directions: tuple[str, ...]
     best_of: int
+    # Fase 15: altri formati da cui prendere anche la qualita' delle carte (stessa grandezza: GIH WR)
+    quality_also_from: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if self.pod_size < 2:
@@ -129,6 +133,7 @@ def load_format(name: str, formats_dir: Path = FORMATS_DIR) -> FormatConfig:
         picks_per_turn=int(d["picks_per_turn"]),
         pass_directions=tuple(d["pass_directions"]),
         best_of=int(d["best_of"]),
+        quality_also_from=tuple(d.get("quality_also_from") or ()),
     )
 
 
@@ -193,9 +198,13 @@ def format_for(name: str, set_code: str | None = None, sets_dir: Path = SETS_DIR
     return _apply(fmt, ov) if ov else fmt
 
 
+_CONFIG_NAME = re.compile(r"^[A-Za-z0-9_]+$")
+
+
 def available_sets(sets_dir: Path = SETS_DIR) -> list[str]:
-    return sorted(p.stem for p in sets_dir.glob("*.yaml") if ".tags" not in p.stem)
+    # nomi validi soltanto: copie come "TRK 2.yaml" (create da macOS copiando sopra una cartella) si ignorano
+    return sorted(p.stem for p in sets_dir.glob("*.yaml") if _CONFIG_NAME.match(p.stem))
 
 
 def available_formats(formats_dir: Path = FORMATS_DIR) -> list[str]:
-    return sorted(p.stem for p in formats_dir.glob("*.yaml"))
+    return sorted(p.stem for p in formats_dir.glob("*.yaml") if _CONFIG_NAME.match(p.stem))

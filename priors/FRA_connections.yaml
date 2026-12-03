@@ -1,0 +1,5148 @@
+# Connessioni tra carte generate da 'python -m draftbot connections'. Non modificare a mano:
+# i temi si correggono in sets/<SET>.tags.yaml e poi si rigenera questo file.
+set_code: FRA
+source_format: premier
+as_of: null
+pair_dev:
+  Academic Ascent:
+    WB: -0.00516
+    WG: -0.00597
+    WR: 0.00645
+    WU: 0.00318
+  Aerid Konstrari:
+    BG: -0.00635
+    RG: 0.00965
+    UG: -0.00302
+    WG: -0.00729
+  Afterthought Sentry:
+    BR: 0.00241
+    RG: 0.0048
+    UB: -0.00337
+    UG: -0.00251
+    UR: 0.00656
+    WG: -0.01074
+  Ajani Resolute:
+    WB: 0.00293
+    WG: 0.00312
+    WU: -0.00678
+  Ajani Unrelenting:
+    BG: 0.00414
+    BR: 0.00224
+    RG: -0.00153
+    UB: -0.00637
+    UG: 0.00228
+    UR: 0.00182
+    WR: -0.00275
+  Ajani's Anguish:
+    BG: -0.00185
+    BR: 0.00492
+    RG: -0.00939
+    UB: -0.00262
+    UG: -0.00507
+    UR: 0.00463
+    WR: 0.00886
+  Apex Witchstalker:
+    BG: 0.00671
+    BR: -0.01215
+    RG: -0.00122
+    UB: 0.00492
+    UR: -0.00464
+    WB: -0.01227
+    WG: -0.00926
+    WU: 0.00583
+  Arcane Amphisbaena:
+    RG: 0.0029
+    UG: 0.01207
+    WG: -0.01406
+  Archive Arbiter:
+    BG: 0.00258
+    BR: -0.00718
+    RG: -0.00365
+    UB: 0.00182
+    UG: 0.00966
+    UR: 0.00597
+    WB: -0.00263
+    WG: 0.00122
+    WR: -0.00421
+    WU: -0.00512
+  Arni, Humble Scribe:
+    UR: 0.00168
+  Arni, Renowned Champion:
+    RG: 0.00379
+    UR: -0.00509
+  Artifist Acumen:
+    BR: -0.00648
+    RG: 0.00288
+    UR: 0.00325
+  Austere Command:
+    WG: -0.00161
+    WU: 0.00146
+  Avatar of Burgeoning Echoes:
+    BG: 0.00103
+    UB: -0.0039
+    UG: 0.00257
+    WG: -0.00313
+    WU: 0.00234
+  Awaken the Inferno:
+    BG: -0.00377
+    BR: -0.00636
+    RG: 0.00514
+    UB: -0.00276
+    UG: 0.0041
+    UR: -0.00285
+    WR: 0.00472
+    WU: -0.00195
+  Bestial Incursion:
+    BG: 0.01144
+    RG: 0.0034
+    UB: -0.00574
+    UG: -0.01345
+    UR: -0.00305
+    WG: -0.00602
+  Blazing Crescendo:
+    BR: 0.01268
+    RG: -0.00842
+    UR: -0.01067
+    WR: 0.00472
+  Blessed Ghoul:
+    BG: -0.0101
+    BR: -0.01178
+    UB: -0.00751
+    WB: 0.01414
+    WG: 0.01457
+    WU: -0.01148
+  Bloodline Recollector // Ancestral Craving:
+    BG: 0.00172
+    UB: 0.00134
+    WB: -0.00273
+  Bloombrute:
+    BG: -0.00589
+    RG: -0.0021
+    WB: -0.00559
+    WG: 0.00588
+    WU: -0.01885
+  Blossom-Blessed Angel // Seed Suture:
+    WB: 0.01253
+    WR: 0.00272
+    WU: -0.00741
+  Break Under Pressure:
+    BG: 0.0029
+    BR: -0.00389
+    RG: -0.00326
+    UB: 0.00425
+    UG: -0.00519
+    UR: -0.00248
+    WB: -0.00104
+    WG: 0.0011
+    WU: -0.01376
+  Budding Insurgent:
+    BG: -0.0121
+    RG: 0.00492
+    UG: -0.00665
+    WG: 0.0072
+  Campus Crier:
+    WG: -0.00887
+    WR: 0.00129
+    WU: 0.00399
+  Carnivorous Cultivator // Enroot:
+    BG: 0.0014
+    RG: 0.00376
+    UG: -0.00386
+    WG: -0.00233
+  Cast Away Doubt:
+    BG: -0.01348
+    BR: 0.01061
+    UB: -0.01015
+    WB: 0.00952
+  Chandra's Emberling:
+    BR: 0.00365
+    RG: -0.01144
+    UR: 0.00527
+    WR: -0.00641
+  Chandra, Chill of Compliance:
+    UG: 0.00655
+    WU: -0.00466
+  Chandra, Torch of Defiance:
+    RG: 0.00115
+  Charge the Sanctum:
+    BR: -0.005
+    UR: -0.01202
+    WB: 0.00622
+    WR: 0.00769
+    WU: 0.00147
+  Clash of Elements:
+    BR: -0.00523
+    RG: 0.0016
+    UB: -0.00717
+    UG: 0.02086
+    WU: -0.01202
+  Command the Stage:
+    BR: 0.01213
+    RG: -0.01541
+    UR: -0.00442
+    WR: -0.00809
+  Compel Brutality:
+    BG: -0.00417
+    RG: 0.00222
+    UG: 0.00775
+    WG: -0.00428
+  Consider:
+    UR: 0.0012
+  Countersculpt:
+    UB: -0.00219
+    UG: 0.0027
+    UR: 0.00294
+  Craftwork Crusher:
+    BG: -0.00839
+    BR: -0.00431
+    RG: 0.00559
+    UG: 0.00239
+    UR: -0.00607
+    WG: -0.01141
+  Craterclaw Colossus:
+    BR: -0.01023
+    RG: 0.00698
+  Cryotheory Adept:
+    UB: -0.00368
+    UG: -0.01173
+    UR: 0.00423
+    WU: 0.00448
+  Curse-Marred Demon:
+    RG: -0.00276
+    UR: 0.00257
+  Danitha, Spear of Agony:
+    BG: -0.00375
+    BR: 0.00212
+    UB: -0.00262
+    WB: 0.00358
+  Danitha, Sword of Hope:
+    WB: -0.0052
+    WG: 0.01329
+    WR: -0.00142
+    WU: -0.0148
+  Dark Matter Manipulator:
+    BG: 0.00346
+    BR: 0.01101
+    UB: -0.00669
+  Darklight Phoenix:
+    UB: -0.00961
+    WB: 0.01105
+  Dedicated Commons:
+    BR: -0.00203
+    RG: -0.00186
+    UR: -0.00891
+    WG: -0.00374
+    WR: 0.00282
+    WU: 0.01035
+  Denzilore Fatehold:
+    UB: -0.00792
+    UG: -0.0069
+    UR: -0.00642
+    WU: 0.0094
+  Deserted Beach:
+    UB: 0.00524
+    UG: 0.00546
+    UR: -0.00755
+    WU: -0.00158
+  Desperate Futurescribe:
+    UB: -0.01703
+    UG: -0.00906
+    UR: -0.00759
+    WB: -0.00226
+    WG: -0.00566
+    WU: 0.00529
+  Diviner of Victory // Unwind History:
+    UB: -0.01369
+    UG: -0.00847
+    UR: 0.0061
+    WU: 0.01277
+  Divining Duelist:
+    UB: -0.01355
+    UG: -0.00574
+    UR: 0.01785
+  Draconic Visitor:
+    BR: -0.00902
+    RG: 0.01622
+    UR: -0.00913
+    WR: -0.00519
+  Eardrum Rattler:
+    BR: 0.01192
+    RG: -0.00367
+    UR: -0.0113
+    WR: -0.00144
+  Edgar, Moonlit Sovereign:
+    BG: 0.00283
+    RG: -0.01009
+    UG: 0.00322
+    WG: 0.00622
+  Emergency Phytomedic // Seed Suture:
+    BG: -0.01069
+    RG: -0.0101
+    UG: -0.01241
+    WB: 0.00599
+    WG: 0.00249
+    WR: 0.00742
+    WU: 0.00222
+  Emrakul, the Exigent Doom:
+    BG: 0.00483
+    RG: -0.00903
+    WG: 0.00465
+  Enlightened Confidant:
+    WB: 0.00296
+    WG: 0.01091
+    WR: 0.0015
+    WU: -0.01497
+  Extended Absence:
+    BG: 0.00449
+    BR: -0.00177
+    RG: 0.00205
+    UB: 0.00497
+    UG: -0.00984
+    UR: 0.00135
+    WB: -0.00921
+    WG: -0.01089
+    WU: -0.01474
+  Eye of Jace:
+    BG: -0.00348
+    RG: -0.00314
+    UB: -0.01134
+    UG: 0.00213
+    UR: 0.00221
+    WG: -0.00466
+    WU: 0.01313
+  Face Yourself:
+    BR: -0.01615
+    RG: 0.00347
+    UR: 0.01245
+    WR: -0.00514
+  Fatehold Annex:
+    UR: -0.00493
+    WB: -0.00905
+    WG: -0.00354
+    WU: 0.00298
+  Fatehold Charm:
+    UB: -0.00348
+  Fatehold Chronologist // Peer Review:
+    UG: -0.00786
+    WB: 0.01121
+    WG: -0.01073
+    WU: 0.00251
+  Fateshaper Aspirant:
+    WB: 0.00526
+    WU: -0.00328
+  Fblthp, Impossibly Lost:
+    BG: -0.00121
+    UG: -0.00887
+    UR: 0.00505
+  Fblthp, Knows the Way:
+    BG: -0.00664
+    RG: -0.00165
+    UG: 0.00916
+    WG: 0.00184
+  Ferocity of the Hunt:
+    BG: 0.00391
+    BR: 0.01085
+    UB: -0.00141
+    WB: -0.00291
+    WG: -0.00826
+  Flesh Duplicate:
+    UB: -0.00162
+    WU: 0.00163
+  Flickering Hound:
+    WB: -0.00118
+    WG: -0.00135
+    WR: -0.00454
+    WU: 0.00613
+  Formidable Commons:
+    BG: -0.0036
+    BR: -0.00592
+    UB: 0.00896
+    UG: 0.00278
+    WB: -0.00499
+    WG: -0.00182
+  Fulminous Forte:
+    BR: 0.00167
+    RG: 0.00589
+    UB: 0.0011
+    UG: 0.01202
+    UR: -0.00307
+    WG: -0.00252
+    WR: -0.01199
+    WU: -0.00466
+  Gallia, Tragic Host:
+    BR: 0.00762
+    UB: -0.00655
+    WB: 0.00566
+  Gallia, the Merrymaker:
+    BR: -0.00131
+    RG: 0.00489
+    UR: -0.01139
+    WR: 0.00583
+  Garruk, Curse Breaker:
+    BG: 0.00309
+    RG: -0.00159
+    UG: -0.00754
+    WG: 0.00611
+  Garruk, Veiled Butcher:
+    BG: 0.00642
+    BR: -0.00507
+    UB: 0.00263
+    WB: -0.00286
+    WU: -0.00355
+  Geist of Saint Thalia:
+    UB: -0.00532
+    UG: -0.0029
+    UR: 0.00519
+    WU: 0.00276
+  Generous Revival:
+    BG: 0.00329
+    UB: 0.00413
+    WB: 0.00624
+    WG: 0.00185
+    WR: -0.00234
+    WU: -0.00556
+  Ghalta the Immovable:
+    WB: -0.00839
+    WG: -0.00459
+    WR: -0.00283
+    WU: 0.00917
+  Ghalta the Unstoppable:
+    BG: 0.00456
+    RG: -0.00219
+    UG: 0.00109
+    WG: -0.00173
+  Gideon the Oathless:
+    BG: -0.00335
+    BR: 0.01559
+    UB: -0.01091
+    WB: 0.00521
+  Gideon's Memorial:
+    WB: 0.00408
+    WU: -0.0033
+  Graft Surgeon:
+    WB: -0.00748
+    WG: -0.00245
+    WR: 0.02317
+    WU: -0.01098
+  Greenhouse Propagator:
+    BG: -0.02803
+    RG: -0.00279
+    UG: -0.00875
+    WG: 0.01757
+  Guiding Hydra:
+    RG: -0.00287
+    UB: -0.00782
+    UR: -0.00977
+    WB: 0.00281
+    WG: 0.00588
+    WU: 0.00332
+  Hall of Echoes:
+    BG: -0.00474
+    BR: 0.00124
+    RG: 0.00474
+    UB: -0.00466
+    WB: 0.0016
+    WG: 0.00656
+    WU: -0.00496
+  Hallway Heckler // Vicious Verse:
+    BR: 0.00875
+    RG: -0.00682
+    UR: -0.00416
+    WR: -0.00451
+  Hapatra, the Desert Fang:
+    BR: -0.00781
+    RG: 0.0053
+    UB: 0.00362
+    UG: -0.00149
+    WB: -0.00382
+    WG: -0.00576
+  Hapatra, the Desert Frost:
+    UB: -0.00456
+    UG: 0.00168
+    UR: 0.00138
+    WU: 0.00244
+  Haunted Ridge:
+    BG: 0.00103
+    RG: 0.00353
+    UB: -0.00374
+    UR: -0.0018
+  Heartstring Puller:
+    BR: 0.00452
+    RG: -0.00736
+    UR: 0.00241
+    WR: 0.00247
+  Heartwood Crafter // Soul Tether:
+    BG: -0.0134
+    RG: 0.00971
+    UG: 0.0011
+    WG: -0.00698
+  Hexhaven Battalion:
+    BG: -0.00489
+    RG: -0.00746
+    UB: -0.00239
+    UG: 0.00106
+    UR: -0.00689
+    WB: -0.00108
+    WG: -0.00374
+    WR: 0.0022
+    WU: 0.00373
+  Hexhaven Dueling Arena:
+    BR: -0.00531
+    RG: -0.00324
+    UB: -0.00545
+    WG: 0.00386
+    WU: 0.00816
+  Hexhaven Invigorator:
+    BG: -0.01044
+    RG: 0.01262
+    UG: -0.00362
+  Hungering Puppetbeast:
+    BG: 0.00364
+    RG: 0.0073
+    UG: -0.00694
+    WG: -0.00611
+  Hunter's Axe:
+    BG: -0.00551
+    RG: -0.00671
+    UG: -0.00403
+    WG: 0.0135
+  Icy Reception:
+    UB: 0.0046
+    UG: -0.00416
+    WU: -0.0038
+  Infinite Coursework:
+    BG: -0.00353
+    UB: -0.00286
+    UG: -0.00192
+    UR: 0.00156
+    WU: 0.00319
+  Ingris Stingerquill:
+    BR: 0.00382
+    UR: -0.00544
+  Innovative Commons:
+    BR: -0.00213
+    RG: -0.00355
+    UB: 0.00354
+    UG: 0.00187
+    UR: 0.00286
+    WR: -0.00506
+    WU: -0.0072
+  Inspired Tethermage:
+    BG: -0.01716
+    RG: 0.00865
+    WG: 0.00181
+  Jace's Machinations:
+    UB: 0.00909
+    UG: -0.00408
+    UR: -0.00488
+    WU: -0.00362
+  Jace, Reality Sculptor:
+    UB: 0.0051
+    UG: -0.00607
+    UR: 0.00249
+    WU: -0.00392
+  Jiang Yanggu, Alone:
+    BR: -0.00668
+    RG: 0.0016
+    UR: -0.00395
+    WR: 0.01118
+  Jiang Yanggu, Never Alone:
+    UG: 0.00111
+    WG: -0.00146
+  Keeper of the Quiet Hour:
+    BG: -0.00283
+    BR: -0.00826
+    RG: 0.00229
+    UB: -0.00493
+    UG: -0.00231
+    UR: 0.00803
+    WB: 0.00601
+    WG: -0.00834
+    WU: 0.00404
+  Kindred Judgment:
+    UB: -0.00392
+    WB: -0.0148
+    WG: 0.00308
+    WR: -0.01093
+    WU: 0.00999
+  Kiora of Fire and Ashes:
+    BG: -0.00497
+    BR: -0.00498
+    RG: 0.01444
+    UB: -0.01941
+    UR: 0.00502
+    WG: -0.00878
+    WR: -0.00773
+    WU: -0.00968
+  Kiora of Salt and Sand:
+    RG: -0.00241
+    UB: 0.00121
+    UG: 0.00382
+    UR: -0.00409
+    WU: -0.00472
+  Konstrari Annex:
+    BG: -0.0059
+    BR: -0.00349
+    RG: -0.00183
+    UG: 0.0211
+    UR: -0.0018
+    WG: -0.007
+    WR: 0.00423
+  Konstrari Improviser // Soul Tether:
+    BG: -0.01007
+    BR: -0.00958
+    RG: 0.00955
+    UR: 0.00139
+    WG: -0.009
+    WR: -0.00352
+  Koth of the Homestead:
+    WB: -0.00246
+    WG: 0.00715
+    WR: -0.00131
+    WU: -0.00726
+  Koth, the Geomancer:
+    BR: 0.00985
+    UR: -0.01388
+  Kwia Vigorbloom:
+    WG: 0.00295
+    WU: -0.00457
+  Last Gasp:
+    BG: -0.00266
+    BR: -0.00642
+    RG: -0.0094
+    UB: 0.00472
+    UG: 0.00491
+    WB: -0.00211
+    WG: 0.00585
+    WU: -0.00305
+  Lich's Relic:
+    BG: -0.00127
+    BR: 0.01011
+    RG: -0.01323
+    UB: -0.00159
+    UG: 0.00476
+    UR: -0.00159
+    WB: 0.00749
+    WG: -0.00174
+    WU: -0.00608
+  Liliana the Faultless:
+    WG: 0.01155
+    WR: -0.00576
+    WU: -0.00964
+  Liliana the Repentant:
+    BG: 0.01727
+    BR: 0.00681
+    UB: -0.0138
+    WB: -0.00351
+  Living Library:
+    BG: 0.00116
+    RG: 0.0064
+    UB: -0.0054
+    UG: -0.0039
+    UR: 0.00844
+    WU: -0.00715
+  Loot, the Anomaly:
+    BG: -0.00116
+    BR: -0.0035
+    WB: 0.00354
+  Loot, the Nexus:
+    BG: -0.00884
+    RG: 0.00963
+    UG: 0.00587
+    WG: -0.01212
+  Lyra, Archangel of Dawn:
+    WB: -0.00101
+    WG: 0.01264
+    WR: 0.00267
+    WU: -0.01683
+  Lyra, Tolarian Archangel:
+    UB: 0.00217
+    UG: 0.00458
+    UR: -0.01522
+    WU: 0.00734
+  Mabel, Bitter Recluse:
+    BG: 0.00568
+    BR: -0.00288
+    WB: -0.00268
+  Mabel, Valley Hero:
+    WG: -0.01325
+    WR: 0.00657
+    WU: -0.0064
+  Marwyn, the Clearcutter:
+    RG: 0.00434
+    UR: -0.0094
+    WR: 0.00442
+  Marwyn, the Preserver:
+    BG: 0.00394
+    RG: 0.00627
+    UG: -0.00251
+    WG: -0.01333
+  Massacre Girl, Most Wanted:
+    BG: 0.00663
+    BR: 0.00386
+    UB: -0.00761
+    WB: -0.00234
+  Master of Barbs:
+    BR: 0.01469
+    RG: -0.00801
+    UR: -0.00838
+    WR: -0.00721
+  Medic's Kitesail:
+    BG: -0.00451
+    BR: -0.00681
+    RG: -0.01412
+    UB: -0.01727
+    UG: -0.00167
+    UR: -0.01598
+    WB: 0.00692
+    WG: 0.02545
+    WU: -0.025
+  Memory Trap:
+    BG: 0.00244
+    RG: -0.01455
+    UB: 0.00451
+    UG: -0.0013
+    UR: -0.00383
+    WB: -0.00802
+    WG: -0.00104
+    WR: 0.00353
+    WU: 0.00367
+  Meticulous Commons:
+    BG: -0.00142
+    BR: -0.00988
+    WB: -0.00991
+    WG: 0.00848
+    WR: 0.00535
+    WU: 0.00661
+  Mind Meanderer:
+    BG: 0.0037
+    RG: -0.00124
+    UG: 0.00567
+    UR: -0.00102
+    WG: -0.00937
+    WU: -0.00666
+  Mindseeker Oculus:
+    BG: -0.00603
+    RG: -0.00148
+    UB: 0.00135
+    UG: -0.00603
+    UR: -0.00127
+    WG: -0.00498
+    WU: 0.00289
+  Multiply by Zero:
+    BG: -0.00458
+    BR: -0.00493
+    UB: 0.01092
+    UG: 0.0034
+    UR: -0.00429
+    WB: -0.00649
+    WG: -0.00643
+    WU: -0.018
+  Murmuring Volume:
+    BG: 0.00234
+    UB: -0.00388
+    UG: 0.01313
+    UR: 0.00846
+    WB: -0.00149
+    WG: 0.0028
+    WR: -0.00237
+    WU: -0.01408
+  No Admittance:
+    BG: 0.00116
+    BR: -0.00348
+    RG: -0.00226
+    UG: 0.00514
+    UR: 0.00735
+    WG: -0.00106
+    WR: -0.0069
+    WU: -0.00434
+  Null Summoner:
+    BG: -0.00189
+    BR: -0.00583
+    UB: 0.00666
+    UG: -0.00158
+    UR: -0.00284
+    WB: -0.00885
+    WU: -0.00409
+  Overgrown Farmland:
+    BG: 0.00131
+    UG: 0.00695
+    WG: -0.00473
+    WU: 0.00131
+  Overwrite the Multiverse:
+    BG: 0.00491
+    BR: -0.01993
+    UB: 0.00577
+    WB: 0.00366
+  Paradox Shaper // Omit Variables:
+    BG: -0.00248
+    BR: -0.01207
+    UB: 0.00565
+    UG: -0.00558
+    UR: -0.00164
+    WB: -0.00426
+    WU: -0.00441
+  Perfected Theory:
+    UB: -0.00899
+    UG: 0.00234
+    UR: -0.00504
+    WU: 0.01012
+  Pia, Aether Ascetic:
+    BG: -0.00784
+    RG: -0.00536
+    UG: 0.00546
+    WG: 0.00562
+  Pia, Determined Rebuilder:
+    BR: -0.00176
+    RG: 0.00525
+    UR: -0.00826
+    WR: 0.00681
+  Plan for All Outcomes:
+    BG: -0.00117
+    RG: -0.00357
+    UB: 0.00295
+    UG: 0.00186
+    UR: 0.0027
+    WG: 0.00295
+    WU: -0.00616
+  Pompous Battlemage // Improvised Act:
+    BR: 0.00205
+    UR: -0.00192
+  Predictive Preparations:
+    WB: -0.00353
+    WG: 0.00533
+    WU: -0.00301
+  Primal Witchstalker:
+    BG: 0.00548
+    RG: -0.00351
+    UB: -0.00613
+    UG: -0.00974
+    WG: -0.00732
+  Proctor of Potential:
+    UB: -0.00864
+    WU: 0.0021
+  Proft, Consulting Detective:
+    UB: -0.00267
+    UG: -0.00829
+    UR: 0.00365
+    WU: 0.00306
+  Proft, Sinister Mastermind:
+    BG: 0.00772
+    BR: -0.00667
+    UB: -0.00298
+    WB: 0.00416
+  Prophesied End:
+    UB: -0.00313
+    WG: -0.00489
+    WR: -0.00469
+    WU: 0.00535
+  Protege's Awakening:
+    BG: 0.0026
+    RG: -0.00285
+    UB: 0.00462
+    UG: -0.00808
+    WU: -0.00211
+  Prudent Fateseer // Peer Review:
+    UB: -0.00701
+    UG: -0.01088
+    UR: -0.00777
+    WB: -0.00197
+    WG: -0.00983
+    WR: -0.00358
+    WU: 0.01031
+  Puppet Crafting:
+    RG: 0.00122
+    WG: -0.0015
+  Pyre Rhymer // Molten Tide:
+    BR: 0.0095
+    RG: -0.00232
+    UR: -0.00783
+    WR: 0.00202
+  Rampart Hunter:
+    BG: -0.00115
+    BR: 0.00789
+    UB: -0.00866
+    WB: 0.00281
+  Rank Rat:
+    BG: 0.00286
+    BR: -0.00872
+    WB: 0.00843
+  Recursive Recruitment:
+    BG: 0.00169
+    BR: -0.00284
+    UG: 0.0058
+    UR: -0.00268
+    WB: -0.00589
+  Refute Destiny:
+    WG: -0.01159
+    WU: 0.00991
+  Repurposed Enforcer:
+    WB: -0.00281
+    WG: 0.00576
+    WR: 0.00869
+    WU: -0.0069
+  Rescue Girl, First Responder:
+    RG: 0.00255
+    UB: 0.00696
+    WB: 0.00153
+    WG: 0.0055
+    WR: -0.00167
+    WU: -0.00682
+  Restore with Empathy:
+    RG: -0.00492
+    UB: -0.00139
+    UG: 0.01196
+    WG: -0.00165
+  Return to the Light Realms:
+    WG: 0.00443
+    WU: -0.00466
+  Rewrite Regrets:
+    BG: 0.01261
+    BR: -0.00194
+    RG: 0.00186
+    UB: -0.00488
+    UR: -0.00334
+    WB: -0.00613
+    WU: 0.00457
+  Rise of the Deathbringer:
+    BG: 0.0046
+    BR: -0.01548
+    UB: 0.00898
+    WB: -0.003
+    WU: -0.00529
+  Rockfall Vale:
+    BG: 0.00627
+    RG: -0.00337
+    UG: 0.00919
+    UR: -0.00717
+    WG: -0.00238
+  Roiling Canopy:
+    BG: -0.00354
+    RG: 0.00111
+    WG: 0.00219
+  Room of Refuge:
+    BG: -0.00282
+    BR: 0.00159
+    RG: -0.01969
+    UB: 0.01173
+    UG: 0.01021
+    UR: -0.00378
+    WB: 0.00147
+    WG: -0.0011
+    WR: -0.00455
+  Ruric Thar, Biomagus:
+    UB: 0.00494
+    UG: 0.00426
+    UR: 0.00301
+    WU: -0.01104
+  Ruric Thar, Magecrusher:
+    BG: 0.00732
+    RG: 0.00235
+    UG: -0.00185
+    WG: -0.00882
+  Saheeli, Consul of Oversight:
+    WR: -0.01269
+    WU: 0.00349
+  Saheeli, Jewel of Avishkar:
+    BR: -0.00518
+    RG: -0.0125
+    UB: -0.00103
+    UG: -0.00806
+    UR: 0.00749
+    WR: -0.01307
+    WU: -0.0022
+  Samut, Hazoret's Champion:
+    BR: 0.00519
+    RG: 0.00564
+    UR: -0.01675
+    WR: 0.00577
+  Samut, Tyrant of Naktamun:
+    UB: -0.00145
+    UR: -0.00729
+    WU: 0.00917
+  Sanctum Lurker:
+    BR: 0.01396
+    RG: -0.00308
+    UB: -0.00163
+    UR: -0.01011
+    WB: 0.00841
+    WG: -0.00466
+    WU: -0.00921
+  Screeching Soulbreaker:
+    BG: -0.00994
+    BR: 0.01098
+    UB: -0.01724
+    WB: 0.01065
+  Seasoned Cryomancer:
+    UG: -0.00135
+    UR: -0.00286
+    WU: 0.00431
+  Semester Foreseer // Peer Review:
+    UB: -0.00924
+    UR: -0.00114
+    WU: 0.00631
+  Shatterwing Pegasus:
+    WB: 0.00103
+    WG: -0.00497
+    WU: 0.00224
+  Shipwreck Marsh:
+    BG: -0.00242
+    BR: 0.0025
+    UB: 0.00137
+    UG: -0.00785
+    UR: 0.001
+    WU: 0.00239
+  Silence the Echo:
+    BG: -0.00173
+    BR: -0.01445
+    RG: 0.00196
+    UB: 0.01097
+    UG: -0.00532
+    WB: -0.00706
+    WU: -0.00714
+  Simulacrum Shaper:
+    BG: 0.00471
+    RG: -0.00189
+    UG: 0.0045
+    WG: -0.00597
+  Skilled Battlecarver:
+    BR: 0.00735
+    RG: -0.00315
+    UR: -0.00626
+  Solve for Disappointment:
+    BG: 0.00285
+    BR: -0.00435
+  Something Worth Saving:
+    BG: 0.00224
+    RG: 0.00322
+    UB: -0.00259
+    UG: -0.00357
+    WG: -0.00374
+  Sphinx of False Conclusions:
+    UB: 0.00239
+    UG: 0.00253
+    UR: -0.01015
+    WU: 0.00364
+  Sphinx's Approach:
+    UB: 0.00542
+    UG: -0.00929
+    UR: 0.00138
+    WU: -0.00451
+  Stingcaster Mage:
+    BR: 0.00498
+    RG: -0.00352
+    WR: -0.00108
+  Stingerquill Annex:
+    BG: 0.00754
+    BR: -0.00943
+    RG: 0.00291
+    UB: 0.00125
+    UR: 0.00877
+    WB: 0.00572
+    WR: -0.00541
+  Stingerquill Charm:
+    BG: -0.00126
+    BR: 0.0033
+    RG: -0.00511
+    UB: -0.00514
+    UR: -0.00442
+  Stingerquill Voxmancer // Vicious Verse:
+    BG: -0.01711
+    BR: 0.01282
+    RG: -0.01719
+    UB: -0.01242
+    UR: 0.01027
+    WB: -0.00574
+    WR: -0.00926
+  Sublime Epiphany:
+    UB: 0.00135
+    WU: -0.00235
+  Sureshot Sower:
+    BG: 0.00114
+    RG: 0.00307
+    WG: -0.00575
+  Surgical Precision:
+    BG: -0.00326
+    RG: -0.00124
+    UB: 0.00301
+    WB: -0.00491
+    WR: 0.00185
+  Surveillance Phantasm:
+    UB: -0.00596
+    UG: 0.00698
+    UR: 0.00195
+    WU: 0.00282
+  Tam's Resistance:
+    BG: -0.01658
+    RG: -0.00743
+    UB: 0.01192
+    UG: -0.00163
+    UR: 0.0028
+    WG: 0.00307
+    WU: -0.00155
+  Tarmogoyf:
+    BG: 0.00295
+    RG: 0.00138
+    UG: 0.00239
+    WG: -0.00676
+  Tenured Tethermage:
+    BG: -0.01009
+    RG: 0.00486
+    WG: -0.00218
+  Terminal Criticism:
+    BG: 0.00388
+    UB: -0.0027
+  Tether Technician:
+    BR: -0.00135
+    UR: 0.00446
+    WR: -0.00327
+  Tethermage's Advantage:
+    BG: 0.00698
+    RG: 0.00229
+    UG: -0.00398
+    WG: -0.00468
+  Tetsuko Umezawa, Fugitive:
+    UB: -0.00879
+    UR: 0.00365
+    WU: 0.00614
+  Tetsuko Umezawa, Pursuer:
+    RG: -0.00231
+    UR: 0.0024
+    WR: -0.00219
+  Teyo, Diamondblade Mage:
+    BG: 0.00408
+    BR: 0.00165
+    UB: -0.00343
+    WB: -0.00163
+  Teyo, Lightshield Expert:
+    WB: -0.00529
+    WG: 0.00168
+    WR: -0.00174
+    WU: 0.00198
+  Thalia, the Survivor:
+    WB: -0.00583
+    WG: 0.0029
+    WR: -0.00282
+    WU: 0.00209
+  The Echoverse Fulcrum:
+    BG: 0.00315
+    BR: -0.00463
+    RG: -0.00414
+    UB: 0.01575
+    UG: 0.00734
+    UR: -0.00383
+    WG: -0.00585
+    WU: -0.01187
+  The Theorist, Jace Beleren:
+    UB: 0.00159
+    UG: -0.00298
+    UR: 0.00155
+  Theoretical Necromancer:
+    BG: 0.00686
+    BR: -0.01073
+    WB: -0.0038
+  Theorist's Proxy:
+    UB: 0.00216
+    UG: -0.006
+    UR: 0.00352
+    WU: -0.00151
+  Theorist's Sanctum:
+    UB: -0.00885
+    UG: 0.00704
+    UR: -0.00151
+    WU: 0.00712
+  Theorix Annex:
+    BG: 0.00576
+    BR: -0.01092
+    UB: 0.00145
+    UG: -0.0054
+    UR: 0.00106
+    WB: -0.00206
+  Theorix Charm:
+    UB: 0.00159
+    UR: -0.00555
+    WU: -0.00862
+  Theorix Metamage // Omit Variables:
+    BG: 0.00625
+    UG: -0.00119
+    WB: -0.00572
+    WU: -0.00724
+  Tinybones, Pocket Nuisance:
+    BG: 0.00176
+    BR: 0.00285
+    UB: -0.00733
+    WB: 0.00923
+  Titanbones, Towering Heart:
+    BG: -0.016
+    RG: -0.01316
+    UG: -0.0028
+    WG: 0.01169
+  Tomik, Izzet Sparkmage:
+    BR: 0.01262
+    RG: -0.02059
+    UR: -0.006
+    WR: 0.00279
+  Tomik, Orzhov Lawmage:
+    WB: 0.00486
+    WG: -0.00379
+    WR: 0.0081
+    WU: -0.0039
+  Transformative Commons:
+    BG: -0.00107
+    UB: 0.00515
+    UG: 0.00306
+    UR: -0.00139
+    WG: -0.01614
+  Traxos, Academy Guardian:
+    UB: 0.00271
+    UG: 0.00525
+    UR: -0.00427
+    WU: -0.00158
+  Traxos, Scourge Eternal:
+    BG: -0.00434
+    BR: -0.00169
+    RG: -0.00984
+    UB: 0.00123
+    UG: 0.00263
+    UR: -0.0068
+    WB: 0.00657
+    WG: 0.00927
+    WR: 0.00242
+    WU: 0.00409
+  Twinned Vision:
+    BG: -0.00152
+    BR: -0.00185
+    RG: -0.00509
+    UB: 0.00334
+    UG: -0.00105
+    UR: 0.0112
+    WR: -0.01158
+    WU: -0.01189
+  Twisted Fates:
+    UB: -0.00268
+    WB: 0.00639
+    WG: -0.00558
+    WR: -0.01036
+    WU: 0.00125
+  Uldaros Theorix:
+    BG: -0.00291
+    BR: -0.0048
+    UB: 0.0043
+    WB: -0.00216
+    WU: -0.00105
+  Undulating Witness:
+    BG: -0.00242
+    BR: -0.00213
+    RG: -0.00114
+    UB: 0.00331
+    UG: 0.00364
+    UR: 0.00203
+    WU: -0.00668
+  Unflinching Hortimancer:
+    WB: 0.00342
+    WG: 0.00871
+    WR: -0.00593
+    WU: -0.02422
+  Variable Chaser // Arc of Fortune:
+    UB: -0.0024
+    UG: -0.00461
+    UR: -0.00196
+    WU: 0.00686
+  Verdant Kraken:
+    BG: -0.00407
+    UG: 0.0063
+  Vigorbloom Annex:
+    RG: 0.00187
+    UG: -0.00531
+    WB: 0.00583
+    WR: 0.00163
+    WU: -0.00264
+  Vigorbloom Charm:
+    RG: -0.00576
+    WG: 0.00209
+    WU: -0.00658
+  Vigorbloom Vanguard // Seed Suture:
+    BG: -0.00887
+    RG: -0.00961
+    UG: -0.01268
+    WB: 0.00223
+    WG: 0.0053
+    WR: 0.01136
+    WU: 0.00134
+  Vindictive Triumph:
+    UB: 0.00405
+    WB: -0.00267
+  Vinelasher Adept:
+    BG: 0.01108
+    UB: 0.00107
+    UG: -0.01058
+    UR: 0.00207
+    WG: -0.00488
+  Violent Echoes:
+    BR: -0.00452
+    RG: 0.00297
+    UB: -0.00481
+    UG: -0.00157
+    UR: 0.00221
+    WR: -0.00207
+  Void Extrapolator // Omit Variables:
+    BG: 0.00162
+    BR: 0.00198
+    WB: -0.00945
+  Vraska's Final Mercy:
+    BG: 0.00786
+    BR: -0.00563
+    UB: 0.00373
+    WB: -0.01029
+  Vraska, Soul of Stone:
+    UR: 0.00336
+    WR: -0.00304
+    WU: -0.00126
+  Vraska, the Cutting Glare:
+    BG: 0.00901
+    BR: -0.01242
+    RG: -0.00357
+    UB: -0.00515
+    WB: 0.00136
+  Warrior's Blades:
+    BR: -0.00747
+    RG: -0.00403
+    UR: -0.00626
+    WB: 0.00254
+    WR: 0.00579
+    WU: -0.00186
+  Way of the Cryomancer:
+    UG: -0.00519
+    WU: 0.00454
+  Way of the Deathbringer:
+    UB: -0.00727
+    WB: 0.00981
+  Way of the Healer:
+    RG: -0.00412
+    UB: -0.00935
+    UG: -0.00436
+    UR: -0.0057
+    WB: -0.00184
+    WG: -0.02594
+    WR: -0.00652
+    WU: 0.01962
+  Way of the Mentor:
+    WG: 0.01005
+    WR: -0.00937
+    WU: -0.01105
+  Way of the Mind Sculptor:
+    RG: -0.01046
+    UB: 0.00277
+    UG: 0.00707
+    UR: -0.00637
+  Way of the Necromancer:
+    BR: -0.00621
+    UB: -0.00169
+    WB: 0.00771
+  Way of the Paradox:
+    BG: -0.00692
+    RG: -0.01068
+    UG: 0.01173
+    WG: 0.00476
+  Way of the Pyromancer:
+    BR: -0.01012
+    RG: 0.00448
+    UR: 0.00472
+    WR: -0.00498
+  Way of the Warlord:
+    RG: 0.00136
+    UR: 0.00466
+    WR: -0.00971
+  Way of the Wildspeaker:
+    BG: -0.00763
+    RG: -0.00529
+    UB: 0.00402
+    UG: 0.01268
+    UR: 0.00734
+    WU: -0.00678
+  Whiplash Wordsmith // Vicious Verse:
+    BG: -0.00932
+    BR: 0.01783
+    RG: -0.00964
+    UB: -0.01554
+    UR: -0.01903
+    WB: 0.00204
+    WR: -0.00485
+  Winter, Team Player:
+    BR: 0.0018
+    RG: -0.00143
+    UR: -0.00338
+    WR: 0.00352
+  Winter, Tormented Loner:
+    BG: 0.0119
+    BR: -0.01099
+    UB: -0.00268
+    WB: 0.00238
+  Woodwork Prodigy // Soul Tether:
+    BG: 0.0016
+    BR: -0.00101
+    RG: 0.00363
+    UG: -0.00745
+    UR: -0.0021
+    WG: -0.00262
+    WR: 0.00171
+  Wrath of the Bloodmane:
+    BG: -0.00654
+    BR: -0.00206
+    UB: -0.00289
+    UR: 0.00335
+    WG: -0.00488
+    WR: 0.0031
+    WU: -0.00288
+  Wrecking Gecko:
+    BG: 0.00339
+    RG: 0.00506
+    WG: -0.01124
+  Yargle, Goliath of Otaria:
+    UB: 0.00275
+    WU: -0.00258
+  Yoshimaru, Beloved Companion:
+    WB: -0.00557
+    WG: 0.01234
+    WR: -0.00283
+    WU: -0.01145
+  Yoshimaru, Scrappy Stray:
+    RG: -0.0011
+    UG: -0.00163
+    WG: 0.00149
+  Your Fate Ends Here:
+    UB: -0.00167
+    UG: -0.00364
+    UR: -0.00362
+    WB: -0.01036
+    WG: -0.00457
+    WU: 0.00842
+  Yuriko, Blade of the Mighty:
+    WB: 0.00518
+    WG: 0.00958
+    WR: 0.00798
+    WU: -0.02002
+  Yuriko, Hope from the Shadows:
+    UG: -0.0075
+    UR: -0.00523
+    WU: 0.00746
+payoffs:
+  Aerid Konstrari:
+  - theme: artifacts
+    enablers:
+    - Afterthought Sentry
+    - Archive Arbiter
+    - Codie, Ravenous Codex
+    - Craftwork Crusher
+    - Craterclaw Colossus
+    - Eye of Jace
+    - Gideon's Memorial
+    - Hungering Puppetbeast
+    - Hunter's Axe
+    - Karn, Argent Defender
+    - Karn, Gilded Guardian
+    - Keeper of the Quiet Hour
+    - Kwia Vigorbloom
+    - Lich's Relic
+    - Living Library
+    - Medic's Kitesail
+    - Murmuring Volume
+    - Pia, Determined Rebuilder
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Solitary Cell
+    - The Echoverse Fulcrum
+    - Traxos, Academy Guardian
+    - Traxos, Scourge Eternal
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Warrior's Blades
+    - Wrecking Gecko
+    slope: 0.0016384327271020335
+    e0: 2.435177304964539
+    measured: true
+    raw_slope_iwd: -0.0007483003605747721
+    z: -0.12218535140485746
+  Craterclaw Colossus:
+  - theme: artifacts
+    enablers:
+    - Afterthought Sentry
+    - Archive Arbiter
+    - Codie, Ravenous Codex
+    - Craftwork Crusher
+    - Eye of Jace
+    - Gideon's Memorial
+    - Hungering Puppetbeast
+    - Hunter's Axe
+    - Karn, Argent Defender
+    - Karn, Gilded Guardian
+    - Keeper of the Quiet Hour
+    - Kwia Vigorbloom
+    - Lich's Relic
+    - Living Library
+    - Medic's Kitesail
+    - Murmuring Volume
+    - Pia, Determined Rebuilder
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Solitary Cell
+    - The Echoverse Fulcrum
+    - Traxos, Academy Guardian
+    - Traxos, Scourge Eternal
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Warrior's Blades
+    - Wrecking Gecko
+    slope: 0.00313655519609967
+    e0: 3.2420982955485687
+    measured: true
+    raw_slope_iwd: 0.019638974915152426
+    z: 2.9208387038103116
+  Pia, Determined Rebuilder:
+  - theme: artifacts
+    enablers:
+    - Afterthought Sentry
+    - Archive Arbiter
+    - Codie, Ravenous Codex
+    - Craftwork Crusher
+    - Craterclaw Colossus
+    - Eye of Jace
+    - Gideon's Memorial
+    - Hungering Puppetbeast
+    - Hunter's Axe
+    - Karn, Argent Defender
+    - Karn, Gilded Guardian
+    - Keeper of the Quiet Hour
+    - Kwia Vigorbloom
+    - Lich's Relic
+    - Living Library
+    - Medic's Kitesail
+    - Murmuring Volume
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Solitary Cell
+    - The Echoverse Fulcrum
+    - Traxos, Academy Guardian
+    - Traxos, Scourge Eternal
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Warrior's Blades
+    - Wrecking Gecko
+    slope: 0.003478150493026907
+    e0: 1.9610937535633652
+    measured: true
+    raw_slope_iwd: 0.00998573628388303
+    z: 3.240572533107514
+  Tenured Tethermage:
+  - theme: artifacts
+    enablers:
+    - Afterthought Sentry
+    - Archive Arbiter
+    - Codie, Ravenous Codex
+    - Craftwork Crusher
+    - Craterclaw Colossus
+    - Eye of Jace
+    - Gideon's Memorial
+    - Hungering Puppetbeast
+    - Hunter's Axe
+    - Karn, Argent Defender
+    - Karn, Gilded Guardian
+    - Keeper of the Quiet Hour
+    - Kwia Vigorbloom
+    - Lich's Relic
+    - Living Library
+    - Medic's Kitesail
+    - Murmuring Volume
+    - Pia, Determined Rebuilder
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Solitary Cell
+    - The Echoverse Fulcrum
+    - Traxos, Academy Guardian
+    - Traxos, Scourge Eternal
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Warrior's Blades
+    - Wrecking Gecko
+    slope: 0.001292559455466963
+    e0: 2.6327744420527925
+    measured: true
+    raw_slope_iwd: -0.0017606730717200773
+    z: -0.3728624520875046
+  Chandra, Chill of Compliance:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.001683755798956127
+    e0: 2.751601551926374
+    measured: true
+    raw_slope_iwd: 0.005293512060968966
+    z: 1.026301449841134
+  Charge the Sanctum:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.0016955807532101402
+    e0: 4.735643564356436
+    measured: true
+    raw_slope_iwd: 0.005714401798335289
+    z: 1.7057030551797254
+  - theme: tokens
+    enablers:
+    - Aerid Konstrari
+    - Ajani Resolute
+    - Ajani Unrelenting
+    - Bestial Incursion
+    - Command the Stage
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Deathbringer
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 0.0005596847147638737
+    e0: 3.6431143114311433
+    measured: true
+    raw_slope_iwd: 0.004577437478194118
+    z: 1.0083874699438429
+  Cryotheory Adept:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.000938876993479285
+    e0: 2.699860154621494
+    measured: true
+    raw_slope_iwd: 0.0009705899152277625
+    z: 0.32671146346190155
+  Denzilore Fatehold:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.0003534346376318976
+    e0: 3.3266166822867853
+    measured: true
+    raw_slope_iwd: -0.004554011007721119
+    z: -0.9390530834311355
+  Edgar, Moonlit Sovereign:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.0008364684673864589
+    e0: 4.7401657874905805
+    measured: true
+    raw_slope_iwd: 0.0012351661611598591
+    z: 0.4670176887081413
+  Gallia, Tragic Host:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.001966113678472447
+    e0: 2.869483878067569
+    measured: true
+    raw_slope_iwd: 0.005189286634595645
+    z: 2.1603072805184915
+  Gallia, the Merrymaker:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.0021498735850616615
+    e0: 3.8826549663928303
+    measured: true
+    raw_slope_iwd: 0.006991684153008694
+    z: 2.4205477997720717
+  Generous Revival:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.00012174253730755023
+    e0: 5.217443740920428
+    measured: true
+    raw_slope_iwd: -0.0006958110960181645
+    z: -0.3705584109328315
+  Graft Surgeon:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.0013935139336481999
+    e0: 6.352991196478591
+    measured: true
+    raw_slope_iwd: 0.003211943357807536
+    z: 1.2211331412107513
+  Grim Repriser:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.0018746895637840899
+    e0: 2.7789946967950194
+    measured: true
+    raw_slope_iwd: 0.006407979946740885
+    z: 1.375790103937532
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.0020083633752183668
+    e0: 10.468641918376758
+    measured: true
+    raw_slope_iwd: 0.006195513477802255
+    z: 1.869288356921029
+  Guiding Hydra:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.0018302418548103228
+    e0: 5.0329984239558705
+    measured: true
+    raw_slope_iwd: 0.0046450763766135
+    z: 1.839922328757156
+  Proctor of Potential:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.0007985201840150957
+    e0: 3.714823503737247
+    measured: true
+    raw_slope_iwd: 6.166190234056573e-05
+    z: 0.016822720143827144
+  Teyo, Diamondblade Mage:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.0012557483231095661
+    e0: 2.981776196717219
+    measured: true
+    raw_slope_iwd: 0.0029988199857661968
+    z: 0.7860729904180905
+  Teyo, Lightshield Expert:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.0003364965271848241
+    e0: 5.294972728208295
+    measured: true
+    raw_slope_iwd: -4.448679223730944e-05
+    z: -0.023855046689785383
+  The Theorist, Jace Beleren:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.0004139994354639464
+    e0: 2.908981362467866
+    measured: true
+    raw_slope_iwd: -0.003250626962701521
+    z: -0.7355405883521573
+  Tomik, Orzhov Lawmage:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.001565769949637366
+    e0: 5.779115644270392
+    measured: true
+    raw_slope_iwd: 0.003640382362392497
+    z: 1.8880247580663125
+  Twisted Fates:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.00028945648783432003
+    e0: 4.668623670989602
+    measured: true
+    raw_slope_iwd: -0.0005190396123933919
+    z: -0.2462061902844236
+  Vigorbloom Vanguard // Seed Suture:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.003038285290346302
+    e0: 5.63453438274725
+    measured: true
+    raw_slope_iwd: 0.00776823232253156
+    z: 4.228298421055739
+  Warrior's Blades:
+  - theme: counters
+    enablers:
+    - Ajani Resolute
+    - Avatar of Burgeoning Echoes
+    - Awaken the Inferno
+    - Blossom-Blessed Angel // Seed Suture
+    - Chandra's Emberling
+    - Charge the Sanctum
+    - Command the Stage
+    - Danitha, Spear of Agony
+    - Denzilore Fatehold
+    - Desperate Futurescribe
+    - Edgar, Ancient Bloodlord
+    - Edgar, Moonlit Sovereign
+    - Emergency Phytomedic // Seed Suture
+    - Fateshaper Aspirant
+    - Gallia, the Merrymaker
+    - Graft Surgeon
+    - Guiding Hydra
+    - Hungering Puppetbeast
+    - Inspired Tethermage
+    - Jiang Yanggu, Alone
+    - Konstrari Charm
+    - Koth of the Homestead
+    - Liliana the Repentant
+    - Lyra, Archangel of Dawn
+    - Mabel, Valley Hero
+    - Massacre Girl, Most Wanted
+    - Predictive Preparations
+    - Proft, Consulting Detective
+    - Recursive Recruitment
+    - Room of Refuge
+    - Tam's Resistance
+    - Tenured Tethermage
+    - Teyo, Diamondblade Mage
+    - Teyo, Lightshield Expert
+    - The Theorist, Jace Beleren
+    - Titanbones, Towering Heart
+    - Twisted Fates
+    - Unflinching Hortimancer
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vinelasher Adept
+    - Yoshimaru, Beloved Companion
+    - Yoshimaru, Scrappy Stray
+    slope: 0.0013151900563423895
+    e0: 5.311924536810854
+    measured: true
+    raw_slope_iwd: 0.002559974851201229
+    z: 1.118042060529425
+  Carnivorous Cultivator // Enroot:
+  - theme: graveyard
+    enablers:
+    - Ajani Unrelenting
+    - Arni, Humble Scribe
+    - Chandra, Chill of Compliance
+    - Consider
+    - Curse-Marred Demon
+    - Dark Matter Manipulator
+    - Denzilore Fatehold
+    - Diviner of Victory // Unwind History
+    - Divining Duelist
+    - Enlightened Confidant
+    - Eye of Jace
+    - Fatehold Chronologist // Peer Review
+    - Garruk, Veiled Butcher
+    - Gideon the Oathless
+    - Hallway Heckler // Vicious Verse
+    - Jiang Yanggu, Alone
+    - Liliana the Faultless
+    - Liliana the Repentant
+    - Murmuring Volume
+    - Paradox Shaper // Omit Variables
+    - Pia, Aether Ascetic
+    - Pompous Battlemage // Improvised Act
+    - Primal Witchstalker
+    - Proctor of Potential
+    - Proft, Consulting Detective
+    - Prudent Fateseer // Peer Review
+    - Refute Destiny
+    - Saheeli, Consul of Oversight
+    - Seasoned Cryomancer
+    - Semester Foreseer // Peer Review
+    - Solitary Cell
+    - Something Worth Saving
+    - Sphinx of False Conclusions
+    - Stinging Vitriol
+    - Surveillance Phantasm
+    - Tether Technician
+    - The Echoverse Fulcrum
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Void Extrapolator // Omit Variables
+    - Way of the Healer
+    - Your Fate Ends Here
+    - Yuriko, Hope from the Shadows
+    slope: 0.00019954559878392053
+    e0: 2.6415828430442208
+    measured: true
+    raw_slope_iwd: 0.004490203615333104
+    z: 1.272986928758021
+  Hapatra, the Desert Fang:
+  - theme: graveyard
+    enablers:
+    - Ajani Unrelenting
+    - Arni, Humble Scribe
+    - Carnivorous Cultivator // Enroot
+    - Chandra, Chill of Compliance
+    - Consider
+    - Curse-Marred Demon
+    - Dark Matter Manipulator
+    - Denzilore Fatehold
+    - Diviner of Victory // Unwind History
+    - Divining Duelist
+    - Enlightened Confidant
+    - Eye of Jace
+    - Fatehold Chronologist // Peer Review
+    - Garruk, Veiled Butcher
+    - Gideon the Oathless
+    - Hallway Heckler // Vicious Verse
+    - Jiang Yanggu, Alone
+    - Liliana the Faultless
+    - Liliana the Repentant
+    - Murmuring Volume
+    - Paradox Shaper // Omit Variables
+    - Pia, Aether Ascetic
+    - Pompous Battlemage // Improvised Act
+    - Primal Witchstalker
+    - Proctor of Potential
+    - Proft, Consulting Detective
+    - Prudent Fateseer // Peer Review
+    - Refute Destiny
+    - Saheeli, Consul of Oversight
+    - Seasoned Cryomancer
+    - Semester Foreseer // Peer Review
+    - Solitary Cell
+    - Something Worth Saving
+    - Sphinx of False Conclusions
+    - Stinging Vitriol
+    - Surveillance Phantasm
+    - Tether Technician
+    - The Echoverse Fulcrum
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Void Extrapolator // Omit Variables
+    - Way of the Healer
+    - Your Fate Ends Here
+    - Yuriko, Hope from the Shadows
+    slope: 8.334383448563063e-06
+    e0: 4.0057374020265675
+    measured: true
+    raw_slope_iwd: 0.0011059886474498817
+    z: 0.5601011773630115
+  Void Extrapolator // Omit Variables:
+  - theme: graveyard
+    enablers:
+    - Ajani Unrelenting
+    - Arni, Humble Scribe
+    - Carnivorous Cultivator // Enroot
+    - Chandra, Chill of Compliance
+    - Consider
+    - Curse-Marred Demon
+    - Dark Matter Manipulator
+    - Denzilore Fatehold
+    - Diviner of Victory // Unwind History
+    - Divining Duelist
+    - Enlightened Confidant
+    - Eye of Jace
+    - Fatehold Chronologist // Peer Review
+    - Garruk, Veiled Butcher
+    - Gideon the Oathless
+    - Hallway Heckler // Vicious Verse
+    - Jiang Yanggu, Alone
+    - Liliana the Faultless
+    - Liliana the Repentant
+    - Murmuring Volume
+    - Paradox Shaper // Omit Variables
+    - Pia, Aether Ascetic
+    - Pompous Battlemage // Improvised Act
+    - Primal Witchstalker
+    - Proctor of Potential
+    - Proft, Consulting Detective
+    - Prudent Fateseer // Peer Review
+    - Refute Destiny
+    - Saheeli, Consul of Oversight
+    - Seasoned Cryomancer
+    - Semester Foreseer // Peer Review
+    - Solitary Cell
+    - Something Worth Saving
+    - Sphinx of False Conclusions
+    - Stinging Vitriol
+    - Surveillance Phantasm
+    - Tether Technician
+    - The Echoverse Fulcrum
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Way of the Healer
+    - Your Fate Ends Here
+    - Yuriko, Hope from the Shadows
+    slope: 0.00031733293576010653
+    e0: 4.561379595208591
+    measured: true
+    raw_slope_iwd: 0.0020960796267324444
+    z: 0.9937679454673821
+  Koth, the Geomancer:
+  - theme: lands
+    enablers:
+    - Apex Witchstalker
+    - Awaken the Inferno
+    - Carnivorous Cultivator // Enroot
+    - Fblthp, Knows the Way
+    - Hexhaven Battalion
+    - Hexhaven Invigorator
+    - Simulacrum Shaper
+    - Undulating Witness
+    - Vinelasher Adept
+    - Way of the Paradox
+    slope: 0.00020620382312676476
+    e0: 1.3269588828549264
+    measured: true
+    raw_slope_iwd: 0.003826925701336932
+    z: 0.70518674002981
+  Ajani Resolute:
+  - theme: lifegain
+    enablers:
+    - Apex Witchstalker
+    - Archive Arbiter
+    - Blessed Ghoul
+    - Bloombrute
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Edgar, Ancient Bloodlord
+    - Emergency Phytomedic // Seed Suture
+    - Enlightened Confidant
+    - Extended Absence
+    - Eye of Jace
+    - Greenhouse Propagator
+    - Koth of the Homestead
+    - Kwia Vigorbloom
+    - Liliana the Faultless
+    - Massacre Girl, Most Wanted
+    - Medic's Kitesail
+    - Restore with Empathy
+    - Sanctum Lurker
+    - Screeching Soulbreaker
+    - Solarium Sentry
+    - Something Worth Saving
+    - Surgical Precision
+    - Terminal Criticism
+    - Thalia, the Survivor
+    - Titanbones, Towering Heart
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Warrior's Blades
+    - Way of the Paradox
+    slope: 0.0015924495590274664
+    e0: 6.934996220710507
+    measured: true
+    raw_slope_iwd: 0.001003596112840341
+    z: 0.23269043510158055
+  - theme: tokens
+    enablers:
+    - Aerid Konstrari
+    - Ajani Unrelenting
+    - Bestial Incursion
+    - Command the Stage
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Deathbringer
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 0.0002740114782431419
+    e0: 2.915721844293273
+    measured: true
+    raw_slope_iwd: 0.004543375397399147
+    z: 0.6291133677833645
+  Bloombrute:
+  - theme: lifegain
+    enablers:
+    - Ajani Resolute
+    - Apex Witchstalker
+    - Archive Arbiter
+    - Blessed Ghoul
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Edgar, Ancient Bloodlord
+    - Emergency Phytomedic // Seed Suture
+    - Enlightened Confidant
+    - Extended Absence
+    - Eye of Jace
+    - Greenhouse Propagator
+    - Koth of the Homestead
+    - Kwia Vigorbloom
+    - Liliana the Faultless
+    - Massacre Girl, Most Wanted
+    - Medic's Kitesail
+    - Restore with Empathy
+    - Sanctum Lurker
+    - Screeching Soulbreaker
+    - Solarium Sentry
+    - Something Worth Saving
+    - Surgical Precision
+    - Terminal Criticism
+    - Thalia, the Survivor
+    - Titanbones, Towering Heart
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Warrior's Blades
+    - Way of the Paradox
+    slope: 0.0024094446102762204
+    e0: 6.9202416918429
+    measured: true
+    raw_slope_iwd: 0.004836495746056936
+    z: 2.346900704364304
+  Enlightened Confidant:
+  - theme: lifegain
+    enablers:
+    - Ajani Resolute
+    - Apex Witchstalker
+    - Archive Arbiter
+    - Blessed Ghoul
+    - Bloombrute
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Edgar, Ancient Bloodlord
+    - Emergency Phytomedic // Seed Suture
+    - Extended Absence
+    - Eye of Jace
+    - Greenhouse Propagator
+    - Koth of the Homestead
+    - Kwia Vigorbloom
+    - Liliana the Faultless
+    - Massacre Girl, Most Wanted
+    - Medic's Kitesail
+    - Restore with Empathy
+    - Sanctum Lurker
+    - Screeching Soulbreaker
+    - Solarium Sentry
+    - Something Worth Saving
+    - Surgical Precision
+    - Terminal Criticism
+    - Thalia, the Survivor
+    - Titanbones, Towering Heart
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Warrior's Blades
+    - Way of the Paradox
+    slope: 0.0031403706351973756
+    e0: 5.712626451854627
+    measured: true
+    raw_slope_iwd: 0.009646401127744394
+    z: 2.8751846363385094
+  Kwia Vigorbloom:
+  - theme: lifegain
+    enablers:
+    - Ajani Resolute
+    - Apex Witchstalker
+    - Archive Arbiter
+    - Blessed Ghoul
+    - Bloombrute
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Edgar, Ancient Bloodlord
+    - Emergency Phytomedic // Seed Suture
+    - Enlightened Confidant
+    - Extended Absence
+    - Eye of Jace
+    - Greenhouse Propagator
+    - Koth of the Homestead
+    - Liliana the Faultless
+    - Massacre Girl, Most Wanted
+    - Medic's Kitesail
+    - Restore with Empathy
+    - Sanctum Lurker
+    - Screeching Soulbreaker
+    - Solarium Sentry
+    - Something Worth Saving
+    - Surgical Precision
+    - Terminal Criticism
+    - Thalia, the Survivor
+    - Titanbones, Towering Heart
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Warrior's Blades
+    - Way of the Paradox
+    slope: 0.001402087974330841
+    e0: 5.82659793814433
+    measured: true
+    raw_slope_iwd: 0.001359484070156635
+    z: 0.44690100888098166
+  Lyra, Archangel of Dawn:
+  - theme: lifegain
+    enablers:
+    - Ajani Resolute
+    - Apex Witchstalker
+    - Archive Arbiter
+    - Blessed Ghoul
+    - Bloombrute
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Edgar, Ancient Bloodlord
+    - Emergency Phytomedic // Seed Suture
+    - Enlightened Confidant
+    - Extended Absence
+    - Eye of Jace
+    - Greenhouse Propagator
+    - Koth of the Homestead
+    - Kwia Vigorbloom
+    - Liliana the Faultless
+    - Massacre Girl, Most Wanted
+    - Medic's Kitesail
+    - Restore with Empathy
+    - Sanctum Lurker
+    - Screeching Soulbreaker
+    - Solarium Sentry
+    - Something Worth Saving
+    - Surgical Precision
+    - Terminal Criticism
+    - Thalia, the Survivor
+    - Titanbones, Towering Heart
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Warrior's Blades
+    - Way of the Paradox
+    slope: 0.002558610270206907
+    e0: 6.2983289252224095
+    measured: true
+    raw_slope_iwd: 0.00601802653722714
+    z: 2.561943160490163
+  Titanbones, Towering Heart:
+  - theme: lifegain
+    enablers:
+    - Ajani Resolute
+    - Apex Witchstalker
+    - Archive Arbiter
+    - Blessed Ghoul
+    - Bloombrute
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Edgar, Ancient Bloodlord
+    - Emergency Phytomedic // Seed Suture
+    - Enlightened Confidant
+    - Extended Absence
+    - Eye of Jace
+    - Greenhouse Propagator
+    - Koth of the Homestead
+    - Kwia Vigorbloom
+    - Liliana the Faultless
+    - Massacre Girl, Most Wanted
+    - Medic's Kitesail
+    - Restore with Empathy
+    - Sanctum Lurker
+    - Screeching Soulbreaker
+    - Solarium Sentry
+    - Something Worth Saving
+    - Surgical Precision
+    - Terminal Criticism
+    - Thalia, the Survivor
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Warrior's Blades
+    - Way of the Paradox
+    slope: 0.0013728246852780298
+    e0: 6.51453006761295
+    measured: true
+    raw_slope_iwd: 0.0020688034158442017
+    z: 0.9656665265192623
+  Unflinching Hortimancer:
+  - theme: lifegain
+    enablers:
+    - Ajani Resolute
+    - Apex Witchstalker
+    - Archive Arbiter
+    - Blessed Ghoul
+    - Bloombrute
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Edgar, Ancient Bloodlord
+    - Emergency Phytomedic // Seed Suture
+    - Enlightened Confidant
+    - Extended Absence
+    - Eye of Jace
+    - Greenhouse Propagator
+    - Koth of the Homestead
+    - Kwia Vigorbloom
+    - Liliana the Faultless
+    - Massacre Girl, Most Wanted
+    - Medic's Kitesail
+    - Restore with Empathy
+    - Sanctum Lurker
+    - Screeching Soulbreaker
+    - Solarium Sentry
+    - Something Worth Saving
+    - Surgical Precision
+    - Terminal Criticism
+    - Thalia, the Survivor
+    - Titanbones, Towering Heart
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Warrior's Blades
+    - Way of the Paradox
+    slope: 0.0037339307718348164
+    e0: 7.289172091317503
+    measured: true
+    raw_slope_iwd: 0.007467864760584486
+    z: 4.7002737020221845
+  Way of the Mentor:
+  - theme: lifegain
+    enablers:
+    - Ajani Resolute
+    - Apex Witchstalker
+    - Archive Arbiter
+    - Blessed Ghoul
+    - Bloombrute
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Edgar, Ancient Bloodlord
+    - Emergency Phytomedic // Seed Suture
+    - Enlightened Confidant
+    - Extended Absence
+    - Eye of Jace
+    - Greenhouse Propagator
+    - Koth of the Homestead
+    - Kwia Vigorbloom
+    - Liliana the Faultless
+    - Massacre Girl, Most Wanted
+    - Medic's Kitesail
+    - Restore with Empathy
+    - Sanctum Lurker
+    - Screeching Soulbreaker
+    - Solarium Sentry
+    - Something Worth Saving
+    - Surgical Precision
+    - Terminal Criticism
+    - Thalia, the Survivor
+    - Titanbones, Towering Heart
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Warrior's Blades
+    - Way of the Paradox
+    slope: 0.0013252037658913723
+    e0: 6.7169596470002135
+    measured: true
+    raw_slope_iwd: 0.001379996684540413
+    z: 0.5047484498555456
+  Edgar, Ancient Bloodlord:
+  - theme: sacrifice
+    enablers:
+    - Aerid Konstrari
+    - Ajani Resolute
+    - Ajani Unrelenting
+    - Apex Witchstalker
+    - Bestial Incursion
+    - Command the Stage
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Ferocity of the Hunt
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Graft Surgeon
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Simulacrum Shaper
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Deathbringer
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 0.0013974694792525531
+    e0: 3.3448930724135084
+    measured: true
+    raw_slope_iwd: 0.007571252037786065
+    z: 1.5099505780269191
+  Marwyn, the Clearcutter:
+  - theme: sacrifice
+    enablers:
+    - Aerid Konstrari
+    - Ajani Resolute
+    - Ajani Unrelenting
+    - Apex Witchstalker
+    - Bestial Incursion
+    - Command the Stage
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Ferocity of the Hunt
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Graft Surgeon
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Simulacrum Shaper
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Deathbringer
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 0.002025120083882575
+    e0: 4.765712290502793
+    measured: true
+    raw_slope_iwd: 0.006856453715107182
+    z: 2.7415705342097256
+  Silence the Echo:
+  - theme: sacrifice
+    enablers:
+    - Aerid Konstrari
+    - Ajani Resolute
+    - Ajani Unrelenting
+    - Apex Witchstalker
+    - Bestial Incursion
+    - Command the Stage
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Ferocity of the Hunt
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Graft Surgeon
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Simulacrum Shaper
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Deathbringer
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 0.0003269944599854561
+    e0: 3.6897591834738233
+    measured: true
+    raw_slope_iwd: 0.000340136994557488
+    z: 0.16198307068499107
+  Way of the Deathbringer:
+  - theme: sacrifice
+    enablers:
+    - Aerid Konstrari
+    - Ajani Resolute
+    - Ajani Unrelenting
+    - Apex Witchstalker
+    - Bestial Incursion
+    - Command the Stage
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Ferocity of the Hunt
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Graft Surgeon
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Simulacrum Shaper
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 0.0006525228198263042
+    e0: 3.2164934894120742
+    measured: true
+    raw_slope_iwd: 0.001701461372521624
+    z: 0.38508779141791044
+  Way of the Necromancer:
+  - theme: sacrifice
+    enablers:
+    - Aerid Konstrari
+    - Ajani Resolute
+    - Ajani Unrelenting
+    - Apex Witchstalker
+    - Bestial Incursion
+    - Command the Stage
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Ferocity of the Hunt
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Graft Surgeon
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Simulacrum Shaper
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Deathbringer
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 0.0003118634405521229
+    e0: 3.396851698425849
+    measured: true
+    raw_slope_iwd: -0.005176601841096085
+    z: -0.5533034907560214
+  Chandra's Emberling:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.002091660451704704
+    e0: 10.328352047556143
+    measured: true
+    raw_slope_iwd: 0.005644336177707352
+    z: 2.1046424077351937
+  Pompous Battlemage // Improvised Act:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.0013674228101887799
+    e0: 9.81914998520856
+    measured: true
+    raw_slope_iwd: 0.004885169475977398
+    z: 1.1603074307155632
+  Pyre Rhymer // Molten Tide:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.0015279511074140757
+    e0: 9.29784324039979
+    measured: true
+    raw_slope_iwd: 0.0063118635362219445
+    z: 1.4745366867216163
+  Ruric Thar, Biomagus:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.0007006255395965707
+    e0: 9.8649340971543
+    measured: true
+    raw_slope_iwd: 0.0009806391421556967
+    z: 0.5033354497823898
+  Saheeli, Jewel of Avishkar:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.001971707431225035
+    e0: 10.368405797101449
+    measured: true
+    raw_slope_iwd: 0.004306906464311907
+    z: 2.1093173598218473
+  Samut, Tyrant of Naktamun:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.0006486773779057827
+    e0: 9.444605148973098
+    measured: true
+    raw_slope_iwd: -0.0026765677584307582
+    z: -0.39447954743136404
+  Stingcaster Mage:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.001335146990191732
+    e0: 9.972027972027972
+    measured: true
+    raw_slope_iwd: 0.004955226958341379
+    z: 1.0842806550195183
+  Tetsuko Umezawa, Pursuer:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.000934515038109744
+    e0: 9.796624200892241
+    measured: true
+    raw_slope_iwd: 0.0019731095873470033
+    z: 0.7045150785669835
+  Tomik, Izzet Sparkmage:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.0016413495297177704
+    e0: 10.12031991218097
+    measured: true
+    raw_slope_iwd: 0.004580617998895279
+    z: 1.7445130823046866
+  Traxos, Academy Guardian:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.00023991308918763275
+    e0: 9.9468913146654
+    measured: true
+    raw_slope_iwd: -0.00031415257486020035
+    z: -0.1589049573398804
+  Variable Chaser // Arc of Fortune:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.0022337312948140457
+    e0: 9.76409541511772
+    measured: true
+    raw_slope_iwd: 0.00646235842033485
+    z: 2.2683642934124917
+  Vraska, Soul of Stone:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.0009156456264143715
+    e0: 9.750444839857652
+    measured: true
+    raw_slope_iwd: 0.0008200509876496258
+    z: 0.15964463601165865
+  Way of the Cryomancer:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.00016116343092941731
+    e0: 9.958860632357077
+    measured: true
+    raw_slope_iwd: -0.0010568459311565187
+    z: -0.4180924797503422
+  Winter, Team Player:
+  - theme: spells
+    enablers:
+    - Academic Ascent
+    - Artifist Acumen
+    - Austere Command
+    - Awaken the Inferno
+    - Bestial Incursion
+    - Blazing Crescendo
+    - Bloodline Recollector // Ancestral Craving
+    - Blossom-Blessed Angel // Seed Suture
+    - Break Under Pressure
+    - Carnivorous Cultivator // Enroot
+    - Cast Away Doubt
+    - Charge the Sanctum
+    - Clash of Elements
+    - Command the Stage
+    - Compel Brutality
+    - Consider
+    - Consign to Memory
+    - Countersculpt
+    - Cruel Calculations
+    - Diviner of Victory // Unwind History
+    - Emergency Phytomedic // Seed Suture
+    - Entrust the Spark
+    - Essence Burn
+    - Extended Absence
+    - Extrapolate the Impossible
+    - Face Yourself
+    - Fatehold Charm
+    - Fatehold Chronologist // Peer Review
+    - Flourishing Grapple
+    - Fulminous Forte
+    - Generous Revival
+    - Germinate Recruits
+    - Hallway Heckler // Vicious Verse
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Icy Reception
+    - Jace's Machinations
+    - Kindred Judgment
+    - Konstrari Charm
+    - Konstrari Improviser // Soul Tether
+    - Last Gasp
+    - Loyal Tutor
+    - Mind Twist
+    - Multiply by Zero
+    - No Admittance
+    - Overwrite the Multiverse
+    - Paradox Shaper // Omit Variables
+    - Perfected Theory
+    - Pompous Battlemage // Improvised Act
+    - Precise Redaction
+    - Predictive Preparations
+    - Prophesied End
+    - Protege's Awakening
+    - Prudent Fateseer // Peer Review
+    - Pyre Rhymer // Molten Tide
+    - Recursive Recruitment
+    - Refute Destiny
+    - Restore with Empathy
+    - Return to the Light Realms
+    - Rewrite Regrets
+    - Rise of the Deathbringer
+    - Semester Foreseer // Peer Review
+    - Silence the Echo
+    - Solve for Disappointment
+    - Something Worth Saving
+    - Sphinx's Approach
+    - Stingerquill Charm
+    - Stingerquill Voxmancer // Vicious Verse
+    - Stinging Vitriol
+    - Sublime Epiphany
+    - Surgical Precision
+    - Tam's Resistance
+    - Terminal Criticism
+    - Tethermage's Advantage
+    - Theorix Charm
+    - Theorix Metamage // Omit Variables
+    - Twinned Vision
+    - Twisted Fates
+    - Unsummon
+    - Variable Chaser // Arc of Fortune
+    - Vigorbloom Charm
+    - Vigorbloom Vanguard // Seed Suture
+    - Vindictive Triumph
+    - Violent Echoes
+    - Void Extrapolator // Omit Variables
+    - Vraska's Final Mercy
+    - Whiplash Wordsmith // Vicious Verse
+    - Woodwork Prodigy // Soul Tether
+    - Wrath of the Bloodmane
+    - Your Fate Ends Here
+    slope: 0.0013559493649906574
+    e0: 9.83321056508471
+    measured: true
+    raw_slope_iwd: 0.005129634713899155
+    z: 1.2304440288077818
+  - theme: tokens
+    enablers:
+    - Aerid Konstrari
+    - Ajani Resolute
+    - Ajani Unrelenting
+    - Bestial Incursion
+    - Command the Stage
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Deathbringer
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 0.00010514305469572201
+    e0: 3.599284436493739
+    measured: true
+    raw_slope_iwd: 0.00120487315349716
+    z: 0.2318970212305815
+  Arni, Humble Scribe:
+  - theme: tokens
+    enablers:
+    - Aerid Konstrari
+    - Ajani Resolute
+    - Ajani Unrelenting
+    - Bestial Incursion
+    - Command the Stage
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Deathbringer
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 0.0005065260566918749
+    e0: 3.3740553525849557
+    measured: true
+    raw_slope_iwd: 0.001898932235600664
+    z: 0.7111563260290115
+  Arni, Renowned Champion:
+  - theme: tokens
+    enablers:
+    - Aerid Konstrari
+    - Ajani Resolute
+    - Ajani Unrelenting
+    - Bestial Incursion
+    - Command the Stage
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Deathbringer
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 1.6869474480470546e-05
+    e0: 4.607205483819544
+    measured: true
+    raw_slope_iwd: 0.00044375645816953574
+    z: 0.07637490482248767
+  Command the Stage:
+  - theme: tokens
+    enablers:
+    - Aerid Konstrari
+    - Ajani Resolute
+    - Ajani Unrelenting
+    - Bestial Incursion
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Deathbringer
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 0.0004137771038133421
+    e0: 3.0802146794313896
+    measured: true
+    raw_slope_iwd: 0.002985560596902353
+    z: 0.6636537727116402
+  Fatehold Charm:
+  - theme: tokens
+    enablers:
+    - Aerid Konstrari
+    - Ajani Resolute
+    - Ajani Unrelenting
+    - Bestial Incursion
+    - Command the Stage
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Deathbringer
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 0.0006590108489206864
+    e0: 3.8224653863331843
+    measured: true
+    raw_slope_iwd: 0.0023855649054296884
+    z: 0.8120160996973744
+  Shatterwing Pegasus:
+  - theme: tokens
+    enablers:
+    - Aerid Konstrari
+    - Ajani Resolute
+    - Ajani Unrelenting
+    - Bestial Incursion
+    - Command the Stage
+    - Craftwork Crusher
+    - Draconic Visitor
+    - Face Yourself
+    - Fatehold Chronologist // Peer Review
+    - Garruk, Curse Breaker
+    - Garruk, Veiled Butcher
+    - Germinate Recruits
+    - Heartstring Puller
+    - Heartwood Crafter // Soul Tether
+    - Hexhaven Battalion
+    - Hungering Puppetbeast
+    - Ingris Stingerquill
+    - Jiang Yanggu, Never Alone
+    - Kiora of Fire and Ashes
+    - Kiora of Salt and Sand
+    - Konstrari Improviser // Soul Tether
+    - Kwia Vigorbloom
+    - Lyra, Tolarian Archangel
+    - Pia, Determined Rebuilder
+    - Prudent Fateseer // Peer Review
+    - Recursive Recruitment
+    - Saheeli, Consul of Oversight
+    - Saheeli, Jewel of Avishkar
+    - Semester Foreseer // Peer Review
+    - Sphinx of False Conclusions
+    - Splinter Twin
+    - Stingerquill Charm
+    - Sublime Epiphany
+    - Tenured Tethermage
+    - The Theorist, Jace Beleren
+    - Verdant Kraken
+    - Vraska, Soul of Stone
+    - Vraska, the Cutting Glare
+    - Way of the Deathbringer
+    - Way of the Healer
+    - Way of the Wildspeaker
+    - Woodwork Prodigy // Soul Tether
+    slope: 0.0016778570068113178
+    e0: 3.5396481732070364
+    measured: true
+    raw_slope_iwd: 0.005961425328220707
+    z: 2.3223347557831318
+tau: 0.012098358712470244
+notes:
+- 'qualita'' per coppia da FRA premier: 1345 celle carta x coppia (>= 150 partite
+  in mano); correlazione giorni pari/dispari +0.30; tau 1.21 punti; restringimento
+  medio 0.45'
+- 'payoff misurati in FRA premier: 129 (tema, payoff) con >= 3000 partite'
+fitted_at: '2026-11-28'

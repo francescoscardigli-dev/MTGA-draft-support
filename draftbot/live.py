@@ -64,14 +64,19 @@ class Engine:
     signal_base: object = None
     signal_model: object = None
     imitation: object = None
+    hand_arch: dict | None = None     # Fase 14: database degli archetipi scritto a mano (spiegazioni)
 
 
 def load_engine(con, set_code: str, fmt: str) -> Engine:
     from .engine.build import Builder
+    from .engine.dependency import load_dependency
+    from .engine.copies import load_copies
     from .enginecli import _projector
     from .engine.extras import load_extras, signal_baseline
     proj = _projector(con, set_code, fmt)
-    eng = Engine(set_code, fmt, proj, Builder(proj.book, proj.model, proj.synergy), db.arena_names(con, set_code))
+    eng = Engine(set_code, fmt, proj, Builder(proj.book, proj.model, proj.synergy, connections=proj.connections,
+                                                     dependency=load_dependency(), copies=load_copies(fmt)),
+                 db.arena_names(con, set_code))
     ex = load_extras(fmt)
     from .engine.imitation import load as load_imitation
     eng.imitation = load_imitation(fmt)
@@ -86,7 +91,9 @@ def load_engine(con, set_code: str, fmt: str) -> Engine:
             proj.arch.early_temp = ex.signal.early_temp
             if ex.signal.g_same or ex.signal.g_other or ex.signal.future_shift:
                 eng.signal_model = ex.signal
-                eng.signal_base = signal_baseline(con, set_code, fmt, proj.book)
+                pdev = proj.connections.conn.pair_dev if (proj.connections is not None and
+                                                          getattr(ex.signal, "future_shift_pair", 0.0)) else None
+                eng.signal_base = signal_baseline(con, set_code, fmt, proj.book, pair_dev=pdev)
     return eng
 
 
@@ -95,11 +102,13 @@ class LiveSession:
         self.parser = LogParser()
         self.k = k
         self.forced = (set_code, fmt)
+        self.preferred: tuple[str, str] | None = None   # scelto nella schermata iniziale (Fase 12)
         self.engines: dict[tuple[str, str], Engine] = {}
         self.callbacks: list[Callable[[dict], None]] = []
         self.done: set[tuple[str, int, int]] = set()
         self.built: set[str] = set()
         self.seen: set[str] = set()
+        self.warned: set[str] = set()
         self.last_event: dict | None = None
 
     def on_event(self, cb: Callable[[dict], None]) -> None:
@@ -154,6 +163,14 @@ class LiveSession:
             self.emit({"type": "status", "message": f"draft trovato: {d.event_name or d.draft_id}"})
         set_code = self.forced[0] or d.set_code
         fmt = self.forced[1] or (d.fmt.name if d.fmt else None)
+        if self.preferred and d.draft_id not in self.warned:
+            # scelta della schermata iniziale: vale il draft letto dal log, ma se e' diverso lo si dice
+            ps, pf = self.preferred
+            if (set_code and load_set(set_code).code != ps) or (fmt and fmt != pf):
+                self.warned.add(d.draft_id)
+                self.emit({"type": "error", "message": f"il draft nel log e' {set_code} {fmt}, non {ps} {pf} come "
+                                                       f"scelto all'inizio: carico il motore per {set_code} {fmt}"})
+            set_code, fmt = set_code or ps, fmt or pf
         if not set_code or not fmt:
             self.emit({"type": "status", "message": f"draft {d.draft_id}: set o formato non riconosciuti "
                                                       f"(evento: {d.event_name}); usa --set e --format"})
@@ -190,24 +207,43 @@ class LiveSession:
         from .engine.signals import SignalState, extra_logits, future_shift
         pool, _ = self._cards(eng, [g for p in picks if (p.pack, p.pick) < (last.pack, last.pick) for g in p.picked])
         pack, missing = self._cards(eng, last.pack_cards)
-        xl, sig_summary, shift = None, None, None
+        xl, sig_summary, shift, pair_summary = None, None, None, None
         if eng.signal_model is not None:
             st = SignalState()
             for p in picks:
                 if p.pack_cards is not None and (p.pack, p.pick) <= (last.pack, last.pick):
                     st.observe(p.pack, p.pick, self._cards(eng, p.pack_cards)[0], fmt_cfg, eng.signal_base)
             xl = extra_logits(eng.signal_model, st, fmt_cfg.pass_directions[last.pack])
-            shift = future_shift(st, fmt_cfg, last.pack, last.pick, eng.signal_model.future_shift)
+            shift = future_shift(st, fmt_cfg, last.pack, last.pick, eng.signal_model.future_shift,
+                                 getattr(eng.signal_model, "future_shift_pair", 0.0))
             sig_summary = st.colors_summary()
+            pair_summary = st.pairs_summary()
         wheel_fn = (lambda rem: eng.wheel.survival(rem, fmt_cfg, eng.pop)) if eng.wheel is not None else None
-        imit = (eng.imitation, eng.pop) if eng.imitation is not None else None
+        cx0 = getattr(eng.projector, "connections", None)
+        imit = ((eng.imitation, eng.pop, cx0.conn.pick_dev if cx0 is not None else None)
+                if eng.imitation is not None else None)
         opts, probs = recommend(eng.projector, pool, pack, k=self.k, extra_logits=xl, wheel=wheel_fn, shift=shift,
                                 imitation=imit)
+        from .engine.plan import draft_plan
+        plan = draft_plan(eng.projector, pool, probs, shift, sig_summary, pair_summary)   # Fase 16: piano del draft
         wheel_probs = {}
         if eng.wheel is not None and pack:
             for c, w in zip(pack, eng.wheel.survival(pack, fmt_cfg, eng.pop)):
                 wheel_probs[c.name] = float(w)
         info = getattr(eng.projector, "synergy_info", None)
+        cx = getattr(eng.projector, "connections", None)
+        pool_names = [c.name for c in pool]
+        if cx is not None:
+            from .synergy.connections import card_notes
+            if eng.hand_arch is None:
+                from .synergy.draftfit import load_archetypes
+                eng.hand_arch = load_archetypes(eng.set_code) or {}
+            links = {c.name: card_notes(cx.conn, c.name, pool_names, probs, eng.hand_arch) for c in pack}
+        else:
+            links = {}
+        for c in pack:   # Fase 13: interazione
+            if c.interaction:
+                links.setdefault(c.name, []).insert(0, "interazione (rimozione o contromagia)")
         return {
             "type": "pick", "draft_id": d.draft_id, "set": eng.set_code, "format": eng.format,
             "pack": last.pack + 1, "pick": last.pick + 1, "pool_size": len(pool),
@@ -215,11 +251,14 @@ class LiveSession:
             "options": [{"cards": list(o.names), "value": o.value, "deck_gain": o.deck_gain,
                          "wheel_bonus": o.wheel_bonus, "explain": o.explain(), "p_strong": o.p_strong,
                          "themes": {n: info.roles(n) for n in o.names} if info else {}} for o in opts],
-            "pack_cards": [{"name": c.name, "q": c.q, "colors": c.colors, "mv": c.mv, "rarity": c.rarity,
-                            "wheel": wheel_probs.get(c.name)} for c in sorted(pack, key=lambda c: -c.q)],
+            "pack_cards": [{"name": c.name, "q": None if c.is_basic else c.q, "colors": c.colors, "mv": c.mv,
+                            "rarity": c.rarity, "wheel": wheel_probs.get(c.name), "links": links.get(c.name, [])}
+                           for c in pack_order(pack)],
             "archetypes": dict(sorted(probs.items(), key=lambda kv: -kv[1])),
             "signals": sig_summary,
+            "plan": plan,
             "pool": [c.name for c in pool],
+            "pool_interaction": [c.name for c in pool if c.interaction],
             "unknown_ids": missing,
         }
 
@@ -231,9 +270,18 @@ class LiveSession:
                 "builds": [{"label": b.label, "expected_wr": b.expected_wr, "score": b.score,
                             "lands": b.n_lands, "basics": b.basics, "nonbasic_lands": [l.name for l in b.lands],
                             "curve": b.curve(), "notes": b.notes,
+                            "alternatives": [{"card": a, "instead_of": o, "delta": d} for a, o, d in b.alternatives],
+                            "two_drops": sum(c.mv == 2 for c in b.spells),
+                            "interaction": sum(c.interaction for c in b.spells),
                             "spells": [{"name": c.name, "q": c.q, "mv": c.mv} for c in b.spells]}
                            for b in builds],
                 "unknown_ids": missing}
+
+
+def pack_order(pack):
+    """Carte della busta per qualita' decrescente, terre base in fondo: la loro qualita' e' 0 (la media del set)
+    solo per convenzione, e in una busta debole le metteva sopra carte vere."""
+    return sorted(pack, key=lambda c: (c.is_basic, -c.q))
 
 
 def run_console(path: Path, set_code: str | None, fmt: str | None, poll: float = 0.5,

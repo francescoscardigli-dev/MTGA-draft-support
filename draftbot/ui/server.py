@@ -5,16 +5,21 @@ Il server ascolta solo su 127.0.0.1: non e' raggiungibile da altri computer.
 
 - un thread segue Player.log e passa le righe a ``LiveSession``;
 - gli eventi (pick, build, status, error) vanno a tutti i browser connessi via WebSocket ``/ws``;
+- ``GET /panel``: pannello compatto a schede (Consigli, Busta, Piano) da tenere sopra Arena (vedi ``panel.py``);
 - ``GET /api/state``: ultimo pick e ultima build (per chi si connette a draft iniziato);
 - ``GET /api/update``: aggiornamento consigliato del tool (controllato all'avvio, in background);
   ``POST /api/update``: lo installa e riavvia il server con gli stessi argomenti;
-- ``GET /api/drafts``: draft letti dal log; ``GET /api/review/{draft_id}``: revisione post-draft.
+- ``GET /api/drafts``: draft letti dal log; ``GET /api/review/{draft_id}``: revisione post-draft;
+- ``GET /api/setup`` e ``POST /api/prepare`` (Fase 12): schermata iniziale. Si sceglie espansione e formato;
+  il server importa le carte se mancano (``add-set``), aggiorna i dati 17Lands (``update-data``), prepara il
+  motore e quando ha finito manda ``{"type": "ready"}``: a quel punto si apre Arena e si inizia il draft.
 """
 
 from __future__ import annotations
 
 import asyncio
 import os
+import subprocess
 import sys
 import threading
 import time
@@ -23,7 +28,7 @@ from pathlib import Path
 from typing import Callable
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 from .. import updater
 from ..live import LiveSession, LogTailer
@@ -83,7 +88,8 @@ def create_app(log_path: Path | None, set_code: str | None = None, fmt: str | No
             v = updater.install(log=lambda m: hub.publish({"type": "status", "message": m}))
             hub.publish({"type": "status", "message": f"versione {v} installata: riavvio del server..."})
             time.sleep(1.0)
-            (restart or restart_process)()
+            if (restart or restart_process)() is False:
+                hub.publish({"type": "status", "message": f"versione {v} installata: chiudi draftbot e riavvialo"})
         except Exception as e:
             upd["busy"] = False
             hub.publish({"type": "error", "message": f"aggiornamento non riuscito: {e}"})
@@ -139,10 +145,55 @@ def create_app(log_path: Path | None, set_code: str | None = None, fmt: str | No
 
     app = FastAPI(title="draftbot", lifespan=lifespan)
     app.state.hub, app.state.session, app.state.lock = hub, sess, lock
+    prep: dict = {"state": "ready" if sess.forced[0] and sess.forced[1] else "idle",
+                  "set": sess.forced[0], "format": sess.forced[1]}
+    app.state.prep = prep
+
+    @app.get("/api/setup")
+    def setup() -> dict:
+        return {"sets": available_sets(), "prep": prep}
+
+    @app.post("/api/prepare")
+    def prepare(body: dict) -> dict:
+        from ..config import load_set
+        code, fmt = str(body.get("set") or "").strip().upper(), body.get("format")
+        if not code or fmt not in ("premier", "pick_two"):
+            raise HTTPException(400, "scegli espansione e formato")
+        if prep["state"] == "running":
+            raise HTTPException(409, "preparazione gia' in corso")
+        prep.update(state="running", set=code, format=fmt)
+
+        def job() -> None:
+            ok = prepare_set(code, fmt, hub.publish, update=bool(body.get("update", True)))
+            if not ok:
+                prep["state"] = "error"
+                return
+            real = load_set(code).code
+            with lock:
+                sess.preferred = (real, fmt)
+                sess.engines.pop((real, fmt), None)    # dati aggiornati: motore da ricaricare
+                eng = sess.engine(real, fmt)
+            if eng is None:
+                prep["state"] = "error"
+                return
+            prep.update(state="ready", set=real)
+            hub.publish({"type": "ready", "set": real, "format": fmt,
+                         "message": f"Pronto per {real} {FORMAT_LABEL[fmt]}: apri Arena e inizia il draft"})
+
+        threading.Thread(target=job, daemon=True).start()
+        return {"ok": True}
 
     @app.get("/", response_class=HTMLResponse)
     def index() -> str:
         return (STATIC / "index.html").read_text(encoding="utf-8")
+
+    @app.get("/panel", response_class=HTMLResponse)
+    def panel() -> str:
+        return (STATIC / "panel.html").read_text(encoding="utf-8")
+
+    @app.get("/common.js")
+    def common_js() -> Response:
+        return Response((STATIC / "common.js").read_text(encoding="utf-8"), media_type="text/javascript")
 
     @app.get("/api/state")
     def state() -> JSONResponse:
@@ -216,17 +267,110 @@ def create_app(log_path: Path | None, set_code: str | None = None, fmt: str | No
     return app
 
 
-def restart_process() -> None:
-    """Riavvia il server con gli stessi argomenti (``python -m draftbot ...``): la pagina si riconnette da sola."""
+def restart_process() -> bool:
+    """Riavvia il server dopo un aggiornamento; False se va riavviato a mano.
+
+    Con gli script di avvio (``Avvia draft.bat``/``.command``, variabile ``DRAFTBOT_LAUNCHER``) il server esce con
+    ``RESTART_EXIT_CODE`` e lo script lo rilancia, senza riaprire pagina e pannello. Avviato a mano su macOS o
+    Linux, il processo si sostituisce con uno nuovo con gli stessi argomenti (meno ``--open`` e ``--panel``: la
+    pagina gia' aperta si riconnette da sola). Su Windows senza script non si puo' fare in modo pulito.
+    """
     sys.stdout.flush()
-    os.execv(sys.executable, [sys.executable, "-m", "draftbot", *sys.argv[1:]])
+    if os.environ.get("DRAFTBOT_LAUNCHER"):
+        os._exit(updater.RESTART_EXIT_CODE)
+        return True
+    if os.name == "nt":
+        return False
+    args = [a for a in sys.argv[1:] if a not in ("--open", "--panel")]
+    os.execv(sys.executable, [sys.executable, "-m", "draftbot", *args])
+    return True
+
+
+FORMAT_LABEL = {"premier": "Premier Draft", "pick_two": "Pick Two Draft"}
+
+
+def available_sets() -> list[dict]:
+    """Espansioni con una config in sets/: formati disponibili e stato dei dati locali."""
+    from .. import db
+    from ..config import available_sets as set_codes, load_set
+    con = db.connect()
+    out = []
+    for code in set_codes():
+        try:
+            cfg = load_set(code)
+        except Exception:
+            continue
+        fmts = [f for f in ("premier", "pick_two") if f in cfg.formats]
+        n_cards = con.execute("SELECT COUNT(*) FROM cards WHERE set_code=?", (cfg.code,)).fetchone()[0]
+        data = {}
+        for f in fmts:
+            r = con.execute("SELECT MAX(json_extract(info, '$.last_day')) FROM snapshots WHERE set_code=? AND "
+                            "json_extract(info, '$.format')=?", (cfg.code, f)).fetchone()[0]
+            data[f] = r
+        out.append({"code": cfg.code, "name": getattr(cfg, "name", "") or cfg.code, "formats": fmts,
+                    "cards": n_cards, "data_until": data})
+    return out
+
+
+def _run_step(args: list[str], publish, label: str) -> bool:
+    """Esegue ``python -m draftbot <args>`` e passa le righe stampate alla pagina."""
+    publish({"type": "setup", "message": label})
+    try:
+        proc = subprocess.Popen([sys.executable, "-m", "draftbot", *args], stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True, bufsize=1)
+    except OSError as e:
+        publish({"type": "error", "message": f"{label}: {e}"})
+        return False
+    for line in proc.stdout:
+        line = line.rstrip()
+        if line and not line.startswith("Dati: 17Lands"):
+            publish({"type": "setup", "message": line})
+    return proc.wait() == 0
+
+
+def prepare_set(code: str, fmt: str, publish, update: bool = True) -> bool:
+    """Carte (se mancano) e dati 17Lands del formato; False se manca qualcosa di indispensabile."""
+    from .. import db
+    from ..config import load_set
+    con = db.connect()
+    try:
+        real = load_set(code).code
+        n = con.execute("SELECT COUNT(*) FROM cards WHERE set_code=?", (real,)).fetchone()[0]
+    except Exception:
+        real, n = code, 0
+    if not n and not _run_step(["add-set", code], publish, f"importo le carte di {code} (Scryfall e 17Lands)..."):
+        publish({"type": "error", "message": f"impossibile importare le carte di {code}: controlla il codice "
+                                             f"dell'espansione e la connessione"})
+        return False
+    real = load_set(code).code
+    have = con.execute("SELECT COUNT(*) FROM snapshots WHERE set_code=? AND json_extract(info, '$.format')=?",
+                       (real, fmt)).fetchone()[0]
+    if update or not have:
+        ok = _run_step(["update-data", real, "--format", fmt], publish,
+                       f"aggiorno i dati 17Lands di {real} {FORMAT_LABEL[fmt]} (scarica solo i file cambiati)...")
+        if not ok:
+            if not have:
+                publish({"type": "error", "message": f"dati 17Lands di {real} {FORMAT_LABEL[fmt]} non disponibili"})
+                return False
+            publish({"type": "setup", "message": "aggiornamento non riuscito: uso i dati gia' scaricati"})
+    publish({"type": "setup", "message": "preparo il motore (al primo uso puo' volerci qualche minuto)..."})
+    return True
 
 
 def serve(log_path: Path | None, set_code: str | None, fmt: str | None, port: int = 8765,
-          from_start: bool = True, before: list[Path] | None = None) -> int:
+          from_start: bool = True, before: list[Path] | None = None, open_browser: bool = False,
+          panel: bool = False) -> int:
     import uvicorn
     app = create_app(log_path, set_code, fmt, from_start=from_start, before=before, echo=True,
                      check_updates=True)
-    print(f"UI su http://127.0.0.1:{port}  (log: {log_path or 'nessuno'}; Ctrl+C per uscire)")
+    url = f"http://127.0.0.1:{port}"
+    print(f"UI su {url}  (log: {log_path or 'nessuno'}; Control+C per uscire)")
+    if open_browser:
+        import webbrowser
+        threading.Timer(1.5, lambda: webbrowser.open(url)).start()
+    if panel:
+        from ..paths import data_dir
+        from .panel import open_panel
+        threading.Timer(2.0, lambda: open_panel(f"{url}/panel", data_dir() / "panel-browser")).start()
     uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
     return 0

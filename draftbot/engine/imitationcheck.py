@@ -48,7 +48,19 @@ def setup(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_fi
     return proj, base, flow, wm, pop
 
 
-def collect(proj: Projector, drafts, base, flow, wm, pop) -> list[PickFeatures]:
+def arch_pop_for(con, set_code: str, as_of: str | None) -> dict[str, dict[str, float]]:
+    """Fase 14: deviazione della frequenza di presa per coppia di colori (draft data fino ad ``as_of``)."""
+    from ..synergy.draftfit import measure
+    dm, _ = measure(con, set_code, as_of=as_of)
+    out: dict[str, dict[str, float]] = {}
+    if "pk" in dm:
+        for (c, p), v in dm["pk"].items():
+            if v:
+                out.setdefault(c, {})[p] = float(v)
+    return out
+
+
+def collect(proj: Projector, drafts, base, flow, wm, pop, arch_pop=None) -> list[PickFeatures]:
     fmt = proj.fmt
     n_turn = fmt.picks_per_turn
     wheel_fn = lambda rem: wm.survival(rem, fmt, pop)
@@ -58,7 +70,8 @@ def collect(proj: Projector, drafts, base, flow, wm, pop) -> list[PickFeatures]:
         for p in sorted(d.picks, key=lambda p: (p.pack_number, p.pick_number)):
             pack = _cards(proj.book, p.pack)
             st.observe(p.pack_number, p.pick_number, pack, fmt, base)
-            sh = future_shift(st, fmt, p.pack_number, p.pick_number, flow.future_shift)
+            sh = future_shift(st, fmt, p.pack_number, p.pick_number, flow.future_shift,
+                              getattr(flow, "future_shift_pair", 0.0))
             if len(pack) < len(p.pack) or len(p.picked) != n_turn or len(pack) < n_turn:
                 continue
             pool = _cards(proj.book, p.pool)
@@ -68,8 +81,9 @@ def collect(proj: Projector, drafts, base, flow, wm, pop) -> list[PickFeatures]:
             if human not in keys:
                 continue
             progress = (p.pack_number * fmt.picks_per_pack + p.pick_number) / max(fmt.total_picks - 1, 1)
-            X = option_features(opts, probs, pop, progress)
-            out.append(PickFeatures(X, keys.index(human), di, _phase(p.pick_number, fmt.picks_per_pack), keys))
+            X = option_features(opts, probs, pop, progress, arch_pop)
+            out.append(PickFeatures(X, keys.index(human), di, _phase(p.pick_number, fmt.picks_per_pack), keys,
+                                    dict(probs)))
     return out
 
 
@@ -85,15 +99,16 @@ def cached(name: str, make):
 
 def run(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_train: int = 400,
         n_test: int = 300, log=print) -> dict:
-    tag = f"{set_code}_{fmt}_{cutoff}"
+    tag = f"{set_code}_{fmt}_{cutoff}_v14"
 
     def make():
         proj, base, flow, wm, pop = setup(con, set_code, fmt, cutoff, prior_sets, log=log)
+        ap = arch_pop_for(con, set_code, cutoff)
         since = (date.fromisoformat(cutoff) + timedelta(days=1)).isoformat()
         tr = read_drafts(set_code, fmt, until=cutoff, tiers=("high",), max_drafts=n_train, seed=5)
         te = read_drafts(set_code, fmt, since=since, tiers=("high",), max_drafts=n_test, seed=2)
         log(f"stima su {len(tr)} draft fino al {cutoff}, verifica su {len(te)} dal {since}")
-        return collect(proj, tr, base, flow, wm, pop), collect(proj, te, base, flow, wm, pop)
+        return collect(proj, tr, base, flow, wm, pop, ap), collect(proj, te, base, flow, wm, pop, ap)
 
     train, test = cached(tag, make)
     return evaluate(train, test, log=log) | {"set": set_code, "format": fmt, "cutoff": cutoff,
@@ -105,10 +120,12 @@ def evaluate(train, test, log=print) -> dict:
     eng1, eng3, eng_pd = agreement(test, lambda p: p.X[:, vi])
     res = {"engine": (eng1, eng3)}
     log(f"motore: top-1 {eng1:.1%}, top-3 {eng3:.1%} ({len(test)} pick)")
+    old = [i for i, f in enumerate(FEATURES) if f != "pop_arch"]
     variants = {
         "valore + qualita' + popolarita'": [FEATURES.index(f) for f in ("value", "q", "pop")],
         "+ fit e carte": [FEATURES.index(f) for f in ("value", "q", "pop", "fit", "rare", "gold", "land")],
-        "completo (con fase del draft)": list(range(len(FEATURES))),
+        "completo senza archetipo (Fase 10)": old,
+        "completo (con popolarita' per archetipo)": list(range(len(FEATURES))),
     }
     models = {}
     for name, cols in variants.items():
@@ -120,7 +137,11 @@ def evaluate(train, test, log=print) -> dict:
         models[name] = m
         log(f"{name}: top-1 {t1:.1%} ({d * 100:+.1f} [{lo * 100:+.1f}, {hi * 100:+.1f}]), top-3 {t3:.1%}, "
             f"log-verosimiglianza media {ll:.3f}")
-    full = models["completo (con fase del draft)"]
+    full = models["completo (con popolarita' per archetipo)"]
+    o = models["completo senza archetipo (Fase 10)"]
+    d, lo, hi = paired_ci(agreement(test, lambda p: full.scores(p.X))[2], agreement(test, lambda p: o.scores(p.X))[2])
+    log(f"popolarita' per archetipo: top-1 {d * 100:+.1f} punti [{lo * 100:+.1f}, {hi * 100:+.1f}] rispetto alla Fase 10")
+    res["arch_vs_old"] = (d, lo, hi)
     log("coefficienti (completo): " + ", ".join(f"{f} {c:+.3f}" for f, c in zip(FEATURES, full.coef)))
     by = {}
     for ph in sorted({p.phase for p in test}):

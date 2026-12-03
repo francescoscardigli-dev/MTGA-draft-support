@@ -1,0 +1,91 @@
+# FRA premier: pick speculativi e fixing
+situazioni con colori delineati e una speculativa o un fixing in busta: 1539982 in 75889 draft
+forti = fascia di win rate del giocatore >= 58% (29% delle situazioni)
+q in punti di win rate in mano sopra la media; gap = q migliore speculativa - q migliore nei colori
+
+## 1. Quanto spesso si prende la speculativa (quota delle situazioni)
+migliore nei colori   gap  n forti   forti   altri    diff
+filler (<-1)        <0    36596   12.2%   12.9%   -0.6±0.4
+filler (<-1)       0-1    16446   20.3%   19.9%   +0.4±0.7
+filler (<-1)       1-2    21195   26.3%   25.1%   +1.2±0.7
+filler (<-1)       2-3    24170   31.3%   29.7%   +1.6±0.7
+filler (<-1)       3-5    35296   38.2%   34.8%   +3.4±0.6
+filler (<-1)        >5    77487   73.2%   71.9%   +1.3±0.4
+medio (-1..+1)      <0    70647   10.0%   10.9%   -0.9±0.3
+medio (-1..+1)     0-1    24999   19.0%   18.7%   +0.3±0.6
+medio (-1..+1)     1-2    22651   23.6%   22.2%   +1.4±0.7
+medio (-1..+1)     2-3    13052   27.0%   23.1%   +3.9±0.9
+medio (-1..+1)     3-5     9600   34.6%   28.9%   +5.8±1.1
+medio (-1..+1)      >5     2603   54.5%   48.6%   +5.9±2.3
+buono (>+1)         <0    73466    5.8%    6.8%   -1.0±0.2
+buono (>+1)        0-1     7794   14.0%   13.3%   +0.8±0.9
+buono (>+1)        1-2     5504   18.6%   17.1%   +1.5±1.2
+buono (>+1)        2-3     2129   29.1%   27.8%   +1.2±2.3
+buono (>+1)        3-5     1941   42.6%   36.7%   +5.9±2.6
+buono (>+1)         >5      672   56.8%   52.8%   +4.0±4.5
+
+## 2. Quanto spesso si prende il fixing
+migliore nei colori gap fix  n forti   forti   altri    diff
+filler (<-1)          <0     5815   14.5%   13.3%   +1.2±1.1
+filler (<-1)         0-1     5475   23.4%   19.6%   +3.8±1.3
+filler (<-1)         1-2     7973   24.2%   20.4%   +3.8±1.1
+filler (<-1)         2-3     5518   34.0%   27.0%   +7.0±1.5
+filler (<-1)         3-5     5245   36.3%   30.2%   +6.1±1.5
+filler (<-1)          >5     9095   60.6%   56.5%   +4.1±1.2
+medio (-1..+1)        <0    30030   10.3%    9.2%   +1.0±0.4
+medio (-1..+1)       0-1     8369   15.9%   12.7%   +3.2±0.9
+medio (-1..+1)       1-2      360   21.1%   17.9%   +3.2±5.0
+buono (>+1)           <0    27798    3.8%    3.7%   +0.1±0.3
+
+## 3. Che fine fa la carta presa (finita nel mazzo = maindeck rate >= 0,5)
+forti: speculativa presa (gap > 2)           n=  87878  in mazzo  29.2%  di cui fuori dai colori finali (splash)  71.9%
+forti: carta nei colori presa (gap > 2)      n=  59402  in mazzo  56.1%  di cui fuori dai colori finali (splash)   0.8%
+forti: fixing preso                          n=  18880  in mazzo  44.6%  di cui fuori dai colori finali (splash)  89.0%
+altri: speculativa presa (gap > 2)           n= 208234  in mazzo  28.0%  di cui fuori dai colori finali (splash)  73.3%
+altri: carta nei colori presa (gap > 2)      n= 162306  in mazzo  58.4%  di cui fuori dai colori finali (splash)   0.7%
+altri: fixing preso                          n=  40409  in mazzo  43.7%  di cui fuori dai colori finali (splash)  89.0%
+
+## 4. Effetto sulla win rate dell'evento (osservazionale)
+Regressione per situazione: win rate ~ scelta + fascia + q nei colori + gap + qualita' del pool + pick;
+errori robusti per draft; pesi = partite. Confronto: speculativa (o fixing) contro carta nei colori.
+
+[tutti]
+speculativa vs nei colori, gap > 0             n= 646945 (202137 scelte)  effetto -0.83 ± 0.13 punti di win rate
+speculativa vs nei colori, gap > 2             n= 346280 (134455 scelte)  effetto -0.85 ± 0.16 punti di win rate
+speculativa vs nei colori, gap > 3             n= 226009 (97663 scelte)  effetto -0.81 ± 0.19 punti di win rate
+fixing vs nei colori, tutti                    n= 261147 (43138 scelte)  effetto -0.76 ± 0.23 punti di win rate
+fixing vs nei colori, migliore nei colori < +1 n= 183677 (39938 scelte)  effetto -0.87 ± 0.25 punti di win rate
+fixing vs nei colori, migliore nei colori < -1 n=  79861 (26632 scelte)  effetto -0.85 ± 0.32 punti di win rate
+[forti]
+speculativa vs nei colori, gap > 0             n= 183352 (60931 scelte)  effetto -0.59 ± 0.23 punti di win rate
+speculativa vs nei colori, gap > 2             n=  97463 (40932 scelte)  effetto -0.69 ± 0.28 punti di win rate
+speculativa vs nei colori, gap > 3             n=  63433 (29822 scelte)  effetto -0.55 ± 0.33 punti di win rate
+fixing vs nei colori, tutti                    n=  76072 (13868 scelte)  effetto -0.74 ± 0.39 punti di win rate
+fixing vs nei colori, migliore nei colori < +1 n=  52391 (12868 scelte)  effetto -0.84 ± 0.42 punti di win rate
+fixing vs nei colori, migliore nei colori < -1 n=  22489 (8577 scelte)  effetto -0.66 ± 0.55 punti di win rate
+[altri]
+speculativa vs nei colori, gap > 0             n= 463593 (141206 scelte)  effetto -0.94 ± 0.16 punti di win rate
+speculativa vs nei colori, gap > 2             n= 248817 (93523 scelte)  effetto -0.93 ± 0.20 punti di win rate
+speculativa vs nei colori, gap > 3             n= 162576 (67841 scelte)  effetto -0.94 ± 0.23 punti di win rate
+fixing vs nei colori, tutti                    n= 185075 (29270 scelte)  effetto -0.77 ± 0.29 punti di win rate
+fixing vs nei colori, migliore nei colori < +1 n= 131286 (27070 scelte)  effetto -0.88 ± 0.31 punti di win rate
+fixing vs nei colori, migliore nei colori < -1 n=  57372 (18055 scelte)  effetto -0.95 ± 0.40 punti di win rate
+
+## 5. Il motore attuale nelle stesse situazioni (draft dei giocatori forti)
+situazioni: 5738 in 282 draft
+
+speculativa, gap        n   forti  motore
+<0                   2379    9.1%    3.6%
+0-1                   610   20.2%   13.6%
+1-2                   551   23.2%   15.8%
+2-3                   504   32.1%   28.0%
+3-5                   629   33.9%   39.1%
+>5                   1013   72.2%   55.7%
+
+fixing, gap             n   forti  motore
+<0                    794    8.7%    3.1%
+0-1                   177   20.3%   19.8%
+1-2                    83   21.7%   37.3%
+2-3                    94   31.9%   62.8%
+3-5                    80   32.5%   60.0%
+>5                    109   56.0%   83.5%

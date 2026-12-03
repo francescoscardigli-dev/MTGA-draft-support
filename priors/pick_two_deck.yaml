@@ -1,22 +1,25 @@
 # Modello del mazzo generato da 'python -m draftbot fit-deck-model'. Non modificare a mano.
 # Contiene solo coefficienti e il profilo di qualita' di un mazzo tipico.
 format: pick_two
-intercept: -0.013926731812325786
+intercept: -0.02074113392411533
 coef:
-  mean_q: 2.0798768071608293
-  top3: 1.580891363281831
+  mean_q: 1.9647211043837542
+  top3: 1.6054273241303756
   arch: 0.0
-  n_le2: -8.056857425181544e-05
-  n_ge5: 0.002922257267289741
-  lands: -0.008870304778756033
-  splash: -0.024336658912536013
-  extra_colors: -0.0407707024996576
-  fix_2c: 0.0036526970518716236
-  fix_splash: 0.0006635095818438139
-  fix_3c: 0.004862182772688634
-  splash_cards: 9.547459407708208e-05
-  splash_two_pips: -0.0066737129659585285
-control_coef: 0.9397311071627844
+  n_le2: -0.0011769233816689316
+  n_ge5: 0.0020214508583390844
+  short2: -0.00524584514178637
+  n_inter: 0.004287379156031457
+  lands: -0.008766216361275508
+  splash: -0.02439040580605581
+  extra_colors: -0.04246974427551501
+  fix_2c: 0.0037262729906489896
+  fix_splash: 0.0007009258849469046
+  fix_3c: 0.004768249826999121
+  splash_cards: -0.002641282241627852
+  splash_two_pips: -0.00790044930716225
+  splash_inter: 0.004477226936585094
+control_coef: 0.9378930772091715
 profile:
 - 0.05032885757552444
 - 0.03845248024378442
@@ -48,20 +51,20 @@ train_sets:
 - MSH
 n_decks: 131381
 as_of: null
-fitted_at: '2026-11-28'
+fitted_at: '2026-11-29'
 notes:
 - win rate per partita, pesi = partite
 - 'profilo: mazzi a 2 colori dei giocatori >= 0.58'
-- 'arch: coefficiente stimato -0.586 < 0, fissato a 0 (gia'' nella qualita'')'
+- 'arch: coefficiente stimato -0.613 < 0, fissato a 0 (gia'' nella qualita'')'
 type_share:
   2c: 0.44706406567891027
   splash: 0.33223336451820235
   3c: 0.2207025698028873
 lambdas:
-- 480.0
-- 380.0
-- 320.0
-- 280.0
+- 500.0
+- 400.0
+- 340.0
+- 300.0
 - 220.0
 - 200.0
 - 180.0

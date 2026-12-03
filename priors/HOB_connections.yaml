@@ -1,0 +1,1960 @@
+# Connessioni tra carte generate da 'python -m draftbot connections'. Non modificare a mano:
+# i temi si correggono in sets/<SET>.tags.yaml e poi si rigenera questo file.
+set_code: HOB
+source_format: premier
+as_of: null
+pair_dev:
+  Along the Crooked Way:
+    BG: 0.00108
+    UB: -0.00133
+  An Unexpected Party // At the Door:
+    BR: -0.00505
+    UG: -0.00559
+    WR: 0.00884
+    WU: -0.00536
+  Attercop:
+    RG: -0.0021
+  Azog, Moria's Ruin:
+    BR: -0.00269
+    UB: 0.00492
+  Balin, Loremaster:
+    BR: -0.00744
+    WR: 0.00429
+  Bard the Bowman:
+    UB: -0.00486
+    UG: -0.01034
+    UR: -0.00387
+    WR: -0.00399
+    WU: 0.00197
+  Bard's Company:
+    UB: -0.00715
+    UG: -0.00492
+    UR: -0.00515
+    WR: -0.01036
+    WU: 0.00568
+  Bejeweled Warg:
+    RG: 0.00231
+    UG: -0.00145
+  Belladonna Took:
+    WR: -0.0015
+    WU: 0.00101
+  Beorn the Fierce:
+    BG: 0.00323
+    UG: -0.00506
+  Beorn's Hospitality:
+    BG: -0.0055
+    RG: -0.00188
+    UG: 0.00874
+  Beorn, Reluctant Host // Till and Tend:
+    BG: 0.00673
+    RG: -0.00375
+    UG: -0.00741
+    WG: -0.00356
+  Bifur, Melodic Rider:
+    BR: -0.0107
+    WR: 0.00725
+    WU: -0.01638
+  Bilbo Baggins, Burglar // Take a Glance:
+    UB: 0.00204
+    UG: -0.00741
+    UR: -0.00809
+    WU: 0.00268
+  Bilbo's Deadly Slice:
+    BG: -0.00293
+    BR: 0.00196
+    UB: 0.0018
+    WB: -0.00139
+  Bilbo's Gambit:
+    WR: 0.00549
+    WU: -0.00572
+  Bilbo, Luckwearer // Burglar's Plot:
+    UB: -0.00914
+    UG: -0.00774
+    UR: -0.00215
+    WU: 0.00524
+  Bilbo, Thief in the Night:
+    UG: 0.0014
+    UR: 0.0011
+    WU: -0.00105
+  Bofur, Reliable Guardian // Concerted Care:
+    WB: -0.00382
+  Bolg of the North:
+    BG: -0.00436
+    BR: 0.00161
+    WR: -0.00739
+  Bombur, Gentle Dreamer:
+    BR: -0.01644
+    RG: 0.00158
+    UR: -0.00126
+    WR: 0.00677
+  Bothersome Noisemaker:
+    BR: 0.00197
+    RG: 0.00157
+    UR: -0.00396
+    WR: -0.00371
+  Boughside Wanderers:
+    BG: -0.00968
+    RG: -0.00723
+    UG: 0.01266
+    WG: 0.00129
+  Burn, Burn, Tree and Fern:
+    BG: -0.01439
+    BR: 0.00296
+    RG: 0.00145
+    WU: -0.00717
+  Cantankerous Keepers:
+    BG: -0.00511
+    UG: 0.00294
+  Celebrate the Mountain-king:
+    BG: -0.00736
+    BR: -0.00714
+    UG: 0.00764
+    WG: 0.00586
+    WR: -0.00715
+    WU: 0.00481
+  Chief Warg's Company:
+    BG: 0.01425
+    BR: -0.02605
+    UB: -0.01182
+  Confusticate and Bebother:
+    UB: 0.00999
+    UG: -0.0053
+    UR: 0.00484
+    WU: -0.00165
+  Crude Bent Blade:
+    BR: 0.00386
+    UB: -0.00662
+    UG: -0.003
+    WR: -0.01492
+    WU: -0.01303
+  Dancing from Dark to Dawn:
+    BG: -0.01073
+    UG: 0.01329
+  Desert Were-Worm:
+    BR: 0.00461
+    WR: -0.00487
+  Desolation Prowler:
+    BG: 0.00636
+    UB: -0.01041
+    WB: -0.00956
+  Desolation of Smaug:
+    BR: 0.00111
+    WR: -0.00148
+  Dori, Bearer of Friends:
+    BR: 0.00177
+    RG: -0.00391
+    UR: -0.00268
+  Down in the Valley:
+    BG: -0.01241
+    UG: 0.01105
+  Down, Down to Goblin-town:
+    BG: 0.00205
+    BR: -0.00143
+    UB: -0.00468
+    WB: 0.00959
+  Dreaded Bat-Cloud:
+    BR: 0.00127
+    UB: -0.0063
+    WB: 0.00181
+  Duskwatch Hunter:
+    BG: 0.00381
+    UB: -0.00882
+    UG: -0.01288
+    WB: -0.00204
+  Dwalin, Weaponmaster:
+    BR: -0.00486
+    WB: 0.00455
+    WR: 0.00673
+    WU: -0.01157
+  Dwarven Mattock:
+    BR: -0.01567
+    WR: 0.00504
+    WU: -0.00971
+  Dwarven Mauler:
+    BR: 0.0035
+    RG: -0.00273
+    UR: -0.00393
+    WR: -0.00133
+  Dwarven Provisioner:
+    WB: -0.00109
+    WR: -0.00453
+    WU: 0.00484
+  Dwarven Shortsword:
+    WB: -0.00213
+    WG: 0.00127
+    WR: 0.00432
+    WU: -0.01543
+  Dáin Ironfoot:
+    BR: -0.00106
+    UR: 0.00139
+  Dáin, Lord of the Iron Hills:
+    WB: 0.00274
+    WR: 0.00591
+    WU: -0.01125
+  Eagle of the Great Shelf:
+    WR: 0.01497
+    WU: -0.00959
+  Eagle's Rescue:
+    UB: -0.01179
+    UG: -0.00871
+    UR: -0.00861
+    WB: -0.00905
+    WR: -0.0055
+    WU: 0.00812
+  Elrond, Moon-Reader:
+    UB: -0.00249
+    UG: 0.00685
+    WU: -0.00481
+  Elven Passage:
+    BG: 0.00232
+    BR: -0.008
+    UB: -0.00482
+    UG: 0.01097
+    WR: -0.00443
+  Elven Raft-Steerer:
+    UG: 0.00883
+    WU: -0.01394
+  Elvenking's Halls:
+    BG: -0.01453
+    UG: 0.00325
+    UR: 0.00381
+    WU: 0.00415
+  Elvenking's Harper:
+    UB: -0.00137
+    UG: 0.00421
+    WU: -0.00289
+  Enchanted River's Grasp:
+    BG: -0.00657
+    UB: 0.00319
+    UG: 0.00253
+    UR: 0.00118
+    WU: -0.00134
+  Esgaroth Garrison:
+    WB: -0.00312
+    WR: -0.00664
+    WU: 0.00231
+  Fearsome Goblin Pair:
+    BG: 0.00268
+    BR: -0.00145
+    UB: 0.00444
+    WB: -0.00122
+  Front Porch Sentries:
+    BG: -0.0058
+    UB: 0.01273
+    WB: -0.00214
+  Fíli the Pathfinder:
+    BR: -0.00628
+    WB: -0.00457
+    WR: 0.01708
+    WU: -0.02068
+  Galion, Elvenking's Butler:
+    BG: -0.0043
+    RG: 0.00749
+    UG: 0.00326
+  Gandalf, Goblins' Bane // Flameshape:
+    BR: 0.00274
+    UR: -0.00613
+  Gandalf, Spark Starter:
+    RG: 0.00399
+    UR: 0.00355
+    WR: -0.00345
+  Gandalf, Wandering Wizard:
+    UB: -0.00402
+    UG: 0.00732
+    UR: 0.00123
+    WU: -0.00292
+  Gathering of Darkness:
+    BG: 0.01789
+    BR: -0.01375
+    UB: 0.0055
+    WB: 0.00481
+  Giant's Boulder:
+    BG: 0.00357
+    RG: 0.00851
+    UB: 0.00171
+    UG: 0.00651
+    UR: 0.00316
+    WB: 0.00112
+    WR: -0.01139
+    WU: -0.00937
+  Gigantic Big Bear:
+    BG: -0.00445
+    UG: 0.00622
+  Glóin the Mighty // Easy Pickings:
+    BR: -0.00166
+    RG: 0.00361
+    UR: 0.00585
+  Gnashing of Teeth:
+    BG: -0.01221
+    BR: 0.00304
+    UB: 0.01331
+    WB: 0.01379
+  Goblin Plate Mail:
+    BG: -0.00666
+    BR: 0.00331
+    RG: 0.00569
+    UR: -0.01465
+    WB: 0.00163
+  Goblin-town:
+    BR: 0.00144
+    RG: -0.00249
+    UB: 0.00378
+    WB: 0.0012
+    WR: -0.01365
+  Goblin-town Flunkies:
+    BR: -0.00222
+    WR: 0.01068
+  Gollum the Abandoned:
+    BG: -0.00357
+    BR: 0.0014
+    UB: -0.00774
+    WB: 0.01227
+  Gollum, Riddle Master:
+    BG: 0.0051
+    UB: -0.00381
+    WB: -0.00238
+  Great Fierce Bee:
+    BR: 0.00161
+    UB: -0.00302
+    WB: -0.0013
+  Great Gilded Boat:
+    BG: -0.00589
+    BR: -0.00873
+    UB: 0.00621
+    UG: -0.0049
+    UR: 0.00476
+    WR: -0.00458
+    WU: 0.00276
+  Great Ugly-Looking Goblin // Clap! Snap!:
+    BG: 0.00828
+    BR: -0.00457
+  Guardian of the Halls:
+    BG: -0.00626
+    UG: 0.00671
+  Gundabad Opportunist:
+    BR: 0.0026
+    RG: -0.00292
+    UR: -0.01057
+    WR: -0.0037
+  Head of the Hunt:
+    BR: 0.00186
+    UB: -0.00275
+    WB: -0.00113
+  Hobbit Hole:
+    BG: 0.00598
+    BR: 0.00194
+    RG: -0.00373
+    UB: 0.00989
+    UG: 0.00177
+    UR: -0.00289
+    WB: 0.00422
+    WG: 0.0062
+    WR: -0.0124
+    WU: -0.00507
+  Inside Information:
+    BG: -0.00373
+    BR: 0.00335
+  Iron Hills:
+    BR: -0.00443
+    UR: -0.01123
+    WB: -0.00191
+    WR: 0.00303
+    WU: -0.00581
+  Iron Hills Blacksmith:
+    WB: 0.00594
+    WG: 0.00116
+    WR: 0.00284
+    WU: -0.006
+  Key to the Side-Door:
+    BR: -0.00316
+    WR: 0.00215
+  Kíli the Resourceful:
+    BR: -0.00311
+    WB: -0.00376
+    WR: 0.01429
+    WU: -0.02905
+  Lake-town:
+    UB: 0.00149
+    UG: 0.00486
+    UR: 0.00272
+    WB: -0.00397
+    WR: -0.00519
+  Lake-town Lookout:
+    WB: 0.0084
+    WR: -0.00425
+  Lake-town Mariners // Gone Fishing:
+    UB: -0.00829
+    UG: 0.01206
+    UR: 0.00242
+    WU: -0.00581
+  Lake-town Toymaker:
+    WR: -0.01171
+    WU: 0.00263
+  Lakeshore Apothecary:
+    UB: -0.01098
+    UG: -0.01268
+    UR: -0.00598
+    WU: 0.00487
+  Large Bear:
+    BG: 0.00158
+    BR: -0.0035
+    RG: -0.00182
+    WB: 0.00304
+  Little Bear:
+    RG: -0.00108
+    WG: -0.00108
+  Long Lake Nuisance:
+    UB: 0.00234
+    UG: -0.00475
+    UR: 0.00689
+  Long-Bodied Grey Dog:
+    BG: 0.00486
+    BR: 0.0036
+    RG: -0.00256
+    UB: -0.00287
+    UG: -0.0014
+    UR: -0.0049
+    WR: 0.00404
+    WU: -0.0086
+  Magnificent End:
+    BR: -0.00678
+    UG: 0.00123
+    WB: 0.00441
+    WG: 0.00183
+    WR: -0.00342
+    WU: 0.00226
+  Master's Councillors:
+    UB: -0.00348
+    UG: -0.0132
+    WU: 0.00342
+  Mirkwood:
+    BG: 0.00368
+    BR: -0.01188
+    RG: -0.00368
+    UB: 0.00236
+    UG: -0.0057
+    WB: -0.00221
+  Mirkwood Meditator:
+    UG: 0.00396
+    WU: -0.0053
+  Mirkwood Nurturer:
+    BG: 0.00513
+    BR: -0.00433
+    RG: 0.00365
+    UB: 0.01194
+    UG: -0.01538
+    UR: -0.00818
+    WG: 0.01131
+    WU: 0.00116
+  Mirkwood Pathmaker:
+    BR: -0.00342
+    RG: 0.00456
+    UG: 0.00325
+    WG: -0.00317
+    WU: -0.0092
+  Misty Mountains Raider:
+    BG: -0.0101
+    BR: 0.00401
+    RG: 0.00212
+    UR: 0.00788
+    WR: -0.00693
+    WU: -0.00714
+  Moment of Glory:
+    WB: -0.00895
+    WR: -0.02544
+    WU: 0.01719
+  Most Decrepit Old Bird // Speak Secrets:
+    UB: 0.00609
+    UG: -0.00917
+    UR: -0.00116
+    WU: 0.00188
+  My Precious // Allure of Power:
+    BG: -0.00888
+    BR: 0.00978
+    UB: 0.01
+    UG: -0.00309
+    WU: -0.01275
+  Nasty Little Rabbit:
+    BG: 0.00311
+    RG: -0.00167
+    UG: -0.00719
+    WG: -0.00488
+  Nighthowl Pursuer:
+    BG: 0.00171
+    BR: 0.00145
+    UB: -0.00743
+    WB: -0.00688
+  Nori, Teller of Tales:
+    RG: -0.00306
+    UR: -0.00119
+    WB: 0.00116
+    WR: 0.00163
+    WU: -0.00315
+  Old Fat Spider:
+    BG: 0.00172
+    UG: -0.00213
+    WG: -0.00218
+  Old Fat Spider Can't See Me:
+    UB: -0.00707
+    UG: -0.0114
+    WU: 0.00772
+  Old Thrush:
+    BG: 0.00262
+    BR: -0.00756
+    RG: 0.0046
+    UB: 0.008
+    UG: 0.00578
+    UR: 0.00254
+    WB: 0.00766
+    WR: -0.00443
+    WU: -0.00699
+  Orcrist, Goblin-cleaver:
+    BG: -0.0027
+    BR: -0.01028
+    UG: -0.00248
+    WR: 0.01263
+  Ordinary Bear:
+    BG: 0.00206
+    RG: -0.00136
+    UG: -0.00711
+  Ori, Keeper of Songs:
+    WB: 0.00105
+    WG: -0.00451
+    WR: 0.00599
+    WU: -0.01983
+  Patient Instructor:
+    UG: -0.00288
+    UR: 0.00103
+    WB: 0.00565
+    WG: -0.00169
+    WR: -0.00658
+    WU: 0.00163
+  Pinecone Strike:
+    BG: -0.00852
+    BR: 0.00607
+    RG: -0.00396
+    UR: 0.0058
+    WR: -0.0089
+    WU: -0.00178
+  Plunder the Trollshaws:
+    UG: -0.0101
+    UR: -0.0021
+    WU: 0.00286
+  Quarrel:
+    BG: 0.00389
+    BR: -0.01359
+    RG: -0.00344
+    UG: -0.00357
+    WG: -0.00553
+  Radagast of Rhosgobel:
+    BG: 0.00251
+    UG: -0.00313
+  Rage into the Valley:
+    BG: 0.00249
+    BR: -0.00231
+    UB: 0.00183
+    WB: 0.00814
+  Ragged Short Spear:
+    BR: -0.00178
+    RG: 0.00505
+    UR: -0.00796
+    WR: 0.00259
+  Ravenhill Flock:
+    UB: -0.00124
+    UG: -0.00648
+    UR: -0.00308
+    WU: 0.00342
+  Ravening Warg:
+    BG: 0.0034
+    UB: -0.00388
+    WB: -0.00952
+  Reverent Howl:
+    BG: 0.00637
+    BR: -0.00498
+    WB: -0.00215
+  Rhovanion Rampager:
+    BG: -0.00359
+    BR: 0.00166
+    WB: 0.00228
+  Riddles in the Dark:
+    UB: 0.00249
+    UG: 0.00134
+    WU: -0.00292
+  Roads Go Ever, Ever On:
+    WB: -0.00855
+    WR: 0.00352
+  Roll-Roll-Roll-Roll:
+    UG: 0.00361
+    WU: -0.00353
+  Settle the Wreckage:
+    WB: -0.00518
+    WR: -0.00904
+    WU: 0.00793
+  Silvan Reveler:
+    BG: -0.00451
+    UG: 0.00358
+    WU: -0.00881
+  Smaug the Magnificent:
+    BR: 0.00358
+    UR: -0.00594
+  Smaug's Fury:
+    BR: -0.00364
+    WR: 0.00459
+  Smaug, Wicked Worm:
+    BG: -0.00558
+    BR: 0.00207
+  Smaug, the Great Calamity // Spew Flame:
+    BR: 0.00178
+    UR: 0.00762
+    WR: -0.00442
+  Snowslope Hunter:
+    RG: 0.00101
+    WR: 0.00205
+  Sound the Trumpets:
+    UG: -0.00259
+    UR: 0.01363
+    WU: -0.00278
+  Sting, Bilbo's Sword:
+    BG: -0.00198
+    BR: 0.00428
+    WR: -0.00162
+  Stir Up Trouble:
+    BG: -0.00925
+    BR: 0.00239
+    UB: 0.01209
+    WB: 0.00319
+    WR: -0.00167
+  Stone by Sunlight:
+    BR: -0.00482
+    UG: -0.00194
+    UR: 0.00373
+    WB: -0.00487
+    WG: -0.00342
+    WR: 0.00216
+  Stone-Giant of High Pass:
+    BR: 0.00322
+    RG: 0.00405
+    UR: 0.00418
+    WR: -0.0083
+  Stony-Voiced Goblins:
+    BG: -0.00272
+    UB: 0.00599
+  The Arkenstone // Seek the Heart:
+    BG: -0.00448
+    BR: -0.01386
+    UB: 0.00914
+    UG: -0.00366
+    WR: 0.00162
+    WU: 0.01073
+  The Black Arrow:
+    BG: -0.00206
+    BR: 0.01147
+    UG: -0.00276
+    WR: 0.00261
+    WU: -0.01583
+  The Chief Warg:
+    BG: 0.00286
+    BR: -0.01233
+    UG: -0.00439
+  The Eagles Are Coming!:
+    BR: -0.00737
+    WB: -0.00272
+    WR: -0.00957
+    WU: 0.00934
+  The Great Goblin:
+    BG: -0.01523
+    BR: 0.00694
+    WR: -0.00641
+  The Lonely Mountain:
+    BR: -0.00129
+    UR: -0.00207
+    WR: 0.00193
+  The Lord of the Eagles:
+    UB: -0.00684
+    WU: 0.00353
+  The Master of Lake-town:
+    BG: 0.00371
+    UB: -0.00579
+  The Misty Mountains Cold:
+    BR: 0.00135
+    WR: -0.00166
+  The Mountain-king's Return:
+    BR: -0.01673
+    UB: 0.00334
+    UG: 0.00734
+    UR: 0.00607
+    WB: -0.01385
+    WG: -0.00477
+    WU: 0.00287
+  The Notary Hobbits:
+    BG: -0.00794
+    UG: 0.00762
+  The Queen of Dale:
+    WR: 0.00419
+    WU: -0.00307
+  The Sackville-Bagginses:
+    BG: -0.00505
+    UB: 0.0022
+    WB: 0.00491
+  Thorin's Last Stand:
+    WR: -0.00153
+    WU: 0.00179
+  Thorin, Mountain-king:
+    BR: 0.01045
+    WR: -0.00925
+  Thranduil's Company:
+    BG: -0.02017
+    UB: -0.00121
+    UG: 0.01498
+    WU: -0.00506
+  Thranduil's Decree:
+    UG: -0.00585
+    WU: 0.00363
+  Thranduil, Sindarin Liege // Silvan Rally:
+    BG: -0.01074
+    RG: -0.00226
+    UB: -0.00123
+    UG: 0.01575
+    UR: 0.00465
+    WG: 0.00402
+    WU: -0.01068
+  Thranduil, the Elvenking:
+    BG: 0.00158
+    UG: -0.00128
+  Thrór's Map:
+    BG: 0.00316
+    BR: -0.00359
+    RG: -0.0033
+    UB: 0.01696
+    UG: -0.00461
+    UR: 0.00562
+    WB: -0.00407
+    WR: -0.01095
+    WU: 0.00194
+  Tidings of War:
+    RG: -0.0045
+    UR: -0.0019
+    WR: -0.00153
+  Tom, Bert, and William:
+    BG: 0.00923
+    BR: -0.00887
+    UB: -0.00357
+    UG: -0.01092
+  Troll Negotiations:
+    BG: 0.00203
+    UG: -0.0066
+    WG: 0.00781
+  Troop of Ponies:
+    BG: 0.00749
+    BR: -0.01388
+    RG: 0.00402
+    UB: -0.00295
+    UG: 0.00818
+    UR: 0.00309
+    WR: -0.00203
+    WU: -0.00459
+  Uneasy Partings:
+    UB: -0.00216
+    UR: 0.00882
+  Velvetwing Butterflies // Gaze in Wonder:
+    WB: 0.00826
+    WR: 0.01164
+    WU: -0.01544
+  Vow to Erebor:
+    WR: 0.00544
+    WU: -0.01994
+  Warg Tactics:
+    UG: 0.00147
+    WG: -0.00183
+  Wargling:
+    BG: 0.00245
+    UG: -0.011
+    WG: -0.00111
+  Well-Worn Spatula:
+    BG: 0.00141
+    BR: -0.00331
+    UG: -0.00116
+    WB: -0.00491
+    WR: 0.00641
+    WU: -0.01037
+  Wilderland Scrounger:
+    BG: 0.00365
+    UG: -0.00932
+  Wood Elves:
+    BG: -0.01133
+    RG: 0.00657
+    UG: 0.00955
+    WG: -0.00179
+  Woodland Weavemaster:
+    BG: -0.02764
+    RG: -0.00457
+    UG: 0.01392
+  Óin the Brave:
+    BR: -0.0061
+    RG: -0.00161
+    UR: 0.00945
+    WR: 0.00257
+payoffs:
+  Belladonna Took:
+  - theme: counters
+    enablers:
+    - Bard the Bowman
+    - Bejeweled Warg
+    - Beorn's Hospitality
+    - Bifur, Melodic Rider
+    - Dancing from Dark to Dawn
+    - Duskwatch Hunter
+    - Elvenking's Halls
+    - Goblin-town
+    - Gollum, Riddle Master
+    - Gollum, Silent Slinker // Meager Meal
+    - Guardian of the Halls
+    - Iron Hills
+    - Lake-town
+    - Lakeshore Apothecary
+    - Little Bear
+    - Mirkwood
+    - Mirkwood Nurturer
+    - Moment of Glory
+    - Nasty Little Rabbit
+    - Ravenhill Flock
+    - Rhovanion Rampager
+    - The Mountain-king's Return
+    - Thranduil's Company
+    - Troll Negotiations
+    - Warg Tactics
+    - Wilderland Scrounger
+    slope: 0.001554984948858392
+    e0: 3.7701398938736133
+    measured: true
+    raw_slope_iwd: 0.006333913117117168
+    z: 1.2636749131323426
+  Bilbo, Thief in the Night:
+  - theme: graveyard
+    enablers:
+    - Balin, Loremaster
+    - Bilbo, Luckwearer // Burglar's Plot
+    - Cantankerous Keepers
+    - Confusticate and Bebother
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Key to the Side-Door
+    - Most Decrepit Old Bird // Speak Secrets
+    - Ragged Short Spear
+    - Riddles in the Dark
+    - Silvan Reveler
+    - Thranduil, Sindarin Liege // Silvan Rally
+    - Thranduil, the Elvenking
+    - Thrór's Map
+    - Tom, Bert, and William
+    - Uncover the Moon-Letters
+    - Óin the Brave
+    slope: 0.0002018852811743487
+    e0: 1.994492427087245
+    measured: true
+    raw_slope_iwd: 0.003856321981447801
+    z: 0.4968961508507613
+  - theme: spells
+    enablers:
+    - An Unexpected Party // At the Door
+    - Beorn, Reluctant Host // Till and Tend
+    - Bilbo Baggins, Burglar // Take a Glance
+    - Bilbo's Deadly Slice
+    - Bilbo's Gambit
+    - Bilbo, Luckwearer // Burglar's Plot
+    - Bofur, Reliable Guardian // Concerted Care
+    - Confusticate and Bebother
+    - Desolation of Smaug
+    - Gandalf, Goblins' Bane // Flameshape
+    - Gathering of Darkness
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Glóin the Mighty // Easy Pickings
+    - Gnashing of Teeth
+    - Gollum, Silent Slinker // Meager Meal
+    - Great Ugly-Looking Goblin // Clap! Snap!
+    - Inside Information
+    - Lake-town Mariners // Gone Fishing
+    - Magnificent End
+    - Moment of Glory
+    - Most Decrepit Old Bird // Speak Secrets
+    - My Precious // Allure of Power
+    - Pinecone Strike
+    - Plunder the Trollshaws
+    - Quarrel
+    - Rage into the Valley
+    - Reverent Howl
+    - Riddles in the Dark
+    - Settle the Wreckage
+    - Smaug's Fury
+    - Smaug, the Great Calamity // Spew Flame
+    - Sound the Trumpets
+    - Stir Up Trouble
+    - Stone by Sunlight
+    - Supper for Spiders
+    - The Arkenstone // Seek the Heart
+    - The Eagles Are Coming!
+    - Thorin's Last Stand
+    - Thranduil's Decree
+    - Thranduil, Sindarin Liege // Silvan Rally
+    - Through the Forest Gate
+    - Tidings of War
+    - Troll Negotiations
+    - Uneasy Partings
+    - Velvetwing Butterflies // Gaze in Wonder
+    - Vow to Erebor
+    - Warg Tactics
+    slope: 0.001907975387083345
+    e0: 8.471898860933784
+    measured: true
+    raw_slope_iwd: 0.005730374740285262
+    z: 1.1547568763840521
+  Gathering of Darkness:
+  - theme: graveyard
+    enablers:
+    - Balin, Loremaster
+    - Bilbo, Luckwearer // Burglar's Plot
+    - Cantankerous Keepers
+    - Confusticate and Bebother
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Key to the Side-Door
+    - Most Decrepit Old Bird // Speak Secrets
+    - Ragged Short Spear
+    - Riddles in the Dark
+    - Silvan Reveler
+    - Thranduil, Sindarin Liege // Silvan Rally
+    - Thranduil, the Elvenking
+    - Thrór's Map
+    - Tom, Bert, and William
+    - Uncover the Moon-Letters
+    - Óin the Brave
+    slope: 0.0020297291262450553
+    e0: 0.7530425963488844
+    measured: true
+    raw_slope_iwd: 0.009497485712086966
+    z: 1.788872946124717
+  Gollum the Abandoned:
+  - theme: graveyard
+    enablers:
+    - Balin, Loremaster
+    - Bilbo, Luckwearer // Burglar's Plot
+    - Cantankerous Keepers
+    - Confusticate and Bebother
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Key to the Side-Door
+    - Most Decrepit Old Bird // Speak Secrets
+    - Ragged Short Spear
+    - Riddles in the Dark
+    - Silvan Reveler
+    - Thranduil, Sindarin Liege // Silvan Rally
+    - Thranduil, the Elvenking
+    - Thrór's Map
+    - Tom, Bert, and William
+    - Uncover the Moon-Letters
+    - Óin the Brave
+    slope: 0.0024342659303075317
+    e0: 0.72002845962291
+    measured: true
+    raw_slope_iwd: 0.010375564432721994
+    z: 2.0558423414763323
+  - theme: sacrifice
+    enablers:
+    - An Unexpected Party // At the Door
+    - Bard, King of Dale
+    - Bejeweled Warg
+    - Chief Warg's Company
+    - Dancing from Dark to Dawn
+    - Dori, Bearer of Friends
+    - Down in the Valley
+    - Dwarven Shortsword
+    - Dáin Ironfoot
+    - Fearsome Goblin Pair
+    - Front Porch Sentries
+    - Fíli the Pathfinder
+    - Gleaming Splendor
+    - Head of the Hunt
+    - Iron Hills Blacksmith
+    - Lake-town Lookout
+    - Long-Bodied Grey Dog
+    - Orcrist, Goblin-cleaver
+    - Rhovanion Rampager
+    - Smaug the Magnificent
+    - Smaug, Wicked Worm
+    - Stone-Giant of High Pass
+    - The Eagles Are Coming!
+    - The Lonely Mountain
+    - The Master of Lake-town
+    - The Misty Mountains Cold
+    - The Notary Hobbits
+    - The Sackville-Bagginses
+    - Thranduil, Sindarin Liege // Silvan Rally
+    slope: 0.0023704276864259344
+    e0: 2.338460250695796
+    measured: true
+    raw_slope_iwd: 0.005101145942032396
+    z: 1.727389168940813
+  Most Decrepit Old Bird // Speak Secrets:
+  - theme: graveyard
+    enablers:
+    - Balin, Loremaster
+    - Bilbo, Luckwearer // Burglar's Plot
+    - Cantankerous Keepers
+    - Confusticate and Bebother
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Key to the Side-Door
+    - Ragged Short Spear
+    - Riddles in the Dark
+    - Silvan Reveler
+    - Thranduil, Sindarin Liege // Silvan Rally
+    - Thranduil, the Elvenking
+    - Thrór's Map
+    - Tom, Bert, and William
+    - Uncover the Moon-Letters
+    - Óin the Brave
+    slope: 0.00010311190523429545
+    e0: 1.9226869455006337
+    measured: true
+    raw_slope_iwd: 0.0032463487621754456
+    z: 0.4237847189407076
+  The Mountain-king's Return:
+  - theme: graveyard
+    enablers:
+    - Balin, Loremaster
+    - Bilbo, Luckwearer // Burglar's Plot
+    - Cantankerous Keepers
+    - Confusticate and Bebother
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Key to the Side-Door
+    - Most Decrepit Old Bird // Speak Secrets
+    - Ragged Short Spear
+    - Riddles in the Dark
+    - Silvan Reveler
+    - Thranduil, Sindarin Liege // Silvan Rally
+    - Thranduil, the Elvenking
+    - Thrór's Map
+    - Tom, Bert, and William
+    - Uncover the Moon-Letters
+    - Óin the Brave
+    slope: 0.0005219380592420525
+    e0: 1.5249056337531308
+    measured: true
+    raw_slope_iwd: 0.0018960942458025095
+    z: 0.5333488723107492
+  Attercop:
+  - theme: lands
+    enablers:
+    - Beorn, Reluctant Host // Till and Tend
+    - Down in the Valley
+    - Elven Passage
+    - Hobbit Hole
+    - Old Thrush
+    - Thranduil's Company
+    - Thrór's Map
+    - Troop of Ponies
+    slope: 0.002876606944461654
+    e0: 1.4785415609636614
+    measured: true
+    raw_slope_iwd: 0.005136438223216563
+    z: 1.6447973800216338
+  Beorn's Hospitality:
+  - theme: lands
+    enablers:
+    - Beorn, Reluctant Host // Till and Tend
+    - Down in the Valley
+    - Elven Passage
+    - Hobbit Hole
+    - Old Thrush
+    - Thranduil's Company
+    - Thrór's Map
+    - Troop of Ponies
+    slope: 0.003290944438642755
+    e0: 1.6357749378162794
+    measured: true
+    raw_slope_iwd: 0.008001224579359065
+    z: 1.6976654013549215
+  Boughside Wanderers:
+  - theme: lands
+    enablers:
+    - Beorn, Reluctant Host // Till and Tend
+    - Down in the Valley
+    - Elven Passage
+    - Hobbit Hole
+    - Old Thrush
+    - Thranduil's Company
+    - Thrór's Map
+    - Troop of Ponies
+    slope: 0.0025877167140982357
+    e0: 1.8214910510025568
+    measured: true
+    raw_slope_iwd: 0.00523733067426625
+    z: 1.2935163143870947
+  Dancing from Dark to Dawn:
+  - theme: lands
+    enablers:
+    - Beorn, Reluctant Host // Till and Tend
+    - Down in the Valley
+    - Elven Passage
+    - Hobbit Hole
+    - Old Thrush
+    - Thranduil's Company
+    - Thrór's Map
+    - Troop of Ponies
+    slope: 0.0046107740133636155
+    e0: 1.7808749516066589
+    measured: true
+    raw_slope_iwd: 0.01734854069449595
+    z: 2.313082965871763
+  Down in the Valley:
+  - theme: lands
+    enablers:
+    - Beorn, Reluctant Host // Till and Tend
+    - Elven Passage
+    - Hobbit Hole
+    - Old Thrush
+    - Thranduil's Company
+    - Thrór's Map
+    - Troop of Ponies
+    slope: 0.003928563024681932
+    e0: 1.784643435980551
+    measured: true
+    raw_slope_iwd: 0.011675581840858897
+    z: 1.6537813209920595
+  Elven Raft-Steerer:
+  - theme: lands
+    enablers:
+    - Beorn, Reluctant Host // Till and Tend
+    - Down in the Valley
+    - Elven Passage
+    - Hobbit Hole
+    - Old Thrush
+    - Thranduil's Company
+    - Thrór's Map
+    - Troop of Ponies
+    slope: 0.0014298725559651014
+    e0: 1.89797236213354
+    measured: true
+    raw_slope_iwd: -0.002464860547243437
+    z: -0.3335571639931276
+  Mirkwood Meditator:
+  - theme: lands
+    enablers:
+    - Beorn, Reluctant Host // Till and Tend
+    - Down in the Valley
+    - Elven Passage
+    - Hobbit Hole
+    - Old Thrush
+    - Thranduil's Company
+    - Thrór's Map
+    - Troop of Ponies
+    slope: 0.0014919769494300549
+    e0: 1.9361702127659575
+    measured: true
+    raw_slope_iwd: -0.009704828896764895
+    z: -0.8503062213030773
+  Silvan Reveler:
+  - theme: lands
+    enablers:
+    - Beorn, Reluctant Host // Till and Tend
+    - Down in the Valley
+    - Elven Passage
+    - Hobbit Hole
+    - Old Thrush
+    - Thranduil's Company
+    - Thrór's Map
+    - Troop of Ponies
+    slope: 0.0016160944520916005
+    e0: 2.1432256677594452
+    measured: true
+    raw_slope_iwd: 0.0007376073039885006
+    z: 0.14485958267941274
+  Thranduil's Company:
+  - theme: lands
+    enablers:
+    - Beorn, Reluctant Host // Till and Tend
+    - Down in the Valley
+    - Elven Passage
+    - Hobbit Hole
+    - Old Thrush
+    - Thrór's Map
+    - Troop of Ponies
+    slope: 0.002968442849937787
+    e0: 1.8252993167429323
+    measured: true
+    raw_slope_iwd: 0.005826148889627588
+    z: 0.9953348398096127
+  Thranduil, Sindarin Liege // Silvan Rally:
+  - theme: lands
+    enablers:
+    - Beorn, Reluctant Host // Till and Tend
+    - Down in the Valley
+    - Elven Passage
+    - Hobbit Hole
+    - Old Thrush
+    - Thranduil's Company
+    - Thrór's Map
+    - Troop of Ponies
+    slope: 0.006195227375592
+    e0: 1.6271985725210298
+    measured: true
+    raw_slope_iwd: 0.014363205422821443
+    z: 4.005108798493229
+  Bolg of the North:
+  - theme: sacrifice
+    enablers:
+    - An Unexpected Party // At the Door
+    - Bard, King of Dale
+    - Bejeweled Warg
+    - Chief Warg's Company
+    - Dancing from Dark to Dawn
+    - Dori, Bearer of Friends
+    - Down in the Valley
+    - Dwarven Shortsword
+    - Dáin Ironfoot
+    - Fearsome Goblin Pair
+    - Front Porch Sentries
+    - Fíli the Pathfinder
+    - Gleaming Splendor
+    - Head of the Hunt
+    - Iron Hills Blacksmith
+    - Lake-town Lookout
+    - Long-Bodied Grey Dog
+    - Orcrist, Goblin-cleaver
+    - Rhovanion Rampager
+    - Smaug the Magnificent
+    - Smaug, Wicked Worm
+    - Stone-Giant of High Pass
+    - The Eagles Are Coming!
+    - The Lonely Mountain
+    - The Master of Lake-town
+    - The Misty Mountains Cold
+    - The Notary Hobbits
+    - The Sackville-Bagginses
+    - Thranduil, Sindarin Liege // Silvan Rally
+    slope: 0.003017356137789209
+    e0: 2.7704465629703963
+    measured: true
+    raw_slope_iwd: 0.007050780347292947
+    z: 2.0445141244805347
+  My Precious // Allure of Power:
+  - theme: sacrifice
+    enablers:
+    - An Unexpected Party // At the Door
+    - Bard, King of Dale
+    - Bejeweled Warg
+    - Chief Warg's Company
+    - Dancing from Dark to Dawn
+    - Dori, Bearer of Friends
+    - Down in the Valley
+    - Dwarven Shortsword
+    - Dáin Ironfoot
+    - Fearsome Goblin Pair
+    - Front Porch Sentries
+    - Fíli the Pathfinder
+    - Gleaming Splendor
+    - Head of the Hunt
+    - Iron Hills Blacksmith
+    - Lake-town Lookout
+    - Long-Bodied Grey Dog
+    - Orcrist, Goblin-cleaver
+    - Rhovanion Rampager
+    - Smaug the Magnificent
+    - Smaug, Wicked Worm
+    - Stone-Giant of High Pass
+    - The Eagles Are Coming!
+    - The Lonely Mountain
+    - The Master of Lake-town
+    - The Misty Mountains Cold
+    - The Notary Hobbits
+    - The Sackville-Bagginses
+    - Thranduil, Sindarin Liege // Silvan Rally
+    slope: 0.0038949128529267222
+    e0: 2.507728781412992
+    measured: true
+    raw_slope_iwd: 0.011572110303905727
+    z: 2.041015871503697
+  Rhovanion Rampager:
+  - theme: sacrifice
+    enablers:
+    - An Unexpected Party // At the Door
+    - Bard, King of Dale
+    - Bejeweled Warg
+    - Chief Warg's Company
+    - Dancing from Dark to Dawn
+    - Dori, Bearer of Friends
+    - Down in the Valley
+    - Dwarven Shortsword
+    - Dáin Ironfoot
+    - Fearsome Goblin Pair
+    - Front Porch Sentries
+    - Fíli the Pathfinder
+    - Gleaming Splendor
+    - Head of the Hunt
+    - Iron Hills Blacksmith
+    - Lake-town Lookout
+    - Long-Bodied Grey Dog
+    - Orcrist, Goblin-cleaver
+    - Smaug the Magnificent
+    - Smaug, Wicked Worm
+    - Stone-Giant of High Pass
+    - The Eagles Are Coming!
+    - The Lonely Mountain
+    - The Master of Lake-town
+    - The Misty Mountains Cold
+    - The Notary Hobbits
+    - The Sackville-Bagginses
+    - Thranduil, Sindarin Liege // Silvan Rally
+    slope: 0.003618055930193605
+    e0: 2.0838569471346906
+    measured: true
+    raw_slope_iwd: 0.00975876698886172
+    z: 2.1595251694678104
+  Snowslope Hunter:
+  - theme: sacrifice
+    enablers:
+    - An Unexpected Party // At the Door
+    - Bard, King of Dale
+    - Bejeweled Warg
+    - Chief Warg's Company
+    - Dancing from Dark to Dawn
+    - Dori, Bearer of Friends
+    - Down in the Valley
+    - Dwarven Shortsword
+    - Dáin Ironfoot
+    - Fearsome Goblin Pair
+    - Front Porch Sentries
+    - Fíli the Pathfinder
+    - Gleaming Splendor
+    - Head of the Hunt
+    - Iron Hills Blacksmith
+    - Lake-town Lookout
+    - Long-Bodied Grey Dog
+    - Orcrist, Goblin-cleaver
+    - Rhovanion Rampager
+    - Smaug the Magnificent
+    - Smaug, Wicked Worm
+    - Stone-Giant of High Pass
+    - The Eagles Are Coming!
+    - The Lonely Mountain
+    - The Master of Lake-town
+    - The Misty Mountains Cold
+    - The Notary Hobbits
+    - The Sackville-Bagginses
+    - Thranduil, Sindarin Liege // Silvan Rally
+    slope: 0.0031128202823602
+    e0: 2.963640349503617
+    measured: true
+    raw_slope_iwd: 0.007084531109662658
+    z: 2.1305554622137644
+  Stir Up Trouble:
+  - theme: sacrifice
+    enablers:
+    - An Unexpected Party // At the Door
+    - Bard, King of Dale
+    - Bejeweled Warg
+    - Chief Warg's Company
+    - Dancing from Dark to Dawn
+    - Dori, Bearer of Friends
+    - Down in the Valley
+    - Dwarven Shortsword
+    - Dáin Ironfoot
+    - Fearsome Goblin Pair
+    - Front Porch Sentries
+    - Fíli the Pathfinder
+    - Gleaming Splendor
+    - Head of the Hunt
+    - Iron Hills Blacksmith
+    - Lake-town Lookout
+    - Long-Bodied Grey Dog
+    - Orcrist, Goblin-cleaver
+    - Rhovanion Rampager
+    - Smaug the Magnificent
+    - Smaug, Wicked Worm
+    - Stone-Giant of High Pass
+    - The Eagles Are Coming!
+    - The Lonely Mountain
+    - The Master of Lake-town
+    - The Misty Mountains Cold
+    - The Notary Hobbits
+    - The Sackville-Bagginses
+    - Thranduil, Sindarin Liege // Silvan Rally
+    slope: 0.004026814570692794
+    e0: 2.374691557784879
+    measured: true
+    raw_slope_iwd: 0.008414453189817601
+    z: 4.173004009538068
+  Stone-Giant of High Pass:
+  - theme: sacrifice
+    enablers:
+    - An Unexpected Party // At the Door
+    - Bard, King of Dale
+    - Bejeweled Warg
+    - Chief Warg's Company
+    - Dancing from Dark to Dawn
+    - Dori, Bearer of Friends
+    - Down in the Valley
+    - Dwarven Shortsword
+    - Dáin Ironfoot
+    - Fearsome Goblin Pair
+    - Front Porch Sentries
+    - Fíli the Pathfinder
+    - Gleaming Splendor
+    - Head of the Hunt
+    - Iron Hills Blacksmith
+    - Lake-town Lookout
+    - Long-Bodied Grey Dog
+    - Orcrist, Goblin-cleaver
+    - Rhovanion Rampager
+    - Smaug the Magnificent
+    - Smaug, Wicked Worm
+    - The Eagles Are Coming!
+    - The Lonely Mountain
+    - The Master of Lake-town
+    - The Misty Mountains Cold
+    - The Notary Hobbits
+    - The Sackville-Bagginses
+    - Thranduil, Sindarin Liege // Silvan Rally
+    slope: 0.0036848683156324668
+    e0: 3.052283859209477
+    measured: true
+    raw_slope_iwd: 0.009884015444715219
+    z: 2.242081968172434
+  The Sackville-Bagginses:
+  - theme: sacrifice
+    enablers:
+    - An Unexpected Party // At the Door
+    - Bard, King of Dale
+    - Bejeweled Warg
+    - Chief Warg's Company
+    - Dancing from Dark to Dawn
+    - Dori, Bearer of Friends
+    - Down in the Valley
+    - Dwarven Shortsword
+    - Dáin Ironfoot
+    - Fearsome Goblin Pair
+    - Front Porch Sentries
+    - Fíli the Pathfinder
+    - Gleaming Splendor
+    - Head of the Hunt
+    - Iron Hills Blacksmith
+    - Lake-town Lookout
+    - Long-Bodied Grey Dog
+    - Orcrist, Goblin-cleaver
+    - Rhovanion Rampager
+    - Smaug the Magnificent
+    - Smaug, Wicked Worm
+    - Stone-Giant of High Pass
+    - The Eagles Are Coming!
+    - The Lonely Mountain
+    - The Master of Lake-town
+    - The Misty Mountains Cold
+    - The Notary Hobbits
+    - Thranduil, Sindarin Liege // Silvan Rally
+    slope: 0.0009224732854663751
+    e0: 2.3341015031687005
+    measured: true
+    raw_slope_iwd: -0.00025004064220819893
+    z: -0.054670671970576505
+  Tom, Bert, and William:
+  - theme: sacrifice
+    enablers:
+    - An Unexpected Party // At the Door
+    - Bard, King of Dale
+    - Bejeweled Warg
+    - Chief Warg's Company
+    - Dancing from Dark to Dawn
+    - Dori, Bearer of Friends
+    - Down in the Valley
+    - Dwarven Shortsword
+    - Dáin Ironfoot
+    - Fearsome Goblin Pair
+    - Front Porch Sentries
+    - Fíli the Pathfinder
+    - Gleaming Splendor
+    - Head of the Hunt
+    - Iron Hills Blacksmith
+    - Lake-town Lookout
+    - Long-Bodied Grey Dog
+    - Orcrist, Goblin-cleaver
+    - Rhovanion Rampager
+    - Smaug the Magnificent
+    - Smaug, Wicked Worm
+    - Stone-Giant of High Pass
+    - The Eagles Are Coming!
+    - The Lonely Mountain
+    - The Master of Lake-town
+    - The Misty Mountains Cold
+    - The Notary Hobbits
+    - The Sackville-Bagginses
+    - Thranduil, Sindarin Liege // Silvan Rally
+    slope: 0.0019363254950545852
+    e0: 1.9276825969341749
+    measured: true
+    raw_slope_iwd: 0.0033039827627402243
+    z: 0.6306046579911572
+  Bothersome Noisemaker:
+  - theme: spells
+    enablers:
+    - An Unexpected Party // At the Door
+    - Beorn, Reluctant Host // Till and Tend
+    - Bilbo Baggins, Burglar // Take a Glance
+    - Bilbo's Deadly Slice
+    - Bilbo's Gambit
+    - Bilbo, Luckwearer // Burglar's Plot
+    - Bofur, Reliable Guardian // Concerted Care
+    - Confusticate and Bebother
+    - Desolation of Smaug
+    - Gandalf, Goblins' Bane // Flameshape
+    - Gathering of Darkness
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Glóin the Mighty // Easy Pickings
+    - Gnashing of Teeth
+    - Gollum, Silent Slinker // Meager Meal
+    - Great Ugly-Looking Goblin // Clap! Snap!
+    - Inside Information
+    - Lake-town Mariners // Gone Fishing
+    - Magnificent End
+    - Moment of Glory
+    - Most Decrepit Old Bird // Speak Secrets
+    - My Precious // Allure of Power
+    - Pinecone Strike
+    - Plunder the Trollshaws
+    - Quarrel
+    - Rage into the Valley
+    - Reverent Howl
+    - Riddles in the Dark
+    - Settle the Wreckage
+    - Smaug's Fury
+    - Smaug, the Great Calamity // Spew Flame
+    - Sound the Trumpets
+    - Stir Up Trouble
+    - Stone by Sunlight
+    - Supper for Spiders
+    - The Arkenstone // Seek the Heart
+    - The Eagles Are Coming!
+    - Thorin's Last Stand
+    - Thranduil's Decree
+    - Thranduil, Sindarin Liege // Silvan Rally
+    - Through the Forest Gate
+    - Tidings of War
+    - Troll Negotiations
+    - Uneasy Partings
+    - Velvetwing Butterflies // Gaze in Wonder
+    - Vow to Erebor
+    - Warg Tactics
+    slope: 0.0007599348262362577
+    e0: 7.396608126721763
+    measured: true
+    raw_slope_iwd: 0.0016344518190306288
+    z: 0.9128948393313367
+  Fíli the Pathfinder:
+  - theme: tokens
+    enablers:
+    - An Unexpected Party // At the Door
+    - Bard, King of Dale
+    - Bejeweled Warg
+    - Chief Warg's Company
+    - Dancing from Dark to Dawn
+    - Dori, Bearer of Friends
+    - Down in the Valley
+    - Dwarven Shortsword
+    - Dáin Ironfoot
+    - Gleaming Splendor
+    - Head of the Hunt
+    - Iron Hills Blacksmith
+    - Long-Bodied Grey Dog
+    - Orcrist, Goblin-cleaver
+    - Smaug the Magnificent
+    - Smaug, Wicked Worm
+    - Stone-Giant of High Pass
+    - The Eagles Are Coming!
+    - The Lonely Mountain
+    - The Misty Mountains Cold
+    - The Notary Hobbits
+    - The Sackville-Bagginses
+    - Thranduil, Sindarin Liege // Silvan Rally
+    slope: 0.003258115996225315
+    e0: 2.6516676250718803
+    measured: true
+    raw_slope_iwd: 0.011515552953546651
+    z: 3.031528398474159
+  - theme: type:Dwarf
+    enablers:
+    - Balin, Loremaster
+    - Bifur, Melodic Rider
+    - Bofur, Reliable Guardian // Concerted Care
+    - Bombur, Gentle Dreamer
+    - Dori, Bearer of Friends
+    - Dwalin, Weaponmaster
+    - Dwarven Mauler
+    - Dwarven Provisioner
+    - Dáin Ironfoot
+    - Dáin's Company
+    - Dáin, Lord of the Iron Hills
+    - Glóin the Mighty // Easy Pickings
+    - Iron Hills Blacksmith
+    - Iron Hills Stalwart
+    - Kíli the Resourceful
+    - Nori, Teller of Tales
+    - Ori, Keeper of Songs
+    - Thorin Oakenshield
+    - Thorin, Mountain-king
+    - Óin the Brave
+    slope: 0.005335552160724826
+    e0: 6.94867740080506
+    measured: true
+    raw_slope_iwd: 0.012044680728236761
+    z: 7.304588183649794
+  Orcrist, Goblin-cleaver:
+  - theme: tokens
+    enablers:
+    - An Unexpected Party // At the Door
+    - Bard, King of Dale
+    - Bejeweled Warg
+    - Chief Warg's Company
+    - Dancing from Dark to Dawn
+    - Dori, Bearer of Friends
+    - Down in the Valley
+    - Dwarven Shortsword
+    - Dáin Ironfoot
+    - Fíli the Pathfinder
+    - Gleaming Splendor
+    - Head of the Hunt
+    - Iron Hills Blacksmith
+    - Long-Bodied Grey Dog
+    - Smaug the Magnificent
+    - Smaug, Wicked Worm
+    - Stone-Giant of High Pass
+    - The Eagles Are Coming!
+    - The Lonely Mountain
+    - The Misty Mountains Cold
+    - The Notary Hobbits
+    - The Sackville-Bagginses
+    - Thranduil, Sindarin Liege // Silvan Rally
+    slope: 0.002168143062910125
+    e0: 2.2812352663837814
+    measured: true
+    raw_slope_iwd: 0.02556688063656792
+    z: 2.9352598057313095
+  Balin, Loremaster:
+  - theme: type:Dwarf
+    enablers:
+    - Bifur, Melodic Rider
+    - Bofur, Reliable Guardian // Concerted Care
+    - Bombur, Gentle Dreamer
+    - Dori, Bearer of Friends
+    - Dwalin, Weaponmaster
+    - Dwarven Mauler
+    - Dwarven Provisioner
+    - Dáin Ironfoot
+    - Dáin's Company
+    - Dáin, Lord of the Iron Hills
+    - Fíli the Pathfinder
+    - Glóin the Mighty // Easy Pickings
+    - Iron Hills Blacksmith
+    - Iron Hills Stalwart
+    - Kíli the Resourceful
+    - Nori, Teller of Tales
+    - Ori, Keeper of Songs
+    - Thorin Oakenshield
+    - Thorin, Mountain-king
+    - Óin the Brave
+    slope: 0.0025980346219275077
+    e0: 8.577790630422209
+    measured: true
+    raw_slope_iwd: 0.007194965182891856
+    z: 2.2075953671084236
+  Bifur, Melodic Rider:
+  - theme: type:Dwarf
+    enablers:
+    - Balin, Loremaster
+    - Bofur, Reliable Guardian // Concerted Care
+    - Bombur, Gentle Dreamer
+    - Dori, Bearer of Friends
+    - Dwalin, Weaponmaster
+    - Dwarven Mauler
+    - Dwarven Provisioner
+    - Dáin Ironfoot
+    - Dáin's Company
+    - Dáin, Lord of the Iron Hills
+    - Fíli the Pathfinder
+    - Glóin the Mighty // Easy Pickings
+    - Iron Hills Blacksmith
+    - Iron Hills Stalwart
+    - Kíli the Resourceful
+    - Nori, Teller of Tales
+    - Ori, Keeper of Songs
+    - Thorin Oakenshield
+    - Thorin, Mountain-king
+    - Óin the Brave
+    slope: 0.0010399156255452055
+    e0: 8.117428793554314
+    measured: true
+    raw_slope_iwd: 0.002311623178845217
+    z: 1.3718298956717174
+  Dwarven Mattock:
+  - theme: type:Dwarf
+    enablers:
+    - Balin, Loremaster
+    - Bifur, Melodic Rider
+    - Bofur, Reliable Guardian // Concerted Care
+    - Bombur, Gentle Dreamer
+    - Dori, Bearer of Friends
+    - Dwalin, Weaponmaster
+    - Dwarven Mauler
+    - Dwarven Provisioner
+    - Dáin Ironfoot
+    - Dáin's Company
+    - Dáin, Lord of the Iron Hills
+    - Fíli the Pathfinder
+    - Glóin the Mighty // Easy Pickings
+    - Iron Hills Blacksmith
+    - Iron Hills Stalwart
+    - Kíli the Resourceful
+    - Nori, Teller of Tales
+    - Ori, Keeper of Songs
+    - Thorin Oakenshield
+    - Thorin, Mountain-king
+    - Óin the Brave
+    slope: 0.0017078724540883967
+    e0: 9.5792103948026
+    measured: true
+    raw_slope_iwd: 0.0036543374435032997
+    z: 1.933881250070114
+  Kíli the Resourceful:
+  - theme: type:Dwarf
+    enablers:
+    - Balin, Loremaster
+    - Bifur, Melodic Rider
+    - Bofur, Reliable Guardian // Concerted Care
+    - Bombur, Gentle Dreamer
+    - Dori, Bearer of Friends
+    - Dwalin, Weaponmaster
+    - Dwarven Mauler
+    - Dwarven Provisioner
+    - Dáin Ironfoot
+    - Dáin's Company
+    - Dáin, Lord of the Iron Hills
+    - Fíli the Pathfinder
+    - Glóin the Mighty // Easy Pickings
+    - Iron Hills Blacksmith
+    - Iron Hills Stalwart
+    - Nori, Teller of Tales
+    - Ori, Keeper of Songs
+    - Thorin Oakenshield
+    - Thorin, Mountain-king
+    - Óin the Brave
+    slope: 0.0033053287342344785
+    e0: 8.130259623992838
+    measured: true
+    raw_slope_iwd: 0.007838060084549205
+    z: 3.6597346455005897
+  - theme: type:Equipment
+    enablers:
+    - Crude Bent Blade
+    - Dwarven Mattock
+    - Dwarven Shortsword
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Goblin Plate Mail
+    - My Precious // Allure of Power
+    - Orcrist, Goblin-cleaver
+    - Ragged Short Spear
+    - Sting, Bilbo's Sword
+    - The Black Arrow
+    - Well-Worn Spatula
+    - Wizard's Staff
+    slope: 0.003776991060206809
+    e0: 2.9769471799462845
+    measured: true
+    raw_slope_iwd: 0.010773336921758952
+    z: 2.4958920352999256
+  Elvenking's Halls:
+  - theme: type:Elf
+    enablers:
+    - Boughside Wanderers
+    - Cantankerous Keepers
+    - Elrond, Moon-Reader
+    - Elven Raft-Steerer
+    - Elvenking's Harper
+    - Galion, Elvenking's Butler
+    - Guardian of the Halls
+    - Mirkwood Meditator
+    - Mirkwood Nurturer
+    - Mirkwood Pathmaker
+    - Silvan Reveler
+    - Thranduil's Company
+    - Thranduil, Sindarin Liege // Silvan Rally
+    - Thranduil, the Elvenking
+    - Wood Elves
+    - Woodland Weavemaster
+    slope: 0.0011266620357891326
+    e0: 6.14221051209296
+    measured: true
+    raw_slope_iwd: 0.0020658337897954027
+    z: 1.332794212732357
+  Woodland Weavemaster:
+  - theme: type:Elf
+    enablers:
+    - Boughside Wanderers
+    - Cantankerous Keepers
+    - Elrond, Moon-Reader
+    - Elven Raft-Steerer
+    - Elvenking's Harper
+    - Galion, Elvenking's Butler
+    - Guardian of the Halls
+    - Mirkwood Meditator
+    - Mirkwood Nurturer
+    - Mirkwood Pathmaker
+    - Silvan Reveler
+    - Thranduil's Company
+    - Thranduil, Sindarin Liege // Silvan Rally
+    - Thranduil, the Elvenking
+    - Wood Elves
+    slope: 0.006834024895354976
+    e0: 7.756981132075472
+    measured: true
+    raw_slope_iwd: 0.015289572522909209
+    z: 5.705136355688172
+  Dwalin, Weaponmaster:
+  - theme: type:Equipment
+    enablers:
+    - Crude Bent Blade
+    - Dwarven Mattock
+    - Dwarven Shortsword
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Goblin Plate Mail
+    - My Precious // Allure of Power
+    - Orcrist, Goblin-cleaver
+    - Ragged Short Spear
+    - Sting, Bilbo's Sword
+    - The Black Arrow
+    - Well-Worn Spatula
+    - Wizard's Staff
+    slope: 0.006974375258207738
+    e0: 3.248228067412191
+    measured: true
+    raw_slope_iwd: 0.022369347492834573
+    z: 5.037392456287116
+  Iron Hills Stalwart:
+  - theme: type:Equipment
+    enablers:
+    - Crude Bent Blade
+    - Dwarven Mattock
+    - Dwarven Shortsword
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Goblin Plate Mail
+    - My Precious // Allure of Power
+    - Orcrist, Goblin-cleaver
+    - Ragged Short Spear
+    - Sting, Bilbo's Sword
+    - The Black Arrow
+    - Well-Worn Spatula
+    - Wizard's Staff
+    slope: 0.001518715035444034
+    e0: 3.425747003041689
+    measured: true
+    raw_slope_iwd: 0.0035329012864115275
+    z: 0.779196009776559
+  The Lonely Mountain:
+  - theme: type:Equipment
+    enablers:
+    - Crude Bent Blade
+    - Dwarven Mattock
+    - Dwarven Shortsword
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Goblin Plate Mail
+    - My Precious // Allure of Power
+    - Orcrist, Goblin-cleaver
+    - Ragged Short Spear
+    - Sting, Bilbo's Sword
+    - The Black Arrow
+    - Well-Worn Spatula
+    - Wizard's Staff
+    slope: 0.004849597522020501
+    e0: 3.138404533565824
+    measured: true
+    raw_slope_iwd: 0.015984358285885188
+    z: 3.4313026488426854
+  Thorin, Mountain-king:
+  - theme: type:Equipment
+    enablers:
+    - Crude Bent Blade
+    - Dwarven Mattock
+    - Dwarven Shortsword
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Goblin Plate Mail
+    - My Precious // Allure of Power
+    - Orcrist, Goblin-cleaver
+    - Ragged Short Spear
+    - Sting, Bilbo's Sword
+    - The Black Arrow
+    - Well-Worn Spatula
+    - Wizard's Staff
+    slope: 0.004597349227299954
+    e0: 3.5579130791307914
+    measured: true
+    raw_slope_iwd: 0.020508399883548797
+    z: 2.8629582470365422
+  Vow to Erebor:
+  - theme: type:Equipment
+    enablers:
+    - Crude Bent Blade
+    - Dwarven Mattock
+    - Dwarven Shortsword
+    - Glamdring, Foe-hammer // Gleam of Death
+    - Goblin Plate Mail
+    - My Precious // Allure of Power
+    - Orcrist, Goblin-cleaver
+    - Ragged Short Spear
+    - Sting, Bilbo's Sword
+    - The Black Arrow
+    - Well-Worn Spatula
+    - Wizard's Staff
+    slope: 0.0036199793573285064
+    e0: 3.3007151928347036
+    measured: true
+    raw_slope_iwd: 0.011187369910512316
+    z: 2.1846669021839804
+  Bard's Company:
+  - theme: type:Human
+    enablers:
+    - Bard the Bowman
+    - Bard, King of Dale
+    - Beorn, Reluctant Host // Till and Tend
+    - Esgaroth Garrison
+    - Lake-town Lookout
+    - Lake-town Mariners // Gone Fishing
+    - Lake-town Toymaker
+    - Lakeshore Apothecary
+    - Master's Councillors
+    - Patient Instructor
+    - The Master of Lake-town
+    - The Queen of Dale
+    slope: 0.002135534998758601
+    e0: 5.245050395968322
+    measured: true
+    raw_slope_iwd: 0.0041403806659943655
+    z: 1.688580994229301
+  Mirkwood:
+  - theme: type:Wolf
+    enablers:
+    - Bejeweled Warg
+    - Chief Warg's Company
+    - Desolation Prowler
+    - Duskwatch Hunter
+    - Head of the Hunt
+    - Nighthowl Pursuer
+    - Ravening Warg
+    - Rhovanion Rampager
+    - The Chief Warg
+    - Wargling
+    - Wilderland Scrounger
+    slope: 0.001440558735119532
+    e0: 4.623717693836978
+    measured: true
+    raw_slope_iwd: 0.0030285173280610003
+    z: 1.713927890860841
+tau: 0.012311214995616396
+notes:
+- 'qualita'' per coppia da HOB premier: 736 celle carta x coppia (>= 150 partite in
+  mano); correlazione giorni pari/dispari +0.31; tau 1.23 punti; restringimento medio
+  0.47'
+- 'payoff misurati in HOB premier: 64 (tema, payoff) con >= 3000 partite'
+fitted_at: '2026-11-28'

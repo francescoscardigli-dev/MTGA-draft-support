@@ -69,6 +69,8 @@ Piano: [`docs/plan.md`](docs/plan.md).
 - `sets/<CODICE>.yaml`: config del set; `sets/<CODICE>.tags.yaml`: tag dei temi (da rivedere a mano).
 - `formats/<nome>.yaml`: struttura del formato (tavolo, carte per pick, buste, passaggio).
 - `priors/`: modelli stimati (prior, valutatore di mazzo, wheel, sinergie per set), rigenerabili.
+- `samples/`: campione fisso di draft di giocatori forti per set e formato (dati 17Lands, CC BY 4.0), per
+  misurare le modifiche del motore sempre sugli stessi draft (`sample-check`).
 - `tags/themes.yaml`: regole generiche dei temi di sinergia.
 - `docs/`: piano, report delle fasi, guida, output delle verifiche (`docs/backtest/`).
 

@@ -5,6 +5,12 @@ Regressione lineare pesata (pesi = partite) della win rate del mazzo su:
   top3     qualita' media delle 3 magie migliori
   arch     win rate dell'archetipo (coppia di colori principali) rispetto alla media
   n_le2    carte non terra di costo <= 2;   n_ge5  carte non terra di costo >= 5
+  n_inter  carte di interazione (rimozioni e contromagie, engine/interaction.py): docs/interaction_report.md
+           mostra circa +0,6/0,7 punti per carta oltre la qualita', senza tetto fino a 7 o piu'
+  splash_inter  carte splashate che sono interazione (lo splash di una rimozione costa meno: circa +0,5)
+  short2   giocate da 2 mana mancanti sotto SHORT2_MIN (max(0, SHORT2_MIN - magie di costo 2)): effetto soglia
+           misurato in docs/curve_report.md (Pick Two circa -0,5 punti per giocata mancante; sopra 7 la curva
+           e' piatta; conta il totale delle magie da 2, non solo le creature)
   lands    terre - 17;   splash  1 se il mazzo ha uno splash;   extra_colors  colori principali oltre 2
   fix_2c, fix_splash, fix_3c   terre di fixing (non base, producono almeno 2 colori del mazzo, fino a 4)
            nei mazzi a 2 colori, con splash, a 3 colori (Fase 10: su 8 set e formati valgono +0,1/+1 punti
@@ -39,8 +45,9 @@ from ..paths import raw_dir
 from ..stats.prior import PRIORS_DIR
 from .book import CardBook
 
-FEATURES = ["mean_q", "top3", "arch", "n_le2", "n_ge5", "lands", "splash", "extra_colors",
-            "fix_2c", "fix_splash", "fix_3c", "splash_cards", "splash_two_pips"]
+FEATURES = ["mean_q", "top3", "arch", "n_le2", "n_ge5", "short2", "n_inter", "lands", "splash", "extra_colors",
+            "fix_2c", "fix_splash", "fix_3c", "splash_cards", "splash_two_pips", "splash_inter"]
+SHORT2_MIN = 6
 FIX_CAP = 4
 CONTROL = "player"
 DECK_SLOTS = 23
@@ -109,6 +116,7 @@ class CardArrays:
     mv: np.ndarray
     produces: list[str] = field(default_factory=list)
     pips: list[str] = field(default_factory=list)
+    inter: np.ndarray | None = None
 
     @classmethod
     def from_book(cls, names: list[str], book: CardBook) -> "CardArrays":
@@ -119,7 +127,8 @@ class CardArrays:
                    np.array([bool(c) and not c.is_land for c in cs]),
                    np.array([c.mv if c else 0.0 for c in cs]),
                    [(c.produces if c and c.is_land and not c.is_basic else "") for c in cs],
-                   [(c.pips if c and not c.is_land else "") for c in cs])
+                   [(c.pips if c and not c.is_land else "") for c in cs],
+                   np.array([bool(c and getattr(c, "interaction", False)) for c in cs], dtype=bool))
 
 
 def _topk_mean(D: np.ndarray, q: np.ndarray, mask: np.ndarray, k: int) -> np.ndarray:
@@ -144,6 +153,9 @@ def deck_matrix_features(D: np.ndarray, ca: CardArrays, main_colors: pd.Series, 
     f["arch"] = [book.arch_delta.get(m, 0.0) for m in mc]
     f["n_le2"] = D[:, ca.spell & (ca.mv <= 2)].sum(1)
     f["n_ge5"] = D[:, ca.spell & (ca.mv >= 5)].sum(1)
+    f["short2"] = np.clip(SHORT2_MIN - D[:, ca.spell & (ca.mv == 2)].sum(1), 0, None)
+    inter = np.asarray(ca.inter, dtype=bool) if ca.inter is not None and len(ca.inter) else np.zeros(len(ca.names), dtype=bool)
+    f["n_inter"] = D[:, ca.spell & inter].sum(1)
     f["lands"] = D[:, ~ca.spell].sum(1) - 17
     f["splash"] = splash.fillna("").astype(str).str.len().gt(0).astype(float).to_numpy()
     f["extra_colors"] = np.clip(np.array([len(m) for m in mc]) - 2, 0, None)
@@ -153,7 +165,7 @@ def deck_matrix_features(D: np.ndarray, ca: CardArrays, main_colors: pd.Series, 
     f["fix_2c"] = np.where(~three & ~spl, fix, 0.0)
     f["fix_splash"] = np.where(~three & spl, fix, 0.0)
     f["fix_3c"] = np.where(three, fix, 0.0)
-    n_spl, two = np.zeros(len(D)), np.zeros(len(D))
+    n_spl, two, spl_i = np.zeros(len(D)), np.zeros(len(D)), np.zeros(len(D))
     if ca.pips:
         for s in "WUBRG":
             rows = np.where(spc == s)[0]
@@ -163,8 +175,11 @@ def deck_matrix_features(D: np.ndarray, ca: CardArrays, main_colors: pd.Series, 
             dbl = np.array([p.count(s) >= 2 for p in ca.pips]) & ca.spell
             n_spl[rows] = D[np.ix_(rows, np.where(has)[0])].sum(1) if has.any() else 0
             two[rows] = D[np.ix_(rows, np.where(dbl)[0])].sum(1) if dbl.any() else 0
+            hi = has & inter
+            spl_i[rows] = D[np.ix_(rows, np.where(hi)[0])].sum(1) if hi.any() else 0
     f["splash_cards"] = np.maximum(n_spl - 1, 0)
     f["splash_two_pips"] = two
+    f["splash_inter"] = spl_i
     return f
 
 

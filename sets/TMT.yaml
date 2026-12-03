@@ -1,0 +1,21 @@
+# Config del set TMT generata da 'draftbot add-set'. Rivedila a mano.
+# Draft data 17Lands disponibili per formato: {'pick_two': False, 'premier': True}
+# Meccaniche, archetipi e tag di sinergia vengono aggiunti nella fase delle sinergie.
+code: TMT
+name: Teenage Mutant Ninja Turtles
+scryfall_sets:
+- tmt
+- pza
+seventeenlands_expansion: TMT
+formats:
+- premier
+release_date: '2026-03-06'
+arena_id_sources:
+- arena_card_database
+- seventeenlands
+- scryfall
+name_aliases: {}
+mechanics: []
+archetypes: []
+synergy_tags_file: TMT.tags.yaml
+format_overrides: {}

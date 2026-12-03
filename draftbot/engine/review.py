@@ -29,7 +29,9 @@ def review_draft(eng, draft) -> dict:
             continue
         pool, pack = cards(pool_ids), cards(p.pack_cards)
         taken = sorted(names.get(g, f"#{g}") for g in p.picked)
-        imit = (eng.imitation, eng.pop) if getattr(eng, "imitation", None) is not None else None
+        cx = getattr(eng.projector, "connections", None)
+        imit = ((eng.imitation, eng.pop, cx.conn.pick_dev if cx is not None else None)
+                if getattr(eng, "imitation", None) is not None else None)
         opts, probs = recommend(eng.projector, pool, pack, k=10_000, wheel=wheel_fn, imitation=imit)
         ranking = [tuple(sorted(o.names)) for o in opts]
         rank = ranking.index(tuple(taken)) + 1 if tuple(taken) in ranking else None
@@ -60,7 +62,7 @@ def review_draft(eng, draft) -> dict:
             "worst": worst,
         },
         "builds": [{"label": b.label, "expected_wr": b.expected_wr, "lands": b.n_lands, "basics": b.basics,
-                    "spells": [c.name for c in b.spells]} for b in builds],
+                    "spells": [c.name for c in b.spells], "alternatives": b.alternatives} for b in builds],
     }
 
 
@@ -80,4 +82,7 @@ def format_review(rv: dict) -> str:
     if rv["builds"]:
         b = rv["builds"][0]
         out.append(f"Build migliore del pool: {b['label']}, win rate attesa {b['expected_wr']:.1%}")
+        if b.get("alternatives"):
+            out.append("  quasi equivalenti (entro 1 punto, scegli tu): " + "; ".join(
+                f"{a} al posto di {o} ({d * 100:+.2f})" for a, o, d in b["alternatives"]))
     return "\n".join(out)

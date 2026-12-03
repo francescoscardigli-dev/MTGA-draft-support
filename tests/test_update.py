@@ -147,3 +147,35 @@ def test_ui_update_none(monkeypatch):
     app = server.create_app(None)                                  # nessun controllo: niente da installare
     with TestClient(app) as c:
         assert c.post("/api/update").status_code == 400
+
+
+def test_install_defers_changed_launchers(tmp_path):
+    """Gli script di avvio cambiati non si sovrascrivono mentre girano: la versione nuova va in .nuovo."""
+    root = _install_dir(tmp_path)
+    (root / "Avvia draft.bat").write_bytes(b"vecchio\r\n")
+    (root / "Avvia draft.command").write_text("uguale\n")
+    files = dict(NEW, **{"Avvia draft.bat": "nuovo\r\n", "Avvia draft.command": "uguale\n", "README.md": "x"})
+    updater.install(root, data=_zip(files), pip=False)
+    assert (root / "Avvia draft.bat").read_bytes() == b"vecchio\r\n"
+    assert (root / "Avvia draft.bat.nuovo").read_bytes() == b"nuovo\r\n"
+    assert not (root / "Avvia draft.command.nuovo").exists()       # invariato: niente da fare
+    assert (root / "README.md").is_file()
+
+
+def test_restart_with_launcher_exits_with_code(monkeypatch):
+    pytest.importorskip("fastapi")
+    from draftbot.ui import server
+
+    codes = []
+    monkeypatch.setenv("DRAFTBOT_LAUNCHER", "1")
+    monkeypatch.setattr(server.os, "_exit", codes.append)
+    monkeypatch.setattr(server.os, "execv", lambda *a: codes.append("execv"))
+    server.restart_process()
+    assert codes == [updater.RESTART_EXIT_CODE]
+    monkeypatch.delenv("DRAFTBOT_LAUNCHER")
+    monkeypatch.setattr(server.sys, "argv", ["x", "ui", "--open", "--panel", "--port", "9"])
+    seen = []
+    monkeypatch.setattr(server.os, "execv", lambda exe, args: seen.append(args))
+    if server.os.name != "nt":
+        assert server.restart_process() is True
+        assert seen[0][1:] == ["-m", "draftbot", "ui", "--port", "9"]

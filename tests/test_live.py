@@ -139,3 +139,11 @@ def test_live_session_emits_pick_and_build_events():
     assert all(len(e["options"]) >= 1 for e in picks)
     assert picks[0]["wheel_possible"] and not picks[10]["wheel_possible"]
     assert len(builds) == 1
+
+
+def test_pack_order_puts_basic_lands_last():
+    from types import SimpleNamespace as C
+    from draftbot.live import pack_order
+    pack = [C(name="debole", q=-0.04, is_basic=False), C(name="Island", q=0.0, is_basic=True),
+            C(name="forte", q=0.03, is_basic=False)]
+    assert [c.name for c in pack_order(pack)] == ["forte", "debole", "Island"]

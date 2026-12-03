@@ -51,15 +51,23 @@ def load_extras(fmt: str, path: Path | None = None) -> Extras | None:
                   d["fitted_on"], d["fitted_at"], d.get("notes") or [])
 
 
-def signal_baseline(con, set_code: str, fmt: str, book, n_drafts: int = 400) -> SignalBaseline:
-    cache = data_dir() / f"signal_baseline_{set_code}_{fmt}.json"
+def signal_baseline(con, set_code: str, fmt: str, book, n_drafts: int = 400,
+                    pair_dev: dict[str, dict[str, float]] | None = None) -> SignalBaseline:
+    """Offerta attesa per colore e, con ``pair_dev``, per coppia (Fase 16). Cache in data/."""
+    cache = data_dir() / f"signal_baseline_{set_code}_{fmt}{'_v16' if pair_dev else ''}.json"
     if cache.is_file():
         d = json.loads(cache.read_text())
-        return SignalBaseline({tuple(map(int, k.split(","))): v for k, v in d.items()})
+        if "expected" not in d:     # formato della Fase 7: solo colori
+            return SignalBaseline({tuple(map(int, k.split(","))): v for k, v in d.items()})
+        key = lambda m: {tuple(map(int, k.split(","))): v for k, v in m.items()}
+        return SignalBaseline(key(d["expected"]), key(d["expected_pair"]), d.get("pair_dev") or {})
     from .backtest import _cards, read_drafts
     drafts = read_drafts(set_code, fmt, max_drafts=n_drafts, seed=4)
-    base = SignalBaseline.fit((p.pack_number, p.pick_number, _cards(book, p.pack)) for d in drafts for p in d.picks)
-    cache.write_text(json.dumps({f"{a},{b}": v for (a, b), v in base.expected.items()}))
+    base = SignalBaseline.fit(((p.pack_number, p.pick_number, _cards(book, p.pack)) for d in drafts for p in d.picks),
+                              pair_dev=pair_dev)
+    flat = lambda m: {f"{a},{b}": v for (a, b), v in m.items()}
+    cache.write_text(json.dumps({"expected": flat(base.expected), "expected_pair": flat(base.expected_pair),
+                                 "pair_dev": base.pair_dev} if pair_dev else flat(base.expected)))
     return base
 
 
@@ -89,7 +97,11 @@ def fit_extras(con, set_code: str, fmt: str, n_drafts: int = 600, early_temp: fl
     test_d = read_drafts(set_code, fmt, since=mid, max_drafts=n_drafts // 2, seed=2)
     pop = popularity(con, set_code, fmt, None)
     wheel = fit_logit_wheel(list(wheel_samples(fit_d + test_d, book, fmt_cfg)), fmt_cfg, pop)
-    base = SignalBaseline.fit((p.pack_number, p.pick_number, _cards(book, p.pack)) for d in fit_d for p in d.picks)
+    from ..synergy.connections import runtime_for
+    cx = runtime_for(con, book, set_code, use_payoffs=False)
+    pdev = cx.conn.pair_dev if cx is not None else None
+    base = SignalBaseline.fit(((p.pack_number, p.pick_number, _cards(book, p.pack)) for d in fit_d for p in d.picks),
+                              pair_dev=pdev)
     sig = fit_signal_model(proj, fit_d, test_d, final_colors(set_code, fmt), base)
     notes = [f"segnali verificati dopo il {mid}: guadagno di log-verosimiglianza {sig.ll_gain:+.4f}"]
     if sig.ll_gain < MIN_SIGNAL_GAIN:
@@ -100,6 +112,15 @@ def fit_extras(con, set_code: str, fmt: str, n_drafts: int = 600, early_temp: fl
         delta, se, n = fit_future_shift(proj, fit_d + test_d, final_colors(set_code, fmt), base)
         sig.future_shift, sig.future_shift_se = max(delta, 0.0), se
         notes.append(f"flusso dei colori: delta {delta:+.3f} +- {se:.3f} su {n} campioni")
+        if pdev:
+            # Fase 16: colore e coppia insieme; neutro sull'accordo con i forti (FRA), migliora la previsione del
+            # mazzo finale (docs/phase16_report.md)
+            from .signals import fit_future_shift_joint
+            jc, jp, sjc, sjp, nj = fit_future_shift_joint(proj, fit_d + test_d, final_colors(set_code, fmt), base)
+            if jp > 0:
+                sig.future_shift, sig.future_shift_pair, sig.future_shift_se = max(jc, 0.0), jp, sjc
+                notes.append(f"flusso per colore e per coppia: colore {jc:+.3f} +- {sjc:.3f}, coppia {jp:+.3f} +- "
+                             f"{sjp:.3f} su {nj} campioni")
     sig.early_temp = early_temp
     notes.append(f"impegno nella busta 1: lambda x{early_temp}")
     log("; ".join(notes))

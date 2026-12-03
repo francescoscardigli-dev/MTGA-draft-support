@@ -52,6 +52,13 @@
   #update .notes { color: var(--muted); font-size: 12px; margin: 4px 0 0; padding-left: 18px; }
   #update button { background: var(--accent); color: #0d1117; border: 0; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; }
   #update button:disabled { opacity: .5; cursor: default; }
+  #setup { margin: 14px 18px 0; }
+  #setup select, #setup input, #setup button { background: #23262d; color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 10px; font: inherit; margin-right: 8px; }
+  #setup button.go { border-color: var(--accent); color: var(--accent); cursor: pointer; }
+  #setup button:disabled { opacity: .5; cursor: default; }
+  #setupLog { max-height: 160px; overflow: auto; margin-top: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+  .ready { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--good); border-radius: 8px; color: var(--good); font-weight: 600; font-size: 15px; }
   @media (max-width: 1000px) { main { grid-template-columns: 1fr; } .build { width: 100%; } }
 </style>
 </head>
@@ -73,6 +80,20 @@
   </div>
   <button id="updBtn">Aggiorna ora</button>
 </div>
+<section id="setup">
+  <h2>Prepara il draft</h2>
+  <div id="setupForm">
+    <select id="setSel"></select>
+    <input id="setNew" placeholder="altra espansione (codice)" size="22">
+    <select id="fmtSel"><option value="pick_two">Pick Two Draft</option><option value="premier">Premier Draft</option></select>
+    <label class="small"><input type="checkbox" id="updChk" checked> aggiorna i dati 17Lands</label>
+    <button id="goBtn" class="go">Prepara</button>
+    <button id="hideBtn" class="hidden">Nascondi</button>
+  </div>
+  <div id="setInfo" class="small" style="margin-top:6px"></div>
+  <div id="setupLog"></div>
+  <div id="readyBox" class="ready hidden"></div>
+</section>
 
 <main id="live">
   <section>
@@ -84,6 +105,10 @@
     <div id="pack"></div>
   </section>
   <section>
+    <div id="planBox" class="hidden">
+      <h2>Piano</h2>
+      <div id="plan"></div>
+    </div>
     <h2>Archetipi probabili</h2>
     <div id="arch"></div>
     <div id="sigBox" class="hidden">
@@ -111,77 +136,62 @@
 
 <footer id="attr">Dati: 17Lands (https://www.17lands.com), licenza CC BY 4.0 · Scryfall</footer>
 
+<script src="/common.js"></script>
 <script>
-const $ = (id) => document.getElementById(id);
-const pct = (x, d = 0) => x == null ? "–" : (x * 100).toFixed(d) + "%";
-const pts = (x) => x == null ? "–" : (x >= 0 ? "+" : "") + (x * 100).toFixed(2);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const pips = (cols) => (cols || "").split("").map((c) => `<span class="pip" style="background:var(--${c})"></span>`).join("")
-  || `<span class="pip" style="background:var(--C)"></span>`;
-
-function qbar(q) {
-  // qualita' in punti: lo zero al 33% della barra, +12 punti a destra, -6 punti a sinistra
-  const x = Math.max(-0.06, Math.min(0.12, q));
-  const w = x >= 0 ? x / 0.12 * 67 : -x / 0.06 * 33;
-  const left = x >= 0 ? 33 : 33 - w;
-  return `<span class="qbar"><i style="left:${left}%;width:${w}%;background:${x >= 0 ? "var(--good)" : "var(--bad)"}"></i></span>`;
+let SETS = [];
+function setInfo() {
+  const x = SETS.find((s) => s.code === $("setSel").value);
+  if (!x) { $("setInfo").textContent = ""; return; }
+  const f = $("fmtSel").value, until = x.data_until[f];
+  $("setInfo").textContent = x.cards ? `${x.cards} carte nel database; dati 17Lands ${f === "pick_two" ? "Pick Two" : "Premier"}: ` +
+    (until ? `fino al ${until}` : "non ancora scaricati") : "carte non ancora importate: verranno scaricate";
 }
-
-function renderPick(ev) {
-  $("where").textContent = `P${ev.pack} p${ev.pick}`;
-  $("ctx").textContent = `${ev.set} · ${ev.format === "pick_two" ? "Pick Two" : "Premier"} · draft ${ev.draft_id.slice(0, 8)}`;
-  const best = ev.options.length ? ev.options[0].value : 0;
-  $("options").innerHTML = ev.options.map((o, i) => {
-    const themes = Object.entries(o.themes || {}).filter(([, t]) => t.length)
-      .map(([n, t]) => `${esc(n)}: ${esc(t.join(", "))}`).join("; ");
-    const wheel = o.wheel_bonus ? ` · ritorno atteso ${pts(o.wheel_bonus)}` : "";
-    const strong = o.p_strong != null ? ` · scelta dei forti ${Math.round(o.p_strong * 100)}%` : "";
-    return `<div class="opt ${i === 0 ? "first" : ""}">
-      <span class="val">${pts(o.value)}</span>
-      <div class="names">${i + 1}. ${o.cards.map(esc).join(" + ")}</div>
-      <div class="why">mazzo ${pts(o.deck_gain)}${wheel}${strong}${i ? ` · ${pts(o.value - best)} dalla prima` : ""}</div>
-      ${themes ? `<div class="why">temi: ${themes}</div>` : ""}
-    </div>`;
-  }).join("") || '<div class="empty">Nessuna opzione</div>';
-  const reco = new Set(ev.options.length ? ev.options[0].cards : []);
-  const showWheel = ev.wheel_possible && ev.pack_cards.some((c) => c.wheel != null);
-  $("pack").innerHTML = `<table><tr><th>Carta</th><th></th><th class="num">Qualità</th><th></th><th class="num">Costo</th>
-    ${showWheel ? '<th class="num">Torna</th>' : ""}</tr>` + ev.pack_cards.map((c) => `<tr class="${reco.has(c.name) ? "reco" : ""}">
-      <td title="${esc(c.name)}">${esc(c.name)}</td><td>${pips(c.colors)}</td>
-      <td class="num">${pts(c.q)}</td><td>${qbar(c.q)}</td><td class="num">${c.mv}</td>
-      ${showWheel ? `<td class="num">${pct(c.wheel)}</td>` : ""}</tr>`).join("") + "</table>" +
-    (ev.unknown_ids && ev.unknown_ids.length ? `<div class="small loss">ID senza corrispondenza: ${ev.unknown_ids.join(", ")}</div>` : "");
-  $("arch").innerHTML = Object.entries(ev.archetypes).slice(0, 6).map(([a, p]) => `<div class="arch">
-      <span>${pips(a)} <span class="small">${a}</span></span><span><span class="bar" style="width:${Math.max(2, p * 100)}%"></span></span>
-      <span class="small" style="text-align:right">${pct(p)}</span></div>`).join("");
-  if (ev.signals) {
-    $("sigBox").classList.remove("hidden");
-    const mx = Math.max(0.005, ...Object.values(ev.signals).map(Math.abs));
-    $("signals").innerHTML = Object.entries(ev.signals).map(([c, v]) => `<div class="arch">
-      <span>${pips(c)} <span class="small">${c}</span></span>
-      <span><span class="bar" style="width:${Math.max(2, Math.abs(v) / mx * 100)}%;background:${v >= 0 ? "var(--good)" : "var(--bad)"}"></span></span>
-      <span class="small" style="text-align:right">${pts(v)}</span></div>`).join("");
-  }
-  $("poolN").textContent = `(${ev.pool.length})`;
-  const counts = {};
-  ev.pool.forEach((n) => counts[n] = (counts[n] || 0) + 1);
-  $("pool").innerHTML = Object.entries(counts).map(([n, k]) => `<span>${esc(n)}${k > 1 ? " ×" + k : ""}</span>`).join("");
+function fillFormats() {
+  const x = SETS.find((s) => s.code === $("setSel").value), cur = $("fmtSel").value;
+  const fs = $("setNew").value.trim() ? ["pick_two", "premier"] : (x ? x.formats : ["pick_two", "premier"]);
+  $("fmtSel").innerHTML = fs.map((f) => `<option value="${f}">${f === "pick_two" ? "Pick Two Draft" : "Premier Draft"}</option>`).join("");
+  if (fs.includes(cur)) $("fmtSel").value = cur;
+  setInfo();
 }
-
-function renderBuilds(ev) {
-  $("builds").classList.remove("hidden");
-  $("where").textContent = "draft concluso";
-  $("ctx").textContent = `${ev.set} · ${ev.format === "pick_two" ? "Pick Two" : "Premier"} · draft ${ev.draft_id.slice(0, 8)}`;
-  $("buildList").innerHTML = ev.builds.map((b, i) => {
-    const curve = Object.entries(b.curve).map(([k, v]) => `${k}${k === "6" ? "+" : ""}: ${v}`).join(" · ");
-    const basics = Object.entries(b.basics).map(([n, k]) => `${k} ${esc(n)}`).join(", ");
-    return `<div class="build"><h3>${i + 1}. ${esc(b.label)} <span class="small">${pct(b.expected_wr, 1)}</span></h3>
-      <div class="small">terre ${b.lands}: ${basics}${b.nonbasic_lands.length ? ", " + b.nonbasic_lands.map(esc).join(", ") : ""}</div>
-      <div class="small">curva ${curve}</div>${b.notes.map((n) => `<div class="small">${esc(n)}</div>`).join("")}
-      <div style="margin-top:6px">${b.spells.map((c) => `<div class="small">${c.mv} · ${esc(c.name)} <span style="float:right">${pts(c.q)}</span></div>`).join("")}</div>
-    </div>`;
-  }).join("") || '<div class="empty">Nessuna build possibile con questo pool</div>';
+function setupLine(msg, cls) {
+  const d = document.createElement("div");
+  if (cls) d.className = cls;
+  d.textContent = msg;
+  $("setupLog").appendChild(d);
+  $("setupLog").scrollTop = $("setupLog").scrollHeight;
 }
+function showReady(set, fmt, msg) {
+  $("readyBox").textContent = msg || `Pronto per ${set} ${fmt}: apri Arena e inizia il draft`;
+  $("goBtn").textContent = "Prepara un altro draft";
+  $("readyBox").classList.remove("hidden");
+  $("goBtn").disabled = false;
+  $("hideBtn").classList.remove("hidden");
+}
+const FMT = {pick_two: "Pick Two Draft", premier: "Premier Draft"};
+async function loadSetup(initial = false) {
+  const s = await (await fetch("/api/setup")).json();
+  SETS = s.sets;
+  $("setSel").innerHTML = SETS.map((x) => `<option value="${x.code}">${esc(x.code)} · ${esc(x.name)}</option>`).join("");
+  const pref = s.prep.set || (SETS.find((x) => x.code === "TRK") ? "TRK" : SETS.length ? SETS[SETS.length - 1].code : "");
+  if (pref && SETS.find((x) => x.code === pref)) $("setSel").value = pref;
+  fillFormats();
+  if (s.prep.format) $("fmtSel").value = s.prep.format;
+  setInfo();
+  // avvio con --set/--format: gia' pronto, il riquadro si chiude (si riapre con un clic sul titolo)
+  if (initial && s.prep.state === "ready" && s.prep.set) { showReady(s.prep.set, FMT[s.prep.format]); $("setup").classList.add("hidden"); }
+  if (s.prep.state === "running") { $("goBtn").disabled = true; setupLine("preparazione in corso..."); }
+}
+$("setSel").onchange = fillFormats;
+$("setNew").oninput = fillFormats;
+$("fmtSel").onchange = setInfo;
+$("hideBtn").onclick = () => $("setup").classList.add("hidden");
+$("goBtn").onclick = async () => {
+  const set = $("setNew").value.trim() || $("setSel").value;
+  $("setupLog").innerHTML = ""; $("readyBox").classList.add("hidden"); $("goBtn").disabled = true;
+  const r = await fetch("/api/prepare", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({set, format: $("fmtSel").value, update: $("updChk").checked})});
+  if (!r.ok) { setupLine((await r.json()).detail, "loss"); $("goBtn").disabled = false; }
+};
 
 let serverVersion = null;
 
@@ -213,12 +223,18 @@ $("updBtn").onclick = async () => {
 };
 
 function handle(ev) {
-  if (ev.type === "update") showUpdate(ev.info);
-  else if (ev.type === "pick") renderPick(ev);
+  if (ev.type === "setup") { setupLine(ev.message); return; }
+  if (ev.type === "ready") { setupLine(ev.message); showReady(ev.set, ev.format, ev.message); loadSetup(); return; }
+  if (ev.type === "update") { showUpdate(ev.info); return; }
+  if (ev.type === "pick") { $("setup").classList.add("hidden"); renderPick(ev); }
   else if (ev.type === "build") renderBuilds(ev);
   else if (ev.type === "status" || ev.type === "error") {
     $("messages").innerHTML = `<div class="${ev.type === "error" ? "loss" : ""}">${esc(ev.message)}</div>`;
     if (/^aggiornamento|riavvio|^scarico|^copia del codice|^codice aggiornato/.test(ev.message)) $("updHint").textContent = ev.message;
+    if (!$("setup").classList.contains("hidden") && $("goBtn").disabled) {
+      setupLine(ev.message, ev.type === "error" ? "loss" : "");
+      if (ev.type === "error") $("goBtn").disabled = false;
+    }
   }
 }
 
@@ -265,6 +281,9 @@ $("tabLive").onclick = () => { $("live").classList.remove("hidden"); $("reviewPa
 $("tabReview").onclick = () => { $("live").classList.add("hidden"); $("reviewPane").classList.remove("hidden");
   $("tabReview").classList.add("active"); $("tabLive").classList.remove("active"); loadDrafts(); };
 
+$("where").onclick = () => $("setup").classList.remove("hidden");
+$("where").title = "clic: prepara un altro draft";
+loadSetup(true);
 loadState();
 connect();
 </script>

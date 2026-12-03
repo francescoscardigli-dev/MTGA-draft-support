@@ -25,6 +25,8 @@ from .book import COLORS, PAIRS, Card, CardBook
 from .deckmodel import DeckModel, deck_features
 
 MAX_SPLASH = 3
+ALT_TOL = 0.01           # Fase 20: alternative entro 1 punto di win rate attesa (sotto il rumore del modello)
+ALT_MAX = 5
 SPLASH_MIN_Q = 0.0       # nessuna soglia: il costo dello splash e' nel valutatore (Fase 10)
 SPLASH_SOURCES = 3       # fonti per il colore di splash; 4 se una carta ha due simboli del colore
 SPLASH_MAX_PIPS = 2
@@ -46,6 +48,7 @@ class Build:
     expected_wr: float                # win rate attesa per un giocatore medio (indicativa)
     features: dict[str, float] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    alternatives: list[tuple[str, str, float]] = field(default_factory=list)   # (entra, esce, punti; Fase 20)
 
     @property
     def label(self) -> str:
@@ -94,8 +97,20 @@ def _land_ok(c: Card, colors: str) -> bool:
 
 
 class Builder:
-    def __init__(self, book: CardBook, model: DeckModel, synergy=None, player_wr: float = 0.55):
+    def __init__(self, book: CardBook, model: DeckModel, synergy=None, player_wr: float = 0.55, connections=None,
+                 dependency: dict | None = None, copies: dict | None = None):
         self.book, self.model, self.synergy, self.player_wr = book, model, synergy, player_wr
+        self.connections = connections   # ConnectionsRuntime (Fase 11)
+        # Fase 20: {'bite': coef, 'support': coef, 'c0': creature di riferimento}; valore per carta e per creatura
+        self.dependency = dependency
+        self.copies = copies             # Fase 21: penalita' per le copie in piu' di leggendari
+
+    def dependency_value(self, spells: Sequence[Card]) -> float:
+        dep = self.dependency
+        if not dep:
+            return 0.0
+        n_crea = sum(c.is_creature for c in spells)
+        return sum(dep.get(c.needs, 0.0) for c in spells if c.needs) * (n_crea - dep.get("c0", 14.0))
 
     # -- punteggio -----------------------------------------------------------------------------
     def evaluate(self, spells: Sequence[Card], lands: Sequence[Card], basics: dict[str, int], main: str,
@@ -109,7 +124,15 @@ class Builder:
         missing = sum(k for n, k in basics.items() if n not in self.book.cards)
         x["lands"] = x.get("lands", 0.0) + missing
         syn = self.synergy.value(list(spells) + list(lands)) if self.synergy is not None else 0.0
-        return self.model.score(x) + syn, syn, x
+        cx = self.connections
+        if cx is not None and spells:
+            if len(main) == 2 and cx.use_pair:
+                # qualita' per coppia: sposta la qualita' media delle magie (coefficiente del valutatore)
+                syn += self.model.coef.get("mean_q", 0.0) * sum(cx.dev(c.name, main) for c in spells) / len(spells)
+            # payoff ed enabler: nel mazzo finale contano tutte le magie scelte
+            syn += cx.payoff_value(spells, main, castable_only=False)
+        from .copies import penalty
+        return self.model.score(x) + syn + self.dependency_value(spells) + penalty(spells, self.copies), syn, x
 
     def _basics(self, spells: Sequence[Card], lands: Sequence[Card], n_lands: int, main: str, splash: str
                 ) -> dict[str, int]:
@@ -191,8 +214,46 @@ class Builder:
         if splash:
             sc = [c.name for c in chosen if not c.castable_in(main)]
             notes.append(f"splash {splash}: {', '.join(sc)}")
+        if self.connections is not None:
+            _, rows = self.connections.payoff_value(chosen, main, detail=True, castable_only=False, force=True)
+            for p, theme, e, e0, v in rows:
+                if abs(v) >= 0.0005:
+                    notes.append(f"payoff {p}: {e:.0f} enabler ({theme.split(':')[-1]}; in media {e0:.0f})")
         return Build(main, splash, sorted(chosen, key=lambda c: (c.mv, c.name)), lands, basics, best, syn, wr, x,
                      notes)
+
+    def alternatives(self, b: Build, pool: Sequence[Card], tol: float = ALT_TOL, k: int = ALT_MAX
+                     ) -> list[tuple[str, str, float]]:
+        """Fase 20: carte del pool rimaste fuori che valgono quasi quanto una carta del mazzo.
+
+        Per ogni carta in panchina (giocabile nella build) lo scambio uno-a-uno migliore con una carta del mazzo,
+        valutato dal valutatore completo (terre base ricalcolate). Si tengono gli scambi che costano al massimo
+        ``tol`` (1 punto di win rate attesa): sotto questa soglia il modello non distingue davvero le carte e la
+        scelta resta al giocatore. Solo informazione: la build non cambia."""
+        used = Counter(c.name for c in b.spells)
+        avail = Counter(c.name for c in pool if _allowed(c, b.main, b.splash))
+        bench = {c.name: c for c in pool if _allowed(c, b.main, b.splash) and avail[c.name] > used[c.name]}
+        if not bench:
+            return []
+        splash_now = sum(not c.castable_in(b.main) for c in b.spells)
+        out = []
+        for bn, bc in bench.items():
+            best = None
+            for i, c in enumerate(b.spells):
+                if c.name == bn or (i and b.spells[i - 1].name == c.name):
+                    continue
+                if b.splash and not bc.castable_in(b.main) and c.castable_in(b.main) and splash_now >= MAX_SPLASH:
+                    continue
+                trial = b.spells[:i] + [bc] + b.spells[i + 1:]
+                basics = self._basics(trial, b.lands, b.n_lands, b.main, b.splash)
+                s, _, _ = self.evaluate(trial, b.lands, basics, b.main, b.splash)
+                d = s - b.score
+                if best is None or d > best[2]:
+                    best = (bn, c.name, d)
+            if best is not None and best[2] >= -tol:
+                out.append(best)
+        out.sort(key=lambda t: -t[2])
+        return out[:k]
 
     def best_builds(self, pool: Sequence[Card], k: int = 3) -> list[Build]:
         """Le k build migliori tra: coppie, coppie con splash, tre colori principali."""
@@ -219,4 +280,6 @@ class Builder:
             if key not in seen:
                 seen.add(key)
                 uniq.append(b)
+        for b in uniq[:k]:
+            b.alternatives = self.alternatives(b, pool)
         return uniq[:k]

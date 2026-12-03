@@ -2,27 +2,30 @@
 format: pick_two
 wheel:
   coef:
-  - -1.9325072176124822
-  - 0.888487299047466
-  - -0.22827632407564746
-  - -1.4807271789685417
-  - 3.2239147638369317
-  log_likelihood: -32208.96047318731
-  n_samples: 54000
+  - -1.9441141255258292
+  - 0.8477001991493142
+  - -0.2526079468655182
+  - -1.5921740349953672
+  - 3.290134304402604
+  log_likelihood: -48241.98939301336
+  n_samples: 81000
 signal:
   g_same: 0.0
   g_other: 0.0
-  ll_gain: 0.0067791001590313815
+  ll_gain: -0.003107130758128296
   notes:
-  - stimato su 2761 pool, verificato su 2268
+  - stimato su 4158 pool, verificato su 3402
   - 'll_gain: log-verosimiglianza media dei colori finali, con segnali - senza'
-  future_shift: 0.13831344293235845
-  future_shift_se: 0.03609511033129563
+  future_shift: 0.05805490287750655
+  future_shift_pair: 0.12210715203376862
+  future_shift_se: 0.05499632207285372
   early_temp: 1.0
 fitted_on: FRA
-fitted_at: '2026-11-28'
+fitted_at: '2026-11-29'
 notes:
-- 'segnali verificati dopo il 2026-10-16: guadagno di log-verosimiglianza +0.0068'
+- 'segnali verificati dopo il 2026-10-16: guadagno di log-verosimiglianza -0.0031'
 - 'segnali disattivati: guadagno fuori campione sotto la soglia 0.01'
-- 'flusso dei colori: delta +0.138 +- 0.036 su 718 campioni'
+- 'flusso dei colori: delta +0.142 +- 0.031 su 1080 campioni'
+- 'flusso per colore e per coppia: colore +0.058 +- 0.055, coppia +0.122 +- 0.066
+  su 1080 campioni'
 - 'impegno nella busta 1: lambda x1.0'

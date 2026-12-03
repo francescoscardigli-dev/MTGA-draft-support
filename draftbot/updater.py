@@ -34,6 +34,12 @@ MANIFEST = "update.json"
 PROTECTED = {"data", "venv", "env", "__pycache__", "build", "dist"}
 # cartelle sostituite per intero: i file tolti dal repository spariscono anche dall'installazione
 REPLACED = {"draftbot"}
+# script di avvio: la shell (bash, cmd) li legge un pezzo alla volta mentre girano, quindi non si sovrascrivono:
+# la versione nuova va in "<nome>.nuovo" e lo script la mette al suo posto al lancio successivo
+LAUNCHER_SUFFIXES = {".bat", ".cmd", ".command", ".sh"}
+PENDING_SUFFIX = ".nuovo"
+# codice d'uscita con cui il server chiede allo script di avvio di rilanciarlo (dopo un aggiornamento)
+RESTART_EXIT_CODE = 75
 
 
 class UpdateError(RuntimeError):
@@ -187,6 +193,11 @@ def install(root: Path = ROOT, *, data: bytes | None = None, log: Callable[[str]
                     shutil.rmtree(target)
                 shutil.copytree(item, target, dirs_exist_ok=True,
                                 ignore=shutil.ignore_patterns("__pycache__"))
+            elif target.is_file() and target.read_bytes() == item.read_bytes():
+                continue
+            elif item.suffix in LAUNCHER_SUFFIXES and target.exists():
+                shutil.copy2(item, target.with_name(target.name + PENDING_SUFFIX))
+                log(f"{item.name}: nuova versione pronta, attiva dal prossimo avvio")
             else:
                 shutil.copy2(item, target)
         log(f"codice aggiornato alla versione {new.get('version', 0)}")
