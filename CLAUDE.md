@@ -88,6 +88,12 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
      +7,8 FRA Pick Two, +1,8 EOE, +7,9 OM1, +7,1 TRK Premier, +6,3 TRK Pick Two (tutti con IC sopra 0); con 1.000
      draft circa tre quarti del guadagno. Costo: valore perso secondo il motore +0,3/0,6 punti per draft, piu'
      scelte fuori colore (sempre meno dei forti). Integrazione proposta nel report (sezione 5), non fatta.
+     **Fase 22b** (stesso report): ultimi pick di ogni busta quasi mai in mazzo (Premier pick 12-14: 24/14/9%;
+     Pick Two turni 6-7: 30/15%); toglierli dalla stima: +0,0/+0,5 (mai negativo); le verifiche riportano ora anche
+     l'accordo sui "pick che contano". **Terre base in fondo nello strato: attivo** (+0,2/+0,3 ovunque). Calibrazione:
+     strato in uso ok; strato + modello troppo sicuro in Pick Two sopra il 60% (94% detto -> 69-74% reale): serve
+     una temperatura all'integrazione. Esempi pick per pick: `engine/affinityexamples.py` (draft UB dell'utente:
+     accordo strato 37/42, con il modello 35/42).
    - Proposte fatte all'utente (2026-12-03), in attesa dopo queste: (2) creature presto nel valutatore (Fase 22),
      (3) consiglio sul mulligan dai game data 17Lands (idea da mulligan_coach, MIT; serve leggere le partite dal
      log), (5) database del client Arena su Windows, (6) modello di pick piu' flessibile (idea da RyanSaxe/mtg,
