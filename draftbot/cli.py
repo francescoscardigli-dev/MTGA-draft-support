@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sqlite3
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -131,6 +132,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="testo da cancellare ovunque (es. il tuo nome utente); ripetibile")
     lc.add_argument("--keep-all", action="store_true",
                     help="tiene tutte le righe (ripulite) invece delle sole righe di draft")
+    upd = sub.add_parser("update", help="controlla se c'e' un aggiornamento consigliato del tool")
+    upd.add_argument("--install", action="store_true", help="scarica e installa l'aggiornamento (data/ resta)")
     from .statscli import add_parsers
     add_parsers(sub)
     from .enginecli import add_parsers as add_engine
@@ -149,6 +152,30 @@ def _import(code: str, args: argparse.Namespace) -> int:
     if kinds:
         print("Problemi: " + ", ".join(f"{k} {v}" for k, v in kinds.items())
               + f"  (dettagli: python -m draftbot issues {cfg.code})")
+    return 0
+
+
+def _update(do_install: bool) -> int:
+    from . import updater
+    info = updater.check()
+    print(info.message())
+    if info.error:
+        return 3
+    if not do_install:
+        if info.available:
+            print("Per installarlo: python -m draftbot update --install (oppure il pulsante nella UI)")
+        return 0
+    if not info.available:
+        return 0
+    if not info.can_install:
+        print(f"Installazione non possibile: {info.reason}", file=sys.stderr)
+        return 1
+    try:
+        v = updater.install()
+    except (updater.UpdateError, OSError, subprocess.CalledProcessError) as e:
+        print(f"Aggiornamento non riuscito: {e}", file=sys.stderr)
+        return 1
+    print(f"Installata la versione {v}. La cartella data/ non e' stata toccata.")
     return 0
 
 
@@ -176,6 +203,8 @@ def main(argv: list[str] | None = None) -> int:
                     "SELECT kind, detail FROM issues WHERE set_code=? ORDER BY kind, detail", (code,)):
                 print(f"{kind:<24} {detail}")
             return 0
+        if args.command == "update":
+            return _update(args.install)
         if args.command in ("tag-set", "synergy"):
             from .synergycli import run as run_synergy
             return run_synergy(args)

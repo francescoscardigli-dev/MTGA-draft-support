@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "date": "2026-12-03",
+  "channel": {"owner": "francescoscardigli-dev", "repo": "mtga-draft-support", "branch": "main"},
+  "notes": [
+    "aggiornamento dal pulsante della UI o con: python -m draftbot update --install",
+    "update-data riconosce i file 17Lands ripubblicati",
+    "UI dal vivo: motore caricato all'avvio e messaggi di stato (pagina vuota al primo draft)"
+  ]
+}

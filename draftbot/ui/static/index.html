@@ -47,6 +47,11 @@
   .loss { color: var(--bad); }
   footer { padding: 8px 18px 16px; color: var(--muted); font-size: 11px; }
   .hidden { display: none; }
+  #update { display: flex; align-items: center; gap: 14px; margin: 12px 18px 0; padding: 10px 14px; border: 1px solid var(--accent);
+    border-radius: 10px; background: #1b2633; }
+  #update .notes { color: var(--muted); font-size: 12px; margin: 4px 0 0; padding-left: 18px; }
+  #update button { background: var(--accent); color: #0d1117; border: 0; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+  #update button:disabled { opacity: .5; cursor: default; }
   @media (max-width: 1000px) { main { grid-template-columns: 1fr; } .build { width: 100%; } }
 </style>
 </head>
@@ -59,6 +64,15 @@
   <span style="flex:1"></span>
   <nav><button id="tabLive" class="active">Draft</button> <button id="tabReview">Revisione</button></nav>
 </header>
+
+<div id="update" class="hidden">
+  <div style="flex:1">
+    <b id="updTitle">Aggiornamento del tool consigliato</b>
+    <ul class="notes" id="updNotes"></ul>
+    <div class="small" id="updHint">Non durante un draft: il server si riavvia (circa un minuto). La cartella data resta com'è.</div>
+  </div>
+  <button id="updBtn">Aggiorna ora</button>
+</div>
 
 <main id="live">
   <section>
@@ -169,17 +183,48 @@ function renderBuilds(ev) {
   }).join("") || '<div class="empty">Nessuna build possibile con questo pool</div>';
 }
 
+let serverVersion = null;
+
+function showUpdate(info) {
+  if (!info || !info.available) return;
+  $("update").classList.remove("hidden");
+  $("updTitle").textContent = `Aggiornamento del tool consigliato: versione ${info.remote} del ${info.date} (installata: ${info.local})`;
+  $("updNotes").innerHTML = (info.notes || []).map((n) => `<li>${esc(n)}</li>`).join("");
+  if (!info.can_install) {
+    $("updBtn").disabled = true;
+    $("updHint").textContent = `Aggiornamento automatico non possibile: ${info.reason}`;
+  }
+}
+
+async function loadUpdate() {
+  const u = await (await fetch("/api/update")).json();
+  if (serverVersion != null && u.version !== serverVersion) { location.reload(); return; }
+  serverVersion = u.version;
+  showUpdate(u.info);
+  if (u.busy) $("updBtn").disabled = true;
+}
+
+$("updBtn").onclick = async () => {
+  if (!confirm("Installo l'aggiornamento e riavvio il server? (non durante un draft)")) return;
+  $("updBtn").disabled = true;
+  $("updHint").textContent = "Aggiornamento in corso: la pagina si ricarica da sola al termine.";
+  const r = await fetch("/api/update", {method: "POST"});
+  if (!r.ok) { $("updHint").textContent = (await r.json()).detail; $("updBtn").disabled = false; }
+};
+
 function handle(ev) {
-  if (ev.type === "pick") renderPick(ev);
+  if (ev.type === "update") showUpdate(ev.info);
+  else if (ev.type === "pick") renderPick(ev);
   else if (ev.type === "build") renderBuilds(ev);
   else if (ev.type === "status" || ev.type === "error") {
     $("messages").innerHTML = `<div class="${ev.type === "error" ? "loss" : ""}">${esc(ev.message)}</div>`;
+    if (/^aggiornamento|riavvio|^scarico|^copia del codice|^codice aggiornato/.test(ev.message)) $("updHint").textContent = ev.message;
   }
 }
 
 function connect() {
   const ws = new WebSocket(`ws://${location.host}/ws`);
-  ws.onopen = () => { $("conn").classList.add("on"); $("connText").textContent = "connesso"; };
+  ws.onopen = () => { $("conn").classList.add("on"); $("connText").textContent = "connesso"; loadUpdate(); };
   ws.onclose = () => { $("conn").classList.remove("on"); $("connText").textContent = "riconnessione..."; setTimeout(connect, 1500); };
   ws.onmessage = (m) => handle(JSON.parse(m.data));
 }
