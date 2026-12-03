@@ -5,7 +5,7 @@ punteggio, aiuta col mazzo finale. Formati: Premier Draft e Pick Two Draft. Set 
 foglio bonus SDS). Set per sviluppo e verifica delle statistiche: FRA (game data Premier e Pick Two); prior da
 FRA, HOB, MSH; test di generalita' su EOE (Premier) e OM1 (Pick Two).
 
-Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase21_report.md` (uno per fase),
+Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase22_report.md` (uno per fase),
 `docs/curve_report.md`, `docs/synergy_report.md`, `docs/interaction_report.md`. Guida d'uso: `docs/guida.md`.
 
 ## Modalita' di lavoro richiesta dall'utente
@@ -82,6 +82,12 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
      il prossimo lavoro.
    - Visto nei mazzi proposti (Fase 20, preesistente): tra le "quasi equivalenti" compaiono scambi con delta
      **positivo** (es. +0,58): la ricerca locale del costruttore non trova sempre l'ottimo. Da guardare.
+   - **Fase 22 (2026-12-03, misura fatta, in attesa di decisione)** (`docs/phase22_report.md`, `engine/affinity.py`,
+     `engine/affinitycheck.py`): modello di pick leggero per set (preferenza per carta + affinita' con il pool,
+     vettori da 12, numpy) stimato sui draft data. Come variabile in piu' nello strato: top-1 +7,8 FRA Premier,
+     +7,8 FRA Pick Two, +1,8 EOE, +7,9 OM1, +7,1 TRK Premier, +6,3 TRK Pick Two (tutti con IC sopra 0); con 1.000
+     draft circa tre quarti del guadagno. Costo: valore perso secondo il motore +0,3/0,6 punti per draft, piu'
+     scelte fuori colore (sempre meno dei forti). Integrazione proposta nel report (sezione 5), non fatta.
    - Proposte fatte all'utente (2026-12-03), in attesa dopo queste: (2) creature presto nel valutatore (Fase 22),
      (3) consiglio sul mulligan dai game data 17Lands (idea da mulligan_coach, MIT; serve leggere le partite dal
      log), (5) database del client Arena su Windows, (6) modello di pick piu' flessibile (idea da RyanSaxe/mtg,
