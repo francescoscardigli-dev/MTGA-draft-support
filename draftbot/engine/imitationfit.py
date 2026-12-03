@@ -96,7 +96,7 @@ def run(con, specs: list[str], fmt: str, prior_sets: list[str], base: ImitationM
         nb = len(FEATURES) - 1
         base_score = (lambda p: base.scores(p.X[:, :nb])) if base is not None else (lambda p: p.X[:, 0])
         a_all, a_main = agreement(te, base_score), agreement(main, base_score)
-        b_all, b_main = agreement(te, m1.scores), agreement(main, m1.scores)
+        b_all, b_main = agreement(te, lambda p: m1.scores(p.X)), agreement(main, lambda p: m1.scores(p.X))
         d, lo, hi = paired_ci(b_main[2], a_main[2])
         say(f"  {code} {fmt} (taglio {cutoff}): {a_all[0]:.1%} / {a_main[0]:.1%} -> {b_all[0]:.1%} / {b_main[0]:.1%} "
             f"({d * 100:+.1f} [{lo * 100:+.1f}, {hi * 100:+.1f}] sui pick che contano)")
