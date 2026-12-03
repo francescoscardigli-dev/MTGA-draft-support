@@ -139,11 +139,38 @@ def archetype_samples(drafts: list[DraftRec], colors: dict[str, str], book: Card
 
 
 def final_colors(set_code: str, fmt: str) -> dict[str, str]:
-    _, info = load_decks(set_code, fmt)
+    """Colori del mazzo finale per draft: dai game data; senza game data (TRK) dai draft data, cioe' la coppia
+    delle carte finite in mazzo (``synergy.draftfit.deck_pair``, senza splash)."""
+    try:
+        _, info = load_decks(set_code, fmt)
+    except FileNotFoundError:
+        return _final_colors_from_draft_data(set_code, fmt)
     info = info.reset_index()
     info = info[info["build_index"].astype(str) == "0"]
     mc = info["colors"].fillna("").map(lambda s: "".join(c for c in "WUBRG" if c in s))
     return dict(zip(info["draft_id"], mc))
+
+
+def _final_colors_from_draft_data(set_code: str, fmt: str) -> dict[str, str]:
+    from .. import db
+    from ..synergy.draftfit import _card_info, deck_pair
+    colors, lands = _card_info(db.connect(), load_set(set_code).code)
+    two = format_for(fmt, set_code).picks_per_turn == 2
+    cols = ["draft_id", "pick", "pick_maindeck_rate"] + (["pick_2", "pick_2_maindeck_rate"] if two else [])
+    h = pd.read_csv(draft_data_path(set_code, fmt), nrows=0).columns
+    cols = [c for c in cols if c in h]
+    picks: dict[str, list[tuple[str, float]]] = defaultdict(list)
+    for ch in pd.read_csv(draft_data_path(set_code, fmt), usecols=cols, chunksize=200_000):
+        for r in ch.itertuples(index=False):
+            picks[r.draft_id].append((r.pick, r.pick_maindeck_rate))
+            if two and isinstance(getattr(r, "pick_2", None), str):
+                picks[r.draft_id].append((r.pick_2, getattr(r, "pick_2_maindeck_rate", float("nan"))))
+    out = {}
+    for d, pp in picks.items():
+        pair = deck_pair(pp, colors, lands)
+        if pair:
+            out[d] = pair
+    return out
 
 
 # --------------------------------------------------------------------------- 1. accordo

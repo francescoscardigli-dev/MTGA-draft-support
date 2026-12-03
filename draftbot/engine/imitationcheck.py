@@ -34,7 +34,12 @@ def setup(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_fi
     prior = fit_prior(tables_for(con, prior_sets, fmt), fmt)
     prior.half_life = saved.half_life if saved else None
     book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life)
-    model = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
+    try:
+        model = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
+    except FileNotFoundError:  # set senza game data (TRK): come nel tool, il modello del mazzo salvato
+        from .deckmodel import load_deck_model
+        model = load_deck_model(fmt)
+        log(f"{set_code} {fmt}: niente game data, modello del mazzo salvato (stimato su altri set)")
     proj = Projector(book, model, fmt_cfg)
     fit_d = read_drafts(set_code, fmt, until=cutoff, max_drafts=n_fit, seed=1)
     colors = final_colors(set_code, fmt)
