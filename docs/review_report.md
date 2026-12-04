@@ -10,7 +10,7 @@ difendere le scelte fatte. Branch `claude/jolly-franklin-rp6zzz`, partito da `ma
 - Ho rigenerato i dati da zero (`add-set` e `update-data` per FRA, HOB, MSH, TRK, EOE, OM1; dati 17Lands
   scaricati il 2026-12-04; TRK ha solo i draft data, dal 2026-11-10 al 2026-11-22).
 - Ho fatto girare i test: 184 passati prima delle correzioni, 193 dopo (9 nuovi).
-- Le misure le ho fatte con script di prova, non nel repository. Ogni numero dice su quali dati è stato misurato.
+- Le misure le ho fatte con script di prova (in `scripts/revisione/`). Ogni numero dice su quali dati è stato misurato.
 - Separo ciò che ho **verificato** (con un comando, un test o un numero) da ciò che **sospetto** (letto nel
   codice, non misurato). Dove un dato manca lo dico.
 
@@ -462,9 +462,10 @@ basano.
 
 ---
 
-## Script di prova usati (non nel repository)
+## Script di prova usati
 
-In `/tmp/claude-0/s/913922975981/scratchpad/probe/` di questa sessione cloud (non conservati):
+In `scripts/revisione/`. Si lanciano dalla radice del repository, con i dati rigenerati (es.
+`python scripts/revisione/alt_variants.py FRA premier 120 now`):
 
 | Script | Cosa misura |
 |---|---|
