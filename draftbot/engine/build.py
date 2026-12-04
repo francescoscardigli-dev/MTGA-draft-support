@@ -30,6 +30,9 @@ ALT_MAX = 5
 SPLASH_MIN_Q = 0.0       # nessuna soglia: il costo dello splash e' nel valutatore (Fase 10)
 SPLASH_SOURCES = 3       # fonti per il colore di splash; 4 se una carta ha due simboli del colore
 SPLASH_MAX_PIPS = 2
+# Revisione, M2: la ricerca locale prova tutte le carte di splash permesse (come ``alternatives``), sempre al
+# massimo MAX_SPLASH nel mazzo. Spenta: in prova (docs/review_followup.md, punto 5).
+SPLASH_ALL_CANDIDATES = False
 MIN_MAIN_CARDS = 4       # con tre colori principali: almeno 4 carte per colore (altrimenti e' uno splash)
 MIN_MAIN_SOURCES = 3     # fonti minime per ogni colore principale
 BASIC_NAMES = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
@@ -96,10 +99,23 @@ def _land_ok(c: Card, colors: str) -> bool:
         (c.q >= 0 or any(x in colors for x in prod))
 
 
+def distinct_builds(builds: Sequence["Build"]) -> list["Build"]:
+    """Build distinte, nell'ordine dato: stesse magie con le stesse copie = stessa build (multiinsieme; revisione,
+    B8: con l'insieme dei nomi due build che differiscono solo per il numero di copie contavano come una)."""
+    seen, out = set(), []
+    for b in builds:
+        key = frozenset(Counter(c.name for c in b.spells).items())
+        if key not in seen:
+            seen.add(key)
+            out.append(b)
+    return out
+
+
 class Builder:
     def __init__(self, book: CardBook, model: DeckModel, synergy=None, player_wr: float = 0.55, connections=None,
-                 dependency: dict | None = None, copies: dict | None = None):
+                 dependency: dict | None = None, copies: dict | None = None, splash_all: bool | None = None):
         self.book, self.model, self.synergy, self.player_wr = book, model, synergy, player_wr
+        self.splash_all = SPLASH_ALL_CANDIDATES if splash_all is None else splash_all
         self.connections = connections   # ConnectionsRuntime (Fase 11)
         # Fase 20: {'bite': coef, 'support': coef, 'c0': creature di riferimento}; valore per carta e per creatura
         self.dependency = dependency
@@ -168,26 +184,37 @@ class Builder:
         splash_cards = [c for c in splash_cards if c.q >= SPLASH_MIN_Q]
         if splash and not splash_cards:
             return None
-        cands = [c for c in cands if c.castable_in(main)] + splash_cards[:MAX_SPLASH]
+        if self.splash_all:
+            # M2: tutte le carte di splash permesse sono candidate (anche oltre le prime MAX_SPLASH e con q < 0)
+            all_splash = sorted((c for c in cands if not c.castable_in(main)), key=lambda c: c.q, reverse=True)
+            cands = [c for c in cands if c.castable_in(main)] + all_splash
+        else:
+            cands = [c for c in cands if c.castable_in(main)] + splash_cards[:MAX_SPLASH]
         lands = [c for c in pool if _land_ok(c, main + splash)]
         cands.sort(key=lambda c: c.q, reverse=True)
         n_lands = 17
         n_spells = DECK_SIZE - n_lands
         if len(cands) < n_spells - 1:      # serve quasi un mazzo intero di carte giocabili
             return None
-        chosen = cands[:n_spells]
+        is_sp = lambda c: not c.castable_in(main)
+        chosen = self._take(cands, n_spells, is_sp)
         n_lands = land_count(chosen)
         n_spells = DECK_SIZE - n_lands
-        chosen = cands[:n_spells]
+        chosen = self._take(cands, n_spells, is_sp)
         lands = lands[: max(0, n_lands - 4)]       # almeno qualche base per colore
         basics = self._basics(chosen, lands, n_lands, main, splash)
         best, syn, x = self.evaluate(chosen, lands, basics, main, splash)
-        bench = [c for c in cands if c not in chosen]
+        # panchina = il resto delle candidate come multiinsieme: con ``c not in chosen`` (uguaglianza tra carte)
+        # le altre copie di una carta gia' scelta restavano fuori e la ricerca non poteva prenderle
+        bench = self._rest(cands, chosen)
         for _ in range(passes):
             improved = False
             for i in range(len(chosen)):
                 for j in range(len(bench)):
                     trial = chosen[:i] + [bench[j]] + chosen[i + 1:]
+                    if self.splash_all and is_sp(bench[j]) and not is_sp(chosen[i]) and \
+                            sum(map(is_sp, chosen)) >= MAX_SPLASH:
+                        continue                # al massimo MAX_SPLASH carte di splash nel mazzo
                     s, sy, xx = self.evaluate(trial, lands, basics, main, splash)
                     if s > best + 1e-9:
                         chosen[i], bench[j] = bench[j], chosen[i]
@@ -202,7 +229,8 @@ class Builder:
             n_spells = DECK_SIZE - n_lands
             chosen = sorted(chosen, key=lambda c: c.q, reverse=True)
             pool_rest = sorted(bench, key=lambda c: c.q, reverse=True)
-            chosen = (chosen + pool_rest)[:n_spells]
+            chosen = self._take(chosen + pool_rest, n_spells, is_sp) if self.splash_all else \
+                (chosen + pool_rest)[:n_spells]
         if len(chosen) < n_spells:
             return None
         if len(main) >= 3 and any(sum(col in c.colors for c in chosen) < MIN_MAIN_CARDS for col in main):
@@ -221,6 +249,34 @@ class Builder:
                     notes.append(f"payoff {p}: {e:.0f} enabler ({theme.split(':')[-1]}; in media {e0:.0f})")
         return Build(main, splash, sorted(chosen, key=lambda c: (c.mv, c.name)), lands, basics, best, syn, wr, x,
                      notes)
+
+    def _take(self, cards: list[Card], n: int, is_sp) -> list[Card]:
+        """Le prime ``n`` carte nell'ordine dato; con ``splash_all`` al massimo MAX_SPLASH carte di splash."""
+        if not self.splash_all:
+            return cards[:n]
+        out, k = [], 0
+        for c in cards:
+            if len(out) >= n:
+                break
+            if is_sp(c):
+                if k >= MAX_SPLASH:
+                    continue
+                k += 1
+            out.append(c)
+        return out
+
+    @staticmethod
+    def _rest(cands: list[Card], chosen: list[Card]) -> list[Card]:
+        """Candidate non scelte, come multiinsieme (per identita': copie diverse sono oggetti uguali)."""
+        if len(chosen) <= len(cands) and all(a is b for a, b in zip(cands, chosen)):
+            return list(cands[len(chosen):])        # caso di sempre: le prime n
+        left = list(cands)
+        for c in chosen:
+            for i, x in enumerate(left):
+                if x is c:
+                    del left[i]
+                    break
+        return left
 
     def alternatives(self, b: Build, pool: Sequence[Card], tol: float = ALT_TOL, k: int = ALT_MAX
                      ) -> list[tuple[str, str, float]]:
@@ -273,13 +329,7 @@ class Builder:
             if b:
                 out.append(b)
         out.sort(key=lambda b: b.score, reverse=True)
-        # build distinte: stesso insieme di magie = stessa build
-        seen, uniq = set(), []
-        for b in out:
-            key = frozenset(c.name for c in b.spells)
-            if key not in seen:
-                seen.add(key)
-                uniq.append(b)
+        uniq = distinct_builds(out)
         for b in uniq[:k]:
             b.alternatives = self.alternatives(b, pool)
         return uniq[:k]

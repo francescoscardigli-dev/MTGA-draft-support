@@ -227,3 +227,152 @@ def test_restart_with_launcher_exits_with_code(monkeypatch):
     if server.os.name != "nt":
         assert server.restart_process() is True
         assert seen[0][1:] == ["-m", "draftbot", "ui", "--port", "9"]
+
+
+def test_install_failing_midway_restores_previous_code(tmp_path, monkeypatch):
+    """Revisione: un errore a meta' copia (file bloccato, disco pieno) o durante pip non deve lasciare il tool
+    mezzo nuovo e mezzo vecchio: si rimette il codice della copia di sicurezza, come dice la pagina."""
+    import shutil
+    import subprocess
+    root = _install_dir(tmp_path)
+    real_copy2 = shutil.copy2
+
+    def copy2(src, dst, *a, **k):
+        if str(dst).endswith("update.json"):          # dopo la cartella draftbot/ gia' sostituita
+            raise PermissionError("file bloccato")
+        return real_copy2(src, dst, *a, **k)
+
+    monkeypatch.setattr(updater.shutil, "copy2", copy2)
+    with pytest.raises(PermissionError):
+        updater.install(root, data=_zip(NEW), log=lambda m: None, pip=False)
+    assert (root / "draftbot" / "__init__.py").read_text() == "V = 1\n"
+    assert (root / "draftbot" / "old.py").is_file() and not (root / "draftbot" / "new.py").exists()
+    assert (root / "sets" / "TRK.yaml").read_text() == "vecchio\n" and (root / "sets" / "USER.yaml").is_file()
+    assert json.loads((root / "update.json").read_text())["version"] == 1
+    assert (root / "data" / "draftbot.sqlite").read_text() == "database\n"
+    monkeypatch.setattr(updater.shutil, "copy2", real_copy2)
+
+    # dipendenze cambiate e pip che non riesce: stesso ripristino
+    def failing_run(*a, **k):
+        raise subprocess.CalledProcessError(1, "pip")
+
+    monkeypatch.setattr(updater.subprocess, "run", failing_run)
+    new = dict(NEW, **{"pyproject.toml": "[project]\nname='draftbot'\ndependencies=['nuova']\n"})
+    with pytest.raises(subprocess.CalledProcessError):
+        updater.install(root, data=_zip(new), log=lambda m: None, pip=True)
+    assert (root / "draftbot" / "__init__.py").read_text() == "V = 1\n"
+    assert "nuova" not in (root / "pyproject.toml").read_text()
+
+
+# --- file tolti dal repository (revisione, M5b) ------------------------------------------------------------
+
+def _with_removed(root, removed):
+    m = json.loads((root / "update.json").read_text())
+    m["removed"] = removed
+    (root / "update.json").write_text(json.dumps(m))
+
+
+def test_removed_files_moved_not_deleted_and_idempotent(tmp_path):
+    root = _install_dir(tmp_path)
+    (root / "priors").mkdir()
+    (root / "priors" / "pick_two_imitation_affinity.yaml").write_text("coefficienti\n")
+    (root / "priors" / "keep.yaml").write_text("resta\n")
+    _with_removed(root, ["priors/pick_two_imitation_affinity.yaml", "priors/non_esiste.yaml"])
+    logs = []
+    assert updater.apply_removed(root, log=logs.append) == ["priors/pick_two_imitation_affinity.yaml"]
+    assert not (root / "priors" / "pick_two_imitation_affinity.yaml").exists()
+    assert (root / "priors" / "keep.yaml").is_file()
+    [moved] = list((root / "data" / "updates").glob("removed-*/priors/pick_two_imitation_affinity.yaml"))
+    assert moved.read_text() == "coefficienti\n"                  # spostato, non cancellato
+    assert updater.apply_removed(root, log=logs.append) == []      # ripetibile senza effetti
+    assert len(list((root / "data" / "updates").rglob("pick_two_imitation_affinity.yaml*"))) == 1
+
+
+def test_removed_rejects_absolute_and_dotdot(tmp_path):
+    root = _install_dir(tmp_path)
+    outside = tmp_path / "fuori.txt"
+    outside.write_text("x")
+    _with_removed(root, [str(outside), "/etc/passwd", "C:\\Windows\\win.ini", "../fuori.txt", "sets/../../fuori.txt"])
+    logs = []
+    assert updater.apply_removed(root, log=logs.append) == []
+    assert outside.is_file()
+    assert sum("assoluto" in m for m in logs) == 3 and sum(".." in m for m in logs) == 2
+
+
+def test_removed_rejects_outside_data_and_protected(tmp_path):
+    root = _install_dir(tmp_path)
+    link = root / "sets" / "link"
+    (tmp_path / "x").mkdir()
+    (tmp_path / "x" / "f.txt").write_text("fuori\n")
+    try:
+        link.symlink_to(tmp_path / "x", target_is_directory=True)
+    except OSError:
+        link = None
+    (root / ".venv" / "lib.py").write_text("venv\n")
+    _with_removed(root, ["data/draftbot.sqlite", ".venv/marker", "venv/x.py", "sets/__pycache__/a.pyc",
+                         "update.json"] + (["sets/link/f.txt"] if link else []))
+    logs = []
+    assert updater.apply_removed(root, log=logs.append) == []
+    assert (root / "data" / "draftbot.sqlite").is_file() and (root / ".venv" / "marker").is_file()
+    assert (root / "update.json").is_file()
+    assert all("rifiutato" in m for m in logs) and len(logs) == 5 + bool(link)
+    if link:
+        assert (tmp_path / "x" / "f.txt").is_file() and any("fuori dalla cartella" in m for m in logs)
+
+
+def test_removed_rejects_protected_names_in_any_case(tmp_path):
+    """Su Windows e macOS "Data/draftbot.sqlite" e' il database dell'utente: va rifiutato come "data/..."."""
+    root = _install_dir(tmp_path)
+    _with_removed(root, ["Data/draftbot.sqlite", "DATA/draftbot.sqlite", "Update.json", "VENV/x.py"])
+    logs = []
+    assert updater.apply_removed(root, log=logs.append) == []
+    assert (root / "data" / "draftbot.sqlite").is_file()
+    assert len(logs) == 4 and all("rifiutato" in m for m in logs)
+
+
+def test_removed_paths_are_not_in_the_repository():
+    """Un file in "removed" si sposta a ogni avvio: se tornasse nel repository sparirebbe in silenzio
+    dall'installazione dell'utente. Le voci devono essere file che il repository non ha piu'."""
+    m = json.loads((updater.ROOT / "update.json").read_text(encoding="utf-8"))
+    for rel in m.get("removed") or []:
+        assert not (updater.ROOT / rel).exists(), f"{rel} e' in 'removed' ma c'e' ancora nel repository"
+
+
+def test_removed_rejects_directories(tmp_path):
+    root = _install_dir(tmp_path)
+    _with_removed(root, ["sets", "sets/"])
+    logs = []
+    assert updater.apply_removed(root, log=logs.append) == []
+    assert (root / "sets" / "USER.yaml").is_file() and all("cartella" in m for m in logs)
+
+
+def test_removed_error_does_not_raise(tmp_path, monkeypatch):
+    root = _install_dir(tmp_path)
+    (root / "a.txt").write_text("a")
+    (root / "b.txt").write_text("b")
+    _with_removed(root, ["a.txt", "b.txt"])
+    real = updater.shutil.move
+
+    def flaky(src, dst):
+        if src.endswith("a.txt"):
+            raise PermissionError("file bloccato")
+        return real(src, dst)
+    monkeypatch.setattr(updater.shutil, "move", flaky)
+    logs = []
+    assert updater.apply_removed(root, log=logs.append) == ["b.txt"]
+    assert (root / "a.txt").is_file() and any("bloccato" in m for m in logs)
+    (root / "update.json").write_text("{non json")                   # manifest rotto: nessun errore
+    assert updater.apply_removed(root, log=logs.append) == []
+
+
+def test_install_applies_removed_of_new_version(tmp_path):
+    root = _install_dir(tmp_path)
+    (root / "priors").mkdir()
+    (root / "priors" / "premier_imitation_affinity.yaml").write_text("coefficienti\n")
+    new = dict(NEW)
+    m = _manifest(2)
+    m["removed"] = ["priors/premier_imitation_affinity.yaml"]
+    new["update.json"] = json.dumps(m)
+    assert updater.install(root, data=_zip(new), log=lambda s: None, pip=False) == 2
+    assert not (root / "priors" / "premier_imitation_affinity.yaml").exists()
+    assert list((root / "data" / "updates").glob("removed-*/priors/premier_imitation_affinity.yaml"))

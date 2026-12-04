@@ -20,10 +20,13 @@ from .pick import recommend
 from .projection import Projector, fit_lambda
 from .signals import SignalBaseline, SignalModel, SignalState, fit_future_shift, future_shift
 from .wheel import fit_logit_wheel, wheel_samples
+from . import progress as _progress
 
 
-def setup(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_fit: int = 600, log=print):
-    """Motore come in uso (wheel e flusso dei colori attivi), con tutto stimato fino al taglio."""
+def setup(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_fit: int = 600, log=print,
+          quality_skip_days: int = 0):
+    """Motore come in uso (wheel e flusso dei colori attivi), con tutto stimato fino al taglio.
+    ``quality_skip_days``: giorni iniziali del set esclusi dalla qualita' delle carte (revisione, punto 7)."""
     from ..stats.prior import fit as fit_prior, load_prior, tables_for
     from .book import load_book
     from .deckmodel import fit_deck_model
@@ -33,7 +36,8 @@ def setup(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_fi
     saved = load_prior(fmt)
     prior = fit_prior(tables_for(con, prior_sets, fmt), fmt)
     prior.half_life = saved.half_life if saved else None
-    book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life)
+    book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life,
+                     skip_days=quality_skip_days, log=log)
     try:
         model = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
     except FileNotFoundError:  # set senza game data (TRK): come nel tool, il modello del mazzo salvato
@@ -85,7 +89,7 @@ def collect(proj: Projector, drafts, base, flow, wm, pop, arch_pop=None) -> list
             human = tuple(sorted(p.picked))
             if human not in keys:
                 continue
-            progress = (p.pack_number * fmt.picks_per_pack + p.pick_number) / max(fmt.total_picks - 1, 1)
+            progress = _progress.of_pick(fmt, p.pack_number, p.pick_number)
             X = option_features(opts, probs, pop, progress, arch_pop)
             out.append(PickFeatures(X, keys.index(human), di, _phase(p.pick_number, fmt.picks_per_pack), keys,
                                     dict(probs), list(p.pool), progress))
@@ -102,9 +106,19 @@ def cached(name: str, make):
     return obj
 
 
+def cache_tag(set_code: str, fmt: str, cutoff: str, prior_sets, n_train: int, n_test: int, version: str,
+              **options) -> str:
+    """Nome della cache delle variabili di una verifica (B3): set dei prior, numeri di draft, opzioni (solo quelle
+    diverse da 0/predefinite) e versione del codice entrano nella firma."""
+    from .cachekey import key
+    extra = {k: v for k, v in options.items() if v}
+    k = key(prior_sets=sorted(prior_sets), n_train=n_train, n_test=n_test, **extra)
+    return f"{set_code}_{fmt}_{cutoff}_{version}_{k}"
+
+
 def run(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_train: int = 400,
         n_test: int = 300, log=print) -> dict:
-    tag = f"{set_code}_{fmt}_{cutoff}_v14"
+    tag = cache_tag(set_code, fmt, cutoff, prior_sets, n_train, n_test, "v14")
 
     def make():
         proj, base, flow, wm, pop = setup(con, set_code, fmt, cutoff, prior_sets, log=log)

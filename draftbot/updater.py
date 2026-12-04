@@ -7,10 +7,17 @@ numero di versione che si alza solo quando l'aggiornamento e' consigliato, con u
   locale: e' l'avviso che compare nel Terminale, nella pagina della UI e con ``python -m draftbot update``.
 - ``install()`` scarica lo ZIP del branch (codeload.github.com) e sostituisce il codice. Non tocca ``data/``
   (database e download), ``.venv/`` e gli altri ambienti Python; i file aggiunti dall'utente (per esempio le
-  config create da ``add-set``) restano. Prima salva una copia del codice attuale in ``data/updates/``.
+  config create da ``add-set``) restano. Prima salva una copia del codice attuale in ``data/updates/`` e, se
+  l'installazione si interrompe a meta' (copia o dipendenze), la rimette al suo posto.
   Se cambia ``pyproject.toml`` reinstalla le dipendenze con il Python in uso.
 
 In una cartella con ``.git`` l'installazione si rifiuta: li' si aggiorna con git.
+
+File tolti dal repository (M5b): la copia lascia al loro posto i file che non ci sono piu' nella versione nuova
+(fuori da ``draftbot/``). ``update.json`` puo' elencarli in ``"removed"`` (percorsi relativi alla cartella del
+tool); ``apply_removed`` li sposta in ``data/updates/removed-<data>/`` senza cancellarli. Gira all'avvio del
+server (cioe' con il codice nuovo, anche se l'installazione l'ha fatta il codice vecchio) e alla fine di
+``install``. Chi toglie un file dal repository lo aggiunge a ``"removed"``.
 """
 
 from __future__ import annotations
@@ -23,7 +30,7 @@ import sys
 import time
 import zipfile
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Callable
 
 from . import net
@@ -177,6 +184,89 @@ def _backup(root: Path, dest: Path) -> Path:
     return dest
 
 
+def _restore(root: Path, backup: Path) -> None:
+    """Rimette il codice com'era nella copia di sicurezza: dopo un errore a meta' installazione (copia o
+    dipendenze) il tool non deve restare mezzo nuovo e mezzo vecchio. Toglie i file arrivati con l'installazione
+    interrotta (anche gli script ``.nuovo``) e riscrive quelli della copia; ``data/`` e gli ambienti non si toccano."""
+    with zipfile.ZipFile(backup) as z:
+        names = {n.replace("\\", "/") for n in z.namelist()}
+        for top in root.iterdir():
+            if _is_protected(top.name):
+                continue
+            for p in ([top] if top.is_file() else sorted(top.rglob("*"), reverse=True)):
+                rel = p.relative_to(root).as_posix()
+                if p.is_file() and "__pycache__" not in p.parts and rel not in names:
+                    p.unlink()
+        z.extractall(root)
+
+
+def _removed_target(root: Path, rel) -> tuple[Path | None, str]:
+    """Percorso da togliere per una voce di ``"removed"``, oppure ``None`` e il motivo del rifiuto."""
+    if not isinstance(rel, str) or not rel.strip():
+        return None, "voce non valida"
+    if PurePosixPath(rel).is_absolute() or PureWindowsPath(rel).is_absolute() or PureWindowsPath(rel).drive:
+        return None, "percorso assoluto"
+    parts = PureWindowsPath(rel).parts         # accetta / e \ come separatori
+    if any(x == ".." for x in parts):
+        return None, "percorso con .."
+    parts = [x for x in parts if x not in ("", ".")]
+    if not parts:
+        return None, "voce non valida"
+    # confronto senza maiuscole: su Windows e macOS "Data/..." e' la cartella data/ dell'utente
+    low = [x.lower() for x in parts]
+    if _is_protected(low[0]) or any(x.startswith(".") or x == "__pycache__" for x in low):
+        return None, "cartella protetta"
+    if low[0] == MANIFEST.lower() and len(parts) == 1:
+        return None, "file del canale di aggiornamento"
+    target = root.joinpath(*parts)
+    try:
+        if not target.resolve().is_relative_to(root.resolve()):
+            return None, "fuori dalla cartella del tool"
+    except OSError:
+        return None, "percorso non leggibile"
+    if target.is_symlink():
+        return None, "collegamento"
+    if target.is_dir():
+        return None, "cartella"
+    return target, ""
+
+
+def apply_removed(root: Path = ROOT, log: Callable[[str], None] = print) -> list[str]:
+    """Sposta in ``data/updates/removed-<data>/`` i file elencati in ``"removed"`` di ``update.json`` che ci sono
+    ancora. Si puo' ripetere senza effetti (un file gia' spostato non c'e' piu'); un errore non si propaga
+    (all'avvio del server non deve fermare niente). Restituisce i percorsi spostati."""
+    moved: list[str] = []
+    try:
+        removed = read_manifest(root).get("removed") or []
+        if not isinstance(removed, list):
+            log(f"{MANIFEST}: 'removed' non e' un elenco: ignorato")
+            return moved
+        dest_dir = root / "data" / "updates" / f"removed-{time.strftime('%Y-%m-%d')}"
+        for rel in removed:
+            try:
+                target, why = _removed_target(root, rel)
+                if target is None:
+                    log(f"file da togliere rifiutato ({why}): {rel}")
+                    continue
+                if not target.is_file():
+                    continue                    # gia' tolto: niente da fare
+                relp = target.relative_to(root)
+                dest = dest_dir / relp
+                n = 1
+                while dest.exists():
+                    dest = dest_dir / relp.parent / f"{relp.name}.{n}"
+                    n += 1
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(target), str(dest))
+                moved.append(relp.as_posix())
+                log(f"tolto {relp.as_posix()} (non e' piu' nel tool): copia in {dest}")
+            except Exception as e:           # un file bloccato non ferma gli altri
+                log(f"non riesco a togliere {rel}: {e}")
+    except Exception as e:
+        log(f"file da togliere: errore ({e})")
+    return moved
+
+
 # passi dell'installazione, nell'ordine (la UI li mostra in una finestra di avanzamento)
 STEPS = [("download", "scarico la nuova versione da GitHub"),
          ("check", "controllo i file scaricati"),
@@ -224,29 +314,39 @@ def install(root: Path = ROOT, *, data: bytes | None = None, log: Callable[[str]
         step("backup", f"copia del codice attuale: {bk}", done=True)
         step("copy", "installo i file nuovi")
         old_pyproject = (root / "pyproject.toml").read_bytes()
-        for item in sorted(src.iterdir()):
-            if _is_protected(item.name):
-                continue
-            target = root / item.name
-            if item.is_dir():
-                if item.name in REPLACED and target.exists():
-                    shutil.rmtree(target)
-                shutil.copytree(item, target, dirs_exist_ok=True,
-                                ignore=shutil.ignore_patterns("__pycache__"))
-            elif target.is_file() and target.read_bytes() == item.read_bytes():
-                continue
-            elif item.suffix in LAUNCHER_SUFFIXES and target.exists():
-                shutil.copy2(item, target.with_name(target.name + PENDING_SUFFIX))
-                log(f"{item.name}: nuova versione pronta, attiva dal prossimo avvio")
+        try:
+            for item in sorted(src.iterdir()):
+                if _is_protected(item.name):
+                    continue
+                target = root / item.name
+                if item.is_dir():
+                    if item.name in REPLACED and target.exists():
+                        shutil.rmtree(target)
+                    shutil.copytree(item, target, dirs_exist_ok=True,
+                                    ignore=shutil.ignore_patterns("__pycache__"))
+                elif target.is_file() and target.read_bytes() == item.read_bytes():
+                    continue
+                elif item.suffix in LAUNCHER_SUFFIXES and target.exists():
+                    shutil.copy2(item, target.with_name(target.name + PENDING_SUFFIX))
+                    log(f"{item.name}: nuova versione pronta, attiva dal prossimo avvio")
+                else:
+                    shutil.copy2(item, target)
+            step("copy", f"codice aggiornato alla versione {new.get('version', 0)}", done=True)
+            if pip and (root / "pyproject.toml").read_bytes() != old_pyproject:
+                step("deps", "dipendenze cambiate: pip install -e .[ui] (qualche minuto)")
+                subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-e", ".[ui]"], cwd=root, check=True)
+                step("deps", "dipendenze installate", done=True)
             else:
-                shutil.copy2(item, target)
-        step("copy", f"codice aggiornato alla versione {new.get('version', 0)}", done=True)
-        if pip and (root / "pyproject.toml").read_bytes() != old_pyproject:
-            step("deps", "dipendenze cambiate: pip install -e .[ui] (qualche minuto)")
-            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-e", ".[ui]"], cwd=root, check=True)
-            step("deps", "dipendenze installate", done=True)
-        else:
-            step("deps", "dipendenze invariate", done=True)
+                step("deps", "dipendenze invariate", done=True)
+            apply_removed(root, log=log)
+        except BaseException as e:
+            # errore a meta' (file bloccato, disco pieno, pip senza rete...): si rimette il codice di prima
+            try:
+                _restore(root, bk)
+            except Exception as e2:
+                raise UpdateError(f"{e}; ripristino non riuscito ({e2}): il codice di prima e' in {bk}") from e
+            log(f"installazione interrotta ({e}): rimesso il codice di prima")
+            raise
         return int(new.get("version", 0))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

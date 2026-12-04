@@ -167,7 +167,18 @@ def load(set_code: str, fmt: str, path: Path | None = None) -> Sample:
     return Sample(raw["set"], raw["format"], raw["criteria"], drafts, wins, losses)
 
 
-def check(set_code: str, fmt: str, n_drafts: int = 300, log=print, pick_model: str = "campione") -> dict:
+def campione_tag(S: Sample, sampling: str = "primi", skip_days: int = 0) -> str:
+    """Suffisso del modello dei pick stimato senza i draft del campione (B3): firma dei draft esclusi, delle opzioni
+    di stima e del codice."""
+    from . import affinity as aff
+    from .cachekey import ids_hash, key
+    k = key(excluded=ids_hash(d.draft_id for d in S.drafts), max_drafts=aff.MAX_DRAFTS, sampling=sampling,
+            skip_days=skip_days)
+    return f"_campione_{k}"
+
+
+def check(set_code: str, fmt: str, n_drafts: int = 300, log=print, pick_model: str = "campione",
+          sampling: str = "primi", skip_days: int = 0) -> dict:
     """Accordo top-1 del motore completo (come nella UI) con i giocatori del campione: tutti i forti e il
     sottogruppo dei mazzi forti. La qualita' delle carte viene da tutti i dati del set: il valore assoluto e'
     un po' ottimista; i confronti tra versioni del motore sullo stesso campione sono corretti.
@@ -187,9 +198,9 @@ def check(set_code: str, fmt: str, n_drafts: int = 300, log=print, pick_model: s
     base_layer, aff_layer = load_imitation(fmt), load_imitation(fmt, affinity=True)
     eng.affinity, eng.imitation = None, base_layer
     if pick_model == "campione" and aff_layer is not None:
-        path = aff.model_path(S.set_code, fmt, "_campione")
+        path = aff.model_path(S.set_code, fmt, campione_tag(S, sampling, skip_days))
         am = aff.load(path) or aff.fit_for_set(S.set_code, fmt, exclude={d.draft_id for d in S.drafts}, path=path,
-                                               log=log)
+                                               sampling=sampling, skip_days=skip_days, log=log)
         if am is not None:
             eng.affinity, eng.imitation = am, aff_layer
     log(f"modello dei pick: {'attivo (stimato senza i draft del campione)' if eng.affinity is not None else 'spento'}")
@@ -227,9 +238,43 @@ def check(set_code: str, fmt: str, n_drafts: int = 300, log=print, pick_model: s
 
     res = {"set": S.set_code, "format": fmt, "drafts": len(drafts), "picks": int(arr[:, 0].sum()),
            "top1": rate(arr), "strong": rate(arr[arr[:, 2] == 1]), "n_strong": int(arr[:, 2].sum()),
-           "per_draft": per_draft}
+           "per_draft": per_draft, "strong_ids": {i for i, *_ in per_draft if S.strong_deck(i)}}
     log(f"{S.set_code} {fmt}: {len(drafts)} draft del campione, {res['picks']} pick")
     log(f"  top-1 con i forti: {res['top1'][0]:.2%} [{res['top1'][1]:.2%}, {res['top1'][2]:.2%}]")
     log(f"  top-1 con i forti con almeno {S.criteria['strong_wins']} vittorie ({res['n_strong']} draft): "
         f"{res['strong'][0]:.2%} [{res['strong'][1]:.2%}, {res['strong'][2]:.2%}]")
     return res
+
+
+def paired(a: dict, b: dict, strong_only: bool = False) -> tuple[float, float, float]:
+    """Differenza di top-1 a - b tra due esiti di ``check`` sugli stessi draft, con intervallo al 95% appaiato
+    (bootstrap sui draft, ``imitation.paired_ci``). ``strong_only``: solo i draft con mazzo forte (B14)."""
+    from .imitation import paired_ci
+    ra = {i: (n, ok) for i, n, ok in a["per_draft"]}
+    rb = {i: (n, ok) for i, n, ok in b["per_draft"]}
+    ids = [i for i in ra if i in rb and (not strong_only or i in a.get("strong_ids", ()))]
+    if not ids:
+        raise ValueError("nessun draft in comune")
+    A = np.array([ra[i] for i in ids], dtype=float)
+    B = np.array([rb[i] for i in ids], dtype=float)
+    if not np.array_equal(A[:, 0], B[:, 0]):
+        raise ValueError("i due esiti non hanno gli stessi pick per draft")
+    return paired_ci(A, B)
+
+
+def write_csv(path: Path, runs: dict[str, dict]) -> Path:
+    """Esito per draft di una o piu' configurazioni: ``draft_id, mazzo_forte, pick, ok_<configurazione>...``."""
+    import csv
+    names = list(runs)
+    first = runs[names[0]]
+    rows = {i: [i, int(i in first.get("strong_ids", ())), n] for i, n, _ in first["per_draft"]}
+    for nm in names:
+        r = {i: ok for i, _, ok in runs[nm]["per_draft"]}
+        for i in rows:
+            rows[i].append(r.get(i, ""))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["draft_id", "mazzo_forte", "pick"] + [f"ok_{nm}" for nm in names])
+        w.writerows(rows.values())
+    return path

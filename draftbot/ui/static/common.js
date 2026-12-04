@@ -44,6 +44,9 @@ function pickModel(o) {
 
 function renderPick(ev) {
   qualityNote(ev);
+  // mazzi proposti di un draft precedente: nella pagina completa restavano visibili durante il draft dopo
+  const bl = document.getElementById("builds");
+  if (bl && bl.dataset.draft && bl.dataset.draft !== ev.draft_id) bl.classList.add("hidden");
   $("where").textContent = `P${ev.pack} p${ev.pick}`;
   $("ctx").textContent = `${ev.set} · ${ev.format === "pick_two" ? "Pick Two" : "Premier"} · draft ${ev.draft_id.slice(0, 8)}`;
   const best = ev.options.length ? ev.options[0].value : 0;
@@ -111,6 +114,7 @@ function renderPick(ev) {
 function renderBuilds(ev) {
   qualityNote(ev);
   $("builds").classList.remove("hidden");
+  $("builds").dataset.draft = ev.draft_id;
   $("where").textContent = "draft concluso";
   $("ctx").textContent = `${ev.set} · ${ev.format === "pick_two" ? "Pick Two" : "Premier"} · draft ${ev.draft_id.slice(0, 8)}`;
   $("buildList").innerHTML = ev.builds.map((b, i) => {

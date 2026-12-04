@@ -7,6 +7,9 @@ FRA, HOB, MSH; test di generalita' su EOE (Premier) e OM1 (Pick Two).
 
 Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase22_report.md` (uno per fase),
 `docs/curve_report.md`, `docs/synergy_report.md`, `docs/interaction_report.md`. Guida d'uso: `docs/guida.md`.
+Revisione indipendente del 2026-12-04 (problemi, correzioni fatte, proposte): `docs/review_report.md`; seguito
+(proposte realizzate e misurate): `docs/review_followup.md`; verifica indipendente del seguito:
+`docs/review_followup_verifica.md`.
 
 ## Modalita' di lavoro richiesta dall'utente
 
@@ -18,9 +21,10 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
 - Una modifica entra nel punteggio solo se le verifiche senza dati futuri non peggiorano (backtest su FRA,
   verifica dello strato di imitazione su FRA/EOE/OM1). Eccezioni decise con l'utente: vedi "Decisioni".
 - Branch di lavoro: quello assegnato alla sessione. **Dal 2026-12-03 `main` contiene tutto** (PR #1: lavoro fino alla
-  Fase 21 + aggiornamento del tool). Ultimo branch: `claude/serene-lovelace-fkzitj` (versione 3: modello dei pick,
-  terre base, finestra di aggiornamento; PR #3 verso `main` aperta il 2026-12-04, da far unire all'utente). Una nuova
-  sessione parte da `main` se la PR e' unita, altrimenti da quel branch.
+  Fase 21 + aggiornamento del tool; PR #3, versione 3, unita il 2026-12-04). Ultimo branch:
+  `claude/jolly-franklin-rp6zzz` (revisione, seguito, verifica e versione 4 con il modello dei pick `recenti`; PR #4
+  verso `main` aperta il 2026-12-04, da far unire all'utente). Una nuova sessione parte da `main` se la PR e' unita,
+  altrimenti da quel branch.
 - `main` e' il canale degli aggiornamenti dell'utente: ci si arriva solo con pull request che l'utente unisce
   (spesso da iPhone). Per consigliare l'aggiornamento: alzare `version` in `update.json` (vedi Note tecniche).
 
@@ -41,8 +45,15 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
 - **Terre base in fondo nello strato** (Fase 22b, 2026-12-03): un'opzione con una terra base va dopo quelle senza.
 - **Modello dei pick nello strato di imitazione: attivo** (Fase 22c, 2026-12-04, deciso in autonomia su mandato
   dell'utente perche' tutte le verifiche migliorano): campione fisso +2,0/+6,2 punti di top-1 su 7 casi; TRK fuori
-  campione +5,9 Premier, +7,2 Pick Two. Prepara stima `data/affinity/<SET>_<fmt>.npz`; coefficienti in
-  `priors/<fmt>_imitation_affinity.yaml`. Per spegnerlo: togliere quei due yaml.
+  campione +5,9 Premier, +7,2 Pick Two. Prepara stima `data/affinity/<SET>_<fmt>[_recenti].npz`; coefficienti in
+  `priors/<fmt>_imitation_affinity.yaml`. Per spegnerlo: togliere quei due yaml e scriverli in `"removed"` di
+  `update.json` (l'aggiornamento non toglie da solo i file che non ci sono piu').
+- **Modello dei pick sui draft piu' recenti** (`sampling: recenti`, 2026-12-04, decisione dell'utente dopo revisione,
+  seguito e verifica): gli ultimi 20.000 draft del set invece di quasi solo i primi giorni. Senza dati futuri:
+  Premier +0,5/+1,2 punti di top-1 su 4 set (FRA con taglio 2026-10-20 +1,44 sui pick che contano), Pick Two e set
+  giovani invariati. `priors/affinity_options.yaml`; per tornare indietro togliere il file e scriverlo in
+  `"removed"`. Niente esclusione fissa della prima settimana (TRK Pick Two -1,6) ne' qualita' senza la prima
+  settimana (Pick Two -0,65/-1,1).
 - Database degli archetipi TRK scritto a mano rivisto con l'utente: `reviewed: true`.
 
 ## Stato del motore (2026-11-29)
@@ -54,7 +65,7 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
 | Valutatore e costruttore di mazzo (4, 6) | con fixing, splash, `short2` (drop a due), interazione (`n_inter`, `splash_inter`) |
 | Pick (4) | valore atteso sul mazzo finale proiettato, probabilita' degli archetipi |
 | Wheel, flusso dei colori (7, 16) | attivi; flusso per colore e per coppia (Premier 0,10/0,10, Pick Two 0,06/0,12) |
-| Strato di imitazione (10) | attivo, con `pop_arch` (Fase 14) e rete di sicurezza (Fase 15); FRA+EOE / FRA+OM1; **con il modello dei pick del set** (Fase 22c), terre base in fondo |
+| Strato di imitazione (10) | attivo, con `pop_arch` (Fase 14) e rete di sicurezza (Fase 15); FRA+EOE / FRA+OM1; **con il modello dei pick del set** (Fase 22c; dal 2026-12-04 sui 20.000 draft piu' recenti), terre base in fondo |
 | Qualita' per coppia (11, 14) | dai game data se ci sono, altrimenti dai **draft data** (TRK); vale uguale su FRA |
 | Payoff/enabler, sinergie (5, 11) | solo informazione nella UI (peggiorano il backtest) |
 | UI (8, 12, 16) | funziona dal vivo sul Mac dell'utente; pannello "piano" (Fase 16); pannello compatto a schede `/panel`, sempre in primo piano su Windows: ok con Arena in finestra; a schermo intero non si ridisegnava (flag anti-occlusione aggiunti il 2026-11-30, da riprovare) |
@@ -65,6 +76,23 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
 
 ## Cose da fare quando riprendiamo (in ordine)
 
+00. **Seguito della revisione (2026-12-04, branch `claude/followup-istruzioni-8t6o16`)**: `docs/review_followup.md`.
+   Correzioni B3, B7, B12-B14, M5b, A1, B8 fatte; opzioni spente misurate (M1 campione del modello dei pick, M2
+   splash nel costruttore, qualita' senza prima settimana, strato ristimato, B5). **Acceso su decisione dell'utente
+   (2026-12-04 sera)**: il modello dei pick `recenti` (`priors/affinity_options.yaml` con `sampling: recenti`: Premier
+   +0,5/+1,2 punti senza dati futuri su 4 set, Pick Two e set giovani invariati). Qualita' senza prima settimana: no
+   (Pick Two -0,65/-1,1). Coefficienti candidati in `docs/candidati/`: non migliori. B6: serve un log con draft ripreso.
+   **Verifica indipendente del seguito** (2026-12-04 sera, `docs/review_followup_verifica.md`, branch
+   `claude/jolly-franklin-rp6zzz`, che contiene revisione, seguito e verifica):
+   - lavoro corretto, numeri riprodotti dai CSV;
+   - `recenti` confermato: FRA Premier con taglio 2026-10-20 +1,44 punti sui pick che contano; Pick Two neutro su
+     3 set; rumore della stima piccolo (±0,15 tra semi);
+   - `splash_all` no: -2,7 punti di accordo sui colori del mazzo giocato;
+   - corretti le maiuscole in "removed" e la data mancante con `recenti`;
+   - `recenti` acceso con l'ok dell'utente: `priors/affinity_options.yaml`, `update.json` **versione 4** (con le
+     correzioni della revisione), **PR #4 verso `main`** (da unire all'utente). Il primo Prepara dopo l'aggiornamento
+     ristima il modello dei pick (file `_recenti`) e i segnali dei colori. Da chiedere all'utente al prossimo uso:
+     quanto ci mette quel primo Prepara su Windows.
 0a. **Sessione del 2026-12-03/04, seconda parte (fatto in autonomia, l'utente approva la PR al mattino)**:
    - **Fase 22c fatta e attiva** (`docs/phase22_report.md`, ultima parte): modello dei pick nello strato di
      imitazione, stimato da Prepara per set e formato (TRK: Premier ~100 s, Pick Two ~25 s qui); temperatura stimata
@@ -84,7 +112,7 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
      tra log e mano, a parita' quello a mano. Il riepilogo usa solo i draft con mazzo registrato (`deck_wr`): va bene, l'utente costruisce i
      mazzi sempre dal PC (gioca solo le partite da iPhone).
    - `update.json` a **versione 3** (modello dei pick, terre base, finestra di avanzamento dell'aggiornamento).
-     **PR #3 aperta verso `main`**: quando l'utente la unisce, l'aggiornamento automatico porta la versione 3.
+     **PR #3 unita** dall'utente il 2026-12-04 mattina.
    - Da chiedere all'utente al prossimo uso: quanto ci mette Prepara su Windows la prima volta (stima del modello
      dei pick: 1-3 minuti per set e formato); se la finestra di avanzamento dell'aggiornamento si vede bene; se la
      riga "dai pick dei giocatori" e' utile o troppo lunga (nel pannello compatto non c'e').
@@ -242,6 +270,11 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
   Per consigliare una modifica all'utente: alzare `version`, aggiornare `date` e `notes`, portarla su `main`
   (pull request che l'utente unisce). Dopo l'installazione il server esce con codice 75 e gli script di avvio lo
   rilanciano; uno script di avvio cambiato arriva come `<nome>.nuovo` e si sostituisce al lancio successivo.
+- **File tolti dal repository** (revisione, M5b): l'aggiornamento copia i file nuovi ma non toglie quelli che non
+  ci sono piu' (fuori da `draftbot/`). **Chi toglie un file dal repository lo aggiunge a `"removed"` in `update.json`**
+  (percorsi relativi, es. `"priors/pick_two_imitation_affinity.yaml"`): all'avvio del server e alla fine di `install`
+  `updater.apply_removed` lo sposta in `data/updates/removed-<data>/` (rifiuta percorsi assoluti, con `..`, fuori dal
+  tool, in `data/` o nelle cartelle protette, e le cartelle). Vale dalla prima versione che contiene questo codice.
 - Cache non versionate in `data/`: `affinity/<SET>_<fmt>.npz` (modello dei pick del tool; `_campione` senza i draft
   del campione fisso, `_verifica_<taglio>` per le verifiche, `.pochi.json` se meno di 1.000 draft); `signal_baseline_<SET>_<fmt>_v16.json` (offerta attesa per colore e coppia), `draftfit/` (misure dai draft data, 2-4 min per set), `imitation/` (verifiche
   dello strato, `*_v14.pkl`).
@@ -252,7 +285,7 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
 
 ```bash
 pip install -e .[dev,ui]
-python -m pytest                                  # 184 test
+python -m pytest                                  # 217 test
 python -m draftbot history                        # storico dei draft (legge Player.log e Player-prev.log)
 python -m draftbot update [--install]             # aggiornamento del tool da main
 python -m draftbot add-set TRK                    # e FRA, HOB, MSH (prior), EOE, OM1 (verifiche)

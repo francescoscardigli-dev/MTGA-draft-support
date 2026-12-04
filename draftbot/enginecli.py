@@ -50,6 +50,9 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bc.add_argument("--connections", choices=["coppia", "payoff", "entrambe"],
                     help="usa le connessioni della Fase 11 nel costruttore")
     bc.add_argument("--out", type=Path)
+    bc.add_argument("--splash-all", action="store_true",
+                    help="revisione M2: la ricerca locale prova tutte le carte di splash permesse (max 3 nel mazzo)")
+    bc.add_argument("--csv", type=Path, help="una riga per draft (per i confronti appaiati)")
 
     fx = sub.add_parser("fit-extras", help="stima wheel e segnali (Fase 7) su un set con game data")
     fx.add_argument("code")
@@ -69,6 +72,13 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     fi.add_argument("--out", type=Path, help="scrive qui il resoconto della verifica")
     fi.add_argument("--affinity", action="store_true",
                     help="Fase 22c: con il modello dei pick del set come variabile in piu' (file a parte)")
+    fi.add_argument("--aff-sampling", choices=("primi", "caso", "recenti"), default="primi",
+                    help="con --affinity, revisione M1: campione dei draft del modello dei pick")
+    fi.add_argument("--aff-skip-days", type=int, default=0, help="con --affinity: giorni iniziali esclusi dal modello")
+    fi.add_argument("--quality-skip-days", type=int, default=0,
+                    help="con --affinity: giorni iniziali esclusi dalla qualita' delle carte (punto 7)")
+    fi.add_argument("--layer-skip-days", type=int, default=0,
+                    help="con --affinity: giorni iniziali esclusi dai draft di stima dello strato (punto 8)")
 
     fa = sub.add_parser("fit-affinity", help="stima il modello dei pick del set dai draft data (Fase 22c)")
     fa.add_argument("code")
@@ -112,6 +122,14 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     sc.add_argument("--drafts", type=int, default=300, help="primi N draft del campione (300 rapido, 1000 tutti)")
     sc.add_argument("--pick-model", choices=("campione", "off"), default="campione",
                     help="modello dei pick del set (Fase 22c): stimato senza i draft del campione, oppure spento")
+    sc.add_argument("--vs", choices=("campione", "off"), default=None,
+                    help="seconda configurazione del modello dei pick: differenza appaiata sugli stessi draft (B14)")
+    sc.add_argument("--csv", type=Path, default=None, help="scrive l'esito per draft (draft, pick, accordi)")
+    sc.add_argument("--sampling", choices=("primi", "caso", "recenti"), default="primi",
+                    help="campione dei draft del modello dei pick _campione (revisione, M1)")
+    sc.add_argument("--skip-days", type=int, default=0, help="giorni iniziali del set esclusi dal modello dei pick")
+    sc.add_argument("--wheel-copies", action="store_true",
+                    help="revisione B5: prendere una copia non toglie dal ritorno le altre copie della busta")
 
     rv = sub.add_parser("review", help="revisione post-draft di un draft letto da Player.log")
     rv.add_argument("--log", type=Path)
@@ -137,6 +155,9 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bt.add_argument("--quality-pool", action="store_true",
                     help="qualita' delle carte anche dagli altri formati del set (Fase 15)")
     bt.add_argument("--out", type=Path, help="scrive il report anche in questo file")
+    bt.add_argument("--skip-days", type=int, default=0,
+                    help="revisione, punto 7: giorni iniziali del set esclusi dalla qualita' delle carte")
+    bt.add_argument("--csv", type=Path, help="esito per draft del motore (top-1, valore perso)")
 
 
 CONNECTIONS_DEFAULT = True   # Fase 11: qualita' per coppia nel punteggio; payoff/enabler solo come informazione
@@ -243,8 +264,10 @@ def run(args: argparse.Namespace) -> int:
         r = bt.run(con, code, args.fmt, args.cutoff, [load_set(s).code for s in args.prior_sets],
                    n_drafts=args.drafts, n_fit_drafts=args.fit_drafts, connections=args.connections,
                    interaction=args.interaction, draftfit=args.draftfit,
-                   quality_pool=args.quality_pool, copies=args.copies)
+                   quality_pool=args.quality_pool, copies=args.copies, skip_days=args.skip_days)
         text = bt.format_result(r)
+        if args.csv:
+            bt.write_per_draft(args.csv, r)
         print(text)
         if args.out:
             args.out.write_text(text + "\n\n" + ATTRIBUTION + "\n", encoding="utf-8")
@@ -268,7 +291,15 @@ def run(args: argparse.Namespace) -> int:
 
     if args.command == "fit-imitation" and args.affinity:
         from .engine import imitation, imitationfit
-        m, lines = imitationfit.run(con, args.sets, args.fmt, args.prior_sets, imitation.load(args.fmt))
+        m, lines = imitationfit.run(con, args.sets, args.fmt, args.prior_sets, imitation.load(args.fmt),
+                                    aff_sampling=args.aff_sampling, aff_skip_days=args.aff_skip_days,
+                                    quality_skip_days=args.quality_skip_days, layer_skip_days=args.layer_skip_days)
+        opts = {k: v for k, v in (("modello dei pick: campione", args.aff_sampling),
+                                  ("modello dei pick: giorni esclusi", args.aff_skip_days),
+                                  ("qualita': giorni esclusi", args.quality_skip_days),
+                                  ("strato: giorni esclusi", args.layer_skip_days)) if v not in (0, "primi")}
+        if opts:
+            m.notes.append("opzioni: " + ", ".join(f"{k} {v}" for k, v in opts.items()))
         path = imitation.save(m, args.fmt, affinity=True)
         print(f"Scritto: {path}")
         if args.out:
@@ -285,7 +316,9 @@ def run(args: argparse.Namespace) -> int:
             lines.append(f"## {code} {args.fmt} (taglio {cutoff}, prior {' '.join(prior_sets)})")
             r = imitationcheck.run(con, code, args.fmt, cutoff, prior_sets, args.train, args.test,
                                    log=lambda m: (print(m), lines.append(m)))
-            train, test = imitationcheck.cached(f"{code}_{args.fmt}_{cutoff}_v14", lambda: None)
+            train, test = imitationcheck.cached(
+                imitationcheck.cache_tag(code, args.fmt, cutoff, prior_sets, args.train, args.test, "v14"),
+                lambda: None)
             allp += list(train) + list(test)
         m = imitation.fit(allp)
         m.notes = [f"stimato su {len(allp)} pick di giocatori forti: {', '.join(args.sets)}"]
@@ -338,8 +371,22 @@ def run(args: argparse.Namespace) -> int:
         return 0
 
     if args.command == "sample-check":
-        from .engine.sample import check
-        check(args.code, args.fmt, args.drafts, pick_model=args.pick_model)
+        from .engine.sample import check, paired, write_csv
+        if args.wheel_copies:
+            from .engine import pick as _pick
+            _pick.WHEEL_COPIES_FIX = True
+        opts = dict(sampling=args.sampling, skip_days=args.skip_days)
+        a = check(args.code, args.fmt, args.drafts, pick_model=args.pick_model, **opts)
+        runs = {args.pick_model: a}
+        if args.vs:
+            b = check(args.code, args.fmt, args.drafts, pick_model=args.vs, **opts)
+            runs[args.vs] = b
+            for label, key in (("tutti i forti", "top1"), ("mazzi forti", "strong")):
+                d, lo, hi = paired(a, b, strong_only=key == "strong")
+                print(f"{args.pick_model} - {args.vs}, {label}: {d * 100:+.2f} punti [{lo * 100:+.2f}, {hi * 100:+.2f}] "
+                      f"(appaiato sui draft)")
+        if args.csv:
+            write_csv(args.csv, runs)
         return 0
 
     if args.command == "review":
@@ -393,8 +440,10 @@ def run(args: argparse.Namespace) -> int:
         from .engine import buildcheck as bc
         code = load_set(args.code).code
         c = bc.run(con, code, args.fmt, args.cutoff, [load_set(x).code for x in args.prior_sets], args.drafts,
-                   connections=args.connections or "")
+                   connections=args.connections or "", splash_all=True if args.splash_all else None)
         text = bc.format_check(code, args.fmt, args.cutoff, c)
+        if args.csv and c.per_draft is not None:
+            c.per_draft.to_csv(args.csv, index=False)
         print(text)
         if args.out:
             args.out.write_text(text + "\n\n" + ATTRIBUTION + "\n", encoding="utf-8")
@@ -471,7 +520,7 @@ def run(args: argparse.Namespace) -> int:
     from .engine import affinity as aff
     from .engine.imitation import load as load_imitation
     im = load_imitation(args.fmt)
-    am = aff.load(aff.model_path(code, args.fmt))       # Fase 22c: modello dei pick del set, se stimato
+    am = aff.load(aff.model_path(code, args.fmt, aff.live_tag()))     # Fase 22c: modello dei pick del set, se stimato
     if am is not None and load_imitation(args.fmt, affinity=True) is not None:
         im = load_imitation(args.fmt, affinity=True)
     else:

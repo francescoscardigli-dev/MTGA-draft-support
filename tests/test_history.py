@@ -157,3 +157,18 @@ def test_manual_result(tmp_path):
     r = history.set_manual(con, "d1", None, None)
     assert (r["wins"], r["losses"], r["result_source"]) == (6, 3, "log")
     assert "a mano" not in history.format_table(con)
+
+
+def test_summary_interval_not_zero_at_extremes():
+    """Revisione: con 0-2 l'intervallo della win rate reale era "±0%" (approssimazione normale); ora Wilson."""
+    con = db.connect()
+    history.connect_table(con)
+    con.execute("INSERT INTO my_drafts (draft_id, set_code, format, first_seen, deck_wr, wins, losses, finished) "
+                "VALUES ('d1', 'TRK', 'pick_two', '2026-12-04', 0.62, 0, 2, 1)")
+    con.commit()
+    g = history.summary(con)["groups"][0]
+    assert g["real_wr"] == 0 and g["real_wr_lo"] == 0 and g["real_wr_hi"] > 0.6
+    assert g["real_wr_ci"] > 0.6
+    lo, hi = history.wilson(7, 9)
+    assert lo < 7 / 9 < hi and 0.4 < lo < 0.5 and 0.9 < hi < 0.97
+    assert "95%: 0%-66%" in history.format_table(con)

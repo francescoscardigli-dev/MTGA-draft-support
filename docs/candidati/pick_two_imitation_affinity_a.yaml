@@ -1,0 +1,37 @@
+features:
+- value
+- q
+- pop
+- fit
+- rare
+- gold
+- land
+- value_early
+- q_early
+- pop_early
+- fit_early
+- pop_arch
+- affinity
+coef:
+- 0.7870290514218028
+- -0.019360064478275842
+- -0.3199036987716978
+- 0.847807997058409
+- 0.19424551944804266
+- 0.2715616281547442
+- -0.223087960523855
+- -0.577510698246883
+- 0.15702514177347054
+- 1.2691386126975215
+- -0.567658199990589
+- 0.020504317968157628
+- 1.0262782275471944
+l2: 1.0
+n_picks: 20772
+loglik: -41174.38904720747
+temperature: 0.9600000000000004
+notes:
+- 'Fase 22c: stimato su 20772 pick di giocatori forti (senza gli ultimi pick di ogni
+  busta): FRA:2026-10-13, OM1:2025-10-09; modello dei pick stimato fino al taglio
+  senza i draft di stima'
+- temperatura 0.96 dalla verosimiglianza dei pick di verifica

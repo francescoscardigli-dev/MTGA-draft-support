@@ -165,9 +165,10 @@ function handle(ev) {
   }
 }
 
+let wsOpened = false;   // alla riconnessione (server riavviato) si chiede lo stato attuale
 function connect() {
   const ws = new WebSocket(`ws://${location.host}/ws`);
-  ws.onopen = () => { $("conn").classList.add("on"); $("conn").title = "connesso"; };
+  ws.onopen = () => { $("conn").classList.add("on"); $("conn").title = "connesso"; if (wsOpened) loadState(); wsOpened = true; };
   ws.onclose = () => { $("conn").classList.remove("on"); $("conn").title = "riconnessione..."; setTimeout(connect, 1500); };
   ws.onmessage = (m) => handle(JSON.parse(m.data));
 }

@@ -1,0 +1,8 @@
+temperatura (verosimiglianza dei pick di verifica): 1.00
+verifica fuori campione (coefficienti sui soli pick di stima): top-1 su tutti i pick / sui pick che contano, strato in uso -> strato con il modello
+  FRA pick_two (taglio 2026-10-13): 41.3% / 29.6% -> 49.7% / 37.9% (+8.3 [+7.0, +9.6] sui pick che contano)
+    calibrazione con la temperatura: 0%-40%: detta 26%, reale 28% (2807); 40%-60%: detta 49%, reale 48% (1057); 60%-80%: detta 69%, reale 62% (465); 80%-90%: detta 84%, reale 70% (116); 90%-100%: detta 93%, reale 75% (55)
+  OM1 pick_two (taglio 2025-10-09): 45.8% / 35.0% -> 54.9% / 44.1% (+9.1 [+7.5, +10.6] sui pick che contano)
+    calibrazione con la temperatura: 0%-40%: detta 28%, reale 29% (2142); 40%-60%: detta 49%, reale 48% (1256); 60%-80%: detta 69%, reale 66% (647); 80%-90%: detta 85%, reale 76% (226); 90%-100%: detta 94%, reale 88% (133)
+coefficienti finali: value +0.844, q -0.046, pop -0.618, fit +0.784, rare +0.219, gold +0.298, land -0.220, value_early -0.388, q_early +0.168, pop_early +1.347, fit_early -0.604, pop_arch +0.015, affinity +1.054
+Scritto: /tmp/claude-0/s/273401225385/scratchpad/p8b/priors/pick_two_imitation_affinity.yaml

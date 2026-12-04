@@ -42,6 +42,7 @@ class BuildCheck:
     real_splash_rate: float
     our_three_color_rate: float
     real_three_color_rate: float
+    per_draft: pd.DataFrame | None = None     # revisione, punto 5: una riga per draft (per i confronti appaiati)
 
 
 def _norm(s) -> str:
@@ -50,7 +51,8 @@ def _norm(s) -> str:
 
 
 def check_builds(model: DeckModel, book: CardBook, set_code: str, fmt: str, since: str, n_drafts: int = 300,
-                 synergy=None, connections=None, dependency=None, copies=None) -> BuildCheck:
+                 synergy=None, connections=None, dependency=None, copies=None, splash_all: bool | None = None
+                 ) -> BuildCheck:
     deck, info = load_decks(set_code, fmt)
     ids = info.index.get_level_values(0)
     builds = info.index.get_level_values(1).astype(str)
@@ -58,7 +60,8 @@ def check_builds(model: DeckModel, book: CardBook, set_code: str, fmt: str, sinc
     drafts = [d for d in read_drafts(set_code, fmt, since=since, tiers=("high",), max_drafts=n_drafts * 2, seed=5)
               if d.draft_id in first][:n_drafts]
     ca = CardArrays.from_book(list(deck.columns), book)
-    builder = Builder(book, model, synergy, connections=connections, dependency=dependency, copies=copies)
+    builder = Builder(book, model, synergy, connections=connections, dependency=dependency, copies=copies,
+                      splash_all=splash_all)
     rows = []
     for d in drafts:
         i = first[d.draft_id]
@@ -78,6 +81,7 @@ def check_builds(model: DeckModel, book: CardBook, set_code: str, fmt: str, sinc
         player = row["player"] if row["player"] == row["player"] else 0.55
         actual = row["wins"] / row["games"] - model.control_coef * (player - builder.player_wr)
         rows.append(dict(
+            draft_id=d.draft_id, expected_wr=b.expected_wr, n_alt_pos=sum(a[2] > 1e-9 for a in b.alternatives),
             same_main=our_main == real_main, same_splash=bool(b.splash) == bool(_norm(row["splash"])),
             overlap=np.mean([c.name in real_spells for c in b.spells]), same_lands=b.n_lands == real_lands,
             gap=b.score - real_score, regret=actual - b.expected_wr, games=row["games"],
@@ -96,11 +100,12 @@ def check_builds(model: DeckModel, book: CardBook, set_code: str, fmt: str, sinc
 
     return BuildCheck(len(df), df["same_main"].mean(), df["same_splash"].mean(), df["overlap"].mean(),
                       df["same_lands"].mean(), df["gap"].mean(), grp(df["same_main"]), grp(~df["same_main"]),
-                      df["our_splash"].mean(), df["real_splash"].mean(), df["our3"].mean(), df["real3"].mean())
+                      df["our_splash"].mean(), df["real_splash"].mean(), df["our3"].mean(), df["real3"].mean(),
+                      df)
 
 
 def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_drafts: int = 300,
-        log=print, connections: str = "", dependency=None, copies=None) -> BuildCheck:
+        log=print, connections: str = "", dependency=None, copies=None, splash_all: bool | None = None) -> BuildCheck:
     """``connections``: "" (nessuna), "coppia", "payoff" o "entrambe" (Fase 11, stimate fino al taglio)."""
     from datetime import date, timedelta
 
@@ -122,7 +127,8 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
         conn = build_connections(con, set_code, as_of=cutoff)
         log("connessioni: " + "; ".join(conn.notes))
         cx = ConnectionsRuntime(conn, book, connections in ("coppia", "entrambe"), connections in ("payoff", "entrambe"))
-    return check_builds(model, book, set_code, fmt, since, n_drafts, connections=cx, dependency=dependency, copies=copies)
+    return check_builds(model, book, set_code, fmt, since, n_drafts, connections=cx, dependency=dependency, copies=copies,
+                        splash_all=splash_all)
 
 
 def format_check(set_code: str, fmt: str, cutoff: str, c: BuildCheck) -> str:

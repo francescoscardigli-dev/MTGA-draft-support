@@ -28,6 +28,7 @@ import pandas as pd
 from ..config import format_for
 from ..stats.ingest import tier_of
 from .backtest import _h, draft_data_path
+from . import progress as _progress
 
 MAX_POOL = 45
 # Nel tool (Fase 22c): servono almeno MIN_DRAFTS draft (con 1.000 si ha circa tre quarti del guadagno); se ne usano
@@ -63,14 +64,117 @@ class PickData:
                         self.draft[m], self.day[m], self.tier[m])
 
 
+SAMPLINGS = ("primi", "caso", "recenti")
+
+
+def set_start_day(set_code: str, con=None) -> str | None:
+    """Primo giorno del set nei dati 17Lands: il piu' presto tra i formati, dai draft data e dai game data
+    importati nel database (``stat_picks``, ``stat_games``). ``None`` se il set non e' nel database."""
+    from .. import db
+    c = con or db.connect()
+    days = [r[0] for r in c.execute("SELECT MIN(day) FROM stat_picks WHERE set_code = ? UNION ALL "
+                                    "SELECT MIN(day) FROM stat_games WHERE set_code = ?", (set_code, set_code))
+            if r[0]]
+    return min(days) if days else None
+
+
+def shift_day(day: str, n: int) -> str:
+    from datetime import date, timedelta
+    return (date.fromisoformat(day) + timedelta(days=n)).isoformat()
+
+
+def draft_days(set_code: str, fmt: str, *, since: str | None = None, until: str | None = None,
+               tiers: tuple[str, ...] | None = None, exclude: set[str] | None = None,
+               chunksize: int = 200_000) -> pd.Series:
+    """Giorno di ogni draft dei draft data (indice: draft id), con gli stessi filtri di ``read_picks``. Legge
+    solo poche colonne: serve a scegliere il campione prima di leggere le buste."""
+    path = draft_data_path(set_code, fmt)
+    parts = []
+    for ch in pd.read_csv(path, usecols=["draft_id", "draft_time", "user_game_win_rate_bucket"], dtype=str,
+                          chunksize=chunksize):
+        ch = ch.drop_duplicates("draft_id")
+        day = ch["draft_time"].str[:10]
+        m = pd.Series(True, index=ch.index)
+        if since:
+            m &= day >= since
+        if until:
+            m &= day <= until
+        if tiers:
+            m &= tier_of(ch["user_game_win_rate_bucket"]).isin(tiers)
+        if exclude:
+            m &= ~ch["draft_id"].isin(exclude)
+        parts.append(pd.Series(day[m].to_numpy(), index=ch["draft_id"][m].to_numpy()))
+    s = pd.concat(parts) if parts else pd.Series(dtype=object)
+    return s[~s.index.duplicated()]
+
+
+def choose_drafts(days: pd.Series, sampling: str, max_drafts: int, seed: int) -> set[str]:
+    """``caso``: ``max_drafts`` draft uniformi (per hash) tra quelli dati; ``recenti``: i piu' recenti (a parita'
+    di giorno, per hash). I giorni sono gia' limitati alla finestra (mai un draft dopo il taglio)."""
+    ids = days.index.to_numpy()
+    hv = np.array([_h(str(x), seed) for x in ids], dtype=np.int64)
+    if sampling == "caso":
+        order = np.argsort(hv, kind="stable")
+    elif sampling == "recenti":
+        # giorno come numero (20261013); una data mancante o strana conta come la piu' vecchia invece di fermare la
+        # stima (Prepara userebbe lo strato senza modello dei pick)
+        num = pd.to_numeric(days.astype(str).str.replace("-", "", regex=False), errors="coerce").fillna(0)
+        order = np.lexsort((hv, -num.to_numpy(dtype=np.int64)))
+    else:
+        raise ValueError(f"campionamento sconosciuto: {sampling}")
+    return set(ids[order[:max_drafts]].tolist())
+
+
+def sample_window(set_code: str, fmt: str, *, since: str | None, until: str | None, skip_days: int,
+                  tiers=None, exclude=None, min_drafts: int = 0, log=print) -> tuple[str | None, dict]:
+    """Inizio della finestra dei draft con i primi ``skip_days`` giorni del set esclusi. Se ne restano meno di
+    ``min_drafts`` si usano anche i primi giorni (set appena uscito) e lo si dice. Restituisce il ``since`` da usare
+    e un riassunto (giorno di inizio del set, draft con e senza i primi giorni, se l'esclusione e' applicata)."""
+    info = {"skip_days": skip_days, "start_day": None, "applied": False}
+    if not skip_days:
+        return since, info
+    start = set_start_day(set_code)
+    days = draft_days(set_code, fmt, since=since, until=until, tiers=tiers, exclude=exclude)
+    if start is None:
+        start = min(days) if len(days) else None
+    info["start_day"] = start
+    info["drafts_all"] = int(len(days))
+    if start is None:
+        return since, info
+    first_ok = shift_day(start, skip_days)
+    n_after = int((days >= first_ok).sum())
+    info["drafts_after"] = n_after
+    if n_after < max(min_drafts, 1):
+        log(f"{set_code} {fmt}: senza i primi {skip_days} giorni del set (dal {start}) restano {n_after} draft "
+            f"(ne servono {min_drafts}): uso anche i primi giorni")
+        return since, info
+    info["applied"] = True
+    return max(since or first_ok, first_ok), info
+
+
 def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str | None = None,
                tiers: tuple[str, ...] | None = None, max_drafts: int | None = None, seed: int = 0,
                exclude: set[str] | None = None, skip_late: bool = False, chunksize: int = 50_000,
-               log=print) -> PickData:
-    """Pick dei draft data 17Lands in forma compatta. ``max_drafts``: campione casuale riproducibile;
+               sampling: str = "primi", skip_days: int = 0, min_drafts: int = 0, log=print) -> PickData:
+    """Pick dei draft data 17Lands in forma compatta. ``max_drafts``: campione riproducibile;
     ``exclude``: draft id da lasciare fuori (es. quelli usati per stimare lo strato di imitazione);
-    ``skip_late``: senza gli ultimi turni di ogni busta (``late_turns``)."""
+    ``skip_late``: senza gli ultimi turni di ogni busta (``late_turns``).
+
+    Revisione, M1. ``sampling`` (conta solo con ``max_drafts``): ``primi`` = come in origine (una quota per hash
+    che cala mentre si legge il file, in ordine di data: quasi solo i primi giorni nei set grandi); ``caso`` =
+    uniforme sui draft della finestra; ``recenti`` = i piu' recenti della finestra (con ``until``: prima del
+    taglio). ``skip_days``: senza i primi giorni del set (``sample_window``; ripiego con meno di ``min_drafts``)."""
     from .deckmodel import canonical_names
+    if sampling not in SAMPLINGS:
+        raise ValueError(f"campionamento sconosciuto: {sampling} (ammessi: {', '.join(SAMPLINGS)})")
+    window = {"skip_days": skip_days, "applied": False}
+    if skip_days:
+        since, window = sample_window(set_code, fmt, since=since, until=until, skip_days=skip_days, tiers=tiers,
+                                      exclude=exclude, min_drafts=min_drafts, log=log)
+    chosen_ids = None
+    if max_drafts and sampling != "primi":
+        days = draft_days(set_code, fmt, since=since, until=until, tiers=tiers, exclude=exclude)
+        chosen_ids = choose_drafts(days, sampling, max_drafts, seed)
     path = draft_data_path(set_code, fmt)
     fcfg = format_for(fmt, set_code)
     h = pd.read_csv(path, nrows=0).columns
@@ -91,9 +195,9 @@ def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str 
     dtypes = {c: np.int8 for c in pack_cols + pool_cols}
     dtypes.update({m: str for m in meta})
     frac = 1.0
-    if max_drafts:
+    if max_drafts and chosen_ids is None:
         frac = None  # deciso al primo pezzo: si tiene una quota dei draft per hash
-    out = {k: [] for k in ("pack", "pool", "chosen", "progress", "draft", "day", "tier")}
+    out = {k: [] for k in ("pack", "pool", "chosen", "progress", "draft", "day", "tier", "late")}
     did: dict[str, int] = {}
     t0 = time.time()
     rows = 0
@@ -109,9 +213,9 @@ def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str 
             m &= tier.isin(tiers)
         if exclude:
             m &= ~ch["draft_id"].isin(exclude)
-        if skip_late:
-            m &= ch["pick_number"].astype(int) < fcfg.picks_per_pack - late_turns(fcfg)
-        if max_drafts:
+        if chosen_ids is not None:
+            m &= ch["draft_id"].isin(chosen_ids)
+        elif max_drafts:
             hv = ch["draft_id"].map(lambda s: _h(s, seed) % 1_000_000 / 1_000_000)
             m &= hv < (frac if frac is not None else 1.0)
         ch, day, tier = ch[m], day[m], tier[m]
@@ -133,7 +237,7 @@ def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str 
             chosen[:, 1] = ch["pick_2"].map(lambda x: raw_to_idx.get(x, -1) if isinstance(x, str) else -1).to_numpy()
         pn = ch["pack_number"].astype(int).to_numpy()
         kn = ch["pick_number"].astype(int).to_numpy()
-        prog = (pn * fcfg.picks_per_pack + kn) / max(fcfg.total_picks - 1, 1)
+        prog = _progress.of_pick(fcfg, pn, kn)
         ids = ch["draft_id"].to_numpy()
         dd = np.array([did.setdefault(x, len(did)) for x in ids], dtype=np.int32)
         out["pack"].append(pack)
@@ -143,15 +247,24 @@ def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str 
         out["draft"].append(dd)
         out["day"].append(day.to_numpy())
         out["tier"].append(tier.astype(str).to_numpy())
+        out["late"].append(kn >= fcfg.picks_per_pack - late_turns(fcfg))
         rows += n
         if max_drafts and frac is None:
             frac = 1.0
-        if max_drafts and len(did) > 1.3 * max_drafts:
+        if max_drafts and chosen_ids is None and len(did) > 1.3 * max_drafts:
             frac = max(frac * 0.7, 1e-4)
     if not rows:
         raise ValueError(f"nessun pick {set_code} {fmt} nel periodo richiesto")
     data = PickData(cards, *(np.concatenate(out[k]) for k in ("pack", "pool", "chosen", "progress", "draft",
                                                                "day", "tier")))
+    late = np.concatenate(out["late"])
+    # pool ricostruiti dai pick dove quelli di 17Lands sono a meta' (OM1, MSH Pick Two): prima di togliere gli
+    # ultimi pick, che servono alla ricostruzione (revisione, A1)
+    data.pool, n_fixed = rebuild_pool_array(data.pool, data.chosen, data.draft, data.progress)
+    if n_fixed:
+        log(f"{set_code} {fmt}: pool ricostruito dai pick in {n_fixed} righe su {len(data)} (colonne pool_ incomplete)")
+    if skip_late:
+        data = data.subset(~late)
     # pick validi: carte prese riconosciute e presenti in busta
     ok = (data.chosen >= 0).all(1)
     for j in range(data.chosen.shape[1]):
@@ -163,7 +276,51 @@ def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str 
         data = data.subset(np.isin(data.draft, keep))
     log(f"{set_code} {fmt}: {len(data)} pick da {len(np.unique(data.draft))} draft "
         f"({time.time() - t0:.0f} s)")
+    data.window = window | {"sampling": sampling, "since": since or ""}
     return data
+
+
+def rebuild_pool_array(pool: np.ndarray, chosen: np.ndarray, draft: np.ndarray, progress: np.ndarray
+                       ) -> tuple[np.ndarray, int]:
+    """Come ``backtest.rebuild_pools`` sugli array di ``read_picks``: il pool di una riga diventa quello delle carte
+    prese prima nello stesso draft se il pool di 17Lands ne e' un sottoinsieme incompleto (OM1 e MSH Pick Two:
+    solo la prima carta di ogni turno). Le righe di un draft possono stare in pezzi diversi del file: qui si
+    lavora sull'insieme gia' letto. Restituisce il nuovo array e il numero di righe corrette."""
+    from collections import Counter
+    n = len(pool)
+    if not n:
+        return pool, 0
+    n_turn = chosen.shape[1]
+    order = np.lexsort((progress, draft))
+    d_sorted = draft[order]
+    # numero di righe precedenti dello stesso draft: pool atteso = n_prev * carte per turno
+    start = np.r_[0, np.nonzero(d_sorted[1:] != d_sorted[:-1])[0] + 1]
+    first = np.repeat(start, np.diff(np.r_[start, n]))
+    n_prev = np.empty(n, dtype=np.int64)
+    n_prev[order] = np.arange(n) - first
+    plen = (pool >= 0).sum(1)
+    suspect = plen < n_prev * n_turn          # pool piu' corto delle carte gia' prese: da controllare
+    if not suspect.any():
+        return pool, 0
+    out = pool.copy()
+    fixed = 0
+    bad_drafts = set(np.unique(draft[suspect]).tolist())
+    for a, b in zip(start, np.r_[start[1:], n]):
+        if int(d_sorted[a]) not in bad_drafts:
+            continue
+        if len(np.unique(progress[order[a:b]])) < b - a:
+            continue                            # righe ripetute: draft lasciato com'e'
+        acc: list[int] = []
+        for r in order[a:b]:
+            have = Counter(int(x) for x in pool[r] if x >= 0)
+            want = Counter(acc)
+            if have != want and not (have - want):
+                row = acc[: pool.shape[1]]
+                out[r] = -1
+                out[r, : len(row)] = row
+                fixed += 1
+            acc += [int(x) for x in chosen[r] if x >= 0]
+    return out, fixed
 
 
 # --------------------------------------------------------------------------- modello
@@ -355,6 +512,35 @@ def explain(model: AffinityModel, card: str, pool: list[str], progress: float, t
             "up": [(q, v) for v, q in pos], "down": [(q, v) for v, q in neg]}
 
 
+def live_options() -> dict:
+    """Opzioni di stima del modello dei pick nel tool (revisione, M1): ``priors/affinity_options.yaml`` se c'e'
+    (``sampling``: primi/caso/recenti; ``skip_days``: giorni iniziali del set esclusi), altrimenti quelle di
+    sempre (``primi``, 0). Dal 2026-12-04 il file c'e', con ``sampling: recenti`` (decisione dell'utente dopo la
+    verifica: ``docs/review_followup_verifica.md``)."""
+    from ..config import ROOT
+    out = {"sampling": "primi", "skip_days": 0}
+    p = ROOT / "priors" / "affinity_options.yaml"
+    if p.is_file():
+        import yaml
+        raw = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        out.update({k: raw[k] for k in out if k in raw})
+    if out["sampling"] not in SAMPLINGS:
+        raise ValueError(f"{p}: campionamento sconosciuto {out['sampling']}")
+    out["skip_days"] = int(out["skip_days"])
+    return out
+
+
+def options_tag(sampling: str, skip_days: int) -> str:
+    """Suffisso dei file per opzioni diverse da quelle di sempre ("" con ``primi`` e 0)."""
+    return "" if sampling == "primi" and not skip_days else f"_{sampling}" + (f"_s{skip_days}" if skip_days else "")
+
+
+def live_tag() -> str:
+    """Suffisso del modello dal vivo: vuoto con le opzioni di sempre (il nome del file non cambia)."""
+    o = live_options()
+    return options_tag(o["sampling"], o["skip_days"])
+
+
 def model_path(set_code: str, fmt: str, tag: str = "") -> Path:
     from ..paths import data_dir
     return data_dir() / "affinity" / f"{set_code}_{fmt}{tag}.npz"
@@ -392,10 +578,10 @@ def is_current(set_code: str, fmt: str) -> bool:
         sig = source_signature(set_code, fmt)
     except FileNotFoundError:
         return True
-    few = model_path(set_code, fmt).with_suffix(".pochi.json")
+    few = model_path(set_code, fmt, live_tag()).with_suffix(".pochi.json")
     if few.is_file() and json.loads(few.read_text(encoding="utf-8")).get("source") == sig:
         return True
-    path = model_path(set_code, fmt)
+    path = model_path(set_code, fmt, live_tag())
     if not path.is_file():
         return False
     try:
@@ -406,19 +592,25 @@ def is_current(set_code: str, fmt: str) -> bool:
 
 
 def fit_for_set(set_code: str, fmt: str, *, until: str | None = None, exclude: set[str] | None = None,
-                path: Path | None = None, max_drafts: int = MAX_DRAFTS, log=print) -> AffinityModel | None:
+                path: Path | None = None, max_drafts: int = MAX_DRAFTS, sampling: str | None = None,
+                skip_days: int | None = None, log=print) -> AffinityModel | None:
     """Stima e salva il modello del set (tutti i giocatori, senza gli ultimi pick di ogni busta). Con meno di
-    ``MIN_DRAFTS`` draft non si stima: lo strato di imitazione resta quello senza modello."""
+    ``MIN_DRAFTS`` draft non si stima: lo strato di imitazione resta quello senza modello.
+
+    ``sampling`` e ``skip_days`` (revisione, M1): se non dati, quelli del tool (``live_options``)."""
+    opt = live_options()
+    sampling = opt["sampling"] if sampling is None else sampling
+    skip_days = opt["skip_days"] if skip_days is None else skip_days
     try:
         data = read_picks(set_code, fmt, until=until, exclude=exclude, skip_late=True, max_drafts=max_drafts,
-                          seed=17, log=log)
+                          seed=17, sampling=sampling, skip_days=skip_days, min_drafts=MIN_DRAFTS, log=log)
         n_drafts = int(len(np.unique(data.draft)))
     except ValueError:      # nessun pick utilizzabile
         data, n_drafts = None, 0
     if n_drafts < MIN_DRAFTS:
         log(f"{set_code} {fmt}: solo {n_drafts} draft (ne servono {MIN_DRAFTS}): modello dei pick non stimato")
         if path is None:   # nel tool: non ritentare finche' i draft data non cambiano
-            few = model_path(set_code, fmt).with_suffix(".pochi.json")
+            few = model_path(set_code, fmt, live_tag()).with_suffix(".pochi.json")
             few.parent.mkdir(parents=True, exist_ok=True)
             few.write_text(json.dumps({"source": source_signature(set_code, fmt), "drafts": n_drafts}),
                            encoding="utf-8")
@@ -428,7 +620,14 @@ def fit_for_set(set_code: str, fmt: str, *, until: str | None = None, exclude: s
     meta = {"set": set_code, "format": fmt, "drafts": n_drafts, "picks": int(len(data)),
             "last_day": str(max(data.day)), "until": until or "", "source": source_signature(set_code, fmt),
             "fitted": time.strftime("%Y-%m-%d %H:%M")}
-    save(m, path or model_path(set_code, fmt), meta)
+    win = getattr(data, "window", {})
+    if sampling != "primi" or skip_days:     # con i valori predefiniti i metadati restano quelli di prima
+        meta |= {"sampling": sampling, "skip_days": skip_days, "skip_applied": bool(win.get("applied")),
+                 "start_day": win.get("start_day") or "", "first_day": str(min(data.day))}
+    if skip_days and not win.get("applied"):
+        log(f"{set_code} {fmt}: pochi draft dopo i primi {skip_days} giorni del set: il modello dei pick usa anche "
+            f"quelli")
+    save(m, path or model_path(set_code, fmt, live_tag()), meta)
     log(f"{set_code} {fmt}: modello dei pick stimato su {n_drafts} draft ({time.time() - t0:.0f} s)")
     m.notes = [f"{k}: {v}" for k, v in meta.items()]
     return m

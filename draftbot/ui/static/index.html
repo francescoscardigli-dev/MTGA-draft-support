@@ -386,9 +386,10 @@ function handle(ev) {
   }
 }
 
+let wsOpened = false;   // alla riconnessione (server riavviato) si chiede lo stato attuale
 function connect() {
   const ws = new WebSocket(`ws://${location.host}/ws`);
-  ws.onopen = () => { $("conn").classList.add("on"); $("connText").textContent = "connesso"; loadUpdate(); };
+  ws.onopen = () => { $("conn").classList.add("on"); $("connText").textContent = "connesso"; loadUpdate(); if (wsOpened) loadState(); wsOpened = true; };
   ws.onclose = () => {
     $("conn").classList.remove("on"); $("connText").textContent = "riconnessione...";
     if (um && um.phase === "run" && !um.downAt) { um.downAt = Date.now(); umStep("restart", "run", "attendo il server..."); }
@@ -446,7 +447,7 @@ async function loadHistory() {
   const h = await (await fetch("/api/history")).json();
   $("historySummary").innerHTML = (h.groups || []).filter((g) => g.games).map((g) => `<p>
     <b>${esc(g.set)} ${FMT_SHORT[g.format] || g.format}</b>: ${g.wins}-${g.losses} in partite, win rate reale
-    <b>${pct(g.real_wr)}</b> (±${pct(g.real_wr_ci)}) contro attesa <b>${pct(g.expected_wr)}</b>${g.finished && g.expected_event_wins != null
+    <b>${pct(g.real_wr)}</b> (95%: ${pct(g.real_wr_lo)}–${pct(g.real_wr_hi)}) contro attesa <b>${pct(g.expected_wr)}</b>${g.finished && g.expected_event_wins != null
       ? ` · vittorie negli eventi finiti ${g.event_wins} contro ${g.expected_event_wins.toFixed(1)} attese` : ""}
     ${g.game_data ? "" : '<span class="small loss">(qualità senza partite del set: stime non calibrate)</span>'}</p>`).join("")
     || '<p class="small">Ancora nessun risultato: lo storico parte dai draft letti da questa versione del tool.</p>';

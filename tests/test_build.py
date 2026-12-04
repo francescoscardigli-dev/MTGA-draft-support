@@ -108,3 +108,47 @@ def test_extra_legendary_copies_are_penalized():
     assert extra_legendary(cards) == [False, False, True, False, True]
     assert abs(penalty(cards, {"legend": -0.002}) - (-0.004)) < 1e-12
     assert penalty(cards, None) == 0.0
+
+
+def test_local_search_can_add_a_second_copy():
+    """Revisione: la seconda copia di una carta gia' nel mazzo deve poter entrare con gli scambi. Prima restava
+    fuori dalla panchina e lo scambio, a +0,97 punti, compariva solo tra le alternative 'quasi equivalenti'."""
+    m = DeckModel("premier", 0.2, {"mean_q": 1.5, "top3": 1.4, "arch": 0.0, "n_le2": 0.01, "n_ge5": 0.0,
+                                   "lands": -0.009, "splash": -0.03, "extra_colors": -0.035},
+                  0.95, list(np.linspace(0.06, -0.01, DECK_SLOTS)), 0.55, ["X"], 0, None, "x")
+    pool = [card(f"Big{i}", 0.02, "W", mv=5) for i in range(11)] + \
+           [card(f"UBig{i}", 0.02, "U", mv=5) for i in range(11)]
+    dup = card("Dup", 0.015, "U", mv=2)          # due copie: stesso oggetto, come nel catalogo delle carte
+    pool += [dup, dup, card("Junk", -0.05, "U", mv=3)]
+    b = Builder(book(pool), m).best_builds(pool, k=1)[0]
+    assert [c.name for c in b.spells].count("Dup") == 2
+    assert all(d <= 1e-9 for _, _, d in b.alternatives)
+
+
+def test_splash_all_candidates_option():
+    """Revisione, M2: con l'opzione la ricerca locale prova anche le carte di splash oltre le prime MAX_SPLASH
+    (come fa ``alternatives``), sempre al massimo MAX_SPLASH nel mazzo; senza opzione resta come prima."""
+    from draftbot.engine import build as B
+    m = DeckModel("premier", 0.2, {"mean_q": 1.5, "top3": 1.4, "arch": 0.0, "n_le2": 0.02, "n_ge5": 0.0,
+                                   "lands": -0.009, "splash": -0.03, "extra_colors": -0.035},
+                  0.95, list(np.linspace(0.06, -0.01, DECK_SLOTS)), 0.55, ["X"], 0, None, "x")
+    pool = [card(f"W{i}", 0.0, "W", mv=4) for i in range(12)] + [card(f"U{i}", 0.0, "U", mv=4) for i in range(12)]
+    pool += [card(f"R{i}", 0.03, "R", mv=5) for i in range(3)] + [card("Cheap", 0.025, "R", mv=2)]
+    off = B.Builder(book(pool), m).build(pool, "WU", "R")
+    on = B.Builder(book(pool), m, splash_all=True).build(pool, "WU", "R")
+    names = lambda b: [c.name for c in b.spells]
+    assert "Cheap" not in names(off)                       # oltre le prime 3 di splash: mai provata
+    assert "Cheap" in names(on) and on.score > off.score
+    assert sum(not c.castable_in("WU") for c in on.spells) <= B.MAX_SPLASH
+    assert B.SPLASH_ALL_CANDIDATES is False
+
+
+def test_distinct_builds_count_copies():
+    """Revisione, B8: build che differiscono solo per il numero di copie restano distinte."""
+    from types import SimpleNamespace as NS
+    from draftbot.engine.build import distinct_builds
+    a, b = NS(name="A"), NS(name="B")
+    b1 = NS(spells=[a, a, b])
+    b2 = NS(spells=[a, b, b])
+    b3 = NS(spells=[b, a, a])
+    assert distinct_builds([b1, b2, b3]) == [b1, b2]

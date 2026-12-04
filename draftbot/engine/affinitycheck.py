@@ -27,17 +27,40 @@ from .backtest import read_drafts
 from .imitation import PickFeatures, agreement, fit as fit_logit, paired_ci
 
 
+def layer_since(set_code: str, fmt: str, cutoff: str, skip_days: int, n_train: int, log=print) -> str | None:
+    """Revisione, punto 8: primo giorno dei draft di stima dello strato senza i primi ``skip_days`` giorni del set.
+    Ripiego (``None``) se dopo l'esclusione non restano ``n_train`` draft di forti completi fino al taglio."""
+    if not skip_days:
+        return None
+    from .affinity import set_start_day, shift_day
+    start = set_start_day(set_code)
+    if start is None:
+        return None
+    since = shift_day(start, skip_days)
+    n = len(read_drafts(set_code, fmt, since=since, until=cutoff, tiers=("high",), max_drafts=n_train, seed=5))
+    if n < n_train:
+        log(f"{set_code} {fmt}: senza i primi {skip_days} giorni restano {n} draft di forti (ne servono {n_train}): "
+            f"lo strato usa anche i primi giorni")
+        return None
+    return since
+
+
 def picks_with_pool(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_train: int = 400,
-                    n_test: int = 300, log=print):
-    """Variabili dello strato per i pick di stima e di verifica (come ``imitationcheck.run``), con il pool."""
-    from .imitationcheck import arch_pop_for, cached, collect, setup
-    tag = f"{set_code}_{fmt}_{cutoff}_v22"
+                    n_test: int = 300, log=print, quality_skip_days: int = 0, layer_skip_days: int = 0):
+    """Variabili dello strato per i pick di stima e di verifica (come ``imitationcheck.run``), con il pool.
+    ``quality_skip_days``, ``layer_skip_days`` (revisione, punti 7-8): giorni iniziali del set esclusi dalla
+    qualita' delle carte e dai draft di stima dello strato (i draft di verifica non cambiano)."""
+    from .imitationcheck import arch_pop_for, cache_tag, cached, collect, setup
+    tag = cache_tag(set_code, fmt, cutoff, prior_sets, n_train, n_test, "v22", quality_skip_days=quality_skip_days,
+                    layer_skip_days=layer_skip_days)
 
     def make():
-        proj, base, flow, wm, pop = setup(con, set_code, fmt, cutoff, prior_sets, log=log)
+        proj, base, flow, wm, pop = setup(con, set_code, fmt, cutoff, prior_sets, log=log,
+                                          quality_skip_days=quality_skip_days)
         ap = arch_pop_for(con, set_code, cutoff)
         since = (date.fromisoformat(cutoff) + timedelta(days=1)).isoformat()
-        tr = read_drafts(set_code, fmt, until=cutoff, tiers=("high",), max_drafts=n_train, seed=5)
+        tr = read_drafts(set_code, fmt, since=layer_since(set_code, fmt, cutoff, layer_skip_days, n_train, log),
+                         until=cutoff, tiers=("high",), max_drafts=n_train, seed=5)
         te = read_drafts(set_code, fmt, since=since, tiers=("high",), max_drafts=n_test, seed=2)
         log(f"strato: stima su {len(tr)} draft fino al {cutoff}, verifica su {len(te)} dal {since}")
         return ([d.draft_id for d in tr], collect(proj, tr, base, flow, wm, pop, ap),
@@ -109,6 +132,66 @@ def compare(train: list[PickFeatures], test: list[PickFeatures], model: Affinity
     return out
 
 
+def counts(p: PickFeatures, fcfg) -> bool:
+    """Pick che contano (Fase 22b): non negli ultimi turni di ogni busta."""
+    from . import progress as _progress
+    from .affinity import late_turns
+    return _progress.turn_in_pack(fcfg, p.progress) < fcfg.picks_per_pack - late_turns(fcfg)
+
+
+def compare_sampling(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], configs: list[str],
+                     max_drafts: int, csv=None, log=print) -> dict:
+    """Revisione, M1: modelli dei pick stimati fino al taglio (senza i draft di stima dello strato, ``max_drafts``
+    draft, seme 17 come ``fit_for_set``) con campioni diversi; accordo top-1 di strato + modello sui pick di verifica,
+    su tutti i pick e sui pick che contano, con differenze appaiate sui draft contro la prima configurazione.
+    ``configs``: ``primi``, ``caso``, ``recenti``, con ``:N`` per escludere i primi N giorni del set."""
+    from ..config import format_for
+    from .affinity import MIN_DRAFTS, read_picks
+    fcfg = format_for(fmt, set_code)
+    tr_ids, train, test = picks_with_pool(con, set_code, fmt, cutoff, prior_sets, log=log)
+    res: dict = {}
+    for cfg in configs:
+        sampling, _, sd = cfg.partition(":")
+        t1 = time.time()
+        data = read_picks(set_code, fmt, until=cutoff, exclude=set(tr_ids), skip_late=True, max_drafts=max_drafts,
+                          seed=17, sampling=sampling, skip_days=int(sd or 0), min_drafts=MIN_DRAFTS, log=log)
+        dd = sorted(d for _, d in set(zip(data.draft.tolist(), data.day.tolist())))
+        m = fit(data, dim=12, log=lambda s: None)
+        tr2 = with_column(train, [option_affinity(m, p) for p in train])
+        te2 = with_column(test, [option_affinity(m, p) for p in test])
+        full = fit_logit(tr2)
+        acc = agreement(te2, lambda p: full.scores(p.X))
+        accc = agreement([p for p in te2 if counts(p, fcfg)], lambda p: full.scores(p.X))
+        win = getattr(data, "window", {})
+        res[cfg] = {"all": acc, "main": accc, "drafts": len(dd), "picks": len(data), "median_day": dd[len(dd) // 2],
+                    "first_day": dd[0], "last_day": dd[-1], "skip_applied": bool(win.get("applied")),
+                    "start_day": win.get("start_day")}
+        log(f"[{cfg}] {len(dd)} draft ({dd[0]} .. {dd[-1]}, mediano {dd[len(dd) // 2]}): strato + modello top-1 "
+            f"{acc[0]:.2%}, pick che contano {accc[0]:.2%} ({time.time() - t1:.0f} s)")
+    ref = configs[0]
+    for cfg in configs[1:]:
+        d, lo, hi = paired_ci(res[cfg]["all"][2], res[ref]["all"][2])
+        d2, lo2, hi2 = paired_ci(res[cfg]["main"][2], res[ref]["main"][2])
+        res[cfg]["vs_ref"] = ((d, lo, hi), (d2, lo2, hi2))
+        log(f"{cfg} - {ref}: tutti i pick {d * 100:+.2f} [{lo * 100:+.2f}, {hi * 100:+.2f}]; pick che contano "
+            f"{d2 * 100:+.2f} [{lo2 * 100:+.2f}, {hi2 * 100:+.2f}] punti")
+    n_drafts = len(res[ref]["all"][2])
+    log(f"verifica: {set_code} {fmt}, taglio {cutoff}, {n_drafts} draft di forti dopo il taglio, {len(test)} pick "
+        f"({sum(counts(p, fcfg) for p in test)} che contano)")
+    if csv:
+        import csv as _csv
+        from pathlib import Path
+        Path(csv).parent.mkdir(parents=True, exist_ok=True)
+        with open(csv, "w", newline="", encoding="utf-8") as f:
+            w = _csv.writer(f)
+            w.writerow(["draft"] + [f"{k}_{c}" for c in configs for k in ("n", "ok", "n_main", "ok_main")])
+            pad = lambda a: np.vstack([a, np.zeros((max(n_drafts - len(a), 0), 2))])
+            per = {c: (pad(res[c]["all"][2]), pad(res[c]["main"][2])) for c in configs}
+            for i in range(n_drafts):
+                w.writerow([i] + [int(x) for c in configs for x in (*per[c][0][i], *per[c][1][i])])
+    return res
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("set_code")
@@ -120,9 +203,17 @@ def main(argv=None) -> None:
     ap.add_argument("--max-drafts", type=int, nargs="+", default=[0], help="0 = tutti")
     ap.add_argument("--epochs", type=int, default=6)
     ap.add_argument("--l2", type=float, default=1e-4)
+    ap.add_argument("--samplings", nargs="+", default=None,
+                    help="revisione M1: confronta campioni del modello dei pick (primi caso recenti caso:7 ...) "
+                         "con 20.000 draft come il tool; la prima e' il riferimento")
+    ap.add_argument("--csv", default=None, help="con --samplings: esito per draft")
     a = ap.parse_args(argv)
     from .. import db
     con = db.connect()
+    if a.samplings:
+        from .affinity import MAX_DRAFTS
+        compare_sampling(con, a.set_code, a.fmt, a.cutoff, a.prior_sets, a.samplings, MAX_DRAFTS, csv=a.csv)
+        return
     t0 = time.time()
     tr_ids, train, test = picks_with_pool(con, a.set_code, a.fmt, a.cutoff, a.prior_sets)
     print(f"variabili dello strato: {len(train)} pick di stima, {len(test)} di verifica ({time.time() - t0:.0f} s)")

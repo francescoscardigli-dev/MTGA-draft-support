@@ -20,6 +20,7 @@ from typing import Sequence
 
 from .book import Card
 from .projection import Projector
+from . import progress as _progress
 
 
 @dataclass
@@ -70,7 +71,7 @@ def recommend(projector: Projector, pool: Sequence[Card], pack: Sequence[Card], 
         opts, probs = _recommend(projector, pool, pack, 10_000, picks_per_turn, extra_logits, wheel)
         fmt = projector.fmt
         n = picks_per_turn or fmt.picks_per_turn
-        progress = min((len(pool) / n) / max(fmt.total_picks - 1, 1), 1.0)
+        progress = _progress.of_pool(fmt, len(pool), n)
         out = []
         arch_pop = imitation[2] if len(imitation) > 2 else None    # Fase 14: popolarita' per archetipo
         aff = imitation[3] if len(imitation) > 3 else None         # Fase 22c: modello dei pick del set
@@ -142,6 +143,11 @@ def _recommend(projector, pool, pack, k, picks_per_turn, extra_logits, wheel):
     return ranked[:k], probs
 
 
+# Revisione, B5: con True prendere una copia di una carta non toglie dal ritorno le altre copie della busta.
+# Spento: cambia il punteggio (docs/review_followup.md, punto 9).
+WHEEL_COPIES_FIX = False
+
+
 def wheel_bonus(projector: Projector, pack: Sequence[Card], opt: Sequence[Card], single: dict[int, float],
                 wheel) -> float:
     """Valore atteso di cio' che tornera' dalla busta dopo un giro del tavolo, se si prende ``opt``.
@@ -155,8 +161,17 @@ def wheel_bonus(projector: Projector, pack: Sequence[Card], opt: Sequence[Card],
     taken = fmt.pack_size - len(pack)
     if taken // fmt.picks_per_turn + fmt.pod_size >= fmt.picks_per_pack:
         return 0.0
-    ids = {id(c) for c in opt}
-    rem_idx = [i for i, c in enumerate(pack) if id(c) not in ids]
+    if WHEEL_COPIES_FIX:
+        # B5: le copie sono lo stesso oggetto; si toglie una posizione per ogni carta presa, non tutte le copie
+        taken_idx: set[int] = set()
+        for c in opt:
+            i = next((i for i, x in enumerate(pack) if x is c and i not in taken_idx), None)
+            if i is not None:
+                taken_idx.add(i)
+        rem_idx = [i for i in range(len(pack)) if i not in taken_idx]
+    else:
+        ids = {id(c) for c in opt}
+        rem_idx = [i for i, c in enumerate(pack) if id(c) not in ids]
     if not rem_idx:
         return 0.0
     w = wheel([pack[i] for i in rem_idx])

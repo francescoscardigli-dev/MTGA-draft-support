@@ -1,6 +1,6 @@
 """Fase 22b: ultimi pick di ogni busta, terre base e calibrazione dello strato di imitazione.
 
-Tre domande, sugli stessi pick della verifica della Fase 22 (``affinitycheck``, cache ``*_v22.pkl``):
+Tre domande, sugli stessi pick della verifica della Fase 22 (``affinitycheck``, cache ``*_v22_<firma>.pkl``):
 
 1. **Ultimi pick di ogni busta** (Premier: ultimi 3; Pick Two: ultimi 2 turni). I giocatori forti mettono in mazzo
    il 9-24% di quelle carte (contro l'80% dei primi pick): sono scelte tra carte scarse e fuori colore. Si misura
@@ -23,6 +23,7 @@ from ..config import format_for
 from .affinity import fit as fit_aff, read_picks
 from .affinitycheck import option_affinity, picks_with_pool, with_column
 from .imitation import FEATURES, PickFeatures, agreement, fit as fit_logit, paired_ci
+from . import progress as _progress
 
 
 def late_turns(fmt_cfg) -> int:
@@ -31,8 +32,7 @@ def late_turns(fmt_cfg) -> int:
 
 
 def turn_in_pack(p: PickFeatures, fmt_cfg) -> int:
-    i = int(round(p.progress * (fmt_cfg.total_picks - 1)))
-    return i % fmt_cfg.picks_per_pack
+    return _progress.turn_in_pack(fmt_cfg, p.progress)
 
 
 def is_late(p: PickFeatures, fmt_cfg) -> bool:
@@ -93,7 +93,7 @@ def main(argv=None) -> None:
 
     # --- modelli: strato (12 variabili) e strato + modello leggero, stimati con e senza gli ultimi pick
     data = read_picks(a.set_code, a.fmt, until=a.cutoff, exclude=set(tr_ids))
-    turn = np.rint(data.progress * (fmt_cfg.total_picks - 1)).astype(int) % fmt_cfg.picks_per_pack
+    turn = _progress.turn_in_pack(fmt_cfg, data.progress)
     early_rows = turn < fmt_cfg.picks_per_pack - late_turns(fmt_cfg)
     quiet = lambda s: None
     aff_all = fit_aff(data, dim=12, log=quiet)

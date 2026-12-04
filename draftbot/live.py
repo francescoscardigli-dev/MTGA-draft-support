@@ -11,6 +11,7 @@ Gli eventi sono dizionari con ``type``: ``status`` | ``pick`` | ``build`` | ``er
 
 from __future__ import annotations
 
+import codecs
 import os
 import time
 from dataclasses import dataclass, field
@@ -20,14 +21,19 @@ from typing import Callable
 from . import db
 from .arenalog import LogParser
 from .config import format_for, load_format, load_set
+from .engine import progress as _progress
 
 
 class LogTailer:
+    """Legge le righe nuove di un file che cresce. Legge byte e li decodifica con un decoder UTF-8 incrementale
+    (B7): un carattere multibyte diviso tra due letture non diventa "\ufffd"."""
+
     def __init__(self, path: Path, from_start: bool = True):
         self.path = Path(path)
         self.pos = 0
         self.inode = None
         self.buf = ""
+        self.dec = codecs.getincrementaldecoder("utf-8")(errors="replace")
         if not from_start and self.path.exists():
             self.pos = self.path.stat().st_size
 
@@ -38,14 +44,15 @@ class LogTailer:
         ino = getattr(st, "st_ino", None)
         if st.st_size < self.pos or (self.inode is not None and ino != self.inode):
             self.pos, self.buf = 0, ""          # file ruotato o troncato
+            self.dec.reset()
         self.inode = ino
         if st.st_size == self.pos:
             return []
-        with self.path.open("r", encoding="utf-8", errors="replace") as fh:
+        with self.path.open("rb") as fh:
             fh.seek(self.pos)
-            data = fh.read()
+            raw = fh.read()
             self.pos = fh.tell()
-        data = self.buf + data
+        data = self.buf + self.dec.decode(raw)
         lines = data.split("\n")
         self.buf = lines.pop()                  # ultima riga forse incompleta
         return [ln.rstrip("\r") for ln in lines]
@@ -97,7 +104,7 @@ def load_engine(con, set_code: str, fmt: str) -> Engine:
     eng.imitation = load_imitation(fmt)
     # Fase 22c: con il modello dei pick del set (stimato da Prepara sui draft data) lo strato con la variabile in piu'
     from .engine import affinity as aff
-    am = aff.load(aff.model_path(set_code, fmt))
+    am = aff.load(aff.model_path(set_code, fmt, aff.live_tag()))
     im_aff = load_imitation(fmt, affinity=True) if am is not None else None
     if am is not None and im_aff is not None:
         eng.affinity, eng.imitation = am, im_aff
@@ -133,9 +140,11 @@ class LiveSession:
         self.last_event: dict | None = None
         self.history_keys: dict[str, tuple] = {}         # draft -> stato gia' salvato nello storico
         self.history_on = True
-        # copia ripulita delle righe di draft (come log-clean), salvata in data/drafts/ per ogni draft
+        self.history_error: str | None = None            # ultimo errore dello storico (per non ripeterlo)
+        # copia ripulita delle righe di draft (come log-clean), salvata in data/drafts/ per ogni draft: ogni riga
+        # con i draft a cui appartiene (None = di nessun draft in particolare, es. l'iscrizione a un evento)
         self.archive_on = True
-        self.archive_lines: list[str] = []
+        self.archive_lines: list[tuple[str, frozenset[str] | None]] = []
         self._prev_line: str | None = None
         self._prev_kept = False
         self.archived: dict[str, tuple[Path, tuple]] = {}
@@ -173,14 +182,27 @@ class LiveSession:
         if set_code and fmt:
             self.engine(load_set(set_code).code, fmt)
 
+    def _draft_marks(self) -> dict[str, tuple]:
+        """Stato di ogni draft letto finora: dice a quale draft appartiene una riga (log salvati per draft)."""
+        return {k: (len(d.pack_obs), len(d.pick_obs), d.completed, d.pool_line,
+                    d.course.line if d.course else None, d.event_name, len(d.parse_warnings))
+                for k, d in self.parser.drafts.items()}
+
     def feed(self, lines: list[str]) -> None:
         changed = False
         for ln in lines:
+            # solo le righe con JSON possono cambiare un draft
+            before = self._draft_marks() if self.archive_on and "{" in ln else None
             kinds = self.parser.feed_line(ln)
-            if kinds:     # stesse righe di log-clean: messaggi riconosciuti e la riga di intestazione prima
+            if kinds and self.archive_on:  # stesse righe di log-clean: messaggi riconosciuti e l'intestazione prima
+                owners = None
+                if before is not None:
+                    after = self._draft_marks()
+                    owners = (frozenset(k for k, v in after.items() if before.get(k) != v)
+                              or frozenset(k for k in after if k in ln) or None)
                 if self._prev_line is not None and not self._prev_kept and "{" not in self._prev_line:
-                    self.archive_lines.append(self._prev_line)
-                self.archive_lines.append(ln)
+                    self.archive_lines.append((self._prev_line, owners))
+                self.archive_lines.append((ln, owners))
             self._prev_kept, self._prev_line = bool(kinds), ln
             if "pack" in kinds or "pool" in kinds or "pick" in kinds or "complete" in kinds:
                 changed = True
@@ -202,14 +224,20 @@ class LiveSession:
             key = (c.line if c else None, c.wins if c else None, c.losses if c else None, len(d.picks))
             if b is None and self.history_keys.get(d.draft_id) == key:
                 continue
-            self.history_keys[d.draft_id] = key
             if b is not None or d.course is not None or d.completed:
                 self.archive_draft(d, key)
             try:
                 row = history.record(db.connect(), d, lambda s, f: self.engine(load_set(s).code, f), builds=b)
             except Exception as e:
-                self.emit({"type": "error", "message": f"storico dei draft non aggiornato: {e}"})
+                # stato non segnato come salvato: si riprova alla prossima riga del log (prima un errore, per
+                # esempio il database occupato, faceva perdere l'ultimo risultato fino al riavvio)
+                msg = f"storico dei draft non aggiornato: {e}"
+                if self.history_error != msg:
+                    self.emit({"type": "error", "message": msg})
+                self.history_error = msg
                 continue
+            self.history_keys[d.draft_id] = key
+            self.history_error = None
             if row is not None and c is not None:
                 wr = f", attesa {row['deck_wr']:.0%}" if row.get("deck_wr") is not None else ""
                 msg = (f"storico: draft {d.draft_id[:8]} {row.get('deck_label') or 'mazzo non ancora registrato'}{wr}, risultato "
@@ -221,7 +249,8 @@ class LiveSession:
     def archive_draft(self, d, key=None) -> Path | None:
         """Salva (o riscrive, se ci sono novita') la copia ripulita delle righe di draft lette finora in
         ``data/drafts/<data>_<SET>_<formato>_<draft>.log``: storico dei mazzi e dei risultati, da rileggere con
-        ``review --log`` o ``history``. Nomi, ID e token tolti come in ``log-clean``. Non ferma mai la lettura."""
+        ``review --log`` o ``history``. Nomi, ID e token tolti come in ``log-clean``, tranne l'ID del draft.
+        Non ferma mai la lettura."""
         if not self.archive_on or not self.archive_lines:
             return None
         old = self.archived.get(d.draft_id)
@@ -233,7 +262,11 @@ class LiveSession:
             from .paths import data_dir
             path = old[0] if old else (data_dir() / "drafts" /
                                        f"{date.today().isoformat()}_{d.set_code}_{d.fmt.name}_{d.draft_id[:8]}.log")
-            out, _ = sanitize_lines(self.archive_lines)
+            # solo le righe di questo draft (e quelle di nessun draft): in una sessione di Arena con piu' draft
+            # ogni file deve contenere il suo; l'ID del draft resta (e' gia' nel nome del file), cosi' il log si
+            # ricollega allo storico invece di creare un draft con un ID inventato
+            mine = [ln for ln, owners in self.archive_lines if owners is None or d.draft_id in owners]
+            out, _ = sanitize_lines(mine, keep_ids=[d.draft_id])
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("\n".join(out) + "\n", encoding="utf-8")
         except Exception as e:
@@ -309,7 +342,7 @@ class LiveSession:
     def pick_event(self, eng: Engine, d, last, picks, fmt_cfg) -> dict:
         from .engine.pick import recommend
         from .engine.signals import SignalState, extra_logits, future_shift
-        pool, _ = self._cards(eng, [g for p in picks if (p.pack, p.pick) < (last.pack, last.pick) for g in p.picked])
+        pool, _ = self._cards(eng, pool_before(picks, last))
         pack, missing = self._cards(eng, last.pack_cards)
         xl, sig_summary, shift, pair_summary = None, None, None, None
         if eng.signal_model is not None:
@@ -328,10 +361,7 @@ class LiveSession:
                                 imitation=imit)
         from .engine.plan import draft_plan
         plan = draft_plan(eng.projector, pool, probs, shift, sig_summary, pair_summary)   # Fase 16: piano del draft
-        wheel_probs = {}
-        if eng.wheel is not None and pack:
-            for c, w in zip(pack, eng.wheel.survival(pack, fmt_cfg, eng.pop)):
-                wheel_probs[c.name] = float(w)
+        wheel_probs = wheel_display(eng, pack, opts, fmt_cfg)
         info = getattr(eng.projector, "synergy_info", None)
         cx = getattr(eng.projector, "connections", None)
         pool_names = [c.name for c in pool]
@@ -349,7 +379,7 @@ class LiveSession:
         pick_model = {}
         if eng.affinity is not None and getattr(eng.imitation, "uses_affinity", False):   # Fase 22c
             from .engine.affinity import explain as aff_explain
-            prog = min((len(pool) / fmt_cfg.picks_per_turn) / max(fmt_cfg.total_picks - 1, 1), 1.0)
+            prog = _progress.of_pool(fmt_cfg, len(pool))
             pnames = [c.name for c in pool]
             for o in opts:
                 for n in o.names:
@@ -394,6 +424,35 @@ class LiveSession:
                             "spells": [{"name": c.name, "q": c.q, "q_sd": c.q_sd, "mv": c.mv} for c in b.spells]}
                            for b in builds],
                 "unknown_ids": missing}
+
+
+def pool_before(picks, last) -> list[int]:
+    """ID delle carte prese prima del pick ``last``: il pool con cui si consiglia quel pick."""
+    return [g for p in picks if (p.pack, p.pick) < (last.pack, last.pick) for g in p.picked]
+
+
+def pick_progress(picks, last, fmt_cfg) -> float:
+    """Progressione del draft usata dal vivo al pick ``last`` (dal pool, come ``pick.recommend``)."""
+    return _progress.of_pool(fmt_cfg, len(pool_before(picks, last)))
+
+
+def wheel_display(eng: Engine, pack, opts, fmt_cfg) -> dict[str, float]:
+    """Probabilita' che ogni carta torni dopo un giro (colonna "Torna"), sulla busta DOPO il pick come nella stima
+    del modello: si toglie la prima opzione (per le sue carte, la seconda). Calcolate sulla busta intera erano
+    gonfiate: FRA Premier, media mostrata 41,7% contro 33,3% di ritorni reali (sulla busta dopo il pick 33,4%)."""
+    if eng.wheel is None or not pack:
+        return {}
+    out: dict[str, float] = {}
+    for opt in opts[:2] or [None]:
+        rem = list(pack)
+        for c in (opt.cards if opt is not None else ()):
+            if c in rem:
+                rem.remove(c)               # una copia sola: l'altra puo' tornare
+        if not rem:
+            continue
+        for c, w in zip(rem, eng.wheel.survival(rem, fmt_cfg, eng.pop)):
+            out.setdefault(c.name, float(w))
+    return out
 
 
 def pack_order(pack):
