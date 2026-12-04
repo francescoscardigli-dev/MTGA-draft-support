@@ -170,3 +170,110 @@ def test_live_session_archives_clean_log_of_each_draft():
     drafts = parse_files([files[0]]).results()
     assert len(drafts) == 1 and sum(len(p.picked) for p in drafts[0].picks) == 42
     assert any(e["type"] == "status" and "log del draft salvato" in e["message"] for e in events)
+
+
+def test_archive_keeps_each_draft_in_its_own_file():
+    """Revisione: con due draft nella stessa sessione di Arena ogni file di data/drafts contiene solo il suo draft,
+    con il suo ID (prima il file del secondo draft conteneva anche il primo, con ID inventati uguali tra file)."""
+    from draftbot.arenalog.parser import parse_files
+    from draftbot.paths import data_dir
+    ids = list(range(1000, 1060))
+    ida, idb = "aaaaaaaa-1111-4222-8333-444455556666", "bbbbbbbb-1111-4222-8333-444455556666"
+    a = simulate(load_format("premier"), ids, event_name="PremierDraft_TRK_20261113", seed=3, draft_id=ida,
+                 with_personal_data=True)
+    b = simulate(load_format("premier"), ids, event_name="PremierDraft_TRK_20261113", seed=4, draft_id=idb,
+                 with_personal_data=False)
+    sess = LiveSession()
+    sess.engines[("TRK", "premier")] = _fake_engine(ids)
+    for ln in a.lines + b.lines:
+        sess.feed([ln])
+    files = sorted((data_dir() / "drafts").glob("*_TRK_premier_*.log"))
+    assert len(files) == 2
+    for f in files:
+        ds = parse_files([f]).results()
+        assert len(ds) == 1, f.name
+        assert ds[0].draft_id[:8] in f.name                       # l'ID vero, quello del nome del file
+        assert sum(len(p.picked) for p in ds[0].picks) == 42
+        text = f.read_text(encoding="utf-8")
+        other = idb if ds[0].draft_id == ida else ida
+        assert other not in text and "MarioRossi" not in text
+
+
+def test_history_retried_after_a_failed_save(monkeypatch):
+    """Revisione: se il salvataggio nello storico fallisce (es. database occupato) lo stato del draft non risulta
+    salvato e si riprova alla lettura successiva; prima si saltava finche' il draft non cambiava."""
+    from draftbot import history
+    ids = list(range(1000, 1060))
+    sd = simulate(load_format("premier"), ids, event_name="PremierDraft_TRK_20261113", seed=3,
+                  with_personal_data=False)
+    sess = LiveSession()
+    sess.archive_on = False
+    sess.engines[("TRK", "premier")] = _fake_engine(ids)
+    calls = []
+
+    def flaky(con, d, engine_for, builds=None):
+        calls.append(d.draft_id)
+        if len(calls) == 1:
+            raise RuntimeError("database is locked")
+        return None
+
+    sess.history_on = False
+    sess.feed(sd.lines)                 # tutto il draft, senza storico
+    sess.history_on = True
+    monkeypatch.setattr(history, "record", flaky)
+    events = []
+    sess.on_event(events.append)
+    sess.update_history()               # primo salvataggio: fallisce
+    assert len(calls) == 1
+    sess.update_history()               # nessuna novita' nel log: si riprova lo stesso
+    assert len(calls) == 2
+    sess.update_history()               # salvato: non si ripete
+    assert len(calls) == 2
+    assert sum(e["type"] == "error" for e in events) == 1
+
+
+def test_wheel_display_uses_pack_after_the_pick():
+    """Revisione: la colonna "Torna" si calcola sulla busta dopo il pick (come nella stima del modello di ritorno);
+    sulla busta intera ogni carta aveva una carta popolare in piu' davanti e la probabilita' risultava gonfiata."""
+    from types import SimpleNamespace as NS
+    from draftbot.live import wheel_display
+    fmt = load_format("premier")
+    eng = _fake_engine([1000])
+    eng.wheel = LogitWheel([-1.0, 1.0, 0.0, 0.0, 0.0])
+    pack = [card(f"C{i}", 0.0, "W") for i in range(14)]
+    eng.pop = {c.name: 1 - i / 14 for i, c in enumerate(pack)}    # C0 la piu' popolare
+    opts = [NS(cards=(pack[0],)), NS(cards=(pack[1],))]
+    shown = wheel_display(eng, pack, opts, fmt)
+    after = dict(zip([c.name for c in pack[1:]], eng.wheel.survival(pack[1:], fmt, eng.pop)))
+    assert all(abs(shown[n] - after[n]) < 1e-12 for n in after)
+    full = dict(zip([c.name for c in pack], eng.wheel.survival(pack, fmt, eng.pop)))
+    assert shown["C5"] < full["C5"]
+    # la carta della prima opzione: dalla busta senza la seconda
+    alt = [c for c in pack if c is not pack[1]]
+    assert abs(shown["C0"] - dict(zip([c.name for c in alt], eng.wheel.survival(alt, fmt, eng.pop)))["C0"]) < 1e-12
+
+
+def test_signal_baseline_cache_follows_card_qualities(monkeypatch):
+    """Revisione: la baseline dei segnali in data/ si ricalcola se cambiano le qualita' delle carte (prima restava
+    quella del primo avvio per sempre, anche dopo l'arrivo dei game data)."""
+    from types import SimpleNamespace as NS
+    from draftbot.engine import backtest, extras
+    pack = ["A", "B", "C"]
+    drafts = [NS(picks=[NS(pack_number=0, pick_number=1, pack=pack)])]
+    calls = []
+
+    def fake_read(*a, **k):
+        calls.append(1)
+        return drafts
+
+    monkeypatch.setattr(backtest, "read_drafts", fake_read)
+
+    def bk(q):
+        cards = {"A": card("A", q, "W"), "B": card("B", 0.0, "U"), "C": card("C", 0.0, "U")}
+        return CardBook("TRK", "premier", cards, 0.56, {p: 0.0 for p in PAIRS}, {p: 0.1 for p in PAIRS})
+
+    b1 = extras.signal_baseline(None, "TRK", "premier", bk(0.05))
+    b1b = extras.signal_baseline(None, "TRK", "premier", bk(0.05))     # stessa firma: dalla cache
+    assert len(calls) == 1 and b1b.expected == b1.expected
+    b2 = extras.signal_baseline(None, "TRK", "premier", bk(-0.05))     # qualita' cambiate: si ricalcola
+    assert len(calls) == 2 and b2.expected[(0, 1)]["W"] != b1.expected[(0, 1)]["W"]

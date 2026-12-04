@@ -227,3 +227,38 @@ def test_restart_with_launcher_exits_with_code(monkeypatch):
     if server.os.name != "nt":
         assert server.restart_process() is True
         assert seen[0][1:] == ["-m", "draftbot", "ui", "--port", "9"]
+
+
+def test_install_failing_midway_restores_previous_code(tmp_path, monkeypatch):
+    """Revisione: un errore a meta' copia (file bloccato, disco pieno) o durante pip non deve lasciare il tool
+    mezzo nuovo e mezzo vecchio: si rimette il codice della copia di sicurezza, come dice la pagina."""
+    import shutil
+    import subprocess
+    root = _install_dir(tmp_path)
+    real_copy2 = shutil.copy2
+
+    def copy2(src, dst, *a, **k):
+        if str(dst).endswith("update.json"):          # dopo la cartella draftbot/ gia' sostituita
+            raise PermissionError("file bloccato")
+        return real_copy2(src, dst, *a, **k)
+
+    monkeypatch.setattr(updater.shutil, "copy2", copy2)
+    with pytest.raises(PermissionError):
+        updater.install(root, data=_zip(NEW), log=lambda m: None, pip=False)
+    assert (root / "draftbot" / "__init__.py").read_text() == "V = 1\n"
+    assert (root / "draftbot" / "old.py").is_file() and not (root / "draftbot" / "new.py").exists()
+    assert (root / "sets" / "TRK.yaml").read_text() == "vecchio\n" and (root / "sets" / "USER.yaml").is_file()
+    assert json.loads((root / "update.json").read_text())["version"] == 1
+    assert (root / "data" / "draftbot.sqlite").read_text() == "database\n"
+    monkeypatch.setattr(updater.shutil, "copy2", real_copy2)
+
+    # dipendenze cambiate e pip che non riesce: stesso ripristino
+    def failing_run(*a, **k):
+        raise subprocess.CalledProcessError(1, "pip")
+
+    monkeypatch.setattr(updater.subprocess, "run", failing_run)
+    new = dict(NEW, **{"pyproject.toml": "[project]\nname='draftbot'\ndependencies=['nuova']\n"})
+    with pytest.raises(subprocess.CalledProcessError):
+        updater.install(root, data=_zip(new), log=lambda m: None, pip=True)
+    assert (root / "draftbot" / "__init__.py").read_text() == "V = 1\n"
+    assert "nuova" not in (root / "pyproject.toml").read_text()

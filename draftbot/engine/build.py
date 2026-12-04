@@ -182,7 +182,9 @@ class Builder:
         lands = lands[: max(0, n_lands - 4)]       # almeno qualche base per colore
         basics = self._basics(chosen, lands, n_lands, main, splash)
         best, syn, x = self.evaluate(chosen, lands, basics, main, splash)
-        bench = [c for c in cands if c not in chosen]
+        # panchina = il resto delle candidate come multiinsieme: con ``c not in chosen`` (uguaglianza tra carte)
+        # le altre copie di una carta gia' scelta restavano fuori e la ricerca non poteva prenderle
+        bench = list(cands[len(chosen):])
         for _ in range(passes):
             improved = False
             for i in range(len(chosen)):

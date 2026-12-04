@@ -66,8 +66,11 @@ class SanitizeReport:
 
 
 class Sanitizer:
-    def __init__(self, redact: Iterable[str] = ()):
+    def __init__(self, redact: Iterable[str] = (), keep: Iterable[str] = ()):
         self.redact = [r for r in redact if r and r.strip()]
+        # UUID da non sostituire (es. l'ID del draft nel log salvato in data/drafts: e' gia' nel nome del file e
+        # serve per ricollegare il log allo storico)
+        self.keep = {k.lower() for k in keep if k}
         self._pseudo: dict[str, str] = {}
         self.report = SanitizeReport()
 
@@ -100,7 +103,8 @@ class Sanitizer:
         s = sub(_WIN_USER, r"\1USER", s, "utente nel percorso")
         s = sub(_MAC_USER, r"\1USER", s, "utente nel percorso")
         s = sub(_DISPLAY_NAME, "REDACTED#00000", s, "nome visualizzato")
-        s = _UUID.sub(lambda m: self._pseudonym("uuid", m.group(0)), s)
+        s = _UUID.sub(lambda m: m.group(0) if m.group(0).lower() in self.keep
+                      else self._pseudonym("uuid", m.group(0)), s)
         s = _ACCOUNT_ID.sub(lambda m: self._pseudonym("id account", m.group(0))
                             if not m.group(0).isdigit() else m.group(0), s)
         return s
@@ -120,9 +124,9 @@ class Sanitizer:
         return None
 
 
-def sanitize_lines(lines: Iterable[str], *, redact: Iterable[str] = (), keep_all: bool = False
-                   ) -> tuple[list[str], SanitizeReport]:
-    san = Sanitizer(redact)
+def sanitize_lines(lines: Iterable[str], *, redact: Iterable[str] = (), keep_all: bool = False,
+                   keep_ids: Iterable[str] = ()) -> tuple[list[str], SanitizeReport]:
+    san = Sanitizer(redact, keep_ids)
     parser = LogParser()
     out: list[str] = []
     prev: str | None = None

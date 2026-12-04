@@ -286,10 +286,23 @@ def rows(con: sqlite3.Connection) -> list[dict]:
     return out
 
 
+def wilson(wins: int, n: int, z: float = 1.96) -> tuple[float | None, float | None]:
+    """Intervallo di Wilson (95%) della win rate reale: resta largo anche con 0 o tutte vittorie."""
+    if not n:
+        return None, None
+    p = wins / n
+    den = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return max(0.0, c - h), min(1.0, c + h)
+
+
 def summary(con: sqlite3.Connection) -> dict:
     """Per set e formato: partite, win rate reale e attesa, vittorie reali e attese per evento.
 
-    L'intervallo della win rate reale e' binomiale (95%, normale): con poche partite e' largo, e va letto cosi'.
+    L'intervallo della win rate reale e' binomiale al 95% (Wilson): con poche partite e' largo, e va letto cosi'.
+    Con l'approssimazione normale usata prima, 0-2 o 2-0 davano "0% (±0%)": un intervallo nullo proprio dove
+    l'incertezza e' massima.
     """
     from .config import load_format
     groups: dict[tuple[str, str], list[dict]] = {}
@@ -308,9 +321,11 @@ def summary(con: sqlite3.Connection) -> dict:
         exp_w = sum(expected_wins(r["deck_wr"], fmt.event_max_wins, fmt.event_max_losses) for r in done) \
             if fmt.event_max_wins and fmt.event_max_losses else None
         real = w / n if n else None
-        half = 1.96 * math.sqrt(real * (1 - real) / n) if n else None
+        lo, hi = wilson(w, n)
+        half = max(real - lo, hi - real) if n else None
         out.append({"set": s, "format": f, "drafts": len(rs), "finished": len(done), "games": n, "wins": w,
-                    "losses": l, "real_wr": real, "real_wr_ci": half, "expected_wr": exp_games / n if n else None,
+                    "losses": l, "real_wr": real, "real_wr_ci": half, "real_wr_lo": lo, "real_wr_hi": hi,
+                    "expected_wr": exp_games / n if n else None,
                     "event_wins": sum(r["wins"] for r in done), "expected_event_wins": exp_w,
                     "game_data": all(r.get("game_data") for r in rs)})
     return {"groups": out}
@@ -334,6 +349,6 @@ def format_table(con: sqlite3.Connection) -> str:
             ew = (f"; vittorie negli eventi finiti {g['event_wins']} contro {g['expected_event_wins']:.1f} attese"
                   if g["expected_event_wins"] is not None and g["finished"] else "")
             lines.append(f"{g['set']} {g['format']}: {g['wins']}-{g['losses']} in partite, win rate reale "
-                         f"{g['real_wr']:.0%} (±{g['real_wr_ci']:.0%}) contro attesa {g['expected_wr']:.0%}{ew}"
+                         f"{g['real_wr']:.0%} (95%: {g['real_wr_lo']:.0%}-{g['real_wr_hi']:.0%}) contro attesa {g['expected_wr']:.0%}{ew}"
                          + ("" if g["game_data"] else " [qualita' senza game data del set]"))
     return "\n".join(lines)

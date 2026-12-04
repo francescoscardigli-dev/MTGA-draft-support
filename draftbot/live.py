@@ -133,9 +133,11 @@ class LiveSession:
         self.last_event: dict | None = None
         self.history_keys: dict[str, tuple] = {}         # draft -> stato gia' salvato nello storico
         self.history_on = True
-        # copia ripulita delle righe di draft (come log-clean), salvata in data/drafts/ per ogni draft
+        self.history_error: str | None = None            # ultimo errore dello storico (per non ripeterlo)
+        # copia ripulita delle righe di draft (come log-clean), salvata in data/drafts/ per ogni draft: ogni riga
+        # con i draft a cui appartiene (None = di nessun draft in particolare, es. l'iscrizione a un evento)
         self.archive_on = True
-        self.archive_lines: list[str] = []
+        self.archive_lines: list[tuple[str, frozenset[str] | None]] = []
         self._prev_line: str | None = None
         self._prev_kept = False
         self.archived: dict[str, tuple[Path, tuple]] = {}
@@ -173,14 +175,27 @@ class LiveSession:
         if set_code and fmt:
             self.engine(load_set(set_code).code, fmt)
 
+    def _draft_marks(self) -> dict[str, tuple]:
+        """Stato di ogni draft letto finora: dice a quale draft appartiene una riga (log salvati per draft)."""
+        return {k: (len(d.pack_obs), len(d.pick_obs), d.completed, d.pool_line,
+                    d.course.line if d.course else None, d.event_name, len(d.parse_warnings))
+                for k, d in self.parser.drafts.items()}
+
     def feed(self, lines: list[str]) -> None:
         changed = False
         for ln in lines:
+            # solo le righe con JSON possono cambiare un draft
+            before = self._draft_marks() if self.archive_on and "{" in ln else None
             kinds = self.parser.feed_line(ln)
-            if kinds:     # stesse righe di log-clean: messaggi riconosciuti e la riga di intestazione prima
+            if kinds and self.archive_on:  # stesse righe di log-clean: messaggi riconosciuti e l'intestazione prima
+                owners = None
+                if before is not None:
+                    after = self._draft_marks()
+                    owners = (frozenset(k for k, v in after.items() if before.get(k) != v)
+                              or frozenset(k for k in after if k in ln) or None)
                 if self._prev_line is not None and not self._prev_kept and "{" not in self._prev_line:
-                    self.archive_lines.append(self._prev_line)
-                self.archive_lines.append(ln)
+                    self.archive_lines.append((self._prev_line, owners))
+                self.archive_lines.append((ln, owners))
             self._prev_kept, self._prev_line = bool(kinds), ln
             if "pack" in kinds or "pool" in kinds or "pick" in kinds or "complete" in kinds:
                 changed = True
@@ -202,14 +217,20 @@ class LiveSession:
             key = (c.line if c else None, c.wins if c else None, c.losses if c else None, len(d.picks))
             if b is None and self.history_keys.get(d.draft_id) == key:
                 continue
-            self.history_keys[d.draft_id] = key
             if b is not None or d.course is not None or d.completed:
                 self.archive_draft(d, key)
             try:
                 row = history.record(db.connect(), d, lambda s, f: self.engine(load_set(s).code, f), builds=b)
             except Exception as e:
-                self.emit({"type": "error", "message": f"storico dei draft non aggiornato: {e}"})
+                # stato non segnato come salvato: si riprova alla prossima riga del log (prima un errore, per
+                # esempio il database occupato, faceva perdere l'ultimo risultato fino al riavvio)
+                msg = f"storico dei draft non aggiornato: {e}"
+                if self.history_error != msg:
+                    self.emit({"type": "error", "message": msg})
+                self.history_error = msg
                 continue
+            self.history_keys[d.draft_id] = key
+            self.history_error = None
             if row is not None and c is not None:
                 wr = f", attesa {row['deck_wr']:.0%}" if row.get("deck_wr") is not None else ""
                 msg = (f"storico: draft {d.draft_id[:8]} {row.get('deck_label') or 'mazzo non ancora registrato'}{wr}, risultato "
@@ -221,7 +242,8 @@ class LiveSession:
     def archive_draft(self, d, key=None) -> Path | None:
         """Salva (o riscrive, se ci sono novita') la copia ripulita delle righe di draft lette finora in
         ``data/drafts/<data>_<SET>_<formato>_<draft>.log``: storico dei mazzi e dei risultati, da rileggere con
-        ``review --log`` o ``history``. Nomi, ID e token tolti come in ``log-clean``. Non ferma mai la lettura."""
+        ``review --log`` o ``history``. Nomi, ID e token tolti come in ``log-clean``, tranne l'ID del draft.
+        Non ferma mai la lettura."""
         if not self.archive_on or not self.archive_lines:
             return None
         old = self.archived.get(d.draft_id)
@@ -233,7 +255,11 @@ class LiveSession:
             from .paths import data_dir
             path = old[0] if old else (data_dir() / "drafts" /
                                        f"{date.today().isoformat()}_{d.set_code}_{d.fmt.name}_{d.draft_id[:8]}.log")
-            out, _ = sanitize_lines(self.archive_lines)
+            # solo le righe di questo draft (e quelle di nessun draft): in una sessione di Arena con piu' draft
+            # ogni file deve contenere il suo; l'ID del draft resta (e' gia' nel nome del file), cosi' il log si
+            # ricollega allo storico invece di creare un draft con un ID inventato
+            mine = [ln for ln, owners in self.archive_lines if owners is None or d.draft_id in owners]
+            out, _ = sanitize_lines(mine, keep_ids=[d.draft_id])
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("\n".join(out) + "\n", encoding="utf-8")
         except Exception as e:
@@ -328,10 +354,7 @@ class LiveSession:
                                 imitation=imit)
         from .engine.plan import draft_plan
         plan = draft_plan(eng.projector, pool, probs, shift, sig_summary, pair_summary)   # Fase 16: piano del draft
-        wheel_probs = {}
-        if eng.wheel is not None and pack:
-            for c, w in zip(pack, eng.wheel.survival(pack, fmt_cfg, eng.pop)):
-                wheel_probs[c.name] = float(w)
+        wheel_probs = wheel_display(eng, pack, opts, fmt_cfg)
         info = getattr(eng.projector, "synergy_info", None)
         cx = getattr(eng.projector, "connections", None)
         pool_names = [c.name for c in pool]
@@ -394,6 +417,25 @@ class LiveSession:
                             "spells": [{"name": c.name, "q": c.q, "q_sd": c.q_sd, "mv": c.mv} for c in b.spells]}
                            for b in builds],
                 "unknown_ids": missing}
+
+
+def wheel_display(eng: Engine, pack, opts, fmt_cfg) -> dict[str, float]:
+    """Probabilita' che ogni carta torni dopo un giro (colonna "Torna"), sulla busta DOPO il pick come nella stima
+    del modello: si toglie la prima opzione (per le sue carte, la seconda). Calcolate sulla busta intera erano
+    gonfiate: FRA Premier, media mostrata 41,7% contro 33,3% di ritorni reali (sulla busta dopo il pick 33,4%)."""
+    if eng.wheel is None or not pack:
+        return {}
+    out: dict[str, float] = {}
+    for opt in opts[:2] or [None]:
+        rem = list(pack)
+        for c in (opt.cards if opt is not None else ()):
+            if c in rem:
+                rem.remove(c)               # una copia sola: l'altra puo' tornare
+        if not rem:
+            continue
+        for c, w in zip(rem, eng.wheel.survival(rem, fmt_cfg, eng.pop)):
+            out.setdefault(c.name, float(w))
+    return out
 
 
 def pack_order(pack):

@@ -108,3 +108,18 @@ def test_extra_legendary_copies_are_penalized():
     assert extra_legendary(cards) == [False, False, True, False, True]
     assert abs(penalty(cards, {"legend": -0.002}) - (-0.004)) < 1e-12
     assert penalty(cards, None) == 0.0
+
+
+def test_local_search_can_add_a_second_copy():
+    """Revisione: la seconda copia di una carta gia' nel mazzo deve poter entrare con gli scambi. Prima restava
+    fuori dalla panchina e lo scambio, a +0,97 punti, compariva solo tra le alternative 'quasi equivalenti'."""
+    m = DeckModel("premier", 0.2, {"mean_q": 1.5, "top3": 1.4, "arch": 0.0, "n_le2": 0.01, "n_ge5": 0.0,
+                                   "lands": -0.009, "splash": -0.03, "extra_colors": -0.035},
+                  0.95, list(np.linspace(0.06, -0.01, DECK_SLOTS)), 0.55, ["X"], 0, None, "x")
+    pool = [card(f"Big{i}", 0.02, "W", mv=5) for i in range(11)] + \
+           [card(f"UBig{i}", 0.02, "U", mv=5) for i in range(11)]
+    dup = card("Dup", 0.015, "U", mv=2)          # due copie: stesso oggetto, come nel catalogo delle carte
+    pool += [dup, dup, card("Junk", -0.05, "U", mv=3)]
+    b = Builder(book(pool), m).best_builds(pool, k=1)[0]
+    assert [c.name for c in b.spells].count("Dup") == 2
+    assert all(d <= 1e-9 for _, _, d in b.alternatives)

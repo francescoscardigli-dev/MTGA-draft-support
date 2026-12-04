@@ -51,23 +51,50 @@ def load_extras(fmt: str, path: Path | None = None) -> Extras | None:
                   d["fitted_on"], d["fitted_at"], d.get("notes") or [])
 
 
+def baseline_signature(set_code: str, fmt: str, book, n_drafts: int,
+                       pair_dev: dict[str, dict[str, float]] | None) -> str:
+    """Firma di cio' da cui dipende la baseline: qualita' delle carte, ``pair_dev``, numero di draft e file dei
+    draft data. Se cambia (dati aggiornati, game data arrivati) la baseline in cache non vale piu'."""
+    import hashlib
+    h = hashlib.sha1()
+    for n in sorted(book.cards):
+        c = book.cards[n]
+        if not c.is_basic:
+            h.update(f"{n}:{c.q:.4f};".encode())
+    pdev = {a: {k: round(float(v), 6) for k, v in d.items()} for a, d in (pair_dev or {}).items()}
+    h.update(json.dumps(pdev, sort_keys=True).encode())
+    h.update(f"{n_drafts}".encode())
+    try:
+        from .backtest import draft_data_path
+        st = draft_data_path(set_code, fmt).stat()
+        h.update(f"{st.st_size}:{int(st.st_mtime)}".encode())
+    except Exception:   # draft data assenti: conta solo il resto
+        pass
+    return h.hexdigest()[:16]
+
+
 def signal_baseline(con, set_code: str, fmt: str, book, n_drafts: int = 400,
                     pair_dev: dict[str, dict[str, float]] | None = None) -> SignalBaseline:
-    """Offerta attesa per colore e, con ``pair_dev``, per coppia (Fase 16). Cache in data/."""
+    """Offerta attesa per colore e, con ``pair_dev``, per coppia (Fase 16). Cache in data/, valida finche' non
+    cambiano qualita' delle carte e draft data (prima non si ricalcolava mai: con le qualita' dei primi giorni di
+    FRA il segnale di fine busta 1 si spostava in media di 4 punti per colore, contro 7 di variazione tra draft)."""
     cache = data_dir() / f"signal_baseline_{set_code}_{fmt}{'_v16' if pair_dev else ''}.json"
+    sig = baseline_signature(set_code, fmt, book, n_drafts, pair_dev)
     if cache.is_file():
-        d = json.loads(cache.read_text())
-        if "expected" not in d:     # formato della Fase 7: solo colori
-            return SignalBaseline({tuple(map(int, k.split(","))): v for k, v in d.items()})
-        key = lambda m: {tuple(map(int, k.split(","))): v for k, v in m.items()}
-        return SignalBaseline(key(d["expected"]), key(d["expected_pair"]), d.get("pair_dev") or {})
+        try:
+            d = json.loads(cache.read_text())
+        except ValueError:
+            d = {}
+        if d.get("sig") == sig and "expected" in d:
+            key = lambda m: {tuple(map(int, k.split(","))): v for k, v in m.items()}
+            return SignalBaseline(key(d["expected"]), key(d.get("expected_pair") or {}), d.get("pair_dev") or {})
     from .backtest import _cards, read_drafts
     drafts = read_drafts(set_code, fmt, max_drafts=n_drafts, seed=4)
     base = SignalBaseline.fit(((p.pack_number, p.pick_number, _cards(book, p.pack)) for d in drafts for p in d.picks),
                               pair_dev=pair_dev)
     flat = lambda m: {f"{a},{b}": v for (a, b), v in m.items()}
-    cache.write_text(json.dumps({"expected": flat(base.expected), "expected_pair": flat(base.expected_pair),
-                                 "pair_dev": base.pair_dev} if pair_dev else flat(base.expected)))
+    cache.write_text(json.dumps({"sig": sig, "expected": flat(base.expected),
+                                 "expected_pair": flat(base.expected_pair), "pair_dev": base.pair_dev}))
     return base
 
 
