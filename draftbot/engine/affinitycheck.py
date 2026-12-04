@@ -109,6 +109,66 @@ def compare(train: list[PickFeatures], test: list[PickFeatures], model: Affinity
     return out
 
 
+def counts(p: PickFeatures, fcfg) -> bool:
+    """Pick che contano (Fase 22b): non negli ultimi turni di ogni busta."""
+    from . import progress as _progress
+    from .affinity import late_turns
+    return _progress.turn_in_pack(fcfg, p.progress) < fcfg.picks_per_pack - late_turns(fcfg)
+
+
+def compare_sampling(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], configs: list[str],
+                     max_drafts: int, csv=None, log=print) -> dict:
+    """Revisione, M1: modelli dei pick stimati fino al taglio (senza i draft di stima dello strato, ``max_drafts``
+    draft, seme 17 come ``fit_for_set``) con campioni diversi; accordo top-1 di strato + modello sui pick di verifica,
+    su tutti i pick e sui pick che contano, con differenze appaiate sui draft contro la prima configurazione.
+    ``configs``: ``primi``, ``caso``, ``recenti``, con ``:N`` per escludere i primi N giorni del set."""
+    from ..config import format_for
+    from .affinity import MIN_DRAFTS, read_picks
+    fcfg = format_for(fmt, set_code)
+    tr_ids, train, test = picks_with_pool(con, set_code, fmt, cutoff, prior_sets, log=log)
+    res: dict = {}
+    for cfg in configs:
+        sampling, _, sd = cfg.partition(":")
+        t1 = time.time()
+        data = read_picks(set_code, fmt, until=cutoff, exclude=set(tr_ids), skip_late=True, max_drafts=max_drafts,
+                          seed=17, sampling=sampling, skip_days=int(sd or 0), min_drafts=MIN_DRAFTS, log=log)
+        dd = sorted(d for _, d in set(zip(data.draft.tolist(), data.day.tolist())))
+        m = fit(data, dim=12, log=lambda s: None)
+        tr2 = with_column(train, [option_affinity(m, p) for p in train])
+        te2 = with_column(test, [option_affinity(m, p) for p in test])
+        full = fit_logit(tr2)
+        acc = agreement(te2, lambda p: full.scores(p.X))
+        accc = agreement([p for p in te2 if counts(p, fcfg)], lambda p: full.scores(p.X))
+        win = getattr(data, "window", {})
+        res[cfg] = {"all": acc, "main": accc, "drafts": len(dd), "picks": len(data), "median_day": dd[len(dd) // 2],
+                    "first_day": dd[0], "last_day": dd[-1], "skip_applied": bool(win.get("applied")),
+                    "start_day": win.get("start_day")}
+        log(f"[{cfg}] {len(dd)} draft ({dd[0]} .. {dd[-1]}, mediano {dd[len(dd) // 2]}): strato + modello top-1 "
+            f"{acc[0]:.2%}, pick che contano {accc[0]:.2%} ({time.time() - t1:.0f} s)")
+    ref = configs[0]
+    for cfg in configs[1:]:
+        d, lo, hi = paired_ci(res[cfg]["all"][2], res[ref]["all"][2])
+        d2, lo2, hi2 = paired_ci(res[cfg]["main"][2], res[ref]["main"][2])
+        res[cfg]["vs_ref"] = ((d, lo, hi), (d2, lo2, hi2))
+        log(f"{cfg} - {ref}: tutti i pick {d * 100:+.2f} [{lo * 100:+.2f}, {hi * 100:+.2f}]; pick che contano "
+            f"{d2 * 100:+.2f} [{lo2 * 100:+.2f}, {hi2 * 100:+.2f}] punti")
+    n_drafts = len(res[ref]["all"][2])
+    log(f"verifica: {set_code} {fmt}, taglio {cutoff}, {n_drafts} draft di forti dopo il taglio, {len(test)} pick "
+        f"({sum(counts(p, fcfg) for p in test)} che contano)")
+    if csv:
+        import csv as _csv
+        from pathlib import Path
+        Path(csv).parent.mkdir(parents=True, exist_ok=True)
+        with open(csv, "w", newline="", encoding="utf-8") as f:
+            w = _csv.writer(f)
+            w.writerow(["draft"] + [f"{k}_{c}" for c in configs for k in ("n", "ok", "n_main", "ok_main")])
+            pad = lambda a: np.vstack([a, np.zeros((max(n_drafts - len(a), 0), 2))])
+            per = {c: (pad(res[c]["all"][2]), pad(res[c]["main"][2])) for c in configs}
+            for i in range(n_drafts):
+                w.writerow([i] + [int(x) for c in configs for x in (*per[c][0][i], *per[c][1][i])])
+    return res
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("set_code")
@@ -120,9 +180,17 @@ def main(argv=None) -> None:
     ap.add_argument("--max-drafts", type=int, nargs="+", default=[0], help="0 = tutti")
     ap.add_argument("--epochs", type=int, default=6)
     ap.add_argument("--l2", type=float, default=1e-4)
+    ap.add_argument("--samplings", nargs="+", default=None,
+                    help="revisione M1: confronta campioni del modello dei pick (primi caso recenti caso:7 ...) "
+                         "con 20.000 draft come il tool; la prima e' il riferimento")
+    ap.add_argument("--csv", default=None, help="con --samplings: esito per draft")
     a = ap.parse_args(argv)
     from .. import db
     con = db.connect()
+    if a.samplings:
+        from .affinity import MAX_DRAFTS
+        compare_sampling(con, a.set_code, a.fmt, a.cutoff, a.prior_sets, a.samplings, MAX_DRAFTS, csv=a.csv)
+        return
     t0 = time.time()
     tr_ids, train, test = picks_with_pool(con, a.set_code, a.fmt, a.cutoff, a.prior_sets)
     print(f"variabili dello strato: {len(train)} pick di stima, {len(test)} di verifica ({time.time() - t0:.0f} s)")

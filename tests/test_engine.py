@@ -246,3 +246,31 @@ def test_read_picks_rebuilds_half_pools(tmp_path, monkeypatch):
         assert np.array_equal(a.chosen, b.chosen)
     fixed, n = aff.rebuild_pool_array(a.pool, a.chosen, a.draft, a.progress)
     assert n == 0 and np.array_equal(fixed, a.pool)
+
+
+def test_read_picks_sampling_and_skipped_days(tmp_path, monkeypatch):
+    """Revisione, M1: campione 'caso' e 'recenti' (mai dopo il taglio), primi giorni del set esclusi con ripiego se
+    restano troppo pochi draft; 'primi' e 0 giorni restano come prima."""
+    from draftbot.engine import affinity as aff
+    import draftbot.engine.deckmodel as dm
+    path = _fake_draft_csv(tmp_path / "d.csv", half=False, n_drafts=20)      # giorni 1..20 ottobre
+    monkeypatch.setattr(dm, "canonical_names", lambda s, x: list(x))
+    monkeypatch.setattr(aff, "draft_data_path", lambda s, f: path)
+    monkeypatch.setattr(aff, "set_start_day", lambda s, con=None: "2026-10-01")
+    q = dict(chunksize=50, skip_late=True, log=lambda m: None, seed=17)
+    days = lambda d: sorted(set(d.day.tolist()))
+    base = aff.read_picks("X", "pick_two", **q)
+    assert len(days(base)) == 20
+    rec = aff.read_picks("X", "pick_two", until="2026-10-15", max_drafts=5, sampling="recenti", **q)
+    assert days(rec) == [f"2026-10-{d}" for d in range(11, 16)]                 # i piu' recenti prima del taglio
+    rnd = aff.read_picks("X", "pick_two", until="2026-10-15", max_drafts=5, sampling="caso", **q)
+    assert len(days(rnd)) == 5 and max(days(rnd)) <= "2026-10-15" and days(rnd) != days(rec)
+    sk = aff.read_picks("X", "pick_two", skip_days=7, min_drafts=5, **q)
+    assert min(days(sk)) == "2026-10-08" and sk.window["applied"] and sk.window["start_day"] == "2026-10-01"
+    few = aff.read_picks("X", "pick_two", until="2026-10-10", skip_days=7, min_drafts=5, **q)   # ne restano 3
+    assert min(days(few)) == "2026-10-01" and not few.window["applied"]
+    same = aff.read_picks("X", "pick_two", max_drafts=50, **q)                  # primi, 0 giorni: come prima
+    assert np.array_equal(same.pool, base.pool) and np.array_equal(same.draft, base.draft)
+    with pytest.raises(ValueError):
+        aff.read_picks("X", "pick_two", sampling="boh", **q)
+    assert aff.options_tag("primi", 0) == "" and aff.options_tag("caso", 7) == "_caso_s7"

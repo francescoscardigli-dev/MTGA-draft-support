@@ -115,6 +115,9 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     sc.add_argument("--vs", choices=("campione", "off"), default=None,
                     help="seconda configurazione del modello dei pick: differenza appaiata sugli stessi draft (B14)")
     sc.add_argument("--csv", type=Path, default=None, help="scrive l'esito per draft (draft, pick, accordi)")
+    sc.add_argument("--sampling", choices=("primi", "caso", "recenti"), default="primi",
+                    help="campione dei draft del modello dei pick _campione (revisione, M1)")
+    sc.add_argument("--skip-days", type=int, default=0, help="giorni iniziali del set esclusi dal modello dei pick")
 
     rv = sub.add_parser("review", help="revisione post-draft di un draft letto da Player.log")
     rv.add_argument("--log", type=Path)
@@ -344,10 +347,11 @@ def run(args: argparse.Namespace) -> int:
 
     if args.command == "sample-check":
         from .engine.sample import check, paired, write_csv
-        a = check(args.code, args.fmt, args.drafts, pick_model=args.pick_model)
+        opts = dict(sampling=args.sampling, skip_days=args.skip_days)
+        a = check(args.code, args.fmt, args.drafts, pick_model=args.pick_model, **opts)
         runs = {args.pick_model: a}
         if args.vs:
-            b = check(args.code, args.fmt, args.drafts, pick_model=args.vs)
+            b = check(args.code, args.fmt, args.drafts, pick_model=args.vs, **opts)
             runs[args.vs] = b
             for label, key in (("tutti i forti", "top1"), ("mazzi forti", "strong")):
                 d, lo, hi = paired(a, b, strong_only=key == "strong")
@@ -486,7 +490,7 @@ def run(args: argparse.Namespace) -> int:
     from .engine import affinity as aff
     from .engine.imitation import load as load_imitation
     im = load_imitation(args.fmt)
-    am = aff.load(aff.model_path(code, args.fmt))       # Fase 22c: modello dei pick del set, se stimato
+    am = aff.load(aff.model_path(code, args.fmt, aff.live_tag()))     # Fase 22c: modello dei pick del set, se stimato
     if am is not None and load_imitation(args.fmt, affinity=True) is not None:
         im = load_imitation(args.fmt, affinity=True)
     else:

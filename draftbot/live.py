@@ -104,7 +104,7 @@ def load_engine(con, set_code: str, fmt: str) -> Engine:
     eng.imitation = load_imitation(fmt)
     # Fase 22c: con il modello dei pick del set (stimato da Prepara sui draft data) lo strato con la variabile in piu'
     from .engine import affinity as aff
-    am = aff.load(aff.model_path(set_code, fmt))
+    am = aff.load(aff.model_path(set_code, fmt, aff.live_tag()))
     im_aff = load_imitation(fmt, affinity=True) if am is not None else None
     if am is not None and im_aff is not None:
         eng.affinity, eng.imitation = am, im_aff
