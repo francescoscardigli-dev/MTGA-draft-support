@@ -81,7 +81,8 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
      il log iOS non e' leggibile; il risultato dovrebbe arrivare dal corso quando riapre Arena sul PC (da verificare).
    - **Risultato a mano nello storico** (stessa richiesta): pulsante ✎ nella scheda Storico, `POST /api/history/<id>`,
      `history.set_manual`; colonne `manual_*` aggiunte con ALTER TABLE; vale il risultato piu' avanti (piu' partite)
-     tra log e mano, a parita' quello a mano. Il riepilogo usa solo i draft con mazzo registrato (`deck_wr`).
+     tra log e mano, a parita' quello a mano. Il riepilogo usa solo i draft con mazzo registrato (`deck_wr`): va bene, l'utente costruisce i
+     mazzi sempre dal PC (gioca solo le partite da iPhone).
    - `update.json` a **versione 3** (modello dei pick, terre base, finestra di avanzamento dell'aggiornamento).
      **PR #3 aperta verso `main`**: quando l'utente la unisce, l'aggiornamento automatico porta la versione 3.
    - Da chiedere all'utente al prossimo uso: quanto ci mette Prepara su Windows la prima volta (stima del modello
