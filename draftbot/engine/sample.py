@@ -167,6 +167,13 @@ def load(set_code: str, fmt: str, path: Path | None = None) -> Sample:
     return Sample(raw["set"], raw["format"], raw["criteria"], drafts, wins, losses)
 
 
+def campione_tag(S: Sample) -> str:
+    """Suffisso del modello dei pick stimato senza i draft del campione (B3): firma dei draft esclusi e del codice."""
+    from . import affinity as aff
+    from .cachekey import ids_hash, key
+    return f"_campione_{key(excluded=ids_hash(d.draft_id for d in S.drafts), max_drafts=aff.MAX_DRAFTS)}"
+
+
 def check(set_code: str, fmt: str, n_drafts: int = 300, log=print, pick_model: str = "campione") -> dict:
     """Accordo top-1 del motore completo (come nella UI) con i giocatori del campione: tutti i forti e il
     sottogruppo dei mazzi forti. La qualita' delle carte viene da tutti i dati del set: il valore assoluto e'
@@ -187,7 +194,7 @@ def check(set_code: str, fmt: str, n_drafts: int = 300, log=print, pick_model: s
     base_layer, aff_layer = load_imitation(fmt), load_imitation(fmt, affinity=True)
     eng.affinity, eng.imitation = None, base_layer
     if pick_model == "campione" and aff_layer is not None:
-        path = aff.model_path(S.set_code, fmt, "_campione")
+        path = aff.model_path(S.set_code, fmt, campione_tag(S))
         am = aff.load(path) or aff.fit_for_set(S.set_code, fmt, exclude={d.draft_id for d in S.drafts}, path=path,
                                                log=log)
         if am is not None:

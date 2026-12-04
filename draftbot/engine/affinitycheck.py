@@ -30,8 +30,8 @@ from .imitation import PickFeatures, agreement, fit as fit_logit, paired_ci
 def picks_with_pool(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_train: int = 400,
                     n_test: int = 300, log=print):
     """Variabili dello strato per i pick di stima e di verifica (come ``imitationcheck.run``), con il pool."""
-    from .imitationcheck import arch_pop_for, cached, collect, setup
-    tag = f"{set_code}_{fmt}_{cutoff}_v22"
+    from .imitationcheck import arch_pop_for, cache_tag, cached, collect, setup
+    tag = cache_tag(set_code, fmt, cutoff, prior_sets, n_train, n_test, "v22")
 
     def make():
         proj, base, flow, wm, pop = setup(con, set_code, fmt, cutoff, prior_sets, log=log)

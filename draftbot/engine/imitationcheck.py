@@ -103,9 +103,17 @@ def cached(name: str, make):
     return obj
 
 
+def cache_tag(set_code: str, fmt: str, cutoff: str, prior_sets, n_train: int, n_test: int, version: str) -> str:
+    """Nome della cache delle variabili di una verifica (B3): set dei prior, numeri di draft e versione del codice
+    entrano nella firma."""
+    from .cachekey import key
+    k = key(prior_sets=sorted(prior_sets), n_train=n_train, n_test=n_test)
+    return f"{set_code}_{fmt}_{cutoff}_{version}_{k}"
+
+
 def run(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_train: int = 400,
         n_test: int = 300, log=print) -> dict:
-    tag = f"{set_code}_{fmt}_{cutoff}_v14"
+    tag = cache_tag(set_code, fmt, cutoff, prior_sets, n_train, n_test, "v14")
 
     def make():
         proj, base, flow, wm, pop = setup(con, set_code, fmt, cutoff, prior_sets, log=log)

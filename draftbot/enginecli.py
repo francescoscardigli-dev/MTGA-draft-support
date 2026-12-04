@@ -285,7 +285,9 @@ def run(args: argparse.Namespace) -> int:
             lines.append(f"## {code} {args.fmt} (taglio {cutoff}, prior {' '.join(prior_sets)})")
             r = imitationcheck.run(con, code, args.fmt, cutoff, prior_sets, args.train, args.test,
                                    log=lambda m: (print(m), lines.append(m)))
-            train, test = imitationcheck.cached(f"{code}_{args.fmt}_{cutoff}_v14", lambda: None)
+            train, test = imitationcheck.cached(
+                imitationcheck.cache_tag(code, args.fmt, cutoff, prior_sets, args.train, args.test, "v14"),
+                lambda: None)
             allp += list(train) + list(test)
         m = imitation.fit(allp)
         m.notes = [f"stimato su {len(allp)} pick di giocatori forti: {', '.join(args.sets)}"]

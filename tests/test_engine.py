@@ -166,3 +166,20 @@ def test_rebuild_pools_fixes_half_pools_of_17lands():
     # un pool di 17Lands con carte che non vengono dai pick non si tocca
     odd = DraftRec("d", "2025-10-01", "high", [PickRow(0, 0, ["x"], ["Z"], ["A"])])
     assert rebuild_pools(odd) == 0 and odd.picks[0].pool == ["Z"]
+
+
+def test_verification_cache_keys_are_complete():
+    """Revisione, B3: la cache delle verifiche cambia con set dei prior, numeri di draft e draft esclusi; il
+    modello dei pick dal vivo conserva il suo nome."""
+    from draftbot.engine import affinity as aff
+    from draftbot.engine.imitationcheck import cache_tag
+    from draftbot.engine.imitationfit import verify_tag
+    a = cache_tag("FRA", "premier", "2026-10-13", ["HOB", "MSH"], 400, 300, "v14")
+    assert a == cache_tag("FRA", "premier", "2026-10-13", ["MSH", "HOB"], 400, 300, "v14")
+    assert a != cache_tag("FRA", "premier", "2026-10-13", ["HOB"], 400, 300, "v14")
+    assert a != cache_tag("FRA", "premier", "2026-10-13", ["HOB", "MSH"], 200, 300, "v14")
+    assert a != cache_tag("FRA", "premier", "2026-10-13", ["HOB", "MSH"], 400, 100, "v14")
+    assert a != cache_tag("FRA", "premier", "2026-10-13", ["HOB", "MSH"], 400, 300, "v22")
+    assert verify_tag("2026-10-13", ["a", "b"]) == verify_tag("2026-10-13", ["b", "a"])
+    assert verify_tag("2026-10-13", ["a", "b"]) != verify_tag("2026-10-13", ["a", "c"])
+    assert aff.model_path("FRA", "premier").name == "FRA_premier.npz"

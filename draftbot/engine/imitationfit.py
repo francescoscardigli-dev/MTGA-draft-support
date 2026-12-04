@@ -26,8 +26,14 @@ from ..config import format_for
 from . import progress as _progress
 
 
+def verify_tag(cutoff: str, excluded) -> str:
+    """Suffisso del modello dei pick per le verifiche (B3): taglio, draft esclusi, opzioni di stima, codice."""
+    from .cachekey import ids_hash, key
+    return f"_verifica_{cutoff}_{key(excluded=ids_hash(excluded), max_drafts=aff.MAX_DRAFTS)}"
+
+
 def model_for_check(set_code: str, fmt: str, cutoff: str, tr_ids: list[str], log=print) -> aff.AffinityModel:
-    path = aff.model_path(set_code, fmt, f"_verifica_{cutoff}")
+    path = aff.model_path(set_code, fmt, verify_tag(cutoff, tr_ids))
     m = aff.load(path)
     if m is None:
         m = aff.fit_for_set(set_code, fmt, until=cutoff, exclude=set(tr_ids), path=path, log=log)

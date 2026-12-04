@@ -68,7 +68,7 @@ def test_tail_reports_missing_log_reads_prev_and_preloads(tmp_path, monkeypatch)
     cur = tmp_path / "Player.log"                       # non esiste ancora: Arena non e' partito
     app = create_app(cur, session=sess, poll=0.05, before=[prev])
     with TestClient(app) as client:
-        deadline = _time.time() + 5
+        deadline = _time.time() + 20   # la build del draft puo' richiedere vari secondi su una macchina carica
         while _time.time() < deadline:      # build e messaggio "log non trovato" arrivano in ordine qualsiasi
             st = client.get("/api/state").json()
             if st["build"] and any("log non trovato" in m for m in st["messages"]):
@@ -77,10 +77,10 @@ def test_tail_reports_missing_log_reads_prev_and_preloads(tmp_path, monkeypatch)
         st = client.get("/api/state").json()
         assert loaded == [True]
         assert st["build"]["type"] == "build"           # il draft del log precedente e' stato letto
-        assert any("log non trovato" in m for m in st["messages"])
+        assert any("log non trovato" in m for m in st["messages"]), st["messages"]
         assert any("draft trovato" in m for m in st["messages"])
         cur.write_text("", encoding="utf-8")
-        deadline = _time.time() + 5
+        deadline = _time.time() + 20   # la build del draft puo' richiedere vari secondi su una macchina carica
         while _time.time() < deadline and not any("seguo il log" in m for m in client.get("/api/state").json()["messages"]):
             _time.sleep(0.05)
         assert any("seguo il log" in m for m in client.get("/api/state").json()["messages"])

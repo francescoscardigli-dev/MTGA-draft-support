@@ -1,6 +1,6 @@
 """Fase 22b: ultimi pick di ogni busta, terre base e calibrazione dello strato di imitazione.
 
-Tre domande, sugli stessi pick della verifica della Fase 22 (``affinitycheck``, cache ``*_v22.pkl``):
+Tre domande, sugli stessi pick della verifica della Fase 22 (``affinitycheck``, cache ``*_v22_<firma>.pkl``):
 
 1. **Ultimi pick di ogni busta** (Premier: ultimi 3; Pick Two: ultimi 2 turni). I giocatori forti mettono in mazzo
    il 9-24% di quelle carte (contro l'80% dei primi pick): sono scelte tra carte scarse e fuori colore. Si misura
