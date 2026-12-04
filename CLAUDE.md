@@ -66,6 +66,12 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
 
 ## Cose da fare quando riprendiamo (in ordine)
 
+00. **Seguito della revisione (2026-12-04, branch `claude/followup-istruzioni-8t6o16`)**: `docs/review_followup.md`.
+   Correzioni B3, B7, B12-B14, M5b, A1, B8 fatte; opzioni spente misurate (M1 campione del modello dei pick, M2
+   splash nel costruttore, qualita' senza prima settimana, strato ristimato, B5). **Da far decidere all'utente**:
+   accendere il modello dei pick `recenti` (`priors/affinity_options.yaml` con `sampling: recenti`: Premier
+   +0,5/+1,2 punti senza dati futuri su 4 set, Pick Two e set giovani invariati). Qualita' senza prima settimana: no
+   (Pick Two -0,65/-1,1). Coefficienti candidati in `docs/candidati/`: non migliori. B6: serve un log con draft ripreso.
 0a. **Sessione del 2026-12-03/04, seconda parte (fatto in autonomia, l'utente approva la PR al mattino)**:
    - **Fase 22c fatta e attiva** (`docs/phase22_report.md`, ultima parte): modello dei pick nello strato di
      imitazione, stimato da Prepara per set e formato (TRK: Premier ~100 s, Pick Two ~25 s qui); temperatura stimata
@@ -258,7 +264,7 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
 
 ```bash
 pip install -e .[dev,ui]
-python -m pytest                                  # 193 test
+python -m pytest                                  # 212 test
 python -m draftbot history                        # storico dei draft (legge Player.log e Player-prev.log)
 python -m draftbot update [--install]             # aggiornamento del tool da main
 python -m draftbot add-set TRK                    # e FRA, HOB, MSH (prior), EOE, OM1 (verifiche)
