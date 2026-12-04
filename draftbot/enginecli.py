@@ -72,6 +72,13 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     fi.add_argument("--out", type=Path, help="scrive qui il resoconto della verifica")
     fi.add_argument("--affinity", action="store_true",
                     help="Fase 22c: con il modello dei pick del set come variabile in piu' (file a parte)")
+    fi.add_argument("--aff-sampling", choices=("primi", "caso", "recenti"), default="primi",
+                    help="con --affinity, revisione M1: campione dei draft del modello dei pick")
+    fi.add_argument("--aff-skip-days", type=int, default=0, help="con --affinity: giorni iniziali esclusi dal modello")
+    fi.add_argument("--quality-skip-days", type=int, default=0,
+                    help="con --affinity: giorni iniziali esclusi dalla qualita' delle carte (punto 7)")
+    fi.add_argument("--layer-skip-days", type=int, default=0,
+                    help="con --affinity: giorni iniziali esclusi dai draft di stima dello strato (punto 8)")
 
     fa = sub.add_parser("fit-affinity", help="stima il modello dei pick del set dai draft data (Fase 22c)")
     fa.add_argument("code")
@@ -282,7 +289,15 @@ def run(args: argparse.Namespace) -> int:
 
     if args.command == "fit-imitation" and args.affinity:
         from .engine import imitation, imitationfit
-        m, lines = imitationfit.run(con, args.sets, args.fmt, args.prior_sets, imitation.load(args.fmt))
+        m, lines = imitationfit.run(con, args.sets, args.fmt, args.prior_sets, imitation.load(args.fmt),
+                                    aff_sampling=args.aff_sampling, aff_skip_days=args.aff_skip_days,
+                                    quality_skip_days=args.quality_skip_days, layer_skip_days=args.layer_skip_days)
+        opts = {k: v for k, v in (("modello dei pick: campione", args.aff_sampling),
+                                  ("modello dei pick: giorni esclusi", args.aff_skip_days),
+                                  ("qualita': giorni esclusi", args.quality_skip_days),
+                                  ("strato: giorni esclusi", args.layer_skip_days)) if v not in (0, "primi")}
+        if opts:
+            m.notes.append("opzioni: " + ", ".join(f"{k} {v}" for k, v in opts.items()))
         path = imitation.save(m, args.fmt, affinity=True)
         print(f"Scritto: {path}")
         if args.out:

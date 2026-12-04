@@ -183,6 +183,12 @@ def test_verification_cache_keys_are_complete():
     assert verify_tag("2026-10-13", ["a", "b"]) == verify_tag("2026-10-13", ["b", "a"])
     assert verify_tag("2026-10-13", ["a", "b"]) != verify_tag("2026-10-13", ["a", "c"])
     assert aff.model_path("FRA", "premier").name == "FRA_premier.npz"
+    # opzioni dei punti 7-8: 0 = come senza opzioni; diverse da 0 = altra cache
+    assert a == cache_tag("FRA", "premier", "2026-10-13", ["HOB", "MSH"], 400, 300, "v14", quality_skip_days=0)
+    assert a != cache_tag("FRA", "premier", "2026-10-13", ["HOB", "MSH"], 400, 300, "v14", quality_skip_days=7)
+    assert a != cache_tag("FRA", "premier", "2026-10-13", ["HOB", "MSH"], 400, 300, "v14", layer_skip_days=7)
+    assert verify_tag("2026-10-13", ["a"]) != verify_tag("2026-10-13", ["a"], "caso")
+    assert verify_tag("2026-10-13", ["a"]) != verify_tag("2026-10-13", ["a"], "primi", 7)
 
 
 def test_sample_check_paired_difference(tmp_path):

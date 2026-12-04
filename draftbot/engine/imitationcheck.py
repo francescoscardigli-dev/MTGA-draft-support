@@ -23,8 +23,10 @@ from .wheel import fit_logit_wheel, wheel_samples
 from . import progress as _progress
 
 
-def setup(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_fit: int = 600, log=print):
-    """Motore come in uso (wheel e flusso dei colori attivi), con tutto stimato fino al taglio."""
+def setup(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_fit: int = 600, log=print,
+          quality_skip_days: int = 0):
+    """Motore come in uso (wheel e flusso dei colori attivi), con tutto stimato fino al taglio.
+    ``quality_skip_days``: giorni iniziali del set esclusi dalla qualita' delle carte (revisione, punto 7)."""
     from ..stats.prior import fit as fit_prior, load_prior, tables_for
     from .book import load_book
     from .deckmodel import fit_deck_model
@@ -34,7 +36,8 @@ def setup(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_fi
     saved = load_prior(fmt)
     prior = fit_prior(tables_for(con, prior_sets, fmt), fmt)
     prior.half_life = saved.half_life if saved else None
-    book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life)
+    book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life,
+                     skip_days=quality_skip_days, log=log)
     try:
         model = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
     except FileNotFoundError:  # set senza game data (TRK): come nel tool, il modello del mazzo salvato
@@ -103,11 +106,13 @@ def cached(name: str, make):
     return obj
 
 
-def cache_tag(set_code: str, fmt: str, cutoff: str, prior_sets, n_train: int, n_test: int, version: str) -> str:
-    """Nome della cache delle variabili di una verifica (B3): set dei prior, numeri di draft e versione del codice
-    entrano nella firma."""
+def cache_tag(set_code: str, fmt: str, cutoff: str, prior_sets, n_train: int, n_test: int, version: str,
+              **options) -> str:
+    """Nome della cache delle variabili di una verifica (B3): set dei prior, numeri di draft, opzioni (solo quelle
+    diverse da 0/predefinite) e versione del codice entrano nella firma."""
     from .cachekey import key
-    k = key(prior_sets=sorted(prior_sets), n_train=n_train, n_test=n_test)
+    extra = {k: v for k, v in options.items() if v}
+    k = key(prior_sets=sorted(prior_sets), n_train=n_train, n_test=n_test, **extra)
     return f"{set_code}_{fmt}_{cutoff}_{version}_{k}"
 
 

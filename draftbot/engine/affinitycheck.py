@@ -27,17 +27,40 @@ from .backtest import read_drafts
 from .imitation import PickFeatures, agreement, fit as fit_logit, paired_ci
 
 
+def layer_since(set_code: str, fmt: str, cutoff: str, skip_days: int, n_train: int, log=print) -> str | None:
+    """Revisione, punto 8: primo giorno dei draft di stima dello strato senza i primi ``skip_days`` giorni del set.
+    Ripiego (``None``) se dopo l'esclusione non restano ``n_train`` draft di forti completi fino al taglio."""
+    if not skip_days:
+        return None
+    from .affinity import set_start_day, shift_day
+    start = set_start_day(set_code)
+    if start is None:
+        return None
+    since = shift_day(start, skip_days)
+    n = len(read_drafts(set_code, fmt, since=since, until=cutoff, tiers=("high",), max_drafts=n_train, seed=5))
+    if n < n_train:
+        log(f"{set_code} {fmt}: senza i primi {skip_days} giorni restano {n} draft di forti (ne servono {n_train}): "
+            f"lo strato usa anche i primi giorni")
+        return None
+    return since
+
+
 def picks_with_pool(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_train: int = 400,
-                    n_test: int = 300, log=print):
-    """Variabili dello strato per i pick di stima e di verifica (come ``imitationcheck.run``), con il pool."""
+                    n_test: int = 300, log=print, quality_skip_days: int = 0, layer_skip_days: int = 0):
+    """Variabili dello strato per i pick di stima e di verifica (come ``imitationcheck.run``), con il pool.
+    ``quality_skip_days``, ``layer_skip_days`` (revisione, punti 7-8): giorni iniziali del set esclusi dalla
+    qualita' delle carte e dai draft di stima dello strato (i draft di verifica non cambiano)."""
     from .imitationcheck import arch_pop_for, cache_tag, cached, collect, setup
-    tag = cache_tag(set_code, fmt, cutoff, prior_sets, n_train, n_test, "v22")
+    tag = cache_tag(set_code, fmt, cutoff, prior_sets, n_train, n_test, "v22", quality_skip_days=quality_skip_days,
+                    layer_skip_days=layer_skip_days)
 
     def make():
-        proj, base, flow, wm, pop = setup(con, set_code, fmt, cutoff, prior_sets, log=log)
+        proj, base, flow, wm, pop = setup(con, set_code, fmt, cutoff, prior_sets, log=log,
+                                          quality_skip_days=quality_skip_days)
         ap = arch_pop_for(con, set_code, cutoff)
         since = (date.fromisoformat(cutoff) + timedelta(days=1)).isoformat()
-        tr = read_drafts(set_code, fmt, until=cutoff, tiers=("high",), max_drafts=n_train, seed=5)
+        tr = read_drafts(set_code, fmt, since=layer_since(set_code, fmt, cutoff, layer_skip_days, n_train, log),
+                         until=cutoff, tiers=("high",), max_drafts=n_train, seed=5)
         te = read_drafts(set_code, fmt, since=since, tiers=("high",), max_drafts=n_test, seed=2)
         log(f"strato: stima su {len(tr)} draft fino al {cutoff}, verifica su {len(te)} dal {since}")
         return ([d.draft_id for d in tr], collect(proj, tr, base, flow, wm, pop, ap),
