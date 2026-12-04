@@ -94,7 +94,7 @@ def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str 
     frac = 1.0
     if max_drafts:
         frac = None  # deciso al primo pezzo: si tiene una quota dei draft per hash
-    out = {k: [] for k in ("pack", "pool", "chosen", "progress", "draft", "day", "tier")}
+    out = {k: [] for k in ("pack", "pool", "chosen", "progress", "draft", "day", "tier", "late")}
     did: dict[str, int] = {}
     t0 = time.time()
     rows = 0
@@ -110,8 +110,6 @@ def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str 
             m &= tier.isin(tiers)
         if exclude:
             m &= ~ch["draft_id"].isin(exclude)
-        if skip_late:
-            m &= ch["pick_number"].astype(int) < fcfg.picks_per_pack - late_turns(fcfg)
         if max_drafts:
             hv = ch["draft_id"].map(lambda s: _h(s, seed) % 1_000_000 / 1_000_000)
             m &= hv < (frac if frac is not None else 1.0)
@@ -144,6 +142,7 @@ def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str 
         out["draft"].append(dd)
         out["day"].append(day.to_numpy())
         out["tier"].append(tier.astype(str).to_numpy())
+        out["late"].append(kn >= fcfg.picks_per_pack - late_turns(fcfg))
         rows += n
         if max_drafts and frac is None:
             frac = 1.0
@@ -153,6 +152,14 @@ def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str 
         raise ValueError(f"nessun pick {set_code} {fmt} nel periodo richiesto")
     data = PickData(cards, *(np.concatenate(out[k]) for k in ("pack", "pool", "chosen", "progress", "draft",
                                                                "day", "tier")))
+    late = np.concatenate(out["late"])
+    # pool ricostruiti dai pick dove quelli di 17Lands sono a meta' (OM1, MSH Pick Two): prima di togliere gli
+    # ultimi pick, che servono alla ricostruzione (revisione, A1)
+    data.pool, n_fixed = rebuild_pool_array(data.pool, data.chosen, data.draft, data.progress)
+    if n_fixed:
+        log(f"{set_code} {fmt}: pool ricostruito dai pick in {n_fixed} righe su {len(data)} (colonne pool_ incomplete)")
+    if skip_late:
+        data = data.subset(~late)
     # pick validi: carte prese riconosciute e presenti in busta
     ok = (data.chosen >= 0).all(1)
     for j in range(data.chosen.shape[1]):
@@ -165,6 +172,49 @@ def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str 
     log(f"{set_code} {fmt}: {len(data)} pick da {len(np.unique(data.draft))} draft "
         f"({time.time() - t0:.0f} s)")
     return data
+
+
+def rebuild_pool_array(pool: np.ndarray, chosen: np.ndarray, draft: np.ndarray, progress: np.ndarray
+                       ) -> tuple[np.ndarray, int]:
+    """Come ``backtest.rebuild_pools`` sugli array di ``read_picks``: il pool di una riga diventa quello delle carte
+    prese prima nello stesso draft se il pool di 17Lands ne e' un sottoinsieme incompleto (OM1 e MSH Pick Two:
+    solo la prima carta di ogni turno). Le righe di un draft possono stare in pezzi diversi del file: qui si
+    lavora sull'insieme gia' letto. Restituisce il nuovo array e il numero di righe corrette."""
+    from collections import Counter
+    n = len(pool)
+    if not n:
+        return pool, 0
+    n_turn = chosen.shape[1]
+    order = np.lexsort((progress, draft))
+    d_sorted = draft[order]
+    # numero di righe precedenti dello stesso draft: pool atteso = n_prev * carte per turno
+    start = np.r_[0, np.nonzero(d_sorted[1:] != d_sorted[:-1])[0] + 1]
+    first = np.repeat(start, np.diff(np.r_[start, n]))
+    n_prev = np.empty(n, dtype=np.int64)
+    n_prev[order] = np.arange(n) - first
+    plen = (pool >= 0).sum(1)
+    suspect = plen < n_prev * n_turn          # pool piu' corto delle carte gia' prese: da controllare
+    if not suspect.any():
+        return pool, 0
+    out = pool.copy()
+    fixed = 0
+    bad_drafts = set(np.unique(draft[suspect]).tolist())
+    for a, b in zip(start, np.r_[start[1:], n]):
+        if int(d_sorted[a]) not in bad_drafts:
+            continue
+        if len(np.unique(progress[order[a:b]])) < b - a:
+            continue                            # righe ripetute: draft lasciato com'e'
+        acc: list[int] = []
+        for r in order[a:b]:
+            have = Counter(int(x) for x in pool[r] if x >= 0)
+            want = Counter(acc)
+            if have != want and not (have - want):
+                row = acc[: pool.shape[1]]
+                out[r] = -1
+                out[r, : len(row)] = row
+                fixed += 1
+            acc += [int(x) for x in chosen[r] if x >= 0]
+    return out, fixed
 
 
 # --------------------------------------------------------------------------- modello

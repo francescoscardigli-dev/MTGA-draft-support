@@ -196,3 +196,53 @@ def test_sample_check_paired_difference(tmp_path):
     assert abs(d1 - 0.1) < 1e-12 and lo1 == hi1 == d1
     p = write_csv(tmp_path / "x.csv", {"a": a, "b": b})
     assert p.read_text().splitlines()[1] == "d1,1,10,6,5"
+
+
+def _fake_draft_csv(path, half: bool, n_drafts: int = 3, pick_two: bool = True, start_day: int = 1):
+    """Draft data finti nel formato 17Lands (Pick Two: 2 carte per turno, buste da 14)."""
+    import pandas as pd
+    names = [f"C{i}" for i in range(30)]
+    rows = []
+    rng = np.random.default_rng(0)
+    for d in range(n_drafts):
+        taken: list[str] = []
+        for pk in range(3):
+            for k in range(7 if pick_two else 14):
+                pack = list(rng.choice(names, 14 - k * (2 if pick_two else 1), replace=True))
+                got = pack[:2] if pick_two else pack[:1]
+                r = {"draft_id": f"d{d}", "draft_time": f"2026-10-{start_day + d % 20:02d} 10:00:00",
+                     "pack_number": pk, "pick_number": k, "pick": got[0],
+                     "user_game_win_rate_bucket": 0.6}
+                if pick_two:
+                    r["pick_2"] = got[1]
+                for n in names:
+                    r[f"pack_card_{n}"] = pack.count(n)
+                    pool = [c for i, c in enumerate(taken) if not half or i % 2 == 0]
+                    r[f"pool_{n}"] = pool.count(n)
+                rows.append(r)
+                taken += got
+    pd.DataFrame(rows).to_csv(path, index=False)
+    return path
+
+
+def test_read_picks_rebuilds_half_pools(tmp_path, monkeypatch):
+    """Revisione, A1 nel modello dei pick: read_picks ricostruisce i pool a meta' (OM1, MSH Pick Two) come
+    backtest.rebuild_pools, anche se le righe di un draft stanno in pezzi diversi del file, e prima di togliere
+    gli ultimi pick; con pool completi non cambia niente."""
+    from draftbot.engine import affinity as aff
+    full = _fake_draft_csv(tmp_path / "full.csv", half=False)
+    half = _fake_draft_csv(tmp_path / "half.csv", half=True)
+    monkeypatch.setattr(aff, "canonical_names", lambda s, x: list(x), raising=False)
+    import draftbot.engine.deckmodel as dm
+    monkeypatch.setattr(dm, "canonical_names", lambda s, x: list(x))
+    for skip_late in (False, True):
+        out = {}
+        for nm, path in (("full", full), ("half", half)):
+            monkeypatch.setattr(aff, "draft_data_path", lambda s, f, p=path: p)
+            out[nm] = aff.read_picks("XXX", "pick_two", chunksize=10, skip_late=skip_late, log=lambda m: None)
+        a, b = out["full"], out["half"]
+        assert len(a) == len(b) and len(a) == (3 * 21 if not skip_late else 3 * 15)
+        assert np.array_equal(np.sort(a.pool, 1), np.sort(b.pool, 1))
+        assert np.array_equal(a.chosen, b.chosen)
+    fixed, n = aff.rebuild_pool_array(a.pool, a.chosen, a.draft, a.progress)
+    assert n == 0 and np.array_equal(fixed, a.pool)

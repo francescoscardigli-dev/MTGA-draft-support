@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 
-CODE_VERSION = "2026-12-04a"
+CODE_VERSION = "2026-12-04b"   # b: pool ricostruiti in read_picks (punto 4)
 
 
 def ids_hash(ids) -> str:
