@@ -319,3 +319,20 @@ def test_wheel_bonus_copies_option(monkeypatch):
     on = pick.wheel_bonus(proj, pack, (dup,), single, wheel)
     assert abs(off - 0.01 * 0.5) < 1e-12              # senza opzione l'altra copia sparisce dal ritorno
     assert abs(on - (0.05 * 0.5 + 0.01 * 0.25)) < 1e-12
+
+
+def test_layer_since_skips_first_days_with_fallback(monkeypatch):
+    """Revisione, punto 8: i draft di stima dello strato partono da inizio + N giorni; se non ne restano abbastanza
+    si usano anche i primi giorni; con 0 nessun filtro."""
+    from draftbot.engine import affinity, affinitycheck
+    monkeypatch.setattr(affinity, "set_start_day", lambda code, con=None: "2026-10-01")
+    seen = []
+
+    def fake_read(code, fmt, since=None, until=None, tiers=None, max_drafts=None, seed=None):
+        seen.append(since)
+        return list(range(500 if since == "2026-10-08" else 0))
+    monkeypatch.setattr(affinitycheck, "read_drafts", fake_read)
+    assert affinitycheck.layer_since("XXX", "premier", "2026-10-13", 0, 400) is None and not seen
+    assert affinitycheck.layer_since("XXX", "premier", "2026-10-13", 7, 400) == "2026-10-08"
+    msgs = []
+    assert affinitycheck.layer_since("XXX", "premier", "2026-10-13", 7, 600, log=msgs.append) is None and msgs
