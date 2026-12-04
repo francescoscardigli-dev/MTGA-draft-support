@@ -128,6 +128,8 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     sc.add_argument("--sampling", choices=("primi", "caso", "recenti"), default="primi",
                     help="campione dei draft del modello dei pick _campione (revisione, M1)")
     sc.add_argument("--skip-days", type=int, default=0, help="giorni iniziali del set esclusi dal modello dei pick")
+    sc.add_argument("--wheel-copies", action="store_true",
+                    help="revisione B5: prendere una copia non toglie dal ritorno le altre copie della busta")
 
     rv = sub.add_parser("review", help="revisione post-draft di un draft letto da Player.log")
     rv.add_argument("--log", type=Path)
@@ -370,6 +372,9 @@ def run(args: argparse.Namespace) -> int:
 
     if args.command == "sample-check":
         from .engine.sample import check, paired, write_csv
+        if args.wheel_copies:
+            from .engine import pick as _pick
+            _pick.WHEEL_COPIES_FIX = True
         opts = dict(sampling=args.sampling, skip_days=args.skip_days)
         a = check(args.code, args.fmt, args.drafts, pick_model=args.pick_model, **opts)
         runs = {args.pick_model: a}

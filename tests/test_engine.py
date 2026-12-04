@@ -301,3 +301,21 @@ def test_quality_since_skips_first_days_with_fallback(tmp_path):
     msgs = []
     since, info = quality_since(con, "XXX", "premier", 7, as_of="2026-10-12", min_drafts=1000, log=msgs.append)
     assert since is None and not info["applied"] and info["drafts_after"] == 600 and msgs
+
+
+def test_wheel_bonus_copies_option(monkeypatch):
+    """Revisione, B5: con l'opzione, prendere una copia lascia l'altra copia tra le carte che possono tornare."""
+    from types import SimpleNamespace as NS
+    from draftbot.config import load_format
+    from draftbot.engine import pick
+    fmt = load_format("premier")
+    dup, other = NS(name="Dup"), NS(name="Other")
+    pack = [dup, dup, other] + [NS(name=f"X{i}") for i in range(7)]      # 10 carte: torna dopo un giro
+    proj = NS(fmt=fmt)
+    single = {0: 0.05, 1: 0.05, 2: 0.01, **{i: 0.0 for i in range(3, 10)}}
+    wheel = lambda rem: np.full(len(rem), 0.5)
+    off = pick.wheel_bonus(proj, pack, (dup,), single, wheel)
+    monkeypatch.setattr(pick, "WHEEL_COPIES_FIX", True)
+    on = pick.wheel_bonus(proj, pack, (dup,), single, wheel)
+    assert abs(off - 0.01 * 0.5) < 1e-12              # senza opzione l'altra copia sparisce dal ritorno
+    assert abs(on - (0.05 * 0.5 + 0.01 * 0.25)) < 1e-12
