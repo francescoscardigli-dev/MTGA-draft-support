@@ -183,3 +183,16 @@ def test_verification_cache_keys_are_complete():
     assert verify_tag("2026-10-13", ["a", "b"]) == verify_tag("2026-10-13", ["b", "a"])
     assert verify_tag("2026-10-13", ["a", "b"]) != verify_tag("2026-10-13", ["a", "c"])
     assert aff.model_path("FRA", "premier").name == "FRA_premier.npz"
+
+
+def test_sample_check_paired_difference(tmp_path):
+    """Revisione, B14: differenza appaiata tra due esiti di sample-check sugli stessi draft."""
+    from draftbot.engine.sample import paired, write_csv
+    a = {"per_draft": [("d1", 10, 6), ("d2", 10, 5), ("d3", 10, 7)], "strong_ids": {"d1"}}
+    b = {"per_draft": [("d1", 10, 5), ("d2", 10, 5), ("d3", 10, 6)], "strong_ids": {"d1"}}
+    d, lo, hi = paired(a, b)
+    assert abs(d - 2 / 30) < 1e-12 and lo <= d <= hi and lo >= 0     # mai peggio su nessun draft
+    d1, lo1, hi1 = paired(a, b, strong_only=True)
+    assert abs(d1 - 0.1) < 1e-12 and lo1 == hi1 == d1
+    p = write_csv(tmp_path / "x.csv", {"a": a, "b": b})
+    assert p.read_text().splitlines()[1] == "d1,1,10,6,5"

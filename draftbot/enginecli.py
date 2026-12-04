@@ -112,6 +112,9 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     sc.add_argument("--drafts", type=int, default=300, help="primi N draft del campione (300 rapido, 1000 tutti)")
     sc.add_argument("--pick-model", choices=("campione", "off"), default="campione",
                     help="modello dei pick del set (Fase 22c): stimato senza i draft del campione, oppure spento")
+    sc.add_argument("--vs", choices=("campione", "off"), default=None,
+                    help="seconda configurazione del modello dei pick: differenza appaiata sugli stessi draft (B14)")
+    sc.add_argument("--csv", type=Path, default=None, help="scrive l'esito per draft (draft, pick, accordi)")
 
     rv = sub.add_parser("review", help="revisione post-draft di un draft letto da Player.log")
     rv.add_argument("--log", type=Path)
@@ -340,8 +343,18 @@ def run(args: argparse.Namespace) -> int:
         return 0
 
     if args.command == "sample-check":
-        from .engine.sample import check
-        check(args.code, args.fmt, args.drafts, pick_model=args.pick_model)
+        from .engine.sample import check, paired, write_csv
+        a = check(args.code, args.fmt, args.drafts, pick_model=args.pick_model)
+        runs = {args.pick_model: a}
+        if args.vs:
+            b = check(args.code, args.fmt, args.drafts, pick_model=args.vs)
+            runs[args.vs] = b
+            for label, key in (("tutti i forti", "top1"), ("mazzi forti", "strong")):
+                d, lo, hi = paired(a, b, strong_only=key == "strong")
+                print(f"{args.pick_model} - {args.vs}, {label}: {d * 100:+.2f} punti [{lo * 100:+.2f}, {hi * 100:+.2f}] "
+                      f"(appaiato sui draft)")
+        if args.csv:
+            write_csv(args.csv, runs)
         return 0
 
     if args.command == "review":
