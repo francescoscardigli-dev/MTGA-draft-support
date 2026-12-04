@@ -59,6 +59,9 @@
   .build { display: inline-block; vertical-align: top; width: 32%; margin-right: 1%; border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
   .build h3 { margin: 0 0 6px; font-size: 15px; }
   .small { font-size: 12px; color: var(--muted); }
+  button.mini { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 5px; padding: 1px 6px;
+    font-size: 11px; cursor: pointer; margin-left: 4px; }
+  input.numin { width: 3.2em; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 4px; }
   .loss { color: var(--bad); }
   footer { padding: 8px 18px 16px; color: var(--muted); font-size: 11px; }
   .hidden { display: none; }
@@ -370,7 +373,7 @@ function handle(ev) {
   if (ev.type === "ready") { setupLine(ev.message); showReady(ev.set, ev.format, ev.message); loadSetup(); return; }
   if (ev.type === "update") { showUpdate(ev.info); return; }
   if (ev.type === "update_progress") { umProgress(ev); return; }
-  if (ev.type === "history" && !$("historyPane").classList.contains("hidden")) loadHistory();
+  if (ev.type === "history" && !$("historyPane").classList.contains("hidden") && !editingResult) loadHistory();
   if (ev.type === "pick") { $("setup").classList.add("hidden"); renderPick(ev); }
   else if (ev.type === "build") renderBuilds(ev);
   else if (ev.type === "status" || ev.type === "error") {
@@ -437,7 +440,9 @@ function showTab(id) {
 Object.keys(PANES).forEach((t) => $(t).onclick = () => showTab(t));
 
 const FMT_SHORT = {premier: "Premier", pick_two: "Pick Two"};
+let editingResult = false;
 async function loadHistory() {
+  editingResult = false;
   const h = await (await fetch("/api/history")).json();
   $("historySummary").innerHTML = (h.groups || []).filter((g) => g.games).map((g) => `<p>
     <b>${esc(g.set)} ${FMT_SHORT[g.format] || g.format}</b>: ${g.wins}-${g.losses} in partite, win rate reale
@@ -451,9 +456,34 @@ async function loadHistory() {
       return `<tr><td>${esc((r.first_seen || "").slice(0, 16))}</td><td>${esc(r.set_code)}</td><td>${FMT_SHORT[r.format] || esc(r.format)}</td>
         <td>${esc(r.deck_label || "–")}</td>
         <td class="num">${r.deck_wr != null ? pct(r.deck_wr, 1) + sdTxt(r.deck_wr_sd) : "–"}</td>
-        <td class="num">${r.wins != null ? `${r.wins}-${r.losses}${r.finished ? "" : " (in corso)"}` : "–"}</td>
+        <td class="num" id="res-${esc(r.draft_id)}">${r.wins != null ? `${r.wins}-${r.losses}${r.finished ? "" : " (in corso)"}` : "–"}${
+          r.result_source === "a mano" ? ' <span class="small">a mano</span>' : ""}
+          <button class="mini" onclick='editResult(${JSON.stringify(r.draft_id)}, ${r.wins ?? 0}, ${r.losses ?? 0}, ${r.finished ? 1 : 0}, ${r.manual_wins != null ? 1 : 0})' title="scrivi il risultato a mano (partite da iPhone o log perso)">✎</button></td>
         <td>${best ? `${esc(best.label)} ${pct(best.expected_wr, 1)}` : "–"}</td></tr>`;
     }).join("") + "</table>" : "";
+}
+
+// risultato scritto a mano: partite giocate da iPhone o log di Arena perso
+function editResult(id, w, l, fin, manual) {
+  const td = document.getElementById("res-" + id);
+  editingResult = true;
+  td.innerHTML = `<input type="number" min="0" max="7" value="${w}" class="numin"> -
+    <input type="number" min="0" max="3" value="${l}" class="numin">
+    <label class="small"><input type="checkbox" ${fin ? "checked" : ""}> finito</label>
+    <button class="mini">salva</button>${manual ? ' <button class="mini">togli</button>' : ""}
+    <button class="mini">annulla</button><div class="small loss"></div>`;
+  const [wi, li] = td.querySelectorAll("input[type=number]");
+  const fi = td.querySelector("input[type=checkbox]");
+  const btn = td.querySelectorAll("button");
+  const send = async (body) => {
+    const r = await fetch("/api/history/" + encodeURIComponent(id), {method: "POST",
+      headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    if (!r.ok) { td.querySelector(".loss").textContent = (await r.json()).detail || "errore"; return; }
+    loadHistory();
+  };
+  btn[0].onclick = () => send({wins: parseInt(wi.value, 10), losses: parseInt(li.value, 10), finished: fi.checked});
+  if (manual) btn[1].onclick = () => send({clear: true});
+  btn[btn.length - 1].onclick = () => loadHistory();
 }
 
 $("where").onclick = () => $("setup").classList.remove("hidden");

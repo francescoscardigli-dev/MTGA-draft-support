@@ -134,3 +134,26 @@ def test_record_and_summary():
     assert "WU" in history.format_table(con)
     r = history.rows(con)[0]
     assert r["builds"][0]["label"] == "WU"                  # le build proposte restano dopo l'aggiornamento
+
+
+def test_manual_result(tmp_path):
+    """Risultato scritto a mano (partite da iPhone): vale se e' piu' avanti di quello del log, si puo' togliere."""
+    con = db.connect()
+    history.connect_table(con)
+    con.execute("INSERT INTO my_drafts (draft_id, set_code, format, first_seen, deck_wr, wins, losses, finished) "
+                "VALUES ('d1', 'TRK', 'premier', '2026-12-04', 0.6, 1, 0, 0)")
+    con.commit()
+    r = history.set_manual(con, "d1", 5, 3)
+    assert (r["wins"], r["losses"], r["finished"], r["result_source"]) == (5, 3, 1, "a mano")
+    g = history.summary(con)["groups"][0]
+    assert (g["wins"], g["losses"], g["finished"]) == (5, 3, 1)
+    with pytest.raises(ValueError):
+        history.set_manual(con, "d1", 8, 0)
+    with pytest.raises(KeyError):
+        history.set_manual(con, "nessuno", 1, 1)
+    con.execute("UPDATE my_drafts SET wins=6, losses=3 WHERE draft_id='d1'")   # il log e' andato piu' avanti
+    con.commit()
+    assert [x for x in history.rows(con) if x["draft_id"] == "d1"][0]["result_source"] == "log"
+    r = history.set_manual(con, "d1", None, None)
+    assert (r["wins"], r["losses"], r["result_source"]) == (6, 3, "log")
+    assert "a mano" not in history.format_table(con)

@@ -221,6 +221,25 @@ def create_app(log_path: Path | None, set_code: str | None = None, fmt: str | No
         con = db.connect()
         return JSONResponse({"rows": history.rows(con), **history.summary(con)})
 
+    @app.post("/api/history/{draft_id}")
+    def history_result(draft_id: str, body: dict) -> JSONResponse:
+        """Risultato scritto a mano (partite da iPhone o log perso); ``{"clear": true}`` lo toglie."""
+        from .. import db, history
+        con = db.connect()
+        try:
+            if body.get("clear"):
+                row = history.set_manual(con, draft_id, None, None)
+            else:
+                w, l = body.get("wins"), body.get("losses")
+                if not isinstance(w, int) or not isinstance(l, int):
+                    raise ValueError("scrivi vittorie e sconfitte (numeri)")
+                row = history.set_manual(con, draft_id, w, l, bool(body.get("finished")))
+        except KeyError as e:
+            raise HTTPException(404, str(e))
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+        return JSONResponse(row)
+
     @app.get("/api/update")
     def update_state() -> JSONResponse:
         info = upd["info"]

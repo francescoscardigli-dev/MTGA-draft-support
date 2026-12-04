@@ -241,9 +241,12 @@ sconfitte; Pick Two: 4 o 2, dai dati 17Lands). Serve a vedere se le stime del to
   anche dopo che Arena ha riscritto `Player.log`: per rivedere un draft `python -m draftbot review --log
   data\drafts\<file>.log`; per mandarlo a Claude basta allegare il file. Con gli aggiornamenti la cartella
   `data` resta.
-- Partite giocate da **iPhone**: Arena su iOS non scrive un log leggibile, quindi il tool non vede le partite. Il
-  risultato dell'evento compare comunque nel log del PC la prossima volta che apri Arena sul PC con il tool
-  aperto (Arena ricarica il corso dell'evento: atteso, da verificare).
+- Partite giocate da **iPhone**: Arena su iOS non scrive un log leggibile, quindi il tool non vede le partite.
+  Nella scheda Storico, accanto al risultato, il pulsante **✎** permette di scriverlo a mano (vittorie, sconfitte,
+  "finito"; l'evento risulta finito da solo a 7 vittorie o 3 sconfitte in Premier, 4 o 2 in Pick Two). Il draft
+  resta nello storico anche se Arena ha riscritto `Player.log` piu' volte. Se poi il log del PC mostra un
+  risultato piu' avanti (Arena ricarica l'evento quando la riapri sul PC), vale quello; "togli" cancella il
+  risultato scritto a mano. Nel riepilogo in alto entrano solo i draft con il mazzo registrato in Arena sul PC.
 - Con poche partite l'intervallo della win rate reale e' largo (con 10 partite circa ±30 punti): conta il
   confronto su molti draft.
 
