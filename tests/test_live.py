@@ -147,3 +147,26 @@ def test_pack_order_puts_basic_lands_last():
     pack = [C(name="debole", q=-0.04, is_basic=False), C(name="Island", q=0.0, is_basic=True),
             C(name="forte", q=0.03, is_basic=False)]
     assert [c.name for c in pack_order(pack)] == ["forte", "debole", "Island"]
+
+
+def test_live_session_archives_clean_log_of_each_draft():
+    """A fine draft il log ripulito (come log-clean) finisce in data/drafts/ e si rilegge con tutti i pick."""
+    from draftbot.arenalog.parser import parse_files
+    from draftbot.paths import data_dir
+    ids = list(range(1000, 1060))
+    sd = simulate(load_format("premier"), ids, event_name="PremierDraft_TRK_20261113", seed=3,
+                  with_personal_data=True)
+    sess = LiveSession()
+    sess.engines[("TRK", "premier")] = _fake_engine(ids)
+    events = []
+    sess.on_event(events.append)
+    for ln in sd.lines:
+        sess.feed([ln])
+    files = list((data_dir() / "drafts").glob("*_TRK_premier_*.log"))
+    assert len(files) == 1
+    text = files[0].read_text(encoding="utf-8")
+    for secret in ("MarioRossi", "mario.rossi@example.com", "eyJhbGci", "ABCDEFGHJKLMNPQRSTUVWXYZ23"):
+        assert secret not in text, secret
+    drafts = parse_files([files[0]]).results()
+    assert len(drafts) == 1 and sum(len(p.picked) for p in drafts[0].picks) == 42
+    assert any(e["type"] == "status" and "log del draft salvato" in e["message"] for e in events)

@@ -15,7 +15,7 @@ import numpy as np
 from ..config import format_for
 from ..paths import data_dir
 from .backtest import _cards, _phase, archetype_samples, final_colors, read_drafts
-from .imitation import FEATURES, PickFeatures, agreement, fit, option_features, paired_ci
+from .imitation import BASE_FEATURES, FEATURES, PickFeatures, agreement, fit, option_features, paired_ci
 from .pick import recommend
 from .projection import Projector, fit_lambda
 from .signals import SignalBaseline, SignalModel, SignalState, fit_future_shift, future_shift
@@ -34,7 +34,12 @@ def setup(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_fi
     prior = fit_prior(tables_for(con, prior_sets, fmt), fmt)
     prior.half_life = saved.half_life if saved else None
     book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life)
-    model = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
+    try:
+        model = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
+    except FileNotFoundError:  # set senza game data (TRK): come nel tool, il modello del mazzo salvato
+        from .deckmodel import load_deck_model
+        model = load_deck_model(fmt)
+        log(f"{set_code} {fmt}: niente game data, modello del mazzo salvato (stimato su altri set)")
     proj = Projector(book, model, fmt_cfg)
     fit_d = read_drafts(set_code, fmt, until=cutoff, max_drafts=n_fit, seed=1)
     colors = final_colors(set_code, fmt)
@@ -83,7 +88,7 @@ def collect(proj: Projector, drafts, base, flow, wm, pop, arch_pop=None) -> list
             progress = (p.pack_number * fmt.picks_per_pack + p.pick_number) / max(fmt.total_picks - 1, 1)
             X = option_features(opts, probs, pop, progress, arch_pop)
             out.append(PickFeatures(X, keys.index(human), di, _phase(p.pick_number, fmt.picks_per_pack), keys,
-                                    dict(probs)))
+                                    dict(probs), list(p.pool), progress))
     return out
 
 
@@ -120,12 +125,12 @@ def evaluate(train, test, log=print) -> dict:
     eng1, eng3, eng_pd = agreement(test, lambda p: p.X[:, vi])
     res = {"engine": (eng1, eng3)}
     log(f"motore: top-1 {eng1:.1%}, top-3 {eng3:.1%} ({len(test)} pick)")
-    old = [i for i, f in enumerate(FEATURES) if f != "pop_arch"]
+    old = [i for i, f in enumerate(BASE_FEATURES) if f != "pop_arch"]
     variants = {
         "valore + qualita' + popolarita'": [FEATURES.index(f) for f in ("value", "q", "pop")],
         "+ fit e carte": [FEATURES.index(f) for f in ("value", "q", "pop", "fit", "rare", "gold", "land")],
         "completo senza archetipo (Fase 10)": old,
-        "completo (con popolarita' per archetipo)": list(range(len(FEATURES))),
+        "completo (con popolarita' per archetipo)": list(range(len(BASE_FEATURES))),
     }
     models = {}
     for name, cols in variants.items():

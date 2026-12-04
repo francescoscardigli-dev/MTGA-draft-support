@@ -121,8 +121,9 @@ def test_ui_update_button(monkeypatch):
     installed, restarted = threading.Event(), threading.Event()
     monkeypatch.setattr(server.updater, "check", lambda: info)
 
-    def fake_install(log=print):
-        log("codice aggiornato alla versione 2")
+    def fake_install(log=print, progress=None):
+        progress("download", "scaricati 1.0 MB", done=True, bytes=1000000)
+        progress("copy", "codice aggiornato alla versione 2", done=True)
         installed.set()
         return 2
     monkeypatch.setattr(server.updater, "install", fake_install)
@@ -137,6 +138,9 @@ def test_ui_update_button(monkeypatch):
         assert st["info"]["available"] and st["info"]["remote"] == 2
         assert c.post("/api/update").json() == {"started": True}
         assert installed.wait(2) and restarted.wait(2)
+        log = c.get("/api/update").json()["log"]
+        assert [e["step"] for e in log] == ["download", "copy", "restart"]
+        assert log[-1]["message"].startswith("versione 2 installata")
 
 
 def test_ui_update_none(monkeypatch):
@@ -144,9 +148,53 @@ def test_ui_update_none(monkeypatch):
     from fastapi.testclient import TestClient
     from draftbot.ui import server
 
-    app = server.create_app(None)                                  # nessun controllo: niente da installare
+    calls = []
+    monkeypatch.setattr(server.updater, "check", lambda: calls.append(1) or updater.UpdateInfo(2, 2, False))
+    app = server.create_app(None)                                  # nessun controllo all'avvio
     with TestClient(app) as c:
-        assert c.post("/api/update").status_code == 400
+        r = c.post("/api/update")
+        assert r.status_code == 400 and "versione 2" in r.json()["detail"]
+    assert calls == [1]                                            # il pulsante rifa' il controllo
+
+
+def test_ui_update_rechecks_when_startup_check_is_old(monkeypatch):
+    """Server avviato prima che l'aggiornamento uscisse: il pulsante lo trova lo stesso."""
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from draftbot.ui import server
+
+    started = threading.Event()
+    monkeypatch.setattr(server.updater, "check", lambda: updater.UpdateInfo(1, 2, True))
+    monkeypatch.setattr(server.updater, "install", lambda log=print, progress=None: started.set() or 2)
+    monkeypatch.setattr(server.time, "sleep", lambda s: None)
+    app = server.create_app(None, restart=lambda: None)
+    with TestClient(app) as c:
+        assert c.post("/api/update").json() == {"started": True}
+        assert started.wait(2)
+
+
+def test_install_reports_progress_by_step(tmp_path):
+    root = _install_dir(tmp_path)
+    seen = []
+    updater.install(root, data=_zip(NEW), log=lambda m: None, pip=False,
+                    progress=lambda step, msg, **kw: seen.append((step, kw.get("done", False))))
+    done = [s for s, d in seen if d]
+    assert done == ["download", "check", "backup", "copy", "deps"]
+    assert [s for s, _ in seen][0] == "download"
+    assert {s for s, _ in seen} <= {k for k, _ in updater.STEPS}
+
+
+def test_download_zip_reports_bytes(monkeypatch):
+    payload = b"x" * (200 * 1024)
+
+    class Resp(io.BytesIO):
+        headers = {"Content-Length": str(len(payload))}
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    monkeypatch.setattr(updater.net, "request", lambda *a, **k: Resp(payload))
+    seen = []
+    assert updater._download_zip(_manifest(1), lambda b, t: seen.append((b, t))) == payload
+    assert seen[-1] == (len(payload), len(payload))
 
 
 def test_install_defers_changed_launchers(tmp_path):

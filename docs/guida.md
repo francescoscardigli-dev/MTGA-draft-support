@@ -160,6 +160,19 @@ dell'evento, usa `--set TRK --format premier`.
 - In Pick Two le opzioni sono coppie.
 - **Scelta dei forti**: le opzioni sono ordinate per probabilità che un giocatore forte le scelga (strato di
   imitazione, Fase 10), che combina il valore del motore con la popolarità della carta e i colori probabili.
+- **Dai pick dei giocatori** (dicembre 2026, Fase 22): per ogni set il tool impara dai draft data 17Lands come i
+  giocatori scelgono, con un piccolo modello: una preferenza per ogni carta e quanto ogni carta "va con" quelle
+  gia' prese. Entra nella scelta dei forti (accordo con i forti circa +6 punti sui pick che contano) e sotto
+  le opzioni compare "dai pick dei giocatori: con il tuo pool +1,20 (la alzano X, Y)". E' imitazione, non
+  win rate: il valore del motore resta visibile e i colori decisi restano protetti. Lo stima **Prepara** (1-3
+  minuti, solo quando i draft data cambiano; servono almeno 1.000 draft, altrimenti non c'e'). Le terre base non
+  vengono piu' consigliate se c'e' un'alternativa.
+- **Colori delle opzioni** (dicembre 2026): **verde** se la prima scelta dei forti e' anche la prima del motore
+  (valore piu' alto); se no la scelta dei forti e' **arancio** e la prima del motore **blu**, con la scritta accanto
+  al nome e gli stessi colori nella tabella della busta (in Pick Two una carta presente in entrambe le coppie e'
+  verde). La prima del motore si mostra sempre, anche se lo strato la mette oltre la terza (diventa la quarta
+  opzione). Sui due draft TRK di prova le due scelte coincidevano in 22 pick su 42 (Premier) e 13 su 21 (Pick Two),
+  con differenze di valore di 0,00-0,12 punti quando non coincidevano.
 - Le **terre doppie** nei propri colori valgono circa quanto una buona magia giocabile (Fase 10).
 - **Connessioni** (Fase 11), sotto il nome delle carte della busta:
   - "payoff ...: N enabler nel pool": la carta rende di piu' con piu' enabler. E' un'informazione per te: nel
@@ -222,6 +235,18 @@ sconfitte; Pick Two: 4 o 2, dai dati 17Lands). Serve a vedere se le stime del to
   dell'evento, oppure lancia `history` dopo (legge `Player.log` e `Player-prev.log`).
 - Arena riscrive il log a ogni avvio e tiene solo la sessione precedente: un draft giocato con il tool chiuso e
   Arena riavviato due volte non e' piu' leggibile.
+- **Log di ogni draft salvato da solo** (dicembre 2026): a fine draft il tool salva una copia ripulita del log
+  (solo le righe del draft e del corso, senza nome, email, ID e token: come `log-clean`) in
+  `data\drafts\<data>_<SET>_<formato>_<draft>.log`, e la riscrive quando cambiano mazzo o risultati. Restano
+  anche dopo che Arena ha riscritto `Player.log`: per rivedere un draft `python -m draftbot review --log
+  data\drafts\<file>.log`; per mandarlo a Claude basta allegare il file. Con gli aggiornamenti la cartella
+  `data` resta.
+- Partite giocate da **iPhone**: Arena su iOS non scrive un log leggibile, quindi il tool non vede le partite.
+  Nella scheda Storico, accanto al risultato, il pulsante **✎** permette di scriverlo a mano (vittorie, sconfitte,
+  "finito"; l'evento risulta finito da solo a 7 vittorie o 3 sconfitte in Premier, 4 o 2 in Pick Two). Il draft
+  resta nello storico anche se Arena ha riscritto `Player.log` piu' volte. Se poi il log del PC mostra un
+  risultato piu' avanti (Arena ricarica l'evento quando la riapri sul PC), vale quello; "togli" cancella il
+  risultato scritto a mano. Nel riepilogo in alto entrano solo i draft con il mazzo registrato in Arena sul PC.
 - Con poche partite l'intervallo della win rate reale e' largo (con 10 partite circa ±30 punti): conta il
   confronto su molti draft.
 
@@ -279,6 +304,15 @@ python -m draftbot calibrate FRA --format premier --prior-sets HOB MSH
 python -m draftbot backtest FRA --format premier --cutoff 2026-10-13 --prior-sets HOB MSH
 python -m draftbot build-check FRA --format premier --cutoff 2026-10-13 --prior-sets HOB MSH
 python -m draftbot check-extras FRA --format premier --cutoff 2026-10-13 --prior-sets HOB MSH
+```
+
+Modello dei pick per set e strato con il modello (Fase 22):
+
+```bash
+python -m draftbot fit-affinity TRK                 # lo fa anche Prepara
+python -m draftbot fit-imitation FRA:2026-10-13 EOE:2025-08-14 --format premier --prior-sets FRA HOB MSH --affinity
+python -m draftbot fit-imitation FRA:2026-10-13 OM1:2025-10-09 --format pick_two --prior-sets FRA HOB MSH --affinity
+python -m draftbot sample-check FRA --format premier [--pick-model off]
 ```
 
 ## Dati e condizioni d'uso

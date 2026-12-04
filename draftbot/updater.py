@@ -125,9 +125,25 @@ def check(root: Path = ROOT, fetch: Callable[[dict], dict] | None = None) -> Upd
 
 # --------------------------------------------------------------------------- installazione
 
-def _download_zip(manifest: dict) -> bytes:
+def _download_zip(manifest: dict, progress: Callable[[int, int | None], None] | None = None) -> bytes:
+    """Scarica lo ZIP a pezzi, chiamando ``progress(byte scaricati, byte totali o None)``."""
     with net.request(zip_url(manifest), timeout=300, retries=2) as r:
-        return r.read()
+        total = r.headers.get("Content-Length") if getattr(r, "headers", None) else None
+        total = int(total) if total and str(total).isdigit() else None
+        buf = io.BytesIO()
+        last = 0.0
+        while True:
+            chunk = r.read(64 * 1024)
+            if not chunk:
+                break
+            buf.write(chunk)
+            now = time.monotonic()
+            if progress and now - last >= 0.3:
+                last = now
+                progress(buf.tell(), total)
+        if progress:
+            progress(buf.tell(), total)
+        return buf.getvalue()
 
 
 def _is_protected(name: str) -> bool:
@@ -161,9 +177,28 @@ def _backup(root: Path, dest: Path) -> Path:
     return dest
 
 
+# passi dell'installazione, nell'ordine (la UI li mostra in una finestra di avanzamento)
+STEPS = [("download", "scarico la nuova versione da GitHub"),
+         ("check", "controllo i file scaricati"),
+         ("backup", "copia di sicurezza del codice attuale"),
+         ("copy", "installo i file nuovi"),
+         ("deps", "dipendenze Python"),
+         ("restart", "riavvio del server")]
+
+Progress = Callable[..., None]
+
+
 def install(root: Path = ROOT, *, data: bytes | None = None, log: Callable[[str], None] = print,
-            pip: bool = True) -> int:
-    """Installa la versione del branch e restituisce il numero di versione installato."""
+            pip: bool = True, progress: Progress | None = None) -> int:
+    """Installa la versione del branch e restituisce il numero di versione installato.
+
+    ``progress(step, message, **extra)`` riceve l'avanzamento per passo (``STEPS``); ``extra`` puo' avere
+    ``bytes``/``total`` (download) e ``done=True`` alla fine di un passo."""
+    def step(name: str, message: str, **extra) -> None:
+        log(message)
+        if progress:
+            progress(name, message, **extra)
+
     blocker = install_blocker(root)
     if blocker:
         raise UpdateError(blocker)
@@ -171,18 +206,23 @@ def install(root: Path = ROOT, *, data: bytes | None = None, log: Callable[[str]
     work = root / "data" / "updates"
     work.mkdir(parents=True, exist_ok=True)
     if data is None:
-        log(f"scarico {zip_url(local)}")
-        data = _download_zip(local)
+        step("download", f"scarico {zip_url(local)}")
+        data = _download_zip(local, (lambda b, t: progress("download", "", bytes=b, total=t)) if progress else None)
+    step("download", f"scaricati {len(data) / 1e6:.1f} MB", done=True, bytes=len(data))
     tmp = work / f"new-{int(time.time())}"
     tmp.mkdir()
     try:
+        step("check", "controllo i file scaricati")
         src = _extract(data, tmp)
         new = read_manifest(src)
         if not (src / "draftbot" / "__init__.py").is_file():
             raise UpdateError("lo ZIP scaricato non contiene il pacchetto draftbot")
+        step("check", f"file scaricati corretti: versione {new.get('version', 0)}", done=True)
         stamp = time.strftime("%Y%m%d-%H%M%S")
+        step("backup", "copia di sicurezza del codice attuale")
         bk = _backup(root, work / f"backup-v{local.get('version', 0)}-{stamp}.zip")
-        log(f"copia del codice attuale: {bk}")
+        step("backup", f"copia del codice attuale: {bk}", done=True)
+        step("copy", "installo i file nuovi")
         old_pyproject = (root / "pyproject.toml").read_bytes()
         for item in sorted(src.iterdir()):
             if _is_protected(item.name):
@@ -200,10 +240,13 @@ def install(root: Path = ROOT, *, data: bytes | None = None, log: Callable[[str]
                 log(f"{item.name}: nuova versione pronta, attiva dal prossimo avvio")
             else:
                 shutil.copy2(item, target)
-        log(f"codice aggiornato alla versione {new.get('version', 0)}")
+        step("copy", f"codice aggiornato alla versione {new.get('version', 0)}", done=True)
         if pip and (root / "pyproject.toml").read_bytes() != old_pyproject:
-            log("dipendenze cambiate: pip install -e .[ui]")
+            step("deps", "dipendenze cambiate: pip install -e .[ui] (qualche minuto)")
             subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-e", ".[ui]"], cwd=root, check=True)
+            step("deps", "dipendenze installate", done=True)
+        else:
+            step("deps", "dipendenze invariate", done=True)
         return int(new.get("version", 0))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

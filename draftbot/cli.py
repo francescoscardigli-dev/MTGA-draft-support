@@ -237,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command in ("tag-set", "synergy", "connections", "draftfit"):
             from .synergycli import run as run_synergy
             return run_synergy(args)
-        if args.command in ("fit-deck-model", "recommend", "backtest", "build", "build-check", "fit-extras", "fit-imitation", "live",
+        if args.command in ("fit-deck-model", "recommend", "backtest", "build", "build-check", "fit-extras", "fit-imitation", "fit-affinity", "live",
                             "check-extras", "ui", "panel", "review", "sample-build", "sample-check"):
             from .enginecli import run as run_engine
             return run_engine(args)

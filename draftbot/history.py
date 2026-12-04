@@ -48,9 +48,59 @@ CREATE TABLE IF NOT EXISTS my_drafts (
 """
 
 
+# risultato scritto a mano (partite giocate da iPhone, log perso): colonne aggiunte dopo, con ALTER TABLE
+MANUAL_COLS = {"manual_wins": "INTEGER", "manual_losses": "INTEGER", "manual_finished": "INTEGER",
+               "manual_updated": "TEXT"}
+
+
 def connect_table(con: sqlite3.Connection) -> sqlite3.Connection:
     con.executescript(SCHEMA)
+    have = {r[1] for r in con.execute("PRAGMA table_info(my_drafts)")}
+    for c, t in MANUAL_COLS.items():
+        if c not in have:
+            con.execute(f"ALTER TABLE my_drafts ADD COLUMN {c} {t}")
     return con
+
+
+def set_manual(con: sqlite3.Connection, draft_id: str, wins: int | None, losses: int | None,
+               finished: bool = False) -> dict:
+    """Risultato scritto a mano per un draft dello storico (``wins`` None: lo cancella). Il risultato finito si
+    deduce anche dai limiti del formato (Premier 7/3, Pick Two 4/2)."""
+    from .config import load_format
+    connect_table(con)
+    row = con.execute("SELECT format FROM my_drafts WHERE draft_id=?", (draft_id,)).fetchone()
+    if row is None:
+        raise KeyError(f"draft {draft_id} non nello storico")
+    if wins is None:
+        con.execute("UPDATE my_drafts SET manual_wins=NULL, manual_losses=NULL, manual_finished=NULL, "
+                    "manual_updated=NULL WHERE draft_id=?", (draft_id,))
+    else:
+        fmt = load_format(row[0])
+        mw, ml = fmt.event_max_wins, fmt.event_max_losses
+        losses = int(losses or 0)
+        wins = int(wins)
+        if wins < 0 or losses < 0 or (mw and wins > mw) or (ml and losses > ml) or (mw and ml and wins == mw
+                                                                                      and losses == ml):
+            raise ValueError(f"risultato non possibile: {wins}-{losses} (massimo {mw} vittorie, {ml} sconfitte)")
+        done = int(bool(finished) or (mw and wins >= mw) or (ml and losses >= ml))
+        con.execute("UPDATE my_drafts SET manual_wins=?, manual_losses=?, manual_finished=?, manual_updated=? "
+                    "WHERE draft_id=?", (wins, losses, done, _now(), draft_id))
+    con.commit()
+    return next(r for r in rows(con) if r["draft_id"] == draft_id)
+
+
+def effective_result(r: dict) -> dict:
+    """Risultato da usare: quello del log o quello scritto a mano, il piu' avanti (piu' partite giocate; a parita'
+    quello a mano). Aggiunge ``result_source``: "log", "a mano" o None."""
+    log = (r.get("wins"), r.get("losses"), r.get("finished"))
+    man = (r.get("manual_wins"), r.get("manual_losses"), r.get("manual_finished"))
+    r["log_wins"], r["log_losses"], r["log_finished"] = log
+    src = "log" if log[0] is not None else None
+    if man[0] is not None and (log[0] is None or man[0] + man[1] >= log[0] + (log[1] or 0)):
+        r["wins"], r["losses"], r["finished"] = man
+        src = "a mano"
+    r["result_source"] = src
+    return r
 
 
 # --------------------------------------------------------------------------- vittorie attese
@@ -232,7 +282,7 @@ def rows(con: sqlite3.Connection) -> list[dict]:
         d = dict(r)
         d["builds"] = json.loads(d["builds"]) if d.get("builds") else []
         d.pop("deck", None)
-        out.append(d)
+        out.append(effective_result(d))
     return out
 
 
@@ -269,9 +319,10 @@ def summary(con: sqlite3.Connection) -> dict:
 def format_table(con: sqlite3.Connection) -> str:
     lines = ["Draft                            Set Formato   Mazzo                 Attesa        Risultato"]
     for r in rows(con):
-        wr = f"{r['deck_wr']:.1%} ±{r['deck_wr_sd']:.1%}" if r.get("deck_wr") is not None else "-"
+        wr = (f"{r['deck_wr']:.1%}" + (f" ±{r['deck_wr_sd']:.1%}" if r.get("deck_wr_sd") is not None else "")
+              if r.get("deck_wr") is not None else "-")
         res = f"{r['wins']}-{r['losses']}" + (" (finito)" if r.get("finished") else " (in corso)") \
-            if r.get("wins") is not None else "-"
+            + (" a mano" if r.get("result_source") == "a mano" else "") if r.get("wins") is not None else "-"
         lines.append(f"{(r.get('first_seen') or '')[:16]:<16} {r['draft_id'][:8]}  {r['set_code']:<4}"
                      f"{r['format']:<9} {(r.get('deck_label') or '-'):<21} {wr:<13} {res}")
     s = summary(con)["groups"]

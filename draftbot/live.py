@@ -67,6 +67,14 @@ class Engine:
     hand_arch: dict | None = None     # Fase 14: database degli archetipi scritto a mano (spiegazioni)
     game_data: bool = False           # il set ha game data (altrimenti qualita' dal solo modello generico)
     q_sd: float = 0.0                 # incertezza tipica (mediana) della qualita' di una carta
+    affinity: object = None           # Fase 22c: modello dei pick del set (preferenze e affinita' con il pool)
+
+    def imitation_args(self):
+        """Argomento ``imitation`` di ``recommend``: strato, popolarita', popolarita' per archetipo, modello dei pick."""
+        if self.imitation is None:
+            return None
+        cx = getattr(self.projector, "connections", None)
+        return (self.imitation, self.pop, cx.conn.pick_dev if cx is not None else None, self.affinity)
 
 
 def load_engine(con, set_code: str, fmt: str) -> Engine:
@@ -87,6 +95,12 @@ def load_engine(con, set_code: str, fmt: str) -> Engine:
     ex = load_extras(fmt)
     from .engine.imitation import load as load_imitation
     eng.imitation = load_imitation(fmt)
+    # Fase 22c: con il modello dei pick del set (stimato da Prepara sui draft data) lo strato con la variabile in piu'
+    from .engine import affinity as aff
+    am = aff.load(aff.model_path(set_code, fmt))
+    im_aff = load_imitation(fmt, affinity=True) if am is not None else None
+    if am is not None and im_aff is not None:
+        eng.affinity, eng.imitation = am, im_aff
     if eng.imitation is not None and not eng.pop:
         from .engine.phase7check import popularity
         eng.pop = popularity(con, set_code, fmt, None)
@@ -119,6 +133,12 @@ class LiveSession:
         self.last_event: dict | None = None
         self.history_keys: dict[str, tuple] = {}         # draft -> stato gia' salvato nello storico
         self.history_on = True
+        # copia ripulita delle righe di draft (come log-clean), salvata in data/drafts/ per ogni draft
+        self.archive_on = True
+        self.archive_lines: list[str] = []
+        self._prev_line: str | None = None
+        self._prev_kept = False
+        self.archived: dict[str, tuple[Path, tuple]] = {}
 
     def on_event(self, cb: Callable[[dict], None]) -> None:
         self.callbacks.append(cb)
@@ -157,6 +177,11 @@ class LiveSession:
         changed = False
         for ln in lines:
             kinds = self.parser.feed_line(ln)
+            if kinds:     # stesse righe di log-clean: messaggi riconosciuti e la riga di intestazione prima
+                if self._prev_line is not None and not self._prev_kept and "{" not in self._prev_line:
+                    self.archive_lines.append(self._prev_line)
+                self.archive_lines.append(ln)
+            self._prev_kept, self._prev_line = bool(kinds), ln
             if "pack" in kinds or "pool" in kinds or "pick" in kinds or "complete" in kinds:
                 changed = True
         if changed:
@@ -178,6 +203,8 @@ class LiveSession:
             if b is None and self.history_keys.get(d.draft_id) == key:
                 continue
             self.history_keys[d.draft_id] = key
+            if b is not None or d.course is not None or d.completed:
+                self.archive_draft(d, key)
             try:
                 row = history.record(db.connect(), d, lambda s, f: self.engine(load_set(s).code, f), builds=b)
             except Exception as e:
@@ -190,6 +217,32 @@ class LiveSession:
                 self.emit({"type": "history", "message": msg, "draft_id": d.draft_id, "wins": row.get("wins"),
                            "losses": row.get("losses"), "deck_label": row.get("deck_label"),
                            "deck_wr": row.get("deck_wr"), "finished": row.get("finished")})
+
+    def archive_draft(self, d, key=None) -> Path | None:
+        """Salva (o riscrive, se ci sono novita') la copia ripulita delle righe di draft lette finora in
+        ``data/drafts/<data>_<SET>_<formato>_<draft>.log``: storico dei mazzi e dei risultati, da rileggere con
+        ``review --log`` o ``history``. Nomi, ID e token tolti come in ``log-clean``. Non ferma mai la lettura."""
+        if not self.archive_on or not self.archive_lines:
+            return None
+        old = self.archived.get(d.draft_id)
+        if old is not None and key is not None and old[1] == key:
+            return old[0]
+        try:
+            from datetime import date
+            from .arenalog.sanitize import sanitize_lines
+            from .paths import data_dir
+            path = old[0] if old else (data_dir() / "drafts" /
+                                       f"{date.today().isoformat()}_{d.set_code}_{d.fmt.name}_{d.draft_id[:8]}.log")
+            out, _ = sanitize_lines(self.archive_lines)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("\n".join(out) + "\n", encoding="utf-8")
+        except Exception as e:
+            self.emit({"type": "error", "message": f"log del draft non salvato: {e}"})
+            return None
+        if old is None:
+            self.emit({"type": "status", "message": f"log del draft salvato (ripulito) in {path}"})
+        self.archived[d.draft_id] = (path, key)
+        return path
 
     def update(self) -> None:
         drafts = self.parser.results()
@@ -270,9 +323,7 @@ class LiveSession:
             sig_summary = st.colors_summary()
             pair_summary = st.pairs_summary()
         wheel_fn = (lambda rem: eng.wheel.survival(rem, fmt_cfg, eng.pop)) if eng.wheel is not None else None
-        cx0 = getattr(eng.projector, "connections", None)
-        imit = ((eng.imitation, eng.pop, cx0.conn.pick_dev if cx0 is not None else None)
-                if eng.imitation is not None else None)
+        imit = eng.imitation_args()
         opts, probs = recommend(eng.projector, pool, pack, k=self.k, extra_logits=xl, wheel=wheel_fn, shift=shift,
                                 imitation=imit)
         from .engine.plan import draft_plan
@@ -295,12 +346,23 @@ class LiveSession:
         for c in pack:   # Fase 13: interazione
             if c.interaction:
                 links.setdefault(c.name, []).insert(0, "interazione (rimozione o contromagia)")
+        pick_model = {}
+        if eng.affinity is not None and getattr(eng.imitation, "uses_affinity", False):   # Fase 22c
+            from .engine.affinity import explain as aff_explain
+            prog = min((len(pool) / fmt_cfg.picks_per_turn) / max(fmt_cfg.total_picks - 1, 1), 1.0)
+            pnames = [c.name for c in pool]
+            for o in opts:
+                for n in o.names:
+                    if n not in pick_model:
+                        pick_model[n] = aff_explain(eng.affinity, n, pnames, prog)
         return {
             "type": "pick", "draft_id": d.draft_id, "set": eng.set_code, "format": eng.format,
             "pack": last.pack + 1, "pick": last.pick + 1, "pool_size": len(pool),
             "wheel_possible": last.pick + fmt_cfg.pod_size < fmt_cfg.picks_per_pack,
             "options": [{"cards": list(o.names), "value": o.value, "deck_gain": o.deck_gain,
                          "wheel_bonus": o.wheel_bonus, "explain": o.explain(), "p_strong": o.p_strong,
+                         "engine_best": o.engine_best,
+                         "pick_model": {n: pick_model.get(n) for n in o.names if pick_model.get(n)},
                          "themes": {n: info.roles(n) for n in o.names} if info else {}} for o in opts],
             "quality": self.quality_info(eng),
             "pack_cards": [{"name": c.name, "q": None if c.is_basic else c.q, "q_sd": None if c.is_basic else c.q_sd,
@@ -369,7 +431,8 @@ def print_event(ev: dict) -> None:
         for i, o in enumerate(ev["options"], 1):
             wb = f", wheel {o['wheel_bonus'] * 100:+.2f}" if o["wheel_bonus"] else ""
             ps = f", scelta dei forti {o['p_strong']:.0%}" if o.get("p_strong") is not None else ""
-            print(f"  {i}. {' + '.join(o['cards'])}  {o['value'] * 100:+.2f} punti{wb}{ps}")
+            eb = "  [prima del motore]" if o.get("engine_best") and o.get("p_strong") is not None else ""
+            print(f"  {i}. {' + '.join(o['cards'])}  {o['value'] * 100:+.2f} punti{wb}{ps}{eb}")
         wh = [f"{c['name']} {c['wheel']:.0%}" for c in ev["pack_cards"] if c.get("wheel") is not None]
         if ev["wheel_possible"] and wh:
             print("  probabilita' di ritorno: " + ", ".join(wh[:6]))

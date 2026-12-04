@@ -157,3 +157,16 @@ def test_panel_launcher_command_line(tmp_path):
     assert "--disable-backgrounding-occluded-windows" in args
     assert not any(a.startswith("--window-position") for a in browser_args(edge, "u", Path("p"), None))
     assert TITLE == "draftbot pannello"
+
+
+def test_prepare_runs_pick_model_only_when_needed(monkeypatch):
+    """Fase 22c: Prepara stima il modello dei pick del set solo se mancano o sono cambiati i draft data."""
+    from draftbot.engine import affinity
+    from draftbot.ui import server as srv
+
+    for current in (True, False):
+        steps, msgs = [], []
+        monkeypatch.setattr(srv, "_run_step", lambda args, publish, label: steps.append(args[0]) or True)
+        monkeypatch.setattr(affinity, "is_current", lambda code, fmt, c=current: c)
+        assert srv.prepare_set("TRK", "pick_two", msgs.append)
+        assert ("fit-affinity" in steps) is (not current)
