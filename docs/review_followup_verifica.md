@@ -47,7 +47,9 @@ veloce e senza conflitti, insieme alle correzioni di questa verifica.
      campione, quindi la differenza 0,00 c'è per costruzione.
    - Restano HOB (−0,03 su tutti i pick, +0,16 su quelli che contano) e OM1 (−0,02 / +0,00), con intervalli di
      ±0,5-0,7.
-   - FRA Pick Two con un taglio più tardo (2026-10-24): «LATE_PICKTWO».
+   - FRA Pick Two con un taglio più tardo (2026-10-24): nessuna differenza. Sui pick che contano, `recenti` − `primi` −0,02 [−0,58, +0,53] (tutti i pick −0,03
+     [−0,46, +0,40]); `caso` − `primi` −0,02 [−0,53, +0,47]. Fino a quel taglio ci sono meno di 26.000 draft, quindi
+     qui `primi` non è sbilanciato (giorno mediano 10 ottobre); `recenti` va dal 6 al 24 ottobre (mediano 14).
 5. **Il costruttore con tutte le carte di splash (M2) non è neutro** (verificato sui CSV).
    - L'accordo con i colori del mazzo giocato scende di 2,7 punti [−5,4, −0,3] (297 draft; in 57 la build cambia).
    - Il +0,1 di win rate attesa è misurato con lo stesso valutatore che la ricerca ottimizza: non è una prova.
@@ -84,7 +86,7 @@ resta spento. Passi nella sezione 5.
 5. **`recenti` è sicuro in Pick Two e sui set giovani?**
    - Set giovani: sì, per costruzione. Sotto i 20.000 draft il campione è identico a quello di oggi; tra 20.000 e 26.000
      lascia fuori solo i primissimi giorni.
-   - Pick Two: nessun peggioramento dove si può misurare (HOB, OM1, «LATE_PICKTWO_SHORT»). Il guadagno è nel Premier.
+   - Pick Two: nessun peggioramento dove si può misurare (HOB, OM1, e FRA con il taglio del 2026-10-24: −0,02 [−0,58, +0,53]). Il guadagno è nel Premier.
    - Con la regola del progetto ("non peggiora") si può accendere in entrambi i formati. Un'opzione sola è anche più
      semplice.
 
@@ -238,7 +240,7 @@ resta spento. Passi nella sezione 5.
 | Misura | Comando | Esito |
 |---|---|---|
 | FRA Premier, taglio 2026-10-20 | `python -m draftbot.engine.affinitycheck FRA premier 2026-10-20 HOB MSH --samplings primi caso recenti` | «LATE_PREMIER» |
-| FRA Pick Two, taglio 2026-10-24 | `python -m draftbot.engine.affinitycheck FRA pick_two 2026-10-24 HOB MSH --samplings primi caso recenti` | «LATE_PICKTWO» |
+| FRA Pick Two, taglio 2026-10-24 | `python -m draftbot.engine.affinitycheck FRA pick_two 2026-10-24 HOB MSH --samplings primi caso recenti` | pick che contano: `recenti` − `primi` −0,02 [−0,58, +0,53], `caso` − `primi` −0,02 [−0,53, +0,47]; 300 draft, 4.500 pick che contano |
 | Rumore della stima (FRA Premier, taglio 2026-10-13, `caso`, semi 17-20) | `python scripts/revisione/seed_noise.py FRA premier 2026-10-13 HOB MSH` | «SEED» |
 
 Dati: 17Lands (https://www.17lands.com), licenza CC BY 4.0.
