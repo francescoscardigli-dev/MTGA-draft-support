@@ -21,10 +21,9 @@ Revisione indipendente del 2026-12-04 (problemi, correzioni fatte, proposte): `d
 - Una modifica entra nel punteggio solo se le verifiche senza dati futuri non peggiorano (backtest su FRA,
   verifica dello strato di imitazione su FRA/EOE/OM1). Eccezioni decise con l'utente: vedi "Decisioni".
 - Branch di lavoro: quello assegnato alla sessione. **Dal 2026-12-03 `main` contiene tutto** (PR #1: lavoro fino alla
-  Fase 21 + aggiornamento del tool; PR #3, versione 3, unita il 2026-12-04). Ultimo branch:
+  Fase 21 + aggiornamento del tool; PR #3 e #4, versioni 3 e 4, unite il 2026-12-04). Ultimo branch:
   `claude/jolly-franklin-rp6zzz` (revisione, seguito, verifica e versione 4 con il modello dei pick `recenti`; PR #4
-  verso `main` aperta il 2026-12-04, da far unire all'utente). Una nuova sessione parte da `main` se la PR e' unita,
-  altrimenti da quel branch.
+  unita il 2026-12-04 sera). Una nuova sessione parte da `main`.
 - `main` e' il canale degli aggiornamenti dell'utente: ci si arriva solo con pull request che l'utente unisce
   (spesso da iPhone). Per consigliare l'aggiornamento: alzare `version` in `update.json` (vedi Note tecniche).
 
@@ -90,9 +89,16 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
    - `splash_all` no: -2,7 punti di accordo sui colori del mazzo giocato;
    - corretti le maiuscole in "removed" e la data mancante con `recenti`;
    - `recenti` acceso con l'ok dell'utente: `priors/affinity_options.yaml`, `update.json` **versione 4** (con le
-     correzioni della revisione), **PR #4 verso `main`** (da unire all'utente). Il primo Prepara dopo l'aggiornamento
-     ristima il modello dei pick (file `_recenti`) e i segnali dei colori. Da chiedere all'utente al prossimo uso:
-     quanto ci mette quel primo Prepara su Windows.
+     correzioni della revisione), **PR #4 unita** il 2026-12-04 sera; l'utente ha aggiornato il PC Windows e fatto
+     Prepara su TRK Premier (foto della pagina 10 minuti dopo l'unione). Il primo Prepara dopo l'aggiornamento ristima il modello dei pick (file
+     `_recenti`) e i segnali dei colori. **Visto sul PC (foto dell'utente)**, TRK Premier: lettura 51 s + stima 78 s,
+     motore 76 s; nello stesso momento si caricava il motore FRA Premier dell'ultimo draft rimasto nel log di Arena
+     (143 s, segnali dei colori ricalcolati una volta), quindi tempi un po' gonfiati. Qui: 33 + 48 s.
+   - TRK oggi (dati 17Lands fermi al 2026-11-22, 23.785 draft Premier): con `recenti` la prima scelta e' identica a
+     quella della versione 3 in 42/42 pick del log di prova Premier (prime 3 identiche in 38/42); sotto circa 26.000
+     draft anche `primi` prendeva un campione uniforme. Il guadagno su TRK arrivera' con i draft dopo il 22 novembre.
+   - Prima di un draft FRA serve Prepara su FRA: il modello `_recenti` di FRA non c'e' ancora sul PC dell'utente e,
+     senza, il motore usa lo strato senza modello dei pick (Prepara ricarica il motore con il modello nuovo).
 0a. **Sessione del 2026-12-03/04, seconda parte (fatto in autonomia, l'utente approva la PR al mattino)**:
    - **Fase 22c fatta e attiva** (`docs/phase22_report.md`, ultima parte): modello dei pick nello strato di
      imitazione, stimato da Prepara per set e formato (TRK: Premier ~100 s, Pick Two ~25 s qui); temperatura stimata
@@ -113,9 +119,9 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
      mazzi sempre dal PC (gioca solo le partite da iPhone).
    - `update.json` a **versione 3** (modello dei pick, terre base, finestra di avanzamento dell'aggiornamento).
      **PR #3 unita** dall'utente il 2026-12-04 mattina.
-   - Da chiedere all'utente al prossimo uso: quanto ci mette Prepara su Windows la prima volta (stima del modello
-     dei pick: 1-3 minuti per set e formato); se la finestra di avanzamento dell'aggiornamento si vede bene; se la
-     riga "dai pick dei giocatori" e' utile o troppo lunga (nel pannello compatto non c'e').
+   - Da chiedere all'utente al prossimo uso: se la finestra di avanzamento dell'aggiornamento si vede bene; se la
+     riga "dai pick dei giocatori" e' utile o troppo lunga (nel pannello compatto non c'e'). Tempo di Prepara su
+     Windows: visto il 2026-12-04 (voce 00).
    - Ancora da fare dopo: storico dei draft su un log con partite (sotto); proposte 2, 3, 5 in attesa; ricerca
      locale del costruttore (scambi con delta positivo).
 0. **Sessione del 2026-12-03** (branch `claude/serene-lovelace-fkzitj`, `update.json` versione 2):
