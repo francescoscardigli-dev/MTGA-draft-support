@@ -300,3 +300,16 @@ def test_progress_live_equals_estimate_on_real_logs():
             assert progress.turn_in_pack(fmt, est) == last.pick
             seen.append(est)
         assert seen[0] == 0.0 and seen[-1] == 1.0
+
+
+def test_tailer_multibyte_character_split_between_reads(tmp_path):
+    """Revisione, B7: un carattere UTF-8 diviso tra due letture resta intero."""
+    p = tmp_path / "Player.log"
+    data = "prima riga\nCaffè è pronto\n".encode("utf-8")
+    cut = data.index("è".encode("utf-8")) + 1        # a meta' del primo carattere multibyte
+    p.write_bytes(data[:cut])
+    t = LogTailer(p)
+    assert t.read_new() == ["prima riga"]
+    with p.open("ab") as fh:
+        fh.write(data[cut:])
+    assert t.read_new() == ["Caffè è pronto"]

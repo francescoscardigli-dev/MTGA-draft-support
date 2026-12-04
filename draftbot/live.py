@@ -11,6 +11,7 @@ Gli eventi sono dizionari con ``type``: ``status`` | ``pick`` | ``build`` | ``er
 
 from __future__ import annotations
 
+import codecs
 import os
 import time
 from dataclasses import dataclass, field
@@ -24,11 +25,15 @@ from .engine import progress as _progress
 
 
 class LogTailer:
+    """Legge le righe nuove di un file che cresce. Legge byte e li decodifica con un decoder UTF-8 incrementale
+    (B7): un carattere multibyte diviso tra due letture non diventa "\ufffd"."""
+
     def __init__(self, path: Path, from_start: bool = True):
         self.path = Path(path)
         self.pos = 0
         self.inode = None
         self.buf = ""
+        self.dec = codecs.getincrementaldecoder("utf-8")(errors="replace")
         if not from_start and self.path.exists():
             self.pos = self.path.stat().st_size
 
@@ -39,14 +44,15 @@ class LogTailer:
         ino = getattr(st, "st_ino", None)
         if st.st_size < self.pos or (self.inode is not None and ino != self.inode):
             self.pos, self.buf = 0, ""          # file ruotato o troncato
+            self.dec.reset()
         self.inode = ino
         if st.st_size == self.pos:
             return []
-        with self.path.open("r", encoding="utf-8", errors="replace") as fh:
+        with self.path.open("rb") as fh:
             fh.seek(self.pos)
-            data = fh.read()
+            raw = fh.read()
             self.pos = fh.tell()
-        data = self.buf + data
+        data = self.buf + self.dec.decode(raw)
         lines = data.split("\n")
         self.buf = lines.pop()                  # ultima riga forse incompleta
         return [ln.rstrip("\r") for ln in lines]
