@@ -515,7 +515,8 @@ def explain(model: AffinityModel, card: str, pool: list[str], progress: float, t
 def live_options() -> dict:
     """Opzioni di stima del modello dei pick nel tool (revisione, M1): ``priors/affinity_options.yaml`` se c'e'
     (``sampling``: primi/caso/recenti; ``skip_days``: giorni iniziali del set esclusi), altrimenti quelle di
-    sempre (``primi``, 0). Oggi il file non c'e': i candidati sono in ``docs/candidati/``."""
+    sempre (``primi``, 0). Dal 2026-12-04 il file c'e', con ``sampling: recenti`` (decisione dell'utente dopo la
+    verifica: ``docs/review_followup_verifica.md``)."""
     from ..config import ROOT
     out = {"sampling": "primi", "skip_days": 0}
     p = ROOT / "priors" / "affinity_options.yaml"

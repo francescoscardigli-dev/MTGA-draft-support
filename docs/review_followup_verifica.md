@@ -229,4 +229,23 @@ resta spento. Passi nella sezione 5.
 | FRA Pick Two, taglio 2026-10-24 | `python -m draftbot.engine.affinitycheck FRA pick_two 2026-10-24 HOB MSH --samplings primi caso recenti` | pick che contano: `recenti` − `primi` −0,02 [−0,58, +0,53], `caso` − `primi` −0,02 [−0,53, +0,47]; 300 draft, 4.500 pick che contano |
 | Rumore della stima (FRA Premier, taglio 2026-10-13, `caso`, semi 17-20) | `python scripts/revisione/seed_noise.py FRA premier 2026-10-13 HOB MSH` | pick che contano 59,14-59,30%; differenze tra semi da −0,15 a +0,16, intervalli tutti con lo 0 |
 
+---
+
+## Accensione (2026-12-04 sera, con l'ok dell'utente)
+
+- `priors/affinity_options.yaml` con `sampling: recenti`, `skip_days: 0`; `update.json` alla versione 4; pull request
+  verso `main`.
+- Prova del passaggio dalla versione 3 alla 4 su TRK, con i draft data di oggi (23.785 draft Premier, 12.359 Pick Two):
+  - prima i modelli con le opzioni di prima (`TRK_premier.npz`, `TRK_pick_two.npz`), come li ha l'utente;
+  - poi `is_current` dice di ristimare (il file `_recenti` non c'è) e il comando di Prepara
+    (`python -m draftbot fit-affinity TRK --format <fmt>`) li ristima: Premier 87 s, Pick Two 29 s, picco di memoria
+    571 MB (con le opzioni di prima 82 s e 23 s). Il passaggio in più che legge i giorni dei draft costa pochi secondi;
+  - Pick Two: modello identico a quello di prima (meno di 20.000 draft, li usa tutti);
+  - Premier: si lasciano fuori i 3.785 draft più vecchi (primo giorno usato 2026-11-11); preferenze per carta con
+    correlazione 0,999 e differenza media 0,04 rispetto a prima;
+  - `load_engine` carica il modello `_recenti` in tutti e due i formati (motore pronto in 50 s e 22 s, compreso il
+    primo calcolo dei segnali dei colori).
+- Test nuovo: `tests/test_engine.py::test_recent_sampling_on_and_old_model_reestimated` fissa la decisione e controlla
+  che il modello della versione 3 non basti. Fallisce senza il file delle opzioni. `python -m pytest`: 217 test passati.
+
 Dati: 17Lands (https://www.17lands.com), licenza CC BY 4.0.

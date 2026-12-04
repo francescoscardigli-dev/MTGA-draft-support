@@ -1,0 +1,17 @@
+# Opzioni di stima del modello dei pick nel tool (revisione, M1). Acceso il 2026-12-04, decisione dell'utente.
+# Misure: docs/review_followup.md (seguito della revisione) e docs/review_followup_verifica.md (verifica).
+#
+# sampling: quali draft dei draft data 17Lands si usano (al massimo 20.000):
+#   primi   = come fino alla versione 3: nei set con molti draft quasi solo quelli dei primi giorni;
+#   caso    = a caso tra tutti;
+#   recenti = i 20.000 piu' recenti. Con meno draft li usa tutti: un set giovane resta com'era.
+#   Senza dati futuri: Premier +0,5/+1,2 punti di accordo con i forti su 4 set (FRA con taglio 2026-10-20: +1,44
+#   sui pick che contano); Pick Two invariato.
+# skip_days: giorni iniziali del set esclusi (0 = nessuno). 7 peggiora i set giovani (TRK Pick Two -1,6 punti).
+#
+# Con opzioni diverse da primi/0 il modello si salva come data/affinity/<SET>_<fmt>_<opzioni>.npz: al primo Prepara
+# dopo il cambio si ristima (1-3 minuti per set e formato). Per tornare a primi: togliere questo file dal repository,
+# scriverlo in "removed" in update.json (l'aggiornamento non toglie da solo i file che non ci sono piu') e cambiare
+# tests/test_engine.py::test_recent_sampling_on_and_old_model_reestimated, che fissa questa decisione.
+sampling: recenti
+skip_days: 0

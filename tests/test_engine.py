@@ -347,6 +347,24 @@ def test_tool_option_files_are_valid():
     assert book.quality_skip_days() >= 0
 
 
+def test_recent_sampling_on_and_old_model_reestimated(tmp_path, monkeypatch):
+    """Decisione dell'utente del 2026-12-04: modello dei pick sui draft piu' recenti (``priors/affinity_options.yaml``).
+    Il modello della versione 3 (stesso set, stessi draft data, nome senza suffisso) non basta: il primo Prepara dopo
+    l'aggiornamento lo ristima, poi non piu' finche' i draft data non cambiano."""
+    from draftbot.engine import affinity as aff
+    assert aff.live_options() == {"sampling": "recenti", "skip_days": 0}
+    assert aff.model_path("FRA", "premier", aff.live_tag()).name == "FRA_premier_recenti.npz"
+    src = tmp_path / "draft_data_public.FRA.PremierDraft.csv.gz"
+    src.write_bytes(b"draft data")
+    monkeypatch.setattr(aff, "draft_data_path", lambda code, fmt: src)
+    m = aff.AffinityModel(["a", "b"], np.zeros(2), np.zeros(2), np.zeros((2, 2)), np.zeros((2, 2)))
+    meta = {"source": aff.source_signature("FRA", "premier")}
+    aff.save(m, aff.model_path("FRA", "premier"), meta)                    # modello della versione 3
+    assert not aff.is_current("FRA", "premier")
+    aff.save(m, aff.model_path("FRA", "premier", aff.live_tag()), meta)     # stimato dal primo Prepara
+    assert aff.is_current("FRA", "premier")
+
+
 def test_recent_sampling_survives_missing_dates():
     """Campione "recenti" (revisione, M1): una data mancante nei draft data non deve fermare la stima del modello dei
     pick; conta come la piu' vecchia."""

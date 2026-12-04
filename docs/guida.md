@@ -166,7 +166,9 @@ dell'evento, usa `--set TRK --format premier`.
   le opzioni compare "dai pick dei giocatori: con il tuo pool +1,20 (la alzano X, Y)". E' imitazione, non
   win rate: il valore del motore resta visibile e i colori decisi restano protetti. Lo stima **Prepara** (1-3
   minuti, solo quando i draft data cambiano; servono almeno 1.000 draft, altrimenti non c'e'). Le terre base non
-  vengono piu' consigliate se c'e' un'alternativa.
+  vengono piu' consigliate se c'e' un'alternativa. Dalla versione 4 il modello usa i 20.000 draft piu' recenti
+  del set (prima quasi solo quelli dei primi giorni): in Premier circa +1 punto di accordo con i forti, in Pick
+  Two nessuna differenza. Il primo Prepara dopo l'aggiornamento lo ristima.
 - **Colori delle opzioni** (dicembre 2026): **verde** se la prima scelta dei forti e' anche la prima del motore
   (valore piu' alto); se no la scelta dei forti e' **arancio** e la prima del motore **blu**, con la scritta accanto
   al nome e gli stessi colori nella tabella della busta (in Pick Two una carta presente in entrambe le coppie e'
