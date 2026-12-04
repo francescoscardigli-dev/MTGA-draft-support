@@ -133,6 +133,12 @@ class LiveSession:
         self.last_event: dict | None = None
         self.history_keys: dict[str, tuple] = {}         # draft -> stato gia' salvato nello storico
         self.history_on = True
+        # copia ripulita delle righe di draft (come log-clean), salvata in data/drafts/ per ogni draft
+        self.archive_on = True
+        self.archive_lines: list[str] = []
+        self._prev_line: str | None = None
+        self._prev_kept = False
+        self.archived: dict[str, tuple[Path, tuple]] = {}
 
     def on_event(self, cb: Callable[[dict], None]) -> None:
         self.callbacks.append(cb)
@@ -171,6 +177,11 @@ class LiveSession:
         changed = False
         for ln in lines:
             kinds = self.parser.feed_line(ln)
+            if kinds:     # stesse righe di log-clean: messaggi riconosciuti e la riga di intestazione prima
+                if self._prev_line is not None and not self._prev_kept and "{" not in self._prev_line:
+                    self.archive_lines.append(self._prev_line)
+                self.archive_lines.append(ln)
+            self._prev_kept, self._prev_line = bool(kinds), ln
             if "pack" in kinds or "pool" in kinds or "pick" in kinds or "complete" in kinds:
                 changed = True
         if changed:
@@ -192,6 +203,8 @@ class LiveSession:
             if b is None and self.history_keys.get(d.draft_id) == key:
                 continue
             self.history_keys[d.draft_id] = key
+            if b is not None or d.course is not None or d.completed:
+                self.archive_draft(d, key)
             try:
                 row = history.record(db.connect(), d, lambda s, f: self.engine(load_set(s).code, f), builds=b)
             except Exception as e:
@@ -204,6 +217,32 @@ class LiveSession:
                 self.emit({"type": "history", "message": msg, "draft_id": d.draft_id, "wins": row.get("wins"),
                            "losses": row.get("losses"), "deck_label": row.get("deck_label"),
                            "deck_wr": row.get("deck_wr"), "finished": row.get("finished")})
+
+    def archive_draft(self, d, key=None) -> Path | None:
+        """Salva (o riscrive, se ci sono novita') la copia ripulita delle righe di draft lette finora in
+        ``data/drafts/<data>_<SET>_<formato>_<draft>.log``: storico dei mazzi e dei risultati, da rileggere con
+        ``review --log`` o ``history``. Nomi, ID e token tolti come in ``log-clean``. Non ferma mai la lettura."""
+        if not self.archive_on or not self.archive_lines:
+            return None
+        old = self.archived.get(d.draft_id)
+        if old is not None and key is not None and old[1] == key:
+            return old[0]
+        try:
+            from datetime import date
+            from .arenalog.sanitize import sanitize_lines
+            from .paths import data_dir
+            path = old[0] if old else (data_dir() / "drafts" /
+                                       f"{date.today().isoformat()}_{d.set_code}_{d.fmt.name}_{d.draft_id[:8]}.log")
+            out, _ = sanitize_lines(self.archive_lines)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("\n".join(out) + "\n", encoding="utf-8")
+        except Exception as e:
+            self.emit({"type": "error", "message": f"log del draft non salvato: {e}"})
+            return None
+        if old is None:
+            self.emit({"type": "status", "message": f"log del draft salvato (ripulito) in {path}"})
+        self.archived[d.draft_id] = (path, key)
+        return path
 
     def update(self) -> None:
         drafts = self.parser.results()

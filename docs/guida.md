@@ -235,6 +235,15 @@ sconfitte; Pick Two: 4 o 2, dai dati 17Lands). Serve a vedere se le stime del to
   dell'evento, oppure lancia `history` dopo (legge `Player.log` e `Player-prev.log`).
 - Arena riscrive il log a ogni avvio e tiene solo la sessione precedente: un draft giocato con il tool chiuso e
   Arena riavviato due volte non e' piu' leggibile.
+- **Log di ogni draft salvato da solo** (dicembre 2026): a fine draft il tool salva una copia ripulita del log
+  (solo le righe del draft e del corso, senza nome, email, ID e token: come `log-clean`) in
+  `data\drafts\<data>_<SET>_<formato>_<draft>.log`, e la riscrive quando cambiano mazzo o risultati. Restano
+  anche dopo che Arena ha riscritto `Player.log`: per rivedere un draft `python -m draftbot review --log
+  data\drafts\<file>.log`; per mandarlo a Claude basta allegare il file. Con gli aggiornamenti la cartella
+  `data` resta.
+- Partite giocate da **iPhone**: Arena su iOS non scrive un log leggibile, quindi il tool non vede le partite. Il
+  risultato dell'evento compare comunque nel log del PC la prossima volta che apri Arena sul PC con il tool
+  aperto (Arena ricarica il corso dell'evento: atteso, da verificare).
 - Con poche partite l'intervallo della win rate reale e' largo (con 10 partite circa ±30 punti): conta il
   confronto su molti draft.
 

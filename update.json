@@ -9,6 +9,7 @@
   "notes": [
     "modello dei pick per set dai draft data 17Lands (Prepara lo stima in 1-3 minuti): consigli piu' vicini ai giocatori forti e riga 'dai pick dei giocatori' sotto le opzioni",
     "colori nei consigli: verde se forti e motore indicano la stessa carta, arancio (forti) e blu (motore) se divergono",
+    "a fine draft il log ripulito viene salvato da solo in data/drafts (storico dei mazzi)",
     "le terre base non vengono piu' consigliate se c'e' un'alternativa",
     "finestra di avanzamento durante l'aggiornamento; il pulsante ricontrolla se c'e' una versione nuova"
   ]

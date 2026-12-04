@@ -75,6 +75,10 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
      sempre (quarta opzione se serve; `Option.engine_best`). Log di prova TRK: d'accordo 22/42 Premier, 13/21 Pick
      Two; la prima del motore fuori dalle prime 3 dello strato in 4/42 e 3/21 pick (differenze 0,00-0,12 punti).
      L'utente non vuole misurare con le vittorie quale delle due sia meglio (proposta fatta, non serve).
+   - **Log ripulito di ogni draft salvato da solo** (richiesta dell'utente 2026-12-04): `LiveSession` tiene le righe
+     che terrebbe `log-clean` e a ogni novita' del draft (build, corso, risultati) scrive
+     `data/drafts/<data>_<SET>_<fmt>_<draft8>.log` (`archive_draft`). L'utente gioca spesso le partite da iPhone:
+     il log iOS non e' leggibile; il risultato dovrebbe arrivare dal corso quando riapre Arena sul PC (da verificare).
    - `update.json` a **versione 3** (modello dei pick, terre base, finestra di avanzamento dell'aggiornamento).
      **PR #3 aperta verso `main`**: quando l'utente la unisce, l'aggiornamento automatico porta la versione 3.
    - Da chiedere all'utente al prossimo uso: quanto ci mette Prepara su Windows la prima volta (stima del modello
