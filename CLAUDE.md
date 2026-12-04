@@ -243,6 +243,11 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
   Per consigliare una modifica all'utente: alzare `version`, aggiornare `date` e `notes`, portarla su `main`
   (pull request che l'utente unisce). Dopo l'installazione il server esce con codice 75 e gli script di avvio lo
   rilanciano; uno script di avvio cambiato arriva come `<nome>.nuovo` e si sostituisce al lancio successivo.
+- **File tolti dal repository** (revisione, M5b): l'aggiornamento copia i file nuovi ma non toglie quelli che non
+  ci sono piu' (fuori da `draftbot/`). **Chi toglie un file dal repository lo aggiunge a `"removed"` in `update.json`**
+  (percorsi relativi, es. `"priors/pick_two_imitation_affinity.yaml"`): all'avvio del server e alla fine di `install`
+  `updater.apply_removed` lo sposta in `data/updates/removed-<data>/` (rifiuta percorsi assoluti, con `..`, fuori dal
+  tool, in `data/` o nelle cartelle protette, e le cartelle). Vale dalla prima versione che contiene questo codice.
 - Cache non versionate in `data/`: `affinity/<SET>_<fmt>.npz` (modello dei pick del tool; `_campione` senza i draft
   del campione fisso, `_verifica_<taglio>` per le verifiche, `.pochi.json` se meno di 1.000 draft); `signal_baseline_<SET>_<fmt>_v16.json` (offerta attesa per colore e coppia), `draftfit/` (misure dai draft data, 2-4 min per set), `imitation/` (verifiche
   dello strato, `*_v14.pkl`).

@@ -148,6 +148,8 @@ def create_app(log_path: Path | None, set_code: str | None = None, fmt: str | No
     async def lifespan(app: FastAPI):
         hub.loop = asyncio.get_running_loop()
         th = None
+        if check_updates:       # file tolti dal tool con l'ultimo aggiornamento (M5b): mai un errore all'avvio
+            updater.apply_removed(log=lambda m: hub.publish({"type": "status", "message": m}))
         if check_updates:
             threading.Thread(target=update_check, daemon=True).start()
         if log_path is not None:

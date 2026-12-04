@@ -12,6 +12,12 @@ numero di versione che si alza solo quando l'aggiornamento e' consigliato, con u
   Se cambia ``pyproject.toml`` reinstalla le dipendenze con il Python in uso.
 
 In una cartella con ``.git`` l'installazione si rifiuta: li' si aggiorna con git.
+
+File tolti dal repository (M5b): la copia lascia al loro posto i file che non ci sono piu' nella versione nuova
+(fuori da ``draftbot/``). ``update.json`` puo' elencarli in ``"removed"`` (percorsi relativi alla cartella del
+tool); ``apply_removed`` li sposta in ``data/updates/removed-<data>/`` senza cancellarli. Gira all'avvio del
+server (cioe' con il codice nuovo, anche se l'installazione l'ha fatta il codice vecchio) e alla fine di
+``install``. Chi toglie un file dal repository lo aggiunge a ``"removed"``.
 """
 
 from __future__ import annotations
@@ -24,7 +30,7 @@ import sys
 import time
 import zipfile
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Callable
 
 from . import net
@@ -194,6 +200,71 @@ def _restore(root: Path, backup: Path) -> None:
         z.extractall(root)
 
 
+def _removed_target(root: Path, rel) -> tuple[Path | None, str]:
+    """Percorso da togliere per una voce di ``"removed"``, oppure ``None`` e il motivo del rifiuto."""
+    if not isinstance(rel, str) or not rel.strip():
+        return None, "voce non valida"
+    if PurePosixPath(rel).is_absolute() or PureWindowsPath(rel).is_absolute() or PureWindowsPath(rel).drive:
+        return None, "percorso assoluto"
+    parts = PureWindowsPath(rel).parts         # accetta / e \ come separatori
+    if any(x == ".." for x in parts):
+        return None, "percorso con .."
+    parts = [x for x in parts if x not in ("", ".")]
+    if not parts:
+        return None, "voce non valida"
+    if _is_protected(parts[0]) or any(x.startswith(".") or x == "__pycache__" for x in parts):
+        return None, "cartella protetta"
+    if parts[0] == MANIFEST and len(parts) == 1:
+        return None, "file del canale di aggiornamento"
+    target = root.joinpath(*parts)
+    try:
+        if not target.resolve().is_relative_to(root.resolve()):
+            return None, "fuori dalla cartella del tool"
+    except OSError:
+        return None, "percorso non leggibile"
+    if target.is_symlink():
+        return None, "collegamento"
+    if target.is_dir():
+        return None, "cartella"
+    return target, ""
+
+
+def apply_removed(root: Path = ROOT, log: Callable[[str], None] = print) -> list[str]:
+    """Sposta in ``data/updates/removed-<data>/`` i file elencati in ``"removed"`` di ``update.json`` che ci sono
+    ancora. Si puo' ripetere senza effetti (un file gia' spostato non c'e' piu'); un errore non si propaga
+    (all'avvio del server non deve fermare niente). Restituisce i percorsi spostati."""
+    moved: list[str] = []
+    try:
+        removed = read_manifest(root).get("removed") or []
+        if not isinstance(removed, list):
+            log(f"{MANIFEST}: 'removed' non e' un elenco: ignorato")
+            return moved
+        dest_dir = root / "data" / "updates" / f"removed-{time.strftime('%Y-%m-%d')}"
+        for rel in removed:
+            try:
+                target, why = _removed_target(root, rel)
+                if target is None:
+                    log(f"file da togliere rifiutato ({why}): {rel}")
+                    continue
+                if not target.is_file():
+                    continue                    # gia' tolto: niente da fare
+                relp = target.relative_to(root)
+                dest = dest_dir / relp
+                n = 1
+                while dest.exists():
+                    dest = dest_dir / relp.parent / f"{relp.name}.{n}"
+                    n += 1
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(target), str(dest))
+                moved.append(relp.as_posix())
+                log(f"tolto {relp.as_posix()} (non e' piu' nel tool): copia in {dest}")
+            except Exception as e:           # un file bloccato non ferma gli altri
+                log(f"non riesco a togliere {rel}: {e}")
+    except Exception as e:
+        log(f"file da togliere: errore ({e})")
+    return moved
+
+
 # passi dell'installazione, nell'ordine (la UI li mostra in una finestra di avanzamento)
 STEPS = [("download", "scarico la nuova versione da GitHub"),
          ("check", "controllo i file scaricati"),
@@ -265,6 +336,7 @@ def install(root: Path = ROOT, *, data: bytes | None = None, log: Callable[[str]
                 step("deps", "dipendenze installate", done=True)
             else:
                 step("deps", "dipendenze invariate", done=True)
+            apply_removed(root, log=log)
         except BaseException as e:
             # errore a meta' (file bloccato, disco pieno, pip senza rete...): si rimette il codice di prima
             try:
