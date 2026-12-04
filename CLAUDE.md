@@ -85,6 +85,7 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
      mazzi sempre dal PC (gioca solo le partite da iPhone).
    - `update.json` a **versione 3** (modello dei pick, terre base, finestra di avanzamento dell'aggiornamento).
      **PR #3 unita** (2026-12-04 06:39 UTC): `main` e' alla versione 3; l'utente prova l'aggiornamento da 2 a 3.
+     **Aggiornamento 2 -> 3 riuscito su Windows** (2026-12-04); Prepara TRK Pick Two con il modello dei pick: 21 s.
    - Da chiedere all'utente al prossimo uso: quanto ci mette Prepara su Windows la prima volta (stima del modello
      dei pick: 1-3 minuti per set e formato); se la finestra di avanzamento dell'aggiornamento si vede bene; se la
      riga "dai pick dei giocatori" e' utile o troppo lunga (nel pannello compatto non c'e').
