@@ -1,0 +1,41 @@
+# Backtest FRA pick_two (taglio 2026-10-27, prior HOB+MSH)
+
+lambda archetipi: 480, 360, 280, 260, 200, 180, 160, 120, 120, 100; miscela: 0.20, 0.15, 0.10, 0.10, 0.05, 0.05, 0.05, 0.00, 0.00, 0.00; spareggio: 0.0
+
+## Accordo con i giocatori forti
+metodo       pick   top-1   top-3  carte in comune
+motore       6300   36.4%   56.6%            61.3%
+qualita'     6300   29.7%   49.2%            55.0%
+ATA          6300   34.9%   58.0%            59.7%
+Sinergie (Fase 5): temi tenuti: spells +1.10; pendenza fuori campione -0.55 +- 0.18
+Differenza di top-1 del motore (intervallo al 95%, bootstrap sui draft): contro qualita': +6.7 punti [+5.5, +8.0]; contro ATA: +1.5 punti [+0.1, +2.9]
+
+Per fase della busta (top-1 / top-3):
+  motore     fine busta: 69% / 88% (n 1800); inizio busta: 21% / 40% (n 2700); meta' busta: 26% / 50% (n 1800)
+  qualita'   fine busta: 59% / 75% (n 1800); inizio busta: 19% / 39% (n 2700); meta' busta: 15% / 38% (n 1800)
+  ATA        fine busta: 73% / 93% (n 1800); inizio busta: 18% / 40% (n 2700); meta' busta: 22% / 50% (n 1800)
+
+## Valutatore di mazzo (mazzi dopo il taglio)
+mazzi: 4353; pendenza win rate reale su punteggio: 1.08 +- 0.06 (atteso 1); correlazione 0.151
+mazzo proposto contro reale (217 draft): +1.64 punti di win rate attesa in media; proposto >= reale nel 81% dei casi; stessa coppia di colori nel 65%
+
+Coefficienti del modello del mazzo (punti di win rate per unita'):
+  mean_q        +189.69
+  top3          +154.65
+  arch          +0.00
+  n_le2         -0.13
+  n_ge5         +0.23
+  short2        -0.11
+  n_inter       +0.36
+  lands         -0.51
+  splash        -3.56
+  extra_colors  -4.84
+  fix_2c        +0.78
+  fix_splash    -0.24
+  fix_3c        +0.35
+  splash_cards  +0.14
+  splash_two_pips -0.48
+  splash_inter  +0.38
+  (controllo giocatore: +0.94 per punto di win rate del giocatore)
+
+Dati: 17Lands (https://www.17lands.com), licenza CC BY 4.0

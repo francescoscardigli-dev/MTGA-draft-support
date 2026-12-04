@@ -1,0 +1,8 @@
+temperatura (verosimiglianza dei pick di verifica): 0.94
+verifica fuori campione (coefficienti sui soli pick di stima): top-1 su tutti i pick / sui pick che contano, strato in uso -> strato con il modello
+  FRA premier (taglio 2026-10-13): 57.6% / 53.4% -> 65.3% / 59.7% (+6.3 [+5.5, +7.2] sui pick che contano)
+    calibrazione con la temperatura: 0%-40%: detta 33%, reale 36% (1809); 40%-60%: detta 50%, reale 52% (3470); 60%-80%: detta 69%, reale 67% (2678); 80%-90%: detta 85%, reale 80% (1110); 90%-100%: detta 95%, reale 91% (833)
+  EOE premier (taglio 2025-08-14): 64.9% / 59.6% -> 66.7% / 61.7% (+2.1 [+1.2, +2.9] sui pick che contano)
+    calibrazione con la temperatura: 0%-40%: detta 34%, reale 36% (1317); 40%-60%: detta 50%, reale 51% (3022); 60%-80%: detta 70%, reale 67% (2421); 80%-90%: detta 85%, reale 81% (1182); 90%-100%: detta 95%, reale 90% (1058)
+coefficienti finali: value +1.299, q -0.069, pop -0.008, fit +1.487, rare +0.169, gold +0.555, land -0.524, value_early -1.146, q_early +0.191, pop_early +2.446, fit_early -0.814, pop_arch +0.045, affinity +0.908
+Scritto: /tmp/claude-0/s/273401225385/scratchpad/p8p/priors/premier_imitation_affinity.yaml
