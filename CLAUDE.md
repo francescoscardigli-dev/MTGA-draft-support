@@ -19,7 +19,7 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
   verifica dello strato di imitazione su FRA/EOE/OM1). Eccezioni decise con l'utente: vedi "Decisioni".
 - Branch di lavoro: quello assegnato alla sessione. **Dal 2026-12-03 `main` contiene tutto** (PR #1: lavoro fino alla
   Fase 21 + aggiornamento del tool). Ultimo branch: `claude/serene-lovelace-fkzitj` (versione 3: modello dei pick,
-  terre base, finestra di aggiornamento; PR verso `main` aperta il 2026-12-04, da far unire all'utente). Una nuova
+  terre base, finestra di aggiornamento; PR #3 verso `main` aperta il 2026-12-04, da far unire all'utente). Una nuova
   sessione parte da `main` se la PR e' unita, altrimenti da quel branch.
 - `main` e' il canale degli aggiornamenti dell'utente: ci si arriva solo con pull request che l'utente unisce
   (spesso da iPhone). Per consigliare l'aggiornamento: alzare `version` in `update.json` (vedi Note tecniche).
@@ -71,7 +71,7 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
      0,96 (nessuna correzione: la troppa sicurezza della 22b veniva dagli ultimi pick nella stima); resta un po'
      troppo sicuro sopra l'80% in Pick Two (pochi pick). UI: riga "dai pick dei giocatori" sotto le opzioni.
    - `update.json` a **versione 3** (modello dei pick, terre base, finestra di avanzamento dell'aggiornamento).
-     **PR aperta verso `main`**: quando l'utente la unisce, l'aggiornamento automatico porta la versione 3.
+     **PR #3 aperta verso `main`**: quando l'utente la unisce, l'aggiornamento automatico porta la versione 3.
    - Da chiedere all'utente al prossimo uso: quanto ci mette Prepara su Windows la prima volta (stima del modello
      dei pick: 1-3 minuti per set e formato); se la finestra di avanzamento dell'aggiornamento si vede bene; se la
      riga "dai pick dei giocatori" e' utile o troppo lunga (nel pannello compatto non c'e').
