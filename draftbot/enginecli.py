@@ -50,6 +50,9 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bc.add_argument("--connections", choices=["coppia", "payoff", "entrambe"],
                     help="usa le connessioni della Fase 11 nel costruttore")
     bc.add_argument("--out", type=Path)
+    bc.add_argument("--splash-all", action="store_true",
+                    help="revisione M2: la ricerca locale prova tutte le carte di splash permesse (max 3 nel mazzo)")
+    bc.add_argument("--csv", type=Path, help="una riga per draft (per i confronti appaiati)")
 
     fx = sub.add_parser("fit-extras", help="stima wheel e segnali (Fase 7) su un set con game data")
     fx.add_argument("code")
@@ -417,8 +420,10 @@ def run(args: argparse.Namespace) -> int:
         from .engine import buildcheck as bc
         code = load_set(args.code).code
         c = bc.run(con, code, args.fmt, args.cutoff, [load_set(x).code for x in args.prior_sets], args.drafts,
-                   connections=args.connections or "")
+                   connections=args.connections or "", splash_all=True if args.splash_all else None)
         text = bc.format_check(code, args.fmt, args.cutoff, c)
+        if args.csv and c.per_draft is not None:
+            c.per_draft.to_csv(args.csv, index=False)
         print(text)
         if args.out:
             args.out.write_text(text + "\n\n" + ATTRIBUTION + "\n", encoding="utf-8")
