@@ -1,6 +1,6 @@
 # Fase 22 — Modello di pick leggero per set (preferenze e affinità)
 
-Data: 2026-12-03. Proposta 6 (idea da RyanSaxe/mtg, Apache-2.0). Solo misura: **nel tool non cambia nulla**.
+Data: 2026-12-03. Proposta 6 (idea da RyanSaxe/mtg, Apache-2.0). Fase 22 e 22b: misura. **Fase 22c (in fondo): integrato nel tool** (versione 3).
 
 ## In sintesi
 
@@ -194,3 +194,101 @@ Fasce della probabilita' della prima scelta, sui pick che contano: probabilita' 
 
 Correzione da provare all'integrazione: una "temperatura" (si dividono i punteggi per un numero stimato sui dati di
 stima, separato per formato), che abbassa le probabilita' troppo alte senza cambiare l'ordine delle scelte.
+
+
+# Fase 22c — Il modello dei pick nel tool
+
+Data: 2026-12-03/04. Fatto in autonomia su indicazione dell'utente ("procedi in modo indipendente"), con la regola
+di sempre: entra solo se le verifiche senza dati futuri non peggiorano. **Non peggiorano in nessun caso: attivo.**
+
+## 1. Come funziona nel tool
+
+- **Prepara** (pagina iniziale) stima il modello dei pick del set e formato scelti sui draft data 17Lands
+  (`fit_for_set`: tutti i giocatori, al massimo 20.000 draft, senza gli ultimi pick di ogni busta, 12 numeri per
+  carta). TRK qui: Premier 20.000 draft in circa 100 s, Pick Two 12.359 draft in circa 25 s (sul PC dell'utente
+  forse il doppio). Salvato in `data/affinity/<SET>_<formato>.npz`; si ristima solo se i draft data cambiano
+  (`is_current`). Sotto i 1.000 draft non si stima (marcatore `.pochi.json`) e resta lo strato di prima.
+- **Strato di imitazione con 13 variabili** (`priors/premier_imitation_affinity.yaml`,
+  `priors/pick_two_imitation_affinity.yaml`): le 12 di prima piu' il punteggio del modello dei pick dell'opzione
+  (Pick Two: somma delle due carte). Si usa solo se ci sono sia il file del set sia quello dei coefficienti
+  (`live.load_engine`); altrimenti lo strato di prima (`priors/<formato>_imitation.yaml`, invariato).
+- Restano: rete di sicurezza (Fase 15), terre base in fondo (Fase 22b). Il backtest del motore e il costruttore
+  di mazzi non usano lo strato: invariati per costruzione.
+- UI: sotto ogni opzione "dai pick dei giocatori: con il tuo pool +x (la alzano A, B) (la abbassano C)".
+- Comandi: `draftbot fit-affinity SET [--format] [--force]`; `fit-imitation ... --affinity`;
+  `sample-check ... --pick-model campione|off`.
+
+## 2. Stima dei coefficienti (`engine/imitationfit.py`, `docs/backtest/imitazione_affinita_*.txt`)
+
+Come lo strato in uso: Premier su FRA + EOE, Pick Two su FRA + OM1, 400 draft di forti per set fino al taglio
+(stima) e 300 dopo (verifica), senza gli ultimi pick di ogni busta. Il modello dei pick di ogni set e' stimato fino
+al taglio e senza i draft di stima dello strato.
+
+Verifica fuori campione (coefficienti sui soli pick di stima), top-1 sui pick che contano:
+
+| | Strato in uso | Strato con il modello | Differenza (95%) |
+|---|---|---|---|
+| FRA Premier | 53,4% | 58,6% | +5,3 [+4,4, +6,1] |
+| EOE Premier | 59,6% | 60,7% | +1,1 [+0,3, +1,9] |
+| FRA Pick Two | 29,6% | 36,3% | +6,7 [+5,3, +8,0] |
+| OM1 Pick Two | 33,5% | 41,1% | +7,5 [+5,8, +9,2] |
+| **TRK Premier** (set mai visto dai coefficienti salvati) | 50,9% | 56,8% | +5,9 [+5,1, +6,7] |
+| **TRK Pick Two** (idem) | 27,3% | 34,5% | +7,2 [+6,0, +8,6] |
+
+Su tutti i pick (ultimi compresi): FRA Premier 57,6 -> 64,4%, FRA Pick Two 41,3 -> 48,8%, TRK Premier 56,0 ->
+63,0%, TRK Pick Two 39,9 -> 47,3%. Guadagni un po' sotto la Fase 22 (+7-8) perche' qui i coefficienti sono comuni
+a due set, come nel tool, e non stimati set per set.
+
+Coefficiente del modello dei pick: Premier +0,88, Pick Two +1,01 (le altre variabili restano con lo stesso segno;
+il peso del valore del motore scende ma resta il piu' alto: Premier +1,56, Pick Two +0,88).
+
+## 3. Temperatura e calibrazione
+
+Temperatura stimata sui pick di verifica (non sugli ultimi pick): **0,96 in entrambi i formati**, cioe' nessuna
+correzione utile. La troppa sicurezza della Fase 22b veniva in buona parte dagli ultimi pick nella stima:
+toltili, le fasce grandi sono calibrate. Resta un po' troppo sicuro in alto, su pochi pick:
+
+- Premier (FRA, EOE, TRK): detta 85% -> reale 78-81%; detta 95% -> reale 90-91%.
+- Pick Two: detta 69% -> reale 59-63%; sopra l'80% (circa 3% dei pick) detta 85-94% -> reale 63-83%.
+
+Una temperatura sola non lo corregge (abbasserebbe anche le fasce giuste). Da tenere a mente leggendo "scelta dei
+forti 94%" in Pick Two.
+
+## 4. Campione fisso (`sample-check`, 300 draft dei forti per set e formato)
+
+Modello dei pick stimato **senza i draft del campione** (`data/affinity/<SET>_<formato>_campione.npz`).
+HOB e MSH non sono mai entrati nella stima dei coefficienti (FRA ed EOE si').
+
+| | Strato in uso | Strato con il modello | Differenza |
+|---|---|---|---|
+| FRA Premier | 58,7% | 62,5% | +3,8 |
+| FRA Pick Two | 44,1% | 48,3% | +4,2 |
+| HOB Premier | 63,0% | 67,1% | +4,1 |
+| HOB Pick Two | 47,5% | 53,7% | +6,2 |
+| MSH Premier | 59,7% | 63,5% | +3,8 |
+| MSH Pick Two | 43,6% | 47,4% | +3,9 |
+| EOE Premier | 64,3% | 66,2% | +2,0 |
+
+Intervalli al 95% delle due colonne larghi circa ±1,1 punti ciascuno, non appaiati; le differenze sono 2-6 volte
+quella larghezza. Sui draft con almeno 5 vittorie (Premier) o 4 (Pick Two) differenze simili (+1,5/+6,1).
+Riferimenti cambiati rispetto alla Fase 18 (FRA 56,2% / 42,1%) per le terre base in fondo e il resto delle
+Fasi 19-22b.
+
+## 5. Costo e limiti
+
+- Come in Fase 22 (sezione 4): secondo il motore si perde in media +0,3/0,6 punti di win rate attesa per draft
+  in piu' e ci sono un po' piu' di scelte fuori dai colori probabili (sempre meno dei forti). La rete di sicurezza
+  resta.
+- Prova dal vivo sul log reale Pick Two TRK (fixture): 21 eventi di pick, modello attivo, spiegazioni presenti.
+- Non provato sul PC dell'utente: tempo di Prepara su Windows (lettura dei draft data + stima, stimato 1-3 minuti
+  la prima volta per set e formato).
+- Un set nuovo con meno di 1.000 draft nei draft data usa lo strato di prima finche' non ce ne sono abbastanza.
+
+## File
+
+- `draftbot/engine/imitationfit.py` (stima con il modello dei pick e temperatura), `affinity.py` (`fit_for_set`,
+  `is_current`, `explain`, `option_affinity`), `imitation.py` (variabile `affinity`, temperatura, terre base),
+  `live.py`, `pick.py`, `sample.py`, `enginecli.py` (`fit-affinity`), `ui/server.py` (Prepara),
+  `ui/static/common.js`.
+- `priors/premier_imitation_affinity.yaml`, `priors/pick_two_imitation_affinity.yaml`.
+- `docs/backtest/imitazione_affinita_premier.txt`, `docs/backtest/imitazione_affinita_pick_two.txt`.

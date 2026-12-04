@@ -18,9 +18,9 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
 - Una modifica entra nel punteggio solo se le verifiche senza dati futuri non peggiorano (backtest su FRA,
   verifica dello strato di imitazione su FRA/EOE/OM1). Eccezioni decise con l'utente: vedi "Decisioni".
 - Branch di lavoro: quello assegnato alla sessione. **Dal 2026-12-03 `main` contiene tutto** (PR #1: lavoro fino alla
-  Fase 21 + aggiornamento del tool). Ultimo branch: `claude/serene-lovelace-fkzitj` (storico e incertezza, da unire
-  su `main` con una PR dopo che l'utente ha provato l'aggiornamento automatico). Una nuova sessione parte da li'
-  (o da `main`, se la PR e' gia' unita).
+  Fase 21 + aggiornamento del tool). Ultimo branch: `claude/serene-lovelace-fkzitj` (versione 3: modello dei pick,
+  terre base, finestra di aggiornamento; PR verso `main` aperta il 2026-12-04, da far unire all'utente). Una nuova
+  sessione parte da `main` se la PR e' unita, altrimenti da quel branch.
 - `main` e' il canale degli aggiornamenti dell'utente: ci si arriva solo con pull request che l'utente unisce
   (spesso da iPhone). Per consigliare l'aggiornamento: alzare `version` in `update.json` (vedi Note tecniche).
 
@@ -38,6 +38,11 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
   oltre 13,8 (supporto +0,03); `priors/dependency.yaml`.
 - **Copie in piu' di leggendari: penalita' solo nel costruttore** (2026-12-01, Fase 21): -0,17 punti Premier,
   -0,35 Pick Two per copia; nei pick spenta (peggiora il top-1). `priors/copies.yaml`.
+- **Terre base in fondo nello strato** (Fase 22b, 2026-12-03): un'opzione con una terra base va dopo quelle senza.
+- **Modello dei pick nello strato di imitazione: attivo** (Fase 22c, 2026-12-04, deciso in autonomia su mandato
+  dell'utente perche' tutte le verifiche migliorano): campione fisso +2,0/+6,2 punti di top-1 su 7 casi; TRK fuori
+  campione +5,9 Premier, +7,2 Pick Two. Prepara stima `data/affinity/<SET>_<fmt>.npz`; coefficienti in
+  `priors/<fmt>_imitation_affinity.yaml`. Per spegnerlo: togliere quei due yaml.
 - Database degli archetipi TRK scritto a mano rivisto con l'utente: `reviewed: true`.
 
 ## Stato del motore (2026-11-29)
@@ -49,16 +54,29 @@ Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/p
 | Valutatore e costruttore di mazzo (4, 6) | con fixing, splash, `short2` (drop a due), interazione (`n_inter`, `splash_inter`) |
 | Pick (4) | valore atteso sul mazzo finale proiettato, probabilita' degli archetipi |
 | Wheel, flusso dei colori (7, 16) | attivi; flusso per colore e per coppia (Premier 0,10/0,10, Pick Two 0,06/0,12) |
-| Strato di imitazione (10) | attivo, con `pop_arch` (Fase 14) e rete di sicurezza (Fase 15); FRA+EOE / FRA+OM1 |
+| Strato di imitazione (10) | attivo, con `pop_arch` (Fase 14) e rete di sicurezza (Fase 15); FRA+EOE / FRA+OM1; **con il modello dei pick del set** (Fase 22c), terre base in fondo |
 | Qualita' per coppia (11, 14) | dai game data se ci sono, altrimenti dai **draft data** (TRK); vale uguale su FRA |
 | Payoff/enabler, sinergie (5, 11) | solo informazione nella UI (peggiorano il backtest) |
 | UI (8, 12, 16) | funziona dal vivo sul Mac dell'utente; pannello "piano" (Fase 16); pannello compatto a schede `/panel`, sempre in primo piano su Windows: ok con Arena in finestra; a schermo intero non si ridisegnava (flag anti-occlusione aggiunti il 2026-11-30, da riprovare) |
 
 Numeri di riferimento (FRA, taglio 2026-10-13): motore top-1 Premier 51%, Pick Two 36%; con lo strato di
-imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (91 al primo pick), non per dati peggiori.
+imitazione 57% e 41%. Campione fisso con il modello dei pick (Fase 22c): FRA 62,5% / 48,3%, HOB 67,1% / 53,7%,
+MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3). Il Pick Two e' piu' basso perche' si sceglie tra coppie (91 al primo pick), non per dati peggiori.
 
 ## Cose da fare quando riprendiamo (in ordine)
 
+0a. **Sessione del 2026-12-03/04, seconda parte (fatto in autonomia, l'utente approva la PR al mattino)**:
+   - **Fase 22c fatta e attiva** (`docs/phase22_report.md`, ultima parte): modello dei pick nello strato di
+     imitazione, stimato da Prepara per set e formato (TRK: Premier ~100 s, Pick Two ~25 s qui); temperatura stimata
+     0,96 (nessuna correzione: la troppa sicurezza della 22b veniva dagli ultimi pick nella stima); resta un po'
+     troppo sicuro sopra l'80% in Pick Two (pochi pick). UI: riga "dai pick dei giocatori" sotto le opzioni.
+   - `update.json` a **versione 3** (modello dei pick, terre base, finestra di avanzamento dell'aggiornamento).
+     **PR aperta verso `main`**: quando l'utente la unisce, l'aggiornamento automatico porta la versione 3.
+   - Da chiedere all'utente al prossimo uso: quanto ci mette Prepara su Windows la prima volta (stima del modello
+     dei pick: 1-3 minuti per set e formato); se la finestra di avanzamento dell'aggiornamento si vede bene; se la
+     riga "dai pick dei giocatori" e' utile o troppo lunga (nel pannello compatto non c'e').
+   - Ancora da fare dopo: storico dei draft su un log con partite (sotto); proposte 2, 3, 5 in attesa; ricerca
+     locale del costruttore (scambi con delta positivo).
 0. **Sessione del 2026-12-03** (branch `claude/serene-lovelace-fkzitj`, `update.json` versione 2):
    - **Storico dei draft** (`draftbot/history.py`, tabella `my_drafts`; scheda "Storico" della UI; `draftbot history`):
      mazzo registrato in Arena (`CourseDeck` del corso) con win rate attesa (valutatore, giocatore medio) e incertezza,
@@ -77,22 +95,21 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
      (`#update` display flex vinceva su `.hidden`); il pulsante risponde "nessun aggiornamento disponibile". Innocuo.
    - **Aggiornamento automatico su Windows: funziona** (2026-12-03, da versione 1 a 2, PR #2 unita). Primo tentativo
      "nessun aggiornamento disponibile": il server era partito prima dell'unione e la versione 1 non ricontrolla.
-     Per la versione 3 (sul branch, `update.json` ancora a 2): finestra di avanzamento a passi nella pagina, passi
-     anche nella finestra nera, il pulsante rifa' il controllo. Alzare `version` a 3 e aprire la PR quando si chiude
-     il prossimo lavoro.
+     Versione 3: finestra di avanzamento a passi nella pagina, passi anche nella finestra nera, il pulsante rifa'
+     il controllo (fatto, nella PR della versione 3).
    - Visto nei mazzi proposti (Fase 20, preesistente): tra le "quasi equivalenti" compaiono scambi con delta
      **positivo** (es. +0,58): la ricerca locale del costruttore non trova sempre l'ottimo. Da guardare.
-   - **Fase 22 (2026-12-03, misura fatta, in attesa di decisione)** (`docs/phase22_report.md`, `engine/affinity.py`,
+   - **Fase 22 (2026-12-03, misura; integrata in Fase 22c)** (`docs/phase22_report.md`, `engine/affinity.py`,
      `engine/affinitycheck.py`): modello di pick leggero per set (preferenza per carta + affinita' con il pool,
      vettori da 12, numpy) stimato sui draft data. Come variabile in piu' nello strato: top-1 +7,8 FRA Premier,
      +7,8 FRA Pick Two, +1,8 EOE, +7,9 OM1, +7,1 TRK Premier, +6,3 TRK Pick Two (tutti con IC sopra 0); con 1.000
      draft circa tre quarti del guadagno. Costo: valore perso secondo il motore +0,3/0,6 punti per draft, piu'
-     scelte fuori colore (sempre meno dei forti). Integrazione proposta nel report (sezione 5), non fatta.
+     scelte fuori colore (sempre meno dei forti). Integrata in Fase 22c (sopra).
      **Fase 22b** (stesso report): ultimi pick di ogni busta quasi mai in mazzo (Premier pick 12-14: 24/14/9%;
      Pick Two turni 6-7: 30/15%); toglierli dalla stima: +0,0/+0,5 (mai negativo); le verifiche riportano ora anche
      l'accordo sui "pick che contano". **Terre base in fondo nello strato: attivo** (+0,2/+0,3 ovunque). Calibrazione:
      strato in uso ok; strato + modello troppo sicuro in Pick Two sopra il 60% (94% detto -> 69-74% reale): serve
-     una temperatura all'integrazione. Esempi pick per pick: `engine/affinityexamples.py` (draft UB dell'utente:
+     una temperatura all'integrazione (in 22c: non serviva, vedi sopra). Esempi pick per pick: `engine/affinityexamples.py` (draft UB dell'utente:
      accordo strato 37/42, con il modello 35/42).
    - Proposte fatte all'utente (2026-12-03), in attesa dopo queste: (2) creature presto nel valutatore (Fase 22),
      (3) consiglio sul mulligan dai game data 17Lands (idea da mulligan_coach, MIT; serve leggere le partite dal
@@ -212,7 +229,8 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
   Per consigliare una modifica all'utente: alzare `version`, aggiornare `date` e `notes`, portarla su `main`
   (pull request che l'utente unisce). Dopo l'installazione il server esce con codice 75 e gli script di avvio lo
   rilanciano; uno script di avvio cambiato arriva come `<nome>.nuovo` e si sostituisce al lancio successivo.
-- Cache non versionate in `data/`: `signal_baseline_<SET>_<fmt>_v16.json` (offerta attesa per colore e coppia), `draftfit/` (misure dai draft data, 2-4 min per set), `imitation/` (verifiche
+- Cache non versionate in `data/`: `affinity/<SET>_<fmt>.npz` (modello dei pick del tool; `_campione` senza i draft
+  del campione fisso, `_verifica_<taglio>` per le verifiche, `.pochi.json` se meno di 1.000 draft); `signal_baseline_<SET>_<fmt>_v16.json` (offerta attesa per colore e coppia), `draftfit/` (misure dai draft data, 2-4 min per set), `imitation/` (verifiche
   dello strato, `*_v14.pkl`).
 - Analisi dei cambi di coppia: `python -m draftbot.engine.pivotcheck SET FORMATO`; segnali per taglio e per coppia:
   `python -m draftbot.engine.signalcheck FRA pick_two 2026-10-13 HOB MSH`.
@@ -221,7 +239,7 @@ imitazione 57% e 41%. Il Pick Two e' piu' basso perche' si sceglie tra coppie (9
 
 ```bash
 pip install -e .[dev,ui]
-python -m pytest                                  # 170 test
+python -m pytest                                  # 181 test
 python -m draftbot history                        # storico dei draft (legge Player.log e Player-prev.log)
 python -m draftbot update [--install]             # aggiornamento del tool da main
 python -m draftbot add-set TRK                    # e FRA, HOB, MSH (prior), EOE, OM1 (verifiche)
@@ -234,7 +252,11 @@ python -m draftbot backtest FRA --format pick_two --cutoff 2026-10-13 --prior-se
 python -m draftbot fit-imitation FRA:2026-10-13 EOE:2025-08-14 --format premier --prior-sets FRA HOB MSH
 python -m draftbot fit-imitation FRA:2026-10-13 OM1:2025-10-09 --format pick_two --prior-sets FRA HOB MSH
 python -m draftbot ui
-python -m draftbot sample-check FRA --format premier   # accordo con il campione di forti (2-3 min)
+python -m draftbot sample-check FRA --format premier [--pick-model campione|off]   # campione di forti (3-6 min)
+python -m draftbot fit-affinity TRK --format pick_two [--force]   # modello dei pick del set (lo fa anche Prepara)
+python -m draftbot fit-imitation FRA:2026-10-13 EOE:2025-08-14 --format premier --prior-sets FRA HOB MSH --affinity
+python -m draftbot.engine.affinitycheck FRA premier 2026-10-13 HOB MSH          # verifica del modello dei pick
+python -m draftbot.engine.latecheck FRA premier 2026-10-13 HOB MSH              # ultimi pick, terre base, calibrazione
 ```
 
 ## Ambiente cloud

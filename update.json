@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "channel": {"owner": "francescoscardigli-dev", "repo": "mtga-draft-support", "branch": "main"},
   "notes": [
     "modello dei pick per set dai draft data 17Lands (Prepara lo stima in 1-3 minuti): consigli piu' vicini ai giocatori forti e riga 'dai pick dei giocatori' sotto le opzioni",
