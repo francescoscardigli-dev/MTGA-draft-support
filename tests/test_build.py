@@ -141,3 +141,14 @@ def test_splash_all_candidates_option():
     assert "Cheap" in names(on) and on.score > off.score
     assert sum(not c.castable_in("WU") for c in on.spells) <= B.MAX_SPLASH
     assert B.SPLASH_ALL_CANDIDATES is False
+
+
+def test_distinct_builds_count_copies():
+    """Revisione, B8: build che differiscono solo per il numero di copie restano distinte."""
+    from types import SimpleNamespace as NS
+    from draftbot.engine.build import distinct_builds
+    a, b = NS(name="A"), NS(name="B")
+    b1 = NS(spells=[a, a, b])
+    b2 = NS(spells=[a, b, b])
+    b3 = NS(spells=[b, a, a])
+    assert distinct_builds([b1, b2, b3]) == [b1, b2]

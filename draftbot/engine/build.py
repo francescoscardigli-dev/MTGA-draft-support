@@ -99,6 +99,18 @@ def _land_ok(c: Card, colors: str) -> bool:
         (c.q >= 0 or any(x in colors for x in prod))
 
 
+def distinct_builds(builds: Sequence["Build"]) -> list["Build"]:
+    """Build distinte, nell'ordine dato: stesse magie con le stesse copie = stessa build (multiinsieme; revisione,
+    B8: con l'insieme dei nomi due build che differiscono solo per il numero di copie contavano come una)."""
+    seen, out = set(), []
+    for b in builds:
+        key = frozenset(Counter(c.name for c in b.spells).items())
+        if key not in seen:
+            seen.add(key)
+            out.append(b)
+    return out
+
+
 class Builder:
     def __init__(self, book: CardBook, model: DeckModel, synergy=None, player_wr: float = 0.55, connections=None,
                  dependency: dict | None = None, copies: dict | None = None, splash_all: bool | None = None):
@@ -317,13 +329,7 @@ class Builder:
             if b:
                 out.append(b)
         out.sort(key=lambda b: b.score, reverse=True)
-        # build distinte: stesso insieme di magie = stessa build
-        seen, uniq = set(), []
-        for b in out:
-            key = frozenset(c.name for c in b.spells)
-            if key not in seen:
-                seen.add(key)
-                uniq.append(b)
+        uniq = distinct_builds(out)
         for b in uniq[:k]:
             b.alternatives = self.alternatives(b, pool)
         return uniq[:k]
