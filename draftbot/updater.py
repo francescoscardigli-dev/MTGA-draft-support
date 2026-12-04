@@ -212,9 +212,11 @@ def _removed_target(root: Path, rel) -> tuple[Path | None, str]:
     parts = [x for x in parts if x not in ("", ".")]
     if not parts:
         return None, "voce non valida"
-    if _is_protected(parts[0]) or any(x.startswith(".") or x == "__pycache__" for x in parts):
+    # confronto senza maiuscole: su Windows e macOS "Data/..." e' la cartella data/ dell'utente
+    low = [x.lower() for x in parts]
+    if _is_protected(low[0]) or any(x.startswith(".") or x == "__pycache__" for x in low):
         return None, "cartella protetta"
-    if parts[0] == MANIFEST and len(parts) == 1:
+    if low[0] == MANIFEST.lower() and len(parts) == 1:
         return None, "file del canale di aggiornamento"
     target = root.joinpath(*parts)
     try:

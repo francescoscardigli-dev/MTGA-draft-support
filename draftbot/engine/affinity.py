@@ -116,7 +116,10 @@ def choose_drafts(days: pd.Series, sampling: str, max_drafts: int, seed: int) ->
     if sampling == "caso":
         order = np.argsort(hv, kind="stable")
     elif sampling == "recenti":
-        order = np.lexsort((hv, -days.map(lambda d: int(d.replace("-", ""))).to_numpy()))
+        # giorno come numero (20261013); una data mancante o strana conta come la piu' vecchia invece di fermare la
+        # stima (Prepara userebbe lo strato senza modello dei pick)
+        num = pd.to_numeric(days.astype(str).str.replace("-", "", regex=False), errors="coerce").fillna(0)
+        order = np.lexsort((hv, -num.to_numpy(dtype=np.int64)))
     else:
         raise ValueError(f"campionamento sconosciuto: {sampling}")
     return set(ids[order[:max_drafts]].tolist())

@@ -336,3 +336,22 @@ def test_layer_since_skips_first_days_with_fallback(monkeypatch):
     assert affinitycheck.layer_since("XXX", "premier", "2026-10-13", 7, 400) == "2026-10-08"
     msgs = []
     assert affinitycheck.layer_since("XXX", "premier", "2026-10-13", 7, 600, log=msgs.append) is None and msgs
+
+
+def test_tool_option_files_are_valid():
+    """priors/affinity_options.yaml e priors/quality_options.yaml, se ci sono, si devono leggere: un valore sbagliato
+    fermerebbe il caricamento del motore dal vivo (affinity.live_options in live.load_engine)."""
+    from draftbot.engine import affinity, book
+    o = affinity.live_options()
+    assert o["sampling"] in affinity.SAMPLINGS and o["skip_days"] >= 0
+    assert book.quality_skip_days() >= 0
+
+
+def test_recent_sampling_survives_missing_dates():
+    """Campione "recenti" (revisione, M1): una data mancante nei draft data non deve fermare la stima del modello dei
+    pick; conta come la piu' vecchia."""
+    import pandas as pd
+    from draftbot.engine.affinity import choose_drafts
+    days = pd.Series(["2026-10-02", None, "2026-10-01", "2026-10-03"], index=["a", "b", "c", "d"], dtype=object)
+    assert choose_drafts(days, "recenti", 2, 0) == {"d", "a"}
+    assert choose_drafts(days, "recenti", 3, 0) == {"d", "a", "c"}

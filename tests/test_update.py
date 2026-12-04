@@ -320,6 +320,24 @@ def test_removed_rejects_outside_data_and_protected(tmp_path):
         assert (tmp_path / "x" / "f.txt").is_file() and any("fuori dalla cartella" in m for m in logs)
 
 
+def test_removed_rejects_protected_names_in_any_case(tmp_path):
+    """Su Windows e macOS "Data/draftbot.sqlite" e' il database dell'utente: va rifiutato come "data/..."."""
+    root = _install_dir(tmp_path)
+    _with_removed(root, ["Data/draftbot.sqlite", "DATA/draftbot.sqlite", "Update.json", "VENV/x.py"])
+    logs = []
+    assert updater.apply_removed(root, log=logs.append) == []
+    assert (root / "data" / "draftbot.sqlite").is_file()
+    assert len(logs) == 4 and all("rifiutato" in m for m in logs)
+
+
+def test_removed_paths_are_not_in_the_repository():
+    """Un file in "removed" si sposta a ogni avvio: se tornasse nel repository sparirebbe in silenzio
+    dall'installazione dell'utente. Le voci devono essere file che il repository non ha piu'."""
+    m = json.loads((updater.ROOT / "update.json").read_text(encoding="utf-8"))
+    for rel in m.get("removed") or []:
+        assert not (updater.ROOT / rel).exists(), f"{rel} e' in 'removed' ma c'e' ancora nel repository"
+
+
 def test_removed_rejects_directories(tmp_path):
     root = _install_dir(tmp_path)
     _with_removed(root, ["sets", "sets/"])
