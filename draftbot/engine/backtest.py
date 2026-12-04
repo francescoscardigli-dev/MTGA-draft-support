@@ -114,7 +114,25 @@ def read_drafts(set_code: str, fmt: str, *, since: str | None = None, until: str
     fmt_cfg = format_for(fmt, set_code)
     full = [d for d in drafts.values() if len(d.picks) == fmt_cfg.total_picks]
     full.sort(key=lambda d: _h(d.draft_id, salt))
-    return full[:max_drafts]
+    out = full[:max_drafts]
+    for d in out:
+        rebuild_pools(d)
+    return out
+
+
+def rebuild_pools(d: DraftRec) -> int:
+    """Pool di ogni pick ricostruito dalle carte prese prima, se quello di 17Lands ne e' un sottoinsieme
+    incompleto: in OM1 e MSH Pick Two le colonne ``pool_`` contengono solo la prima delle due carte di ogni turno
+    (a fine draft 20 carte su 40). Restituisce quanti pick sono stati corretti (0 dove i pool sono completi)."""
+    from collections import Counter
+    fixed = 0
+    acc: list[str] = []
+    for p in sorted(d.picks, key=lambda p: (p.pack_number, p.pick_number)):
+        if Counter(p.pool) != Counter(acc) and not (Counter(p.pool) - Counter(acc)):
+            p.pool = list(acc)
+            fixed += 1
+        acc += p.picked
+    return fixed
 
 
 def _h(s: str, salt: int) -> int:

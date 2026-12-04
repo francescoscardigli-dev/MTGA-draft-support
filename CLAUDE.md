@@ -7,6 +7,7 @@ FRA, HOB, MSH; test di generalita' su EOE (Premier) e OM1 (Pick Two).
 
 Documenti: `docs/plan.md` (piano approvato), `docs/phase0_report.md` ... `docs/phase22_report.md` (uno per fase),
 `docs/curve_report.md`, `docs/synergy_report.md`, `docs/interaction_report.md`. Guida d'uso: `docs/guida.md`.
+Revisione indipendente del 2026-12-04 (problemi, correzioni fatte, proposte): `docs/review_report.md`.
 
 ## Modalita' di lavoro richiesta dall'utente
 
@@ -252,7 +253,7 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
 
 ```bash
 pip install -e .[dev,ui]
-python -m pytest                                  # 184 test
+python -m pytest                                  # 193 test
 python -m draftbot history                        # storico dei draft (legge Player.log e Player-prev.log)
 python -m draftbot update [--install]             # aggiornamento del tool da main
 python -m draftbot add-set TRK                    # e FRA, HOB, MSH (prior), EOE, OM1 (verifiche)

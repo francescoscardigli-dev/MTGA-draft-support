@@ -170,3 +170,42 @@ def test_prepare_runs_pick_model_only_when_needed(monkeypatch):
         monkeypatch.setattr(affinity, "is_current", lambda code, fmt, c=current: c)
         assert srv.prepare_set("TRK", "pick_two", msgs.append)
         assert ("fit-affinity" in steps) is (not current)
+
+
+def test_builds_of_previous_draft_hidden_on_new_pick(tmp_path):
+    """Revisione: nella pagina completa i mazzi proposti di un draft restavano visibili durante il draft successivo.
+    Si esegue common.js con node (se c'e') su un DOM minimo."""
+    import shutil
+    import subprocess
+    from pathlib import Path
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node non disponibile")
+    js = (Path(__file__).parents[1] / "draftbot" / "ui" / "static" / "common.js").read_text(encoding="utf-8")
+    shim = """
+const els = {};
+function el(id) {
+  if (!els[id]) { const s = new Set(); els[id] = {id, innerHTML: "", textContent: "", title: "", dataset: {},
+    classList: {add: (c) => s.add(c), remove: (c) => s.delete(c), contains: (c) => s.has(c),
+      toggle: (c, f) => { if (f === undefined) f = !s.has(c); f ? s.add(c) : s.delete(c); }}}; }
+  return els[id];
+}
+global.document = {getElementById: el};
+"""
+    run = """
+const pick = (id) => ({type: "pick", draft_id: id, set: "TRK", format: "premier", pack: 1, pick: 1, options: [],
+  pack_cards: [], archetypes: {}, pool: [], wheel_possible: false});
+el("builds").classList.add("hidden");
+renderPick(pick("aaaa1111"));
+renderBuilds({type: "build", draft_id: "aaaa1111", set: "TRK", format: "premier", builds: []});
+const shown = !el("builds").classList.contains("hidden");
+renderPick(pick("aaaa1111"));
+const sameDraft = !el("builds").classList.contains("hidden");
+renderPick(pick("bbbb2222"));
+console.log(JSON.stringify([shown, sameDraft, el("builds").classList.contains("hidden")]));
+"""
+    f = tmp_path / "t.js"
+    f.write_text(shim + js + run, encoding="utf-8")
+    out = subprocess.run([node, str(f)], capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.strip() == "[true,true,true]"

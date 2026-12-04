@@ -148,3 +148,21 @@ def test_imitation_fit_recovers_preferences_and_reranks():
     top1 = agreement(picks, lambda p: m.scores(p.X))[0]
     assert top1 > agreement(picks, lambda p: p.X[:, FEATURES.index("value")])[0]
     assert ImitationModel.from_dict(m.to_dict()).coef.tolist() == m.coef.tolist()
+
+
+def test_rebuild_pools_fixes_half_pools_of_17lands():
+    """Revisione: in OM1 e MSH Pick Two le colonne pool_ di 17Lands hanno solo la prima carta di ogni turno; il
+    pool si ricostruisce dai pick. Dove il pool di 17Lands e' completo non cambia niente."""
+    from draftbot.engine.backtest import DraftRec, PickRow, rebuild_pools
+    picks = [("A", "B"), ("C", "D"), ("E", "F")]
+    half = DraftRec("d", "2025-10-01", "high", [PickRow(0, k, ["x"], [c for pk in picks[:k] for c in pk[:1]],
+                                                         list(picks[k])) for k in range(3)])
+    assert rebuild_pools(half) == 2
+    assert [sorted(p.pool) for p in half.picks] == [[], ["A", "B"], ["A", "B", "C", "D"]]
+    assert sorted(half.final_pool()) == ["A", "B", "C", "D", "E", "F"]
+    full = DraftRec("d", "2025-10-01", "high", [PickRow(0, k, ["x"], [c for pk in picks[:k] for c in pk],
+                                                         list(picks[k])) for k in range(3)])
+    assert rebuild_pools(full) == 0
+    # un pool di 17Lands con carte che non vengono dai pick non si tocca
+    odd = DraftRec("d", "2025-10-01", "high", [PickRow(0, 0, ["x"], ["Z"], ["A"])])
+    assert rebuild_pools(odd) == 0 and odd.picks[0].pool == ["Z"]
