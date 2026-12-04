@@ -133,3 +133,16 @@ def test_rerank_uses_affinity_model_when_layer_has_it():
     assert even[0][0].names == ("c28",) and odd[0][0].names == ("c29",)
     same = rerank(layer, opts, {"WU": 1.0}, {}, 0.5)                    # senza modello: punteggi uguali
     assert np.isclose(same[0][1], 0.5)
+
+
+def test_recommend_marks_engine_best_and_always_shows_it(monkeypatch):
+    """Colori della UI: la prima del motore e' marcata e si mostra anche se lo strato la mette oltre le prime k."""
+    from types import SimpleNamespace
+    from draftbot.engine import imitation, pick
+    opts = [pick.Option((SimpleNamespace(name=f"c{i}"),), value=v, gains={}) for i, v in enumerate([.05, .04, .03, .02])]
+    monkeypatch.setattr(pick, "_recommend", lambda *a, **k: (opts, {"WU": 0.2}))
+    monkeypatch.setattr(imitation, "rerank", lambda m, o, *a, **k: [(x, p) for x, p in zip(o[::-1], [.4, .3, .2, .1])])
+    proj = SimpleNamespace(shift={}, fmt=SimpleNamespace(picks_per_turn=1, total_picks=42))
+    out, _ = pick.recommend(proj, [], [], k=2, imitation=(None, {}))
+    assert [o.names for o in out] == [("c3",), ("c2",), ("c0",)]
+    assert [o.engine_best for o in out] == [False, False, True]

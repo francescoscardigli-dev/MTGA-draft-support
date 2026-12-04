@@ -322,6 +322,7 @@ class LiveSession:
             "wheel_possible": last.pick + fmt_cfg.pod_size < fmt_cfg.picks_per_pack,
             "options": [{"cards": list(o.names), "value": o.value, "deck_gain": o.deck_gain,
                          "wheel_bonus": o.wheel_bonus, "explain": o.explain(), "p_strong": o.p_strong,
+                         "engine_best": o.engine_best,
                          "pick_model": {n: pick_model.get(n) for n in o.names if pick_model.get(n)},
                          "themes": {n: info.roles(n) for n in o.names} if info else {}} for o in opts],
             "quality": self.quality_info(eng),
@@ -391,7 +392,8 @@ def print_event(ev: dict) -> None:
         for i, o in enumerate(ev["options"], 1):
             wb = f", wheel {o['wheel_bonus'] * 100:+.2f}" if o["wheel_bonus"] else ""
             ps = f", scelta dei forti {o['p_strong']:.0%}" if o.get("p_strong") is not None else ""
-            print(f"  {i}. {' + '.join(o['cards'])}  {o['value'] * 100:+.2f} punti{wb}{ps}")
+            eb = "  [prima del motore]" if o.get("engine_best") and o.get("p_strong") is not None else ""
+            print(f"  {i}. {' + '.join(o['cards'])}  {o['value'] * 100:+.2f} punti{wb}{ps}{eb}")
         wh = [f"{c['name']} {c['wheel']:.0%}" for c in ev["pack_cards"] if c.get("wheel") is not None]
         if ev["wheel_possible"] and wh:
             print("  probabilita' di ritorno: " + ", ".join(wh[:6]))

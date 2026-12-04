@@ -33,6 +33,7 @@ class Option:
     wheel_bonus: float = 0.0             # valore atteso della carta migliore che tornera' al giro dopo
     p_strong: float | None = None        # probabilita' che un giocatore forte la scelga (strato di imitazione)
     guarded: bool = False                # messa prima dalla rete di sicurezza (colori decisi)
+    engine_best: bool = False            # prima scelta del motore (valore piu' alto): per i colori della UI
 
     @property
     def names(self) -> tuple[str, ...]:
@@ -75,9 +76,14 @@ def recommend(projector: Projector, pool: Sequence[Card], pack: Sequence[Card], 
         aff = imitation[3] if len(imitation) > 3 else None         # Fase 22c: modello dei pick del set
         ranked = rerank(imitation[0], opts, probs, imitation[1], progress, arch_pop, aff, [c.name for c in pool])
         ranked = guard_committed(ranked, probs, progress)
-        for o, pr in ranked[:k]:
+        for o, pr in ranked:
             o.p_strong = pr
-            out.append(o)
+        out = [o for o, _ in ranked[:k]]
+        best = max((o for o, _ in ranked), key=lambda o: o.value, default=None)
+        if best is not None:
+            best.engine_best = True
+            if not any(o is best for o in out):        # la prima del motore si mostra sempre, anche fuori dalle prime k
+                out.append(best)
         return out, probs
     finally:
         projector.shift = old_shift

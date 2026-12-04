@@ -495,7 +495,8 @@ def run(args: argparse.Namespace) -> int:
     for i, o in enumerate(opts, 1):
         wb = f" (di cui wheel {o.wheel_bonus * 100:+.2f})" if o.wheel_bonus else ""
         ps = f", scelta dei forti {o.p_strong:.0%}" if o.p_strong is not None else ""
-        print(f"{i}. {' + '.join(o.names)}  ->  {o.value * 100:+.2f} punti di win rate attesa{wb}{ps}")
+        eb = "  [prima del motore]" if o.engine_best and imit is not None else ""
+        print(f"{i}. {' + '.join(o.names)}  ->  {o.value * 100:+.2f} punti di win rate attesa{wb}{ps}{eb}")
         print(f"   {o.explain()}")
         if info is not None:
             roles = {n: info.roles(n) for n in o.names}

@@ -232,7 +232,7 @@ def pick_agreement(projector: Projector, drafts: list[DraftRec], ata: dict[str, 
             pool = _cards(book, p.pool)
             opts, _ = recommend(projector, pool, pack, k=3, extra_logits=xl, wheel=wheel_fn, shift=sh,
                                 imitation=imitation)
-            ranked = {"motore": [tuple(sorted(o.names)) for o in opts],
+            ranked = {"motore": [tuple(sorted(o.names)) for o in opts[:3]],
                       "qualita'": rank_simple(pack, lambda c: c.q)[:3],
                       "ATA": rank_simple(pack, lambda c: -ata.get(c.name, 99.0))[:3]}
             ph = _phase(p.pick_number, fmt.picks_per_pack)

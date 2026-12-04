@@ -167,6 +167,12 @@ dell'evento, usa `--set TRK --format premier`.
   win rate: il valore del motore resta visibile e i colori decisi restano protetti. Lo stima **Prepara** (1-3
   minuti, solo quando i draft data cambiano; servono almeno 1.000 draft, altrimenti non c'e'). Le terre base non
   vengono piu' consigliate se c'e' un'alternativa.
+- **Colori delle opzioni** (dicembre 2026): **verde** se la prima scelta dei forti e' anche la prima del motore
+  (valore piu' alto); se no la scelta dei forti e' **arancio** e la prima del motore **blu**, con la scritta accanto
+  al nome e gli stessi colori nella tabella della busta (in Pick Two una carta presente in entrambe le coppie e'
+  verde). La prima del motore si mostra sempre, anche se lo strato la mette oltre la terza (diventa la quarta
+  opzione). Sui due draft TRK di prova le due scelte coincidevano in 22 pick su 42 (Premier) e 13 su 21 (Pick Two),
+  con differenze di valore di 0,00-0,12 punti quando non coincidevano.
 - Le **terre doppie** nei propri colori valgono circa quanto una buona magia giocabile (Fase 10).
 - **Connessioni** (Fase 11), sotto il nome delle carte della busta:
   - "payoff ...: N enabler nel pool": la carta rende di piu' con piu' enabler. E' un'informazione per te: nel
