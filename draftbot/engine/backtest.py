@@ -203,6 +203,10 @@ class Agreement:
     overlap: float | None = None    # Pick Two: quota delle carte scelte presenti nella prima coppia
     diff_ci: dict[str, tuple[float, float, float]] = field(default_factory=dict)  # top-1 motore - altro
     per_draft: list[list[int]] = field(default_factory=list)   # per draft: [pick valutati, top-1 giusti]
+    # revisione, punto 7 (solo "motore"): per draft id del draft e somma del valore perso dai forti secondo il
+    # motore (valore della prima opzione - valore della scelta del giocatore, in frazione di win rate)
+    draft_ids: list[str] = field(default_factory=list)
+    loss: list[float] = field(default_factory=list)
 
 
 def _phase(pick_number: int, picks_per_pack: int) -> str:
@@ -232,9 +236,11 @@ def pick_agreement(projector: Projector, drafts: list[DraftRec], ata: dict[str, 
     if wheel is not None:
         wm, pop = wheel
         wheel_fn = lambda rem: wm.survival(rem, fmt, pop)
+    loss: list[float] = []
     for d in drafts:
         for k in per_draft:
             per_draft[k].append([0, 0])
+        loss.append(0.0)
         st = SignalState()
         for p in sorted(d.picks, key=lambda p: (p.pack_number, p.pick_number)):
             pack = _cards(book, p.pack)
@@ -248,8 +254,11 @@ def pick_agreement(projector: Projector, drafts: list[DraftRec], ata: dict[str, 
                 continue
             human = tuple(sorted(p.picked))
             pool = _cards(book, p.pool)
-            opts, _ = recommend(projector, pool, pack, k=3, extra_logits=xl, wheel=wheel_fn, shift=sh,
+            opts, _ = recommend(projector, pool, pack, k=10_000, extra_logits=xl, wheel=wheel_fn, shift=sh,
                                 imitation=imitation)
+            vals = {tuple(sorted(o.names)): o.value for o in opts}
+            if opts and human in vals:
+                loss[-1] += max(vals.values()) - vals[human]
             ranked = {"motore": [tuple(sorted(o.names)) for o in opts[:3]],
                       "qualita'": rank_simple(pack, lambda c: c.q)[:3],
                       "ATA": rank_simple(pack, lambda c: -ata.get(c.name, 99.0))[:3]}
@@ -281,7 +290,9 @@ def pick_agreement(projector: Projector, drafts: list[DraftRec], ata: dict[str, 
             continue
         phases = {ph: (v[0], v[1] / v[0], v[2] / v[0]) for ph, v in st.items() if ph != "tutti" and v[0]}
         out.append(Agreement(k, a[0], a[1] / a[0], a[2] / a[0], phases, a[3] / a[0] if n_turn > 1 else None,
-                             cis if k == "motore" else {}, per_draft[k]))
+                             cis if k == "motore" else {}, per_draft[k],
+                             [d.draft_id for d in drafts] if k == "motore" else [],
+                             loss if k == "motore" else []))
     return out
 
 
@@ -414,7 +425,7 @@ class BacktestResult:
 def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], *,
         n_drafts: int = 300, n_fit_drafts: int = 1500, synergy: bool = True, connections: bool = False,
         draftfit: bool = False, quality_pool: bool = False,
-        interaction: bool = False, copies: float | None = None, log=print) -> BacktestResult:
+        interaction: bool = False, copies: float | None = None, skip_days: int = 0, log=print) -> BacktestResult:
     from datetime import date, timedelta
 
     from ..stats.calibrate import estimate_drift
@@ -440,7 +451,13 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
                 p2.drift_sd, _ = estimate_drift(con, prior_sets, f2, p2.half_life)
                 pool_with.append((f2, p2))
         log("qualita' delle carte anche da: " + ", ".join(f for f, _ in pool_with))
-    book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life, pool_with=pool_with)
+    book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life, pool_with=pool_with,
+                     skip_days=skip_days, log=log)
+    if skip_days:
+        from .book import quality_since
+        since_q, info = quality_since(con, set_code, fmt, skip_days, cutoff)
+        log(f"qualita' delle carte senza i primi {skip_days} giorni del set (inizio {info.get('start_day')}): "
+            + (f"dati dal {since_q}" if since_q else "non applicato, dati insufficienti"))
     model = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
     log(f"modello del mazzo: {model.n_decks} mazzi fino al {cutoff}")
     projector = Projector(book, model, fmt_cfg)
@@ -585,3 +602,14 @@ def format_result(r: BacktestResult) -> str:
     out += [f"  {k:<13} {v * 100:+.2f}" for k, v in r.model.coef.items()]
     out.append(f"  (controllo giocatore: {r.model.control_coef:+.2f} per punto di win rate del giocatore)")
     return "\n".join(out)
+
+
+def write_per_draft(path, r: BacktestResult) -> None:
+    """Esito per draft del motore (revisione, punto 7): ``draft_id, pick, top1, valore_perso`` (punti)."""
+    import csv
+    a = next(x for x in r.agreement if x.label == "motore")
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["draft_id", "pick", "top1", "valore_perso_punti"])
+        for i, (n, ok) in enumerate(a.per_draft):
+            w.writerow([a.draft_ids[i], n, ok, f"{a.loss[i] * 100:.4f}"])

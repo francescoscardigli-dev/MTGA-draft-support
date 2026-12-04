@@ -73,6 +73,9 @@ def _arch_stats(con: sqlite3.Connection, set_code: str, fmt: str, f: Filters, sh
     if f.as_of:
         sql += " AND day <= ?"
         args.append(f.as_of)
+    if f.since:
+        sql += " AND day >= ?"
+        args.append(f.since)
     rows = {r[0]: (r[1], r[2]) for r in con.execute(sql + " GROUP BY colors", args)}
     n_all = sum(n for n, _ in rows.values())
     if not n_all:
@@ -118,13 +121,67 @@ def _pooled(con, set_code, f, t, pool_with):
     return dataclasses.replace(t, cards=cards)
 
 
+def quality_skip_days() -> int:
+    """Giorni iniziali del set esclusi dalla qualita' delle carte nel tool (revisione, punto 7):
+    ``priors/quality_options.yaml`` (``skip_days``) se c'e', altrimenti 0 (come sempre)."""
+    from ..config import ROOT
+    p = ROOT / "priors" / "quality_options.yaml"
+    if not p.is_file():
+        return 0
+    import yaml
+    return int((yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("skip_days", 0))
+
+
+def quality_since(con: sqlite3.Connection, set_code: str, fmt: str, skip_days: int, as_of: str | None = None,
+                  min_drafts: int | None = None, log=None) -> tuple[str | None, dict]:
+    """Primo giorno dei dati per la qualita' delle carte senza i primi ``skip_days`` giorni del set (il piu' presto
+    tra i formati, ``affinity.set_start_day``). Ripiego come per il modello dei pick: se dopo l'esclusione (e fino
+    a ``as_of``) restano dati per meno di ``MIN_DRAFTS`` draft (prese nei draft data / carte per draft), si usano
+    anche i primi giorni. Restituisce ``since`` (o ``None``) e un riassunto."""
+    from .affinity import MIN_DRAFTS, set_start_day, shift_day
+    info: dict = {"skip_days": skip_days, "applied": False}
+    if not skip_days:
+        return None, info
+    start = set_start_day(set_code, con)
+    info["start_day"] = start
+    if start is None:
+        return None, info
+    since = shift_day(start, skip_days)
+    sql = "SELECT SUM(n_taken) FROM stat_picks WHERE set_code=? AND format=? AND day >= ?"
+    args: list[object] = [set_code, fmt, since]
+    if as_of:
+        sql += " AND day <= ?"
+        args.append(as_of)
+    sql += " AND snapshot_id=(SELECT MAX(snapshot_id) FROM stat_picks WHERE set_code=? AND format=?)"
+    args += [set_code, fmt]
+    taken = con.execute(sql, args).fetchone()[0] or 0
+    from ..config import format_for
+    n_drafts = taken / max(format_for(fmt, set_code).pool_size, 1)
+    info["drafts_after"] = int(n_drafts)
+    need = MIN_DRAFTS if min_drafts is None else min_drafts
+    if n_drafts < need:
+        if log:
+            log(f"{set_code} {fmt}: senza i primi {skip_days} giorni del set restano dati per circa {int(n_drafts)} "
+                f"draft (ne servono {need}): la qualita' delle carte usa anche i primi giorni")
+        return None, info
+    info["applied"] = True
+    return since, info
+
+
 def load_book(con: sqlite3.Connection, set_code: str, fmt: str, *, prior: PriorModel | None,
               as_of: str | None = None, half_life: float | None = None,
-              pool_with: Sequence[tuple[str, PriorModel | None]] = ()) -> CardBook:
+              pool_with: Sequence[tuple[str, PriorModel | None]] = (), skip_days: int | None = None,
+              log=None) -> CardBook:
     """``pool_with``: altri formati (con il loro prior) da cui prendere anche la qualita' delle carte. La qualita'
     e' la media delle stime dei formati pesata con l'inverso della varianza (Fase 15: la win rate in mano di una
-    carta e' la stessa grandezza in Premier e Pick Two, FRA correlazione 0,95 con massimo atteso 0,96)."""
-    f = Filters(as_of=as_of, half_life=half_life)
+    carta e' la stessa grandezza in Premier e Pick Two, FRA correlazione 0,95 con massimo atteso 0,96).
+
+    ``skip_days`` (revisione, punto 7): giorni iniziali del set esclusi dai dati di qualita' (game data e draft
+    data, anche dei formati in ``pool_with``) e dalle win rate per coppia; ``None`` = opzione del tool
+    (``quality_skip_days``, oggi 0)."""
+    skip_days = quality_skip_days() if skip_days is None else skip_days
+    since, _ = quality_since(con, set_code, fmt, skip_days, as_of, log=log)
+    f = Filters(as_of=as_of, half_life=half_life, since=since)
     t = ratings(con, set_code, fmt, f, prior=prior)
     if pool_with:
         t = _pooled(con, set_code, f, t, pool_with)

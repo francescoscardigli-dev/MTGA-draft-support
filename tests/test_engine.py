@@ -274,3 +274,24 @@ def test_read_picks_sampling_and_skipped_days(tmp_path, monkeypatch):
     with pytest.raises(ValueError):
         aff.read_picks("X", "pick_two", sampling="boh", **q)
     assert aff.options_tag("primi", 0) == "" and aff.options_tag("caso", 7) == "_caso_s7"
+
+
+def test_quality_since_skips_first_days_with_fallback(tmp_path):
+    """Revisione, punto 7: qualita' senza i primi giorni del set (il piu' presto tra i formati), con ripiego se
+    restano dati per meno di MIN_DRAFTS draft; 0 giorni = nessun filtro."""
+    from draftbot import db
+    from draftbot.engine.book import quality_since
+    con = db.connect(tmp_path / "t.sqlite")
+    rows = []
+    for d in range(1, 21):
+        day = f"2026-10-{d:02d}"
+        rows.append((1, "XXX", "premier", day, "high", "A", 0, 42 * 100, 0, 0, 0))   # 100 draft al giorno
+    rows.append((1, "XXX", "pick_two", "2026-09-30", "high", "A", 0, 42, 0, 0, 0))    # il pick two comincia prima
+    con.executemany("INSERT INTO stat_picks VALUES (?,?,?,?,?,?,?,?,?,?,?)", rows)
+    assert quality_since(con, "XXX", "premier", 0) == (None, {"skip_days": 0, "applied": False})
+    since, info = quality_since(con, "XXX", "premier", 7, min_drafts=1000)
+    assert since == "2026-10-07" and info["start_day"] == "2026-09-30" and info["applied"]
+    assert info["drafts_after"] == 1400
+    msgs = []
+    since, info = quality_since(con, "XXX", "premier", 7, as_of="2026-10-12", min_drafts=1000, log=msgs.append)
+    assert since is None and not info["applied"] and info["drafts_after"] == 600 and msgs

@@ -143,6 +143,9 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bt.add_argument("--quality-pool", action="store_true",
                     help="qualita' delle carte anche dagli altri formati del set (Fase 15)")
     bt.add_argument("--out", type=Path, help="scrive il report anche in questo file")
+    bt.add_argument("--skip-days", type=int, default=0,
+                    help="revisione, punto 7: giorni iniziali del set esclusi dalla qualita' delle carte")
+    bt.add_argument("--csv", type=Path, help="esito per draft del motore (top-1, valore perso)")
 
 
 CONNECTIONS_DEFAULT = True   # Fase 11: qualita' per coppia nel punteggio; payoff/enabler solo come informazione
@@ -249,8 +252,10 @@ def run(args: argparse.Namespace) -> int:
         r = bt.run(con, code, args.fmt, args.cutoff, [load_set(s).code for s in args.prior_sets],
                    n_drafts=args.drafts, n_fit_drafts=args.fit_drafts, connections=args.connections,
                    interaction=args.interaction, draftfit=args.draftfit,
-                   quality_pool=args.quality_pool, copies=args.copies)
+                   quality_pool=args.quality_pool, copies=args.copies, skip_days=args.skip_days)
         text = bt.format_result(r)
+        if args.csv:
+            bt.write_per_draft(args.csv, r)
         print(text)
         if args.out:
             args.out.write_text(text + "\n\n" + ATTRIBUTION + "\n", encoding="utf-8")
