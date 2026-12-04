@@ -74,6 +74,14 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
    accendere il modello dei pick `recenti` (`priors/affinity_options.yaml` con `sampling: recenti`: Premier
    +0,5/+1,2 punti senza dati futuri su 4 set, Pick Two e set giovani invariati). Qualita' senza prima settimana: no
    (Pick Two -0,65/-1,1). Coefficienti candidati in `docs/candidati/`: non migliori. B6: serve un log con draft ripreso.
+   **Verifica indipendente del seguito** (2026-12-04 sera, `docs/review_followup_verifica.md`, branch
+   `claude/jolly-franklin-rp6zzz`, che contiene revisione, seguito e verifica):
+   - lavoro corretto, numeri riprodotti dai CSV;
+   - `recenti` confermato: FRA Premier con taglio 2026-10-20 +1,44 punti sui pick che contano; Pick Two neutro su
+     3 set; rumore della stima piccolo (±0,15 tra semi);
+   - `splash_all` no: -2,7 punti di accordo sui colori del mazzo giocato;
+   - corretti le maiuscole in "removed" e la data mancante con `recenti`;
+   - in attesa dell'ok dell'utente per accendere `recenti` (yaml, `update.json` versione 4, PR verso `main`).
 0a. **Sessione del 2026-12-03/04, seconda parte (fatto in autonomia, l'utente approva la PR al mattino)**:
    - **Fase 22c fatta e attiva** (`docs/phase22_report.md`, ultima parte): modello dei pick nello strato di
      imitazione, stimato da Prepara per set e formato (TRK: Premier ~100 s, Pick Two ~25 s qui); temperatura stimata

@@ -33,15 +33,18 @@ veloce e senza conflitti, insieme alle correzioni di questa verifica.
 2. **Il modello dei pick stimato sui draft recenti migliora il Premier** (verificato).
    - Sui pick che contano, contro `primi`, con taglio = inizio + 14 giorni: EOE +0,48, FRA +1,20, HOB +0,78,
      MSH +0,69.
-   - Con un taglio più tardo, più vicino all'uso reale (FRA al 2026-10-20, tre settimane di dati): «LATE_PREMIER».
-3. **Gli intervalli appaiati non contengono il rumore della stima** (verificato; gravità media, è un problema del
-   metodo).
-   - Gli intervalli misurano solo quali draft di verifica capitano, non quali draft entrano nella stima.
-   - Due finestre quasi uguali, `recenti` e `caso:7` (circa il 90% di draft in comune), danno differenze
-     "significative" di segno opposto: FRA +0,35 [+0,04, +0,67], MSH −0,33 [−0,66, −0,03].
-   - Stessa configurazione con semi diversi: «SEED».
-   - Quindi una differenza tra due configurazioni sotto circa «SOGLIA» punti non si può leggere. Il risultato del
-     punto 2 (4 set su 4, da +0,5 a +1,2) invece sì.
+   - Con un taglio più tardo, più vicino all'uso reale (FRA al 2026-10-20, tre settimane di dati): +1,44 [+0,89,
+     +2,01] sui pick che contano, +1,17 [+0,71, +1,62] su tutti. Qui `primi` ha il giorno mediano al 2 ottobre e
+     `recenti` va dall'11 al 20 ottobre. `caso`: +0,60 [+0,12, +1,02].
+   - Il guadagno cresce quando i primi giorni sono più lontani, come dal vivo.
+3. **Il rumore della stima è piccolo: gli intervalli appaiati bastano** (verificato; l'avevo sospettato, la misura
+   dice di no).
+   - Stessa configurazione (`caso`, FRA Premier, taglio 2026-10-13) con 4 semi: sui pick che contano tra 59,14% e
+     59,30%. Le differenze tra semi vanno da −0,15 a +0,16 e tutte hanno un intervallo che contiene lo 0.
+   - Quindi le differenze pubblicate non vengono da quali draft entrano nella stima.
+   - Un'attenzione resta: con molti confronti (4 configurazioni, 8 set e formati) qualche risultato "significativo"
+     isolato è atteso per caso. Per esempio `recenti` − `caso:7` dà FRA +0,35 e MSH −0,33, di segno opposto. Conta la
+     coerenza tra i set, come per `recenti` contro `primi`.
 4. **Nel Pick Two "neutro" vale solo su due set** (verificato).
    - In FRA e MSH, fino al taglio, ci sono meno di 20.000 draft: `primi`, `caso` e `recenti` sono lo stesso
      campione, quindi la differenza 0,00 c'è per costruzione.
@@ -66,7 +69,8 @@ resta spento. Passi nella sezione 5.
    - La scelta è giusta: è la stessa regola di FRA (inizio + 14), fissata prima di vedere i risultati.
    - Il limite: a 14 giorni `recenti` vuol dire "seconda settimana", quasi come "senza la prima settimana". Dal vivo
      invece il tool ha 4-6 settimane di dati (FRA fino al 1° novembre).
-   - Per questo ho rifatto FRA con un taglio più tardo: «LATE_PREMIER».
+   - Per questo ho rifatto FRA con un taglio più tardo (2026-10-20): `recenti` dà +1,44 [+0,89, +2,01] sui pick che
+     contano, un guadagno più grande che al 13 ottobre.
 2. **Il campione fisso ha dati futuri per il modello dei pick.**
    - È giusto dare più peso ad `affinitycheck`. Con `recenti`, il modello del campione fisso è stimato sulla fine del
      set, cioè dopo quasi tutti i draft del campione. Così si confrontano due regimi diversi (passato lontano contro
@@ -82,7 +86,7 @@ resta spento. Passi nella sezione 5.
 4. **Il confronto (a)/(b) di `fit-imitation` non è appaiato.**
    - È vero, ma non cambia le conclusioni: i confronti decisivi (campione fisso e TRK) sono appaiati dai CSV e danno
      0,0-0,3 punti.
-   - Per il punto 3 della sintesi anche quegli intervalli sono troppo stretti: "nessun effetto" resta la lettura giusta.
+   - Il rumore della stima è piccolo (sintesi, punto 3), quindi "nessun effetto" è la lettura giusta.
 5. **`recenti` è sicuro in Pick Two e sui set giovani?**
    - Set giovani: sì, per costruzione. Sotto i 20.000 draft il campione è identico a quello di oggi; tra 20.000 e 26.000
      lascia fuori solo i primissimi giorni.
@@ -94,30 +98,10 @@ resta spento. Passi nella sezione 5.
 
 ## 3. Problemi trovati, per gravità
 
-**M1. Rumore della stima fuori dagli intervalli** (media; verificato)
-- **Dove.** Tutti i confronti tra configurazioni di stima: punti 5-8 di `docs/review_followup.md`, e prima la
-  Fase 22c.
-- **Cosa.** `paired_ci` ricampiona i draft di verifica, ma il modello (o i coefficienti) stimati restano fissi. La
-  variabilità della stima non entra: quali draft vengono usati e l'esito dell'ottimizzazione.
-- **Prove.**
-
-  | Confronto (pick che contano) | EOE | FRA | HOB | MSH |
-  |---|---|---|---|---|
-  | `recenti` − `caso:7` (finestre quasi uguali) | −0,13 [−0,41, +0,14] | +0,35 [+0,04, +0,67] | −0,17 [−0,44, +0,12] | −0,33 [−0,66, −0,03] |
-
-  «TABELLA_SEMI»
-- **Quanto pesa.** Cambia la lettura delle differenze piccole già pubblicate:
-  - `caso` contro `primi` (da +0,15 a +0,49);
-  - coefficienti nuovi del Premier: +0,2/+0,35 sul campione fisso, −0,36 su TRK;
-  - (b) contro i coefficienti in uso nel Pick Two.
-
-  Non cambia il risultato principale: `recenti` +0,5/+1,2 su 4 set su 4.
-- **Rimedio.** Per scegliere tra configurazioni, ripetere la stima con 3-5 semi (o con finestre spostate) e riportare
-  la variazione tra i semi accanto all'intervallo.
-
-**B1. Nel Pick Two l'evidenza su `recenti` viene solo da HOB e OM1** (bassa; verificato)
+**B1. Nel seguito l'evidenza su `recenti` nel Pick Two veniva solo da HOB e OM1** (bassa; verificato)
 - Vedi la sintesi, punto 4. Nel report del seguito, la frase "Pick Two: nessuna differenza misurabile in nessuna
   configurazione" va letta così.
+- Con la misura su FRA al 2026-10-24 (sintesi, punto 4) i set sono tre, tutti senza differenze.
 
 **B2. M2 (`splash_all`) descritto come neutro** (bassa; verificato)
 - Vedi la sintesi, punto 5.
@@ -231,6 +215,8 @@ resta spento. Passi nella sezione 5.
   - Con l'opzione spenta il percorso è identico a prima.
   - Con l'opzione accesa il limite di `MAX_SPLASH` carte di splash vale sia nella scelta iniziale sia negli scambi.
 - **B8.** Le build si distinguono con il multiinsieme delle carte. **B5:** spento per predefinito.
+- **Rumore della stima del modello dei pick.** Per `caso`, FRA Premier, taglio 2026-10-13, i semi 17-20 danno
+  59,15 / 59,22 / 59,30 / 59,14% sui pick che contano. Il seme 17 coincide con il `caso` del seguito (59,15%).
 - **Backtest.** Con `k=10_000` top-1 e top-3 non cambiano: si usano `opts[:3]`.
 
 ---
@@ -239,8 +225,8 @@ resta spento. Passi nella sezione 5.
 
 | Misura | Comando | Esito |
 |---|---|---|
-| FRA Premier, taglio 2026-10-20 | `python -m draftbot.engine.affinitycheck FRA premier 2026-10-20 HOB MSH --samplings primi caso recenti` | «LATE_PREMIER» |
+| FRA Premier, taglio 2026-10-20 | `python -m draftbot.engine.affinitycheck FRA premier 2026-10-20 HOB MSH --samplings primi caso recenti` | pick che contano: `recenti` − `primi` +1,44 [+0,89, +2,01], `caso` − `primi` +0,60 [+0,12, +1,02]; 300 draft, 9.900 pick che contano |
 | FRA Pick Two, taglio 2026-10-24 | `python -m draftbot.engine.affinitycheck FRA pick_two 2026-10-24 HOB MSH --samplings primi caso recenti` | pick che contano: `recenti` − `primi` −0,02 [−0,58, +0,53], `caso` − `primi` −0,02 [−0,53, +0,47]; 300 draft, 4.500 pick che contano |
-| Rumore della stima (FRA Premier, taglio 2026-10-13, `caso`, semi 17-20) | `python scripts/revisione/seed_noise.py FRA premier 2026-10-13 HOB MSH` | «SEED» |
+| Rumore della stima (FRA Premier, taglio 2026-10-13, `caso`, semi 17-20) | `python scripts/revisione/seed_noise.py FRA premier 2026-10-13 HOB MSH` | pick che contano 59,14-59,30%; differenze tra semi da −0,15 a +0,16, intervalli tutti con lo 0 |
 
 Dati: 17Lands (https://www.17lands.com), licenza CC BY 4.0.
