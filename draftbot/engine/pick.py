@@ -20,6 +20,7 @@ from typing import Sequence
 
 from .book import Card
 from .projection import Projector
+from . import progress as _progress
 
 
 @dataclass
@@ -70,7 +71,7 @@ def recommend(projector: Projector, pool: Sequence[Card], pack: Sequence[Card], 
         opts, probs = _recommend(projector, pool, pack, 10_000, picks_per_turn, extra_logits, wheel)
         fmt = projector.fmt
         n = picks_per_turn or fmt.picks_per_turn
-        progress = min((len(pool) / n) / max(fmt.total_picks - 1, 1), 1.0)
+        progress = _progress.of_pool(fmt, len(pool), n)
         out = []
         arch_pop = imitation[2] if len(imitation) > 2 else None    # Fase 14: popolarita' per archetipo
         aff = imitation[3] if len(imitation) > 3 else None         # Fase 22c: modello dei pick del set

@@ -23,6 +23,7 @@ from . import affinity as aff
 from .affinitycheck import option_affinity, picks_with_pool, with_column
 from .imitation import FEATURES, ImitationModel, PickFeatures, agreement, fit, paired_ci
 from ..config import format_for
+from . import progress as _progress
 
 
 def model_for_check(set_code: str, fmt: str, cutoff: str, tr_ids: list[str], log=print) -> aff.AffinityModel:
@@ -34,7 +35,7 @@ def model_for_check(set_code: str, fmt: str, cutoff: str, tr_ids: list[str], log
 
 
 def is_late(p: PickFeatures, fmt_cfg) -> bool:
-    turn = int(round(p.progress * (fmt_cfg.total_picks - 1))) % fmt_cfg.picks_per_pack
+    turn = _progress.turn_in_pack(fmt_cfg, p.progress)
     return turn >= fmt_cfg.picks_per_pack - aff.late_turns(fmt_cfg)
 
 

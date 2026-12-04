@@ -20,6 +20,7 @@ from typing import Callable
 from . import db
 from .arenalog import LogParser
 from .config import format_for, load_format, load_set
+from .engine import progress as _progress
 
 
 class LogTailer:
@@ -335,7 +336,7 @@ class LiveSession:
     def pick_event(self, eng: Engine, d, last, picks, fmt_cfg) -> dict:
         from .engine.pick import recommend
         from .engine.signals import SignalState, extra_logits, future_shift
-        pool, _ = self._cards(eng, [g for p in picks if (p.pack, p.pick) < (last.pack, last.pick) for g in p.picked])
+        pool, _ = self._cards(eng, pool_before(picks, last))
         pack, missing = self._cards(eng, last.pack_cards)
         xl, sig_summary, shift, pair_summary = None, None, None, None
         if eng.signal_model is not None:
@@ -372,7 +373,7 @@ class LiveSession:
         pick_model = {}
         if eng.affinity is not None and getattr(eng.imitation, "uses_affinity", False):   # Fase 22c
             from .engine.affinity import explain as aff_explain
-            prog = min((len(pool) / fmt_cfg.picks_per_turn) / max(fmt_cfg.total_picks - 1, 1), 1.0)
+            prog = _progress.of_pool(fmt_cfg, len(pool))
             pnames = [c.name for c in pool]
             for o in opts:
                 for n in o.names:
@@ -417,6 +418,16 @@ class LiveSession:
                             "spells": [{"name": c.name, "q": c.q, "q_sd": c.q_sd, "mv": c.mv} for c in b.spells]}
                            for b in builds],
                 "unknown_ids": missing}
+
+
+def pool_before(picks, last) -> list[int]:
+    """ID delle carte prese prima del pick ``last``: il pool con cui si consiglia quel pick."""
+    return [g for p in picks if (p.pack, p.pick) < (last.pack, last.pick) for g in p.picked]
+
+
+def pick_progress(picks, last, fmt_cfg) -> float:
+    """Progressione del draft usata dal vivo al pick ``last`` (dal pool, come ``pick.recommend``)."""
+    return _progress.of_pool(fmt_cfg, len(pool_before(picks, last)))
 
 
 def wheel_display(eng: Engine, pack, opts, fmt_cfg) -> dict[str, float]:

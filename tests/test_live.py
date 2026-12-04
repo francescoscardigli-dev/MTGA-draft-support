@@ -277,3 +277,26 @@ def test_signal_baseline_cache_follows_card_qualities(monkeypatch):
     assert len(calls) == 1 and b1b.expected == b1.expected
     b2 = extras.signal_baseline(None, "TRK", "premier", bk(-0.05))     # qualita' cambiate: si ricalcola
     assert len(calls) == 2 and b2.expected[(0, 1)]["W"] != b1.expected[(0, 1)]["W"]
+
+
+def test_progress_live_equals_estimate_on_real_logs():
+    """Revisione, B13: progressione dal vivo (pool del pick) e della stima (busta e pick) coincidono a ogni pick."""
+    from pathlib import Path
+    from draftbot.arenalog import parse_files
+    from draftbot.config import format_for
+    from draftbot.engine import progress
+    from draftbot.live import pick_progress
+    fix = Path(__file__).parent / "fixtures" / "logs"
+    for name, fmt_name, n in (("premier_trk_real.log", "premier", 42), ("pick_two_trk_real.log", "pick_two", 21)):
+        [d] = parse_files([fix / name]).results()
+        fmt = format_for(fmt_name, "TRK")
+        picks = d.picks
+        assert len(picks) == n
+        seen = []
+        for last in picks:
+            live = pick_progress(picks, last, fmt)
+            est = progress.of_pick(fmt, last.pack, last.pick)
+            assert live == est, (name, last.pack, last.pick, live, est)
+            assert progress.turn_in_pack(fmt, est) == last.pick
+            seen.append(est)
+        assert seen[0] == 0.0 and seen[-1] == 1.0

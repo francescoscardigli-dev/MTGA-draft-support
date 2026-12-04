@@ -26,6 +26,7 @@ from .affinity import AffinityModel, fit, read_picks
 from .affinitycheck import option_affinity, picks_with_pool, with_column
 from .imitation import PickFeatures, fit as fit_logit, option_features
 from .pick import guard_committed, recommend
+from . import progress as _progress
 
 
 def model_file(set_code: str, fmt: str) -> Path:
@@ -106,7 +107,7 @@ def run(eng, aff: AffinityModel, full_coef: np.ndarray, drafts, log=print) -> No
                 continue
             opts, probs = recommend(eng.projector, pool, pack, k=10_000, wheel=wheel_fn)
             n = fmt_cfg.picks_per_turn
-            progress = min((len(pool) / n) / max(fmt_cfg.total_picks - 1, 1), 1.0)
+            progress = _progress.of_pool(fmt_cfg, len(pool), n)
             X = option_features(opts, probs, eng.pop, progress, arch_pop)
             keys = [tuple(sorted(o.names)) for o in opts]
             a = option_affinity(aff, PickFeatures(X, 0, 0, "", keys, None, pool_n, progress))

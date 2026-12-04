@@ -28,6 +28,7 @@ import pandas as pd
 from ..config import format_for
 from ..stats.ingest import tier_of
 from .backtest import _h, draft_data_path
+from . import progress as _progress
 
 MAX_POOL = 45
 # Nel tool (Fase 22c): servono almeno MIN_DRAFTS draft (con 1.000 si ha circa tre quarti del guadagno); se ne usano
@@ -133,7 +134,7 @@ def read_picks(set_code: str, fmt: str, *, since: str | None = None, until: str 
             chosen[:, 1] = ch["pick_2"].map(lambda x: raw_to_idx.get(x, -1) if isinstance(x, str) else -1).to_numpy()
         pn = ch["pack_number"].astype(int).to_numpy()
         kn = ch["pick_number"].astype(int).to_numpy()
-        prog = (pn * fcfg.picks_per_pack + kn) / max(fcfg.total_picks - 1, 1)
+        prog = _progress.of_pick(fcfg, pn, kn)
         ids = ch["draft_id"].to_numpy()
         dd = np.array([did.setdefault(x, len(did)) for x in ids], dtype=np.int32)
         out["pack"].append(pack)

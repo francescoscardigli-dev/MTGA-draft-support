@@ -20,6 +20,7 @@ from .pick import recommend
 from .projection import Projector, fit_lambda
 from .signals import SignalBaseline, SignalModel, SignalState, fit_future_shift, future_shift
 from .wheel import fit_logit_wheel, wheel_samples
+from . import progress as _progress
 
 
 def setup(con, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_fit: int = 600, log=print):
@@ -85,7 +86,7 @@ def collect(proj: Projector, drafts, base, flow, wm, pop, arch_pop=None) -> list
             human = tuple(sorted(p.picked))
             if human not in keys:
                 continue
-            progress = (p.pack_number * fmt.picks_per_pack + p.pick_number) / max(fmt.total_picks - 1, 1)
+            progress = _progress.of_pick(fmt, p.pack_number, p.pick_number)
             X = option_features(opts, probs, pop, progress, arch_pop)
             out.append(PickFeatures(X, keys.index(human), di, _phase(p.pick_number, fmt.picks_per_pack), keys,
                                     dict(probs), list(p.pool), progress))
