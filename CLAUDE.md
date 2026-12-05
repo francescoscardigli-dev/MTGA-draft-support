@@ -90,9 +90,9 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
    - `splash_all` no: -2,7 punti di accordo sui colori del mazzo giocato;
    - corretti le maiuscole in "removed" e la data mancante con `recenti`;
    - `recenti` acceso con l'ok dell'utente: `priors/affinity_options.yaml`, `update.json` **versione 4** (con le
-     correzioni della revisione), **PR #4 verso `main`** (da unire all'utente). Il primo Prepara dopo l'aggiornamento
-     ristima il modello dei pick (file `_recenti`) e i segnali dei colori. Da chiedere all'utente al prossimo uso:
-     quanto ci mette quel primo Prepara su Windows.
+     correzioni della revisione), **PR #4 verso `main`** (unita). Il primo Prepara dopo l'aggiornamento
+     ristima il modello dei pick (file `_recenti`) e i segnali dei colori. Su Windows (2026-12-04, TRK): **poco piu'
+     di due minuti** dal doppio clic sul `.bat` a Pronto, detto dall'utente.
 0a. **Sessione del 2026-12-03/04, seconda parte (fatto in autonomia, l'utente approva la PR al mattino)**:
    - **Fase 22c fatta e attiva** (`docs/phase22_report.md`, ultima parte): modello dei pick nello strato di
      imitazione, stimato da Prepara per set e formato (TRK: Premier ~100 s, Pick Two ~25 s qui); temperatura stimata
@@ -113,8 +113,8 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
      mazzi sempre dal PC (gioca solo le partite da iPhone).
    - `update.json` a **versione 3** (modello dei pick, terre base, finestra di avanzamento dell'aggiornamento).
      **PR #3 unita** dall'utente il 2026-12-04 mattina.
-   - Da chiedere all'utente al prossimo uso: quanto ci mette Prepara su Windows la prima volta (stima del modello
-     dei pick: 1-3 minuti per set e formato); se la finestra di avanzamento dell'aggiornamento si vede bene; se la
+   - Da chiedere all'utente al prossimo uso (durata del primo Prepara su Windows: risposto, poco piu' di 2 minuti
+     dopo la versione 4); se la finestra di avanzamento dell'aggiornamento si vede bene; se la
      riga "dai pick dei giocatori" e' utile o troppo lunga (nel pannello compatto non c'e').
    - Ancora da fare dopo: storico dei draft su un log con partite (sotto); proposte 2, 3, 5 in attesa; ricerca
      locale del costruttore (scambi con delta positivo).
