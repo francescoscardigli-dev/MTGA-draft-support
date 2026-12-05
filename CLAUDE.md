@@ -23,7 +23,7 @@ Revisione indipendente del 2026-12-04 (problemi, correzioni fatte, proposte): `d
 - Branch di lavoro: quello assegnato alla sessione. **Dal 2026-12-03 `main` contiene tutto** (PR #1: lavoro fino alla
   Fase 21 + aggiornamento del tool; PR #3, versione 3, unita il 2026-12-04). Ultimo branch:
   `claude/jolly-franklin-rp6zzz` (revisione, seguito, verifica e versione 4 con il modello dei pick `recenti`; PR #4
-  verso `main` aperta il 2026-12-04, da far unire all'utente). Una nuova sessione parte da `main` se la PR e' unita,
+  **unita** in `main`). Una nuova sessione parte da `main` se la PR e' unita,
   altrimenti da quel branch.
 - `main` e' il canale degli aggiornamenti dell'utente: ci si arriva solo con pull request che l'utente unisce
   (spesso da iPhone). Per consigliare l'aggiornamento: alzare `version` in `update.json` (vedi Note tecniche).
@@ -245,6 +245,11 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
   secondo l'utente ottimo ma lento, solo avversari aggro, mancavano creature presto per bloccare; dal turno 5 "un
   treno". Bilancio FRA Premier: 10-9. Idea collegata (proposta Fase 22): numero di creature nel valutatore di mazzo
   (in Fase 20, Premier +0,15 punti per creatura oltre il valutatore, Pick Two -0,16).
+- 2026-12-04, **TRK** (primo evento TRK chiuso a 3 sconfitte: quindi Premier, il Pick Two finisce a 2): **1-3**,
+  risultato inserito a mano dall'utente nello storico. Secondo l'utente: qualche errore di gioco suo, 3 partite su 4
+  giocate per secondo, poche rimozioni, soprattutto contro creature con forza 4 o piu', nessuna creatura volante:
+  ha preso tutti i danni dai volanti. Da guardare col log (`data/drafts/` o `Player.log` ripulito): rimozioni del
+  pool per forza/costituzione del bersaglio, volanti e risposte ai volanti, e se il valutatore le pesa.
 
 ## Installazione dell'utente
 
