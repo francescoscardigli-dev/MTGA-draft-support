@@ -17,3 +17,8 @@ name_aliases: {}
 mechanics: []
 archetypes: []
 synergy_tags_file: TRK.tags.yaml
+# Decadimento dei game data (calibrate TRK, 2026-12-09): senza decadimento l'errore e' minore (RMSE Premier 0,52
+# contro 0,63 con emivita 7; Pick Two 0,74 contro 0,82 con emivita 14). null = nessun decadimento.
+half_life:
+  premier: null
+  pick_two: null
