@@ -95,6 +95,9 @@ class SetConfig:
     synergy_tags_file: str | None = None
     # eccezioni ai parametri di un formato per questo set (es. buste da 13 carte): {formato: {campo: valore}}
     format_overrides: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # emivita del decadimento dei game data per formato (giorni; None = nessun decadimento), al posto di quella
+    # di priors/<formato>.yaml; un formato assente usa quella del prior
+    half_life: dict[str, float | None] = field(default_factory=dict)
 
 
 _ARENA_SOURCES = {"arena_card_database", "seventeenlands", "scryfall"}
@@ -167,7 +170,28 @@ def load_set(code: str, sets_dir: Path = SETS_DIR, formats_dir: Path = FORMATS_D
         archetypes=tuple(d.get("archetypes") or ()),
         synergy_tags_file=d.get("synergy_tags_file"),
         format_overrides=_check_overrides(d.get("format_overrides") or {}, path, formats_dir),
+        half_life=_check_half_life(d.get("half_life") or {}, path, d["formats"]),
     )
+
+
+def _check_half_life(hl: dict, path: Path, formats) -> dict[str, float | None]:
+    out: dict[str, float | None] = {}
+    for f, v in hl.items():
+        if f not in formats:
+            raise ConfigError(f"{path.name}: half_life.{f}: formato non tra quelli del set")
+        if v is not None and (not isinstance(v, (int, float)) or v <= 0):
+            raise ConfigError(f"{path.name}: half_life.{f}: serve un numero di giorni positivo o null")
+        out[f] = None if v is None else float(v)
+    return out
+
+
+def half_life_for(set_code: str, fmt: str, default: float | None) -> float | None:
+    """Emivita da usare per i game data di un set: quella del set se indicata, altrimenti ``default``."""
+    try:
+        cfg = load_set(set_code)
+    except Exception:
+        return default
+    return cfg.half_life[fmt] if fmt in cfg.half_life else default
 
 
 _OVERRIDABLE = {"pod_size", "packs", "pack_size", "picks_per_turn", "pass_directions"}

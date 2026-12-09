@@ -178,8 +178,12 @@ def load_book(con: sqlite3.Connection, set_code: str, fmt: str, *, prior: PriorM
 
     ``skip_days`` (revisione, punto 7): giorni iniziali del set esclusi dai dati di qualita' (game data e draft
     data, anche dei formati in ``pool_with``) e dalle win rate per coppia; ``None`` = opzione del tool
-    (``quality_skip_days``, oggi 0)."""
+    (``quality_skip_days``, oggi 0).
+
+    ``half_life``: se il set indica ``half_life`` per il formato in ``sets/<SET>.yaml``, vale quella."""
     skip_days = quality_skip_days() if skip_days is None else skip_days
+    from ..config import half_life_for
+    half_life = half_life_for(set_code, fmt, half_life)     # eccezione del set (es. TRK: nessun decadimento)
     since, _ = quality_since(con, set_code, fmt, skip_days, as_of, log=log)
     f = Filters(as_of=as_of, half_life=half_life, since=since)
     t = ratings(con, set_code, fmt, f, prior=prior)

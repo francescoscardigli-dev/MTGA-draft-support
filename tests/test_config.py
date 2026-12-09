@@ -71,3 +71,11 @@ def test_duplicate_copies_from_finder_are_ignored(tmp_path):
         shutil.copy(p, tmp_path / p.name)
     shutil.copy(FORMATS_DIR / "pick_two.yaml", tmp_path / "pick_two 2.yaml")
     assert available_formats(tmp_path) == available_formats(FORMATS_DIR)
+
+
+def test_half_life_del_set():
+    from draftbot.config import half_life_for, load_set
+    assert load_set("TRK").half_life == {"premier": None, "pick_two": None}
+    assert half_life_for("TRK", "premier", 7.0) is None       # eccezione del set: nessun decadimento
+    assert half_life_for("FRA", "premier", 7.0) == 7.0        # nessuna eccezione: quella del prior
+    assert half_life_for("ZZZ", "premier", 14.0) == 14.0      # set sconosciuto
