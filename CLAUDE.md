@@ -19,7 +19,7 @@ archivio delle note e storia dei draft dell'utente `docs/storia.md`.
 - `main` e' il canale di aggiornamento dell'utente: solo via PR che l'utente unisce (spesso da iPhone). Per farle
   arrivare: alzare `version` in `update.json` (con `date` e `notes`). Branch di lavoro: quello della sessione.
 
-## Stato (2026-12-09): `main` = versione 5 (PR della versione 6 aperta); aggiornamento 2 -> 3 riuscito su Windows
+## Stato (2026-12-09): `main` = versione 6 (PR unita il 2026-12-09); aggiornamento 2 -> 3 riuscito su Windows
 
 - **Pick**: valore atteso sul mazzo finale proiettato (qualita' bayesiane da GIH WR con prior ATA/ALSA; per TRK,
   ora anche con game data, senza decadimento), wheel, flusso dei colori per colore e coppia, segnali.
@@ -53,7 +53,7 @@ archivio delle note e storia dei draft dell'utente `docs/storia.md`.
    usa tenendo le righe PremierDraft (`Dataset.source_event`, versione 5). **Versione 6** (2026-12-09, decisioni
    dell'utente; dettagli in `docs/trk_coefficienti.md`): TRK senza decadimento (`half_life` in `sets/TRK.yaml`);
    strato di imitazione ristimato con TRK (FRA+EOE+TRK / FRA+OM1+TRK, taglio TRK 2026-11-24); valutatore del
-   mazzo ristimato su FRA+HOB+MSH+TRK. Campione fisso invariato (entro 0,2 punti). Restano: `connections TRK`,
+   mazzo ristimato su FRA+HOB+MSH+TRK. Campione fisso invariato (entro 0,3 punti). Restano: `connections TRK`,
    confronto col bilancio TRK dell'utente (circa 2-6 contro attese 62-67%), splash Pick Two della Fase 19.
 5. Costruttore: tra le "quasi equivalenti" compaiono scambi con delta positivo (ricerca locale non ottimale).
 6. Proposte in attesa: creature presto nel valutatore (l'utente ha perso con UB lento contro aggro); consiglio sul
