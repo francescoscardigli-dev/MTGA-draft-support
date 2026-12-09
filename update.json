@@ -9,6 +9,7 @@
   "notes": [
     "TRK: qualita' delle carte dalle partite senza decadimento (tutte le partite pesano uguale): sui dati TRK l'errore e' minore (Premier 0,52 contro 0,63 punti, Pick Two 0,74 contro 0,82)",
     "strato di imitazione ('scelta dei forti') ristimato anche sui draft TRK: sui set di verifica accordo con i forti invariato (differenze entro 0,2 punti)",
+    "valutatore del mazzo ristimato anche sui mazzi TRK: su set mai visti (EOE, OM1) previsione delle win rate dei mazzi uguale o di pochissimo migliore",
     "Dopo l'aggiornamento: Prepara per TRK (scarica le partite TRK pubblicate il 2026-12-08)",
     "(versione 5) TRK: 17Lands ora pubblica il Premier solo come 'PremierDraftCombined' (Premier + ContenderDraft); il tool lo usa tenendo solo le partite Premier. Senza questo aggiornamento i dati Premier TRK non si aggiornano. Dopo l'aggiornamento: Prepara (o update-data TRK) per scaricare le partite TRK appena pubblicate",
     "(versione 4) modello dei pick stimato sui 20.000 draft piu' recenti invece che quasi solo sui primi giorni del set: in Premier circa +1 punto di accordo con i giocatori forti, Pick Two invariato. Il primo Prepara dopo l'aggiornamento ci mette qualche minuto in piu': ristima il modello (1-3 minuti per set e formato) e ricalcola i segnali dei colori",

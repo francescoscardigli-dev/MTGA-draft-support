@@ -19,10 +19,10 @@ archivio delle note e storia dei draft dell'utente `docs/storia.md`.
 - `main` e' il canale di aggiornamento dell'utente: solo via PR che l'utente unisce (spesso da iPhone). Per farle
   arrivare: alzare `version` in `update.json` (con `date` e `notes`). Branch di lavoro: quello della sessione.
 
-## Stato (2026-12-04): `main` = versione 3, aggiornamento 2 -> 3 riuscito su Windows
+## Stato (2026-12-09): `main` = versione 5 (PR della versione 6 aperta); aggiornamento 2 -> 3 riuscito su Windows
 
 - **Pick**: valore atteso sul mazzo finale proiettato (qualita' bayesiane da GIH WR con prior ATA/ALSA; per TRK,
-  senza game data, dai draft data), wheel, flusso dei colori per colore e coppia, segnali.
+  ora anche con game data, senza decadimento), wheel, flusso dei colori per colore e coppia, segnali.
 - **Strato di imitazione** (ordina le opzioni per "scelta dei forti"): 13 variabili, l'ultima e' il **modello dei
   pick del set** (Fase 22c: preferenza per carta + affinita' con il pool, vettori da 12, numpy, stimato da Prepara su
   max 20.000 draft, `data/affinity/<SET>_<fmt>.npz`; coefficienti `priors/<fmt>_imitation_affinity.yaml`; per
@@ -35,8 +35,8 @@ archivio delle note e storia dei draft dell'utente `docs/storia.md`.
   **Log ripulito di ogni draft salvato da solo** in `data/drafts/`. Aggiornamento con finestra di avanzamento.
 - Spenti per scelta (peggiorano le verifiche): interazione al pick, payoff/enabler e sinergie nel punteggio,
   bonus per pick speculativi, qualita' dalle sole partite dei forti.
-- Numeri di riferimento, campione fisso (top-1 con i forti, Premier / Pick Two): FRA 62,5 / 48,3%, HOB 67,1 / 53,7%,
-  MSH 63,5 / 47,4%, EOE 66,2% (senza modello dei pick: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3).
+- Numeri di riferimento, campione fisso (top-1 con i forti, Premier / Pick Two; versione 6): FRA 62,5 / 48,5%, HOB 67,2 /
+  53,6%, MSH 63,4 / 47,5%, EOE 65,9% (senza modello dei pick: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3).
 - Tempi di Prepara sul PC dell'utente: TRK Pick Two 21 s; FRA Premier circa 3 min (download + 94 s lettura + 64 s
   stima), solo quando 17Lands ripubblica. Per l'utente vanno bene.
 
@@ -50,12 +50,11 @@ archivio delle note e storia dei draft dell'utente `docs/storia.md`.
 3. Pannello compatto con Arena **a schermo intero**: flag anti-occlusione mai provati dal vivo (in finestra va bene).
 4. **TRK game data pubblicati il 2026-12-08** (partite dal 2026-11-10 al 2026-12-05: Premier 194.362, Pick Two
    72.485). Il Premier TRK esiste solo come `PremierDraftCombined` (PremierDraft + ContenderDraft, 3%): il tool lo
-   usa tenendo le righe PremierDraft (`Dataset.source_event`; `update.json` versione 5, PR del 2026-12-09).
-   `calibrate TRK --prior-sets FRA HOB MSH`: prior dai pick contro GIH finale RMSE 1,39 Premier / 1,51 Pick Two
-   punti (corr 0,84 / 0,79); blend a 14 giorni 0,93 / 0,75. Decadimento su TRK: meglio nessuno (Premier 0,52
-   contro 0,63 con emivita 7; Pick Two 0,74 contro 0,82 con 14): non cambiato, da decidere con l'utente.
-   Restano: `connections TRK` (passa ai game data), confronto col bilancio TRK dell'utente (circa 2-6 contro attese
-   62-67%), eventualmente `fit-deck-model`, `fit-imitation`, splash Pick Two della Fase 19.
+   usa tenendo le righe PremierDraft (`Dataset.source_event`, versione 5). **Versione 6** (2026-12-09, decisioni
+   dell'utente; dettagli in `docs/trk_coefficienti.md`): TRK senza decadimento (`half_life` in `sets/TRK.yaml`);
+   strato di imitazione ristimato con TRK (FRA+EOE+TRK / FRA+OM1+TRK, taglio TRK 2026-11-24); valutatore del
+   mazzo ristimato su FRA+HOB+MSH+TRK. Campione fisso invariato (entro 0,2 punti). Restano: `connections TRK`,
+   confronto col bilancio TRK dell'utente (circa 2-6 contro attese 62-67%), splash Pick Two della Fase 19.
 5. Costruttore: tra le "quasi equivalenti" compaiono scambi con delta positivo (ricerca locale non ottimale).
 6. Proposte in attesa: creature presto nel valutatore (l'utente ha perso con UB lento contro aggro); consiglio sul
    mulligan dai game data; database del client Arena su Windows. Idea dell'utente: Contender/Qualifier non sono nei
