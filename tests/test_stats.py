@@ -215,3 +215,43 @@ def test_cached_dataset_detects_republished_file(monkeypatch):
     monkeypatch.setattr(sl, "remote_signature", lambda url: None)
     ing.cached_dataset(ds, log=log.append)
     assert len(downloads) == 2                      # firma non leggibile: decide la data dell'indice
+
+
+def test_combined_dataset_used_and_filtered(monkeypatch):
+    """Solo la voce "PremierDraftCombined" nell'indice (TRK, 2026-12-08): si usa come PremierDraft,
+    tenendo solo le righe PremierDraft, e la copia locale ha il nome del file PremierDraft."""
+    from draftbot import net
+    from draftbot.sources import seventeenlands as sl
+
+    url = "https://example.invalid/game_data_public.XYZ.PremierDraftCombined.csv.gz"
+    index = [{"expansion": "XYZ", "event_type": "PremierDraftCombined", "last_updated": "2026-12-08",
+              "urls": {"game": url}},
+             {"expansion": "ABC", "event_type": "PremierDraft", "last_updated": "2026-10-01",
+              "urls": {"game": "https://example.invalid/a.csv.gz"}},
+             {"expansion": "ABC", "event_type": "PremierDraftCombined", "last_updated": "2026-10-01",
+              "urls": {"game": "https://example.invalid/b.csv.gz"}}]
+    monkeypatch.setattr(net, "get_json", lambda u: index)
+    ds = [d for d in sl.list_datasets() if d.event_type == "PremierDraft"]
+    assert [(d.expansion, d.url) for d in ds] == [("ABC", "https://example.invalid/a.csv.gz"), ("XYZ", url)]
+    xyz = ds[1]
+    assert xyz.filtered and xyz.local_name == "game_data_public.XYZ.PremierDraft.csv.gz"
+
+    df = pd.DataFrame({"expansion": ["XYZ"] * 3, "event_type": ["PremierDraft", "ContenderDraft", "PremierDraft"],
+                       "won": ["True", "False", "False"], "deck_A, B": ["1", "0", "2"]})
+
+    def fake_download(u, dest):
+        _write_gz(dest, df)
+        return dest
+
+    monkeypatch.setattr(sl, "download", fake_download)
+    monkeypatch.setattr(sl, "remote_signature", lambda u: {"last_modified": "x", "content_length": "1"})
+    log = []
+    path = ing.cached_dataset(xyz, log=log.append)
+    assert path.name == "game_data_public.XYZ.PremierDraft.csv.gz"
+    assert not (path.parent / "game_data_public.XYZ.PremierDraftCombined.csv.gz").exists()
+    out = pd.read_csv(path, dtype=str)
+    assert list(out["event_type"]) == ["PremierDraft", "PremierDraft"]
+    assert list(out["deck_A, B"]) == ["1", "2"] and list(out["won"]) == ["True", "False"]
+    assert any("2 su 3" in m for m in log)
+    ing.cached_dataset(xyz, log=log.append)
+    assert any(m.startswith("  cache:") for m in log)
