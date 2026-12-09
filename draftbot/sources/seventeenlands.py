@@ -34,14 +34,60 @@ class Dataset:
     kind: str  # draft | game | replay
     url: str
     last_updated: str
+    # se diverso da event_type: il file e' quello di questo evento "combinato" e va filtrato su event_type
+    source_event: str = ""
+
+    @property
+    def filtered(self) -> bool:
+        return bool(self.source_event) and self.source_event != self.event_type
+
+    @property
+    def local_name(self) -> str:
+        """Nome della copia locale: quello del file dell'evento, anche quando viene da un file combinato."""
+        name = self.url.rsplit("/", 1)[-1]
+        return name.replace(f".{self.source_event}.", f".{self.event_type}.") if self.filtered else name
+
+
+COMBINED_SUFFIX = "Combined"
 
 
 def list_datasets() -> list[Dataset]:
+    """Dataset dell'indice pubblico.
+
+    Da TRK (2026-12-08) 17Lands pubblica il Premier solo come ``PremierDraftCombined`` (righe con
+    ``event_type`` PremierDraft e ContenderDraft). Se per un set c'e' solo la voce combinata, si espone
+    anche come ``PremierDraft``, da filtrare sulle righe di quell'evento (``Dataset.filtered``).
+    """
     out = []
     for e in net.get_json(INDEX_URL):
         for kind, url in (e.get("urls") or {}).items():
             out.append(Dataset(e["expansion"], e["event_type"], kind, url, e.get("last_updated", "")))
+    have = {(d.expansion.upper(), d.event_type, d.kind) for d in out}
+    for d in list(out):
+        base = d.event_type[:-len(COMBINED_SUFFIX)]
+        if d.event_type.endswith(COMBINED_SUFFIX) and base and (d.expansion.upper(), base, d.kind) not in have:
+            out.append(Dataset(d.expansion, base, d.kind, d.url, d.last_updated, source_event=d.event_type))
     return out
+
+
+def filter_event(src: Path, dest: Path, event_type: str, chunksize: int = 20000) -> tuple[int, int]:
+    """Copia in ``dest`` (gzip) solo le righe di ``src`` con quell'``event_type``; restituisce (tenute, lette).
+
+    I valori restano come nel file originale (letti come testo).
+    """
+    import pandas as pd
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    kept = total = 0
+    with gzip.open(tmp, "wt", newline="", encoding="utf-8") as g:
+        first = True
+        for ch in pd.read_csv(src, chunksize=chunksize, dtype=str, keep_default_na=False):
+            total += len(ch)
+            ch = ch[ch["event_type"] == event_type]
+            kept += len(ch)
+            ch.to_csv(g, index=False, header=first)
+            first = False
+    tmp.replace(dest)
+    return kept, total
 
 
 def download(url: str, dest: Path) -> Path:
@@ -89,8 +135,11 @@ def card_names_from_header(header: list[str], kind: str = "draft") -> list[str]:
 
 
 def dataset_meta(ds: Dataset) -> dict[str, Any]:
-    return {"expansion": ds.expansion, "event_type": ds.event_type, "kind": ds.kind,
+    meta = {"expansion": ds.expansion, "event_type": ds.event_type, "kind": ds.kind,
             "url": ds.url, "last_updated": ds.last_updated}
+    if ds.filtered:
+        meta["source_event"] = ds.source_event
+    return meta
 
 
 def remote_first_pack_size(url: str, max_rows: int = 3000) -> int | None:

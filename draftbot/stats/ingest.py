@@ -85,12 +85,12 @@ def cached_dataset(ds: seventeenlands.Dataset, *, force: bool = False, log: Call
     scaricata senza firma (versioni precedenti del tool) si riscarica una volta.
     """
     d = raw_dir("17lands")
-    path = d / ds.url.rsplit("/", 1)[-1]
+    path = d / ds.local_name
     meta = path.with_suffix(path.suffix + ".json")
     remote = seventeenlands.remote_signature(ds.url)
     if not force and path.exists() and meta.exists():
         old = json.loads(meta.read_text())
-        same_index = old.get("last_updated") == ds.last_updated
+        same_index = old.get("last_updated") == ds.last_updated and old.get("url", ds.url) == ds.url
         same_file = remote is None or old.get("remote") == remote
         if same_index and same_file:
             log(f"  cache: {path.name} (aggiornato da 17Lands il {ds.last_updated[:10]})")
@@ -98,8 +98,16 @@ def cached_dataset(ds: seventeenlands.Dataset, *, force: bool = False, log: Call
         if same_index:
             log(f"  {path.name}: file ripubblicato da 17Lands ({remote.get('last_modified') or 'nuova versione'})")
     log(f"  download: {ds.url}")
-    seventeenlands.download(ds.url, path)
     info = seventeenlands.dataset_meta(ds)
+    if ds.filtered:
+        full = d / ds.url.rsplit("/", 1)[-1]
+        seventeenlands.download(ds.url, full)
+        kept, total = seventeenlands.filter_event(full, path, ds.event_type)
+        full.unlink()
+        log(f"  {ds.source_event}: tenute le righe {ds.event_type}, {kept} su {total}")
+        info.update(rows_kept=kept, rows_total=total)
+    else:
+        seventeenlands.download(ds.url, path)
     if remote is not None:
         info["remote"] = remote
     meta.write_text(json.dumps(info))

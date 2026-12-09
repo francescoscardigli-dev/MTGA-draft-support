@@ -201,8 +201,13 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
      Annotare l'esito nella guida (`docs/guida.md`, sezione 3, "Pannello compatto").
    - primo uso su Windows in assoluto: il percorso del log (`arenalog/paths.py`, USERPROFILE) e l'avvio con
      `Avvia draft.bat` non sono mai stati provati dal vivo; se qualcosa non va, partire da li'.
-7. **TRK game data:** quando 17Lands li pubblica: `update-data TRK`, `connections TRK` (passa ai game data),
-   ricontrollare calibrazione; eventualmente `fit-deck-model`, `fit-imitation`.
+7. **TRK game data: pubblicati il 2026-12-08** (dati dal 2026-11-10 al 2026-12-05; Premier 194.362 partite, Pick Two
+   72.485). Il Premier TRK c'e' solo come `PremierDraftCombined` (PremierDraft + ContenderDraft, 3%): il tool lo usa
+   filtrando le righe PremierDraft (`Dataset.source_event`, versione 5 di `update.json`). `calibrate TRK` (prior FRA HOB
+   MSH): prior dai pick contro GIH finale RMSE 1,39 Premier / 1,51 Pick Two (corr 0,84 / 0,79); blend a 14 giorni
+   0,93 / 0,75. Decadimento: su TRK meglio nessuno (Premier 0,52 contro 0,63 con emivita 7; Pick Two 0,74 contro 0,82
+   con 14): non cambiato, da decidere con l'utente. Restano: `connections TRK` (passa ai game data), eventualmente
+   `fit-deck-model`, `fit-imitation`, e la verifica della Fase 19 (splash Pick Two).
 8. Payoff/enabler con peso ridotto o solo nel costruttore (Fase 11, punto aperto da tempo).
 9. Database del client Arena (`update-cards --arena-db`): non trovato su macOS con Arena da Steam.
 10. ~~Splash~~: verificato in Fase 19, il costruttore e' corretto.

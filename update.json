@@ -1,18 +1,19 @@
 {
-  "version": 4,
-  "date": "2026-12-04",
+  "version": 5,
+  "date": "2026-12-09",
   "channel": {
     "owner": "francescoscardigli-dev",
     "repo": "mtga-draft-support",
     "branch": "main"
   },
   "notes": [
-    "modello dei pick stimato sui 20.000 draft piu' recenti invece che quasi solo sui primi giorni del set: in Premier circa +1 punto di accordo con i giocatori forti, Pick Two invariato. Il primo Prepara dopo l'aggiornamento ci mette qualche minuto in piu': ristima il modello (1-3 minuti per set e formato) e ricalcola i segnali dei colori",
-    "colonna 'Torna' corretta: era calcolata sulla busta prima del pick e risultava gonfiata (FRA: 42% mostrato contro 33% reale)",
-    "costruttore: prova anche le seconde copie di una carta gia' nel mazzo (prima alcune build migliori comparivano solo tra le alternative)",
-    "segnali dei colori ricalcolati quando cambiano i dati 17Lands o le qualita' delle carte (prima restavano quelli del primo calcolo)",
-    "log salvati in data/drafts: ogni file contiene solo il suo draft; lo storico ritenta il salvataggio dopo un errore e con poche partite mostra un intervallo vero (non piu' '0% (±0%)')",
-    "aggiornamento piu' sicuro: se si interrompe a meta' torna la versione di prima; i file tolti dal tool vengono spostati in data/updates",
-    "pagina e pannello si rimettono in pari da soli dopo un riavvio del server; i mazzi del draft precedente spariscono al primo pick di un draft nuovo"
+    "TRK: 17Lands ora pubblica il Premier solo come 'PremierDraftCombined' (Premier + ContenderDraft); il tool lo usa tenendo solo le partite Premier. Senza questo aggiornamento i dati Premier TRK non si aggiornano. Dopo l'aggiornamento: Prepara (o update-data TRK) per scaricare le partite TRK appena pubblicate",
+    "(versione 4) modello dei pick stimato sui 20.000 draft piu' recenti invece che quasi solo sui primi giorni del set: in Premier circa +1 punto di accordo con i giocatori forti, Pick Two invariato. Il primo Prepara dopo l'aggiornamento ci mette qualche minuto in piu': ristima il modello (1-3 minuti per set e formato) e ricalcola i segnali dei colori",
+    "(versione 4) colonna 'Torna' corretta: era calcolata sulla busta prima del pick e risultava gonfiata (FRA: 42% mostrato contro 33% reale)",
+    "(versione 4) costruttore: prova anche le seconde copie di una carta gia' nel mazzo (prima alcune build migliori comparivano solo tra le alternative)",
+    "(versione 4) segnali dei colori ricalcolati quando cambiano i dati 17Lands o le qualita' delle carte (prima restavano quelli del primo calcolo)",
+    "(versione 4) log salvati in data/drafts: ogni file contiene solo il suo draft; lo storico ritenta il salvataggio dopo un errore e con poche partite mostra un intervallo vero (non piu' '0% (±0%)')",
+    "(versione 4) aggiornamento piu' sicuro: se si interrompe a meta' torna la versione di prima; i file tolti dal tool vengono spostati in data/updates",
+    "(versione 4) pagina e pannello si rimettono in pari da soli dopo un riavvio del server; i mazzi del draft precedente spariscono al primo pick di un draft nuovo"
   ]
 }
