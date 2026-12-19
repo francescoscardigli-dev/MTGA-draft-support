@@ -79,3 +79,15 @@ def test_half_life_del_set():
     assert half_life_for("TRK", "premier", 7.0) is None       # eccezione del set: nessun decadimento
     assert half_life_for("FRA", "premier", 7.0) == 7.0        # nessuna eccezione: quella del prior
     assert half_life_for("ZZZ", "premier", 14.0) == 14.0      # set sconosciuto
+
+
+def test_stats_usa_l_emivita_del_set():
+    # stats deve usare la stessa emivita del motore: TRK nessun decadimento anche se il prior ne indica una
+    from types import SimpleNamespace
+    from draftbot.statscli import stats_half_life
+    prior = SimpleNamespace(half_life=7.0)
+    assert stats_half_life("TRK", "premier", None, prior) is None
+    assert stats_half_life("FRA", "premier", None, prior) == 7.0
+    assert stats_half_life("TRK", "premier", 10.0, prior) == 10.0   # --half-life esplicito vince
+    assert stats_half_life("FRA", "premier", 0.0, prior) is None    # 0 = nessuno
+    assert stats_half_life("FRA", "premier", None, None) is None

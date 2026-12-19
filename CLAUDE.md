@@ -42,7 +42,8 @@ archivio delle note e storia dei draft dell'utente `docs/storia.md`.
 
 ## Da fare quando riprendiamo (in ordine)
 
-1. Chiedere all'utente il log del prossimo draft: ora e' in `data\drafts\<data>_<SET>_<fmt>_<id>.log` (gia'
+1. Draft TRK Premier del 2026-12-19 rivisto (`docs/storia.md`): chiedere il risultato e se ha giocato La'An al
+   posto di Death Is Irrelevant. Poi chiedere all'utente il log del prossimo draft: ora e' in `data\drafts\<data>_<SET>_<fmt>_<id>.log` (gia'
    ripulito). Revisione con `review --log`; contare nei pick divergenti quante volte ha seguito arancio/blu; sue
    impressioni sui colori e sulla riga "dai pick dei giocatori" (nel pannello compatto c'e', puo' essere lunga).
 2. **Da verificare su log reale**: che Arena riscriva il corso con vittorie/sconfitte dopo le partite (anche giocate
@@ -85,7 +86,7 @@ archivio delle note e storia dei draft dell'utente `docs/storia.md`.
 
 ```bash
 pip install -e .[dev,ui]
-python -m pytest                                   # 184 test
+python -m pytest                                   # 205 test
 python -m draftbot add-set TRK && python -m draftbot update-data TRK
 python -m draftbot ui                              # oppure recommend / review --log FILE / history
 python -m draftbot fit-affinity TRK --format pick_two [--force]

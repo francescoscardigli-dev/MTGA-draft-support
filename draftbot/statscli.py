@@ -30,7 +30,8 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     st.add_argument("--tier", action="append", choices=["low", "mid", "high"], help="fascia dei giocatori")
     st.add_argument("--as-of", help="solo dati fino a questo giorno (AAAA-MM-GG)")
     st.add_argument("--half-life", type=float,
-                    help="decadimento temporale in giorni (default: quello del prior; 0 = nessuno)")
+                    help="decadimento temporale in giorni (default: quello del set in sets/<SET>.yaml, "
+                         "altrimenti quello del prior; 0 = nessuno)")
     st.add_argument("--sort", choices=sorted(SORTS), default="bayes")
     st.add_argument("--asc", action="store_true", help="ordine crescente")
     st.add_argument("--name", help="filtra per nome")
@@ -56,6 +57,15 @@ def _pct(x: float) -> str:
 
 def _num(x: float, w: int = 5) -> str:
     return " " * (w - 1) + "-" if x != x else f"{x:{w}.2f}"
+
+
+def stats_half_life(set_code: str, fmt: str, requested: float | None, prior) -> float | None:
+    """Emivita per ``stats``: quella chiesta con --half-life (0 = nessuna); altrimenti la stessa del motore
+    (``load_book``): l'eccezione del set in ``sets/<SET>.yaml`` se c'e', se no quella del prior."""
+    if requested is not None:
+        return requested or None
+    from .config import half_life_for
+    return half_life_for(set_code, fmt, prior.half_life if prior else None)
 
 
 def run(args: argparse.Namespace) -> int:
@@ -113,7 +123,7 @@ def run(args: argparse.Namespace) -> int:
     # stats
     cfg = load_set(args.code)
     prior = None if args.no_prior else load_prior(args.fmt)
-    hl = args.half_life if args.half_life is not None else (prior.half_life if prior else None)
+    hl = stats_half_life(cfg.code, args.fmt, args.half_life, prior)
     f = Filters(colors=args.colors, tiers=tuple(args.tier) if args.tier else None, as_of=args.as_of,
                 half_life=hl or None)
     t = ratings(con, cfg.code, args.fmt, f, prior=prior)

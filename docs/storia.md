@@ -215,6 +215,15 @@ MSH 63,5% / 47,4%, EOE 66,2% (senza: 58,7 / 44,1, 63,0 / 47,5, 59,7 / 43,6, 64,3
   secondo l'utente ottimo ma lento, solo avversari aggro, mancavano creature presto per bloccare; dal turno 5 "un
   treno". Bilancio FRA Premier: 10-9. Idea collegata (proposta Fase 22): numero di creature nel valutatore di mazzo
   (in Fase 20, Premier +0,15 punti per creatura oltre il valutatore, Pick Two -0,16).
+- 2026-12-19, **TRK Premier** (primo Premier TRK, dati 17Lands dell'8/12, versione 6): 86% top-1, 93% top-3,
+  0,03 punti persi (divergenze P2p8 Brazen Bluff, P2p10 Stray from History). Build BR 60,6%, 17 creature; curva
+  1:4, 2:6, 3:4, 4:2, 5:6, 8:1 (Death Is Irrelevant), CMC medio 3,22. L'utente: "curva un po' alta?". Confronto
+  sui mazzi TRK Premier (193.283 partite): media 4,1 carte a 5+, CMC 3,04; win rate per numero di carte a 5+
+  quasi piatta (7: 56,2% +-0,9; 4: 55,4% +-0,5; forti 65-66% ovunque). Scambi valutati dal costruttore: Death Is
+  Irrelevant -> La'An -0,20 punti, -> Burnham -0,22; Silicate Surveyor -> La'An -0,10; entrambi -0,33. Consigliato
+  (a scelta, nel rumore) Death Is Irrelevant -> La'An: nei mazzi BR 44,6% su 130 partite (stima 55,9 +-2,3)
+  contro 57,7%. Log senza partite (corso in CreateMatch): risultato da chiedere. Corretto: `stats` ignorava
+  `half_life` del set (mostrava emivita 7 su TRK).
 
 ## Installazione dell'utente
 
