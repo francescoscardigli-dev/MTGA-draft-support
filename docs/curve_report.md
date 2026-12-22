@@ -84,3 +84,33 @@ a due perde quindi circa 1,5 punti rispetto a uno con 6. Il termine "nessuna car
 Da chiedere all'utente: la lista del mazzo RB, per vedere quanti drop a due aveva.
 
 Dati: 17Lands (https://www.17lands.com), licenza CC BY 4.0.
+
+---
+
+# Aggiornamento 2026-12-22: TRK (curva troppo alta secondo l'utente)
+
+Richiesta dell'utente: la selezione dei mazzi e' buona ma la curva e' troppo alta. Nei primi turni subisce molti
+danni, perche' a volte non ha carte da 1 o 2 mana da giocare.
+
+Dati: game data TRK. Premier: 45.332 mazzi, 194.362 partite. Pick Two: 23.900 mazzi, 72.485 partite. Il metodo
+e' quello del paragrafo 1: win rate al netto di qualita', archetipo, giocatore, terre, splash e fixing.
+Valori in punti, con intervallo al 95%.
+
+**Creature di costo <= 2 (TRK Premier):** <=2: -1,50 +-0,97; 3: -0,58 +-0,71; 4: -0,20 +-0,55; 5: +0,06 +-0,50;
+6: +0,22 +-0,54; 7: +0,60 +-0,68; >=8: +0,55 +-0,70. In regressione: **+0,26 +-0,06 per creatura economica**.
+Nella stessa regressione: carte a costo >= 5 **-0,28 +-0,06 l'una**; magie di costo 2 non creature circa -0,12.
+In Pick Two TRK la direzione e' la stessa ma piu' debole: costo >= 5 -0,19 +-0,12, creature <= 2 +0,10 +-0,13.
+
+**TRK e' l'opposto di FRA:** in FRA le carte costose rendevano di piu'. Il valutatore attuale e' stimato su
+FRA+HOB+MSH+TRK insieme e da' **+0,15** punti per carta a costo >= 5. Stimato solo su TRK da' **-0,27** in Premier
+(Pick Two: da +0,17 a -0,17).
+
+Effetto sul pool del draft del 2026-12-19:
+- valutatore comune: BR con 7 carte a costo >= 5 (3 Silicate Surveyor);
+- valutatore solo TRK: BR con 4 carte a costo >= 5. Escono i 3 Silicate Surveyor ed entrano Relentless Drednok,
+  Captain Michael Burnham, Class-F Shuttlecraft e La'An. Le creature a 1-2 mana passano da 7 a 8.
+
+Proposta (da approvare): un valutatore del mazzo **per set** quando il set ha abbastanza game data (TRK sì), e
+quello comune altrimenti. Va verificato senza dati futuri su TRK: stima fino al 2026-11-24, poi previsione e
+build-check sui draft successivi. Nessun cambiamento per FRA, che continua a usare il valutatore comune.
+Facoltativo: aggiungere la variabile "creature di costo <= 2".
