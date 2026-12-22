@@ -152,3 +152,29 @@ def test_distinct_builds_count_copies():
     b2 = NS(spells=[a, b, b])
     b3 = NS(spells=[b, a, a])
     assert distinct_builds([b1, b2, b3]) == [b1, b2]
+
+
+def test_valutatore_per_set(tmp_path, monkeypatch):
+    # priors/<fmt>_deck_<SET>.yaml: dal set solo i coefficienti; profilo e archetipi restano del modello comune
+    from draftbot.engine import deckmodel as dm
+    monkeypatch.setattr(dm, "PRIORS_DIR", tmp_path)
+    common = dm.DeckModel(format="premier", intercept=0.5, coef={"n_ge5": 0.0015, "mean_q": 1.7}, control_coef=0.9,
+                          profile=[0.05, 0.03], playable_share=0.5, train_sets=["AAA", "BBB"], n_decks=10,
+                          as_of=None, fitted_at="2026-12-01", lambdas=[1.0, 2.0], lambda_set="AAA")
+    common.save(tmp_path / "premier_deck.yaml")
+    own = dm.DeckModel(format="premier", intercept=0.4, coef={"n_ge5": -0.0027, "mean_q": 1.6}, control_coef=0.8,
+                       profile=[9.0], playable_share=0.9, train_sets=["BBB"], n_decks=4, as_of=None,
+                       fitted_at="2026-12-22", lambdas=[7.0], lambda_set="BBB")
+    p = own.save(dm.set_deck_model_path("premier", "BBB"))
+    with p.open("a", encoding="utf-8") as fh:
+        fh.write("set_weight: 1.0\n")
+    m = dm.load_deck_model("premier", set_code="BBB")
+    assert m.coef["n_ge5"] == -0.0027 and m.intercept == 0.4 and m.control_coef == 0.8 and m.train_sets == ["BBB"]
+    # peso di default (0,5): media dei coefficienti
+    own.save(dm.set_deck_model_path("premier", "BBB"))
+    m = dm.load_deck_model("premier", set_code="BBB")
+    assert abs(m.coef["n_ge5"] - (-0.0027 + 0.0015) / 2) < 1e-12 and abs(m.intercept - 0.45) < 1e-12
+    assert m.profile == [0.05, 0.03] and m.lambdas == [1.0, 2.0] and m.playable_share == 0.5
+    # set senza valutatore proprio, o nessun set: modello comune
+    assert dm.load_deck_model("premier", set_code="AAA").coef["n_ge5"] == 0.0015
+    assert dm.load_deck_model("premier").coef["n_ge5"] == 0.0015

@@ -97,11 +97,40 @@ def _plain(x):
     return x
 
 
-def load_deck_model(fmt: str, path: Path | None = None) -> DeckModel | None:
+def set_deck_model_path(fmt: str, set_code: str) -> Path:
+    """Valutatore del mazzo stimato sui soli game data di un set (``fit-deck-model --for-set``)."""
+    return PRIORS_DIR / f"{fmt}_deck_{set_code}.yaml"
+
+
+# Dal valutatore del set si prendono solo i coefficienti (il punteggio del mazzo); profilo, archetipi e
+# spareggio restano quelli del modello comune, che sono stati verificati con lo strato di imitazione.
+# I coefficienti sono una media pesata: ``set_weight`` * quelli del set + (1 - ``set_weight``) * quelli comuni.
+# Con il solo set (peso 1) il costruttore TRK correggeva troppo la curva (2,7 carte a costo >= 5 contro 4,2 dei
+# giocatori forti); con 0,5 si avvicina ai forti e prevede meglio del comune (docs/curve_report.md).
+SET_MODEL_FIELDS = ("train_sets", "n_decks", "as_of", "fitted_at", "notes")
+SET_WEIGHT_DEFAULT = 0.5
+
+
+def load_deck_model(fmt: str, path: Path | None = None, set_code: str | None = None) -> DeckModel | None:
+    """Modello del mazzo del formato. Con ``set_code``: se esiste ``priors/<fmt>_deck_<SET>.yaml`` i coefficienti
+    del valutatore vengono da li' (i coefficienti della curva cambiano da set a set: docs/curve_report.md)."""
     path = path or PRIORS_DIR / f"{fmt}_deck.yaml"
     if not path.is_file():
         return None
-    return DeckModel(**yaml.safe_load(path.read_text(encoding="utf-8")))
+    model = DeckModel(**yaml.safe_load(path.read_text(encoding="utf-8")))
+    sp = set_deck_model_path(fmt, set_code) if set_code else None
+    if sp is not None and sp.is_file():
+        own = yaml.safe_load(sp.read_text(encoding="utf-8"))
+        w = float(own.get("set_weight", SET_WEIGHT_DEFAULT))
+        model.coef = {k: w * own["coef"].get(k, 0.0) + (1 - w) * model.coef.get(k, 0.0)
+                      for k in set(model.coef) | set(own["coef"])}
+        model.intercept = w * own["intercept"] + (1 - w) * model.intercept
+        model.control_coef = w * own["control_coef"] + (1 - w) * model.control_coef
+        for k in SET_MODEL_FIELDS:
+            if k in own:
+                setattr(model, k, own[k])
+        model.notes = list(model.notes) + [f"coefficienti: {w:g} x valutatore del set + {1 - w:g} x comune"]
+    return model
 
 
 # --------------------------------------------------------------------------- caratteristiche

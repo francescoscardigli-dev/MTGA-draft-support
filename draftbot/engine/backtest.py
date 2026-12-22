@@ -425,7 +425,8 @@ class BacktestResult:
 def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], *,
         n_drafts: int = 300, n_fit_drafts: int = 1500, synergy: bool = True, connections: bool = False,
         draftfit: bool = False, quality_pool: bool = False,
-        interaction: bool = False, copies: float | None = None, skip_days: int = 0, log=print) -> BacktestResult:
+        interaction: bool = False, copies: float | None = None, skip_days: int = 0, log=print,
+        deck_model_sets: list[str] = ()) -> BacktestResult:
     from datetime import date, timedelta
 
     from ..stats.calibrate import estimate_drift
@@ -458,8 +459,9 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
         since_q, info = quality_since(con, set_code, fmt, skip_days, cutoff)
         log(f"qualita' delle carte senza i primi {skip_days} giorni del set (inizio {info.get('start_day')}): "
             + (f"dati dal {since_q}" if since_q else "non applicato, dati insufficienti"))
-    model = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
-    log(f"modello del mazzo: {model.n_decks} mazzi fino al {cutoff}")
+    from .buildcheck import extra_books
+    model = fit_deck_model(con, {set_code: book, **extra_books(con, deck_model_sets, fmt, prior)}, fmt, as_of=cutoff)
+    log(f"modello del mazzo: {model.n_decks} mazzi fino al {cutoff} ({'+'.join(model.train_sets)})")
     projector = Projector(book, model, fmt_cfg)
     if copies:
         projector.copies = {"legend": copies}

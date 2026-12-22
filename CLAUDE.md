@@ -56,11 +56,14 @@ archivio delle note e storia dei draft dell'utente `docs/storia.md`.
    strato di imitazione ristimato con TRK (FRA+EOE+TRK / FRA+OM1+TRK, taglio TRK 2026-11-24); valutatore del
    mazzo ristimato su FRA+HOB+MSH+TRK. Campione fisso invariato (entro 0,2 punti). Restano: `connections TRK`,
    confronto col bilancio TRK dell'utente (circa 2-6 contro attese 62-67%), splash Pick Two della Fase 19.
-5. Costruttore: tra le "quasi equivalenti" compaiono scambi con delta positivo (ricerca locale non ottimale).
-6. Proposte in attesa: creature presto nel valutatore (l'utente ha perso con UB lento contro aggro); consiglio sul
+5. **Valutatore del mazzo per set** (2026-12-22, branch della sessione, non ancora su `main`): `priors/premier_deck_TRK.yaml`,
+   coefficienti = 0,5 TRK + 0,5 comune (`set_weight`); verifiche in `docs/curve_report.md` (curva TRK troppo alta
+   segnalata dall'utente). Da fare: backtest dei pick TRK; decidere Pick Two (gli splash calano); poi versione 7.
+6. Costruttore: tra le "quasi equivalenti" compaiono scambi con delta positivo (ricerca locale non ottimale).
+7. Proposte in attesa: creature presto nel valutatore (l'utente ha perso con UB lento contro aggro); consiglio sul
    mulligan dai game data; database del client Arena su Windows. Idea dell'utente: Contender/Qualifier non sono nei
    dati pubblici; il Traditional Draft (Bo3) si', come aggiunta ai pick (da misurare, non per le qualita').
-7. Minori: payoff/enabler solo nel costruttore; tag dei temi (cimitero, token); rarita' delle carte ospiti.
+8. Minori: payoff/enabler solo nel costruttore; tag dei temi (cimitero, token); rarita' delle carte ospiti.
 
 ## Utente
 

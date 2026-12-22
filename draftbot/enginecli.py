@@ -21,6 +21,11 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     fd.add_argument("--format", dest="fmt", default="premier")
     fd.add_argument("--sets", nargs="+", required=True, help="set con game data")
     fd.add_argument("--lambda-set", help="set dei cui draft stimare lambda (default: il primo)")
+    fd.add_argument("--for-set", action="store_true",
+                    help="valutatore del solo set indicato in --sets: scrive priors/<formato>_deck_<SET>.yaml "
+                         "(solo i coefficienti; archetipi e profilo restano quelli del modello comune)")
+    fd.add_argument("--set-weight", type=float, default=0.5,
+                    help="con --for-set: peso del set nella media con il valutatore comune (default 0,5)")
     fd.add_argument("--drafts", type=int, default=1500, help="draft per stimare lambda")
 
     rc = sub.add_parser("recommend", help="suggerisce il pick: da Player.log o da elenchi di carte")
@@ -45,6 +50,8 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bc.add_argument("code")
     bc.add_argument("--format", dest="fmt", default="premier")
     bc.add_argument("--cutoff", required=True)
+    bc.add_argument("--deck-model-sets", nargs="*", default=[],
+                    help="altri set da unire al valutatore del mazzo (confronto con il modello comune)")
     bc.add_argument("--prior-sets", nargs="+", required=True)
     bc.add_argument("--drafts", type=int, default=300)
     bc.add_argument("--connections", choices=["coppia", "payoff", "entrambe"],
@@ -141,6 +148,8 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bt.add_argument("code")
     bt.add_argument("--format", dest="fmt", default="premier")
     bt.add_argument("--cutoff", required=True, help="ultimo giorno dei dati usati per stimare (AAAA-MM-GG)")
+    bt.add_argument("--deck-model-sets", nargs="*", default=[],
+                    help="altri set da unire al valutatore del mazzo (confronto con il modello comune)")
     bt.add_argument("--prior-sets", nargs="+", required=True)
     bt.add_argument("--drafts", type=int, default=300, help="draft di verifica")
     bt.add_argument("--fit-drafts", type=int, default=1500, help="draft per stimare lambda")
@@ -165,7 +174,7 @@ CONNECTIONS_DEFAULT = True   # Fase 11: qualita' per coppia nel punteggio; payof
 
 def _projector(con, code: str, fmt: str, synergy: bool = False, connections: bool | None = None) -> Projector:
     prior = load_prior(fmt)
-    model = load_deck_model(fmt)
+    model = load_deck_model(fmt, set_code=code)
     if model is None:
         raise SystemExit(f"Modello del mazzo assente: esegui python -m draftbot fit-deck-model --format {fmt} --sets ...")
     pool_with = [(f2, load_prior(f2)) for f2 in format_for(fmt, code).quality_also_from
@@ -238,6 +247,18 @@ def run(args: argparse.Namespace) -> int:
         books = {s: load_book(con, s, args.fmt, prior=prior, half_life=prior.half_life if prior else None)
                  for s in sets}
         model = fit_deck_model(con, books, args.fmt)
+        if args.for_set:
+            from .engine.deckmodel import set_deck_model_path
+            if len(sets) != 1:
+                raise SystemExit("--for-set: indicare un solo set in --sets")
+            path = model.save(set_deck_model_path(args.fmt, sets[0]))
+            with path.open("a", encoding="utf-8") as fh:   # peso del set nella media con il valutatore comune
+                fh.write(f"set_weight: {args.set_weight}\n")
+            print(f"Valutatore del mazzo {args.fmt} del solo {sets[0]} ({model.n_decks} mazzi). Coefficienti:")
+            for k, v in model.coef.items():
+                print(f"  {k:<16} {v * 100:+.2f} punti per unita'")
+            print(f"Scritto: {path}")
+            return 0
         lset = load_set(args.lambda_set).code if args.lambda_set else sets[0]
         proj = Projector(books[lset], model, format_for(args.fmt, lset))
         drafts = read_drafts(lset, args.fmt, max_drafts=args.drafts, seed=1)
@@ -264,7 +285,8 @@ def run(args: argparse.Namespace) -> int:
         r = bt.run(con, code, args.fmt, args.cutoff, [load_set(s).code for s in args.prior_sets],
                    n_drafts=args.drafts, n_fit_drafts=args.fit_drafts, connections=args.connections,
                    interaction=args.interaction, draftfit=args.draftfit,
-                   quality_pool=args.quality_pool, copies=args.copies, skip_days=args.skip_days)
+                   quality_pool=args.quality_pool, copies=args.copies, skip_days=args.skip_days,
+                   deck_model_sets=[load_set(s).code for s in args.deck_model_sets])
         text = bt.format_result(r)
         if args.csv:
             bt.write_per_draft(args.csv, r)
@@ -440,7 +462,8 @@ def run(args: argparse.Namespace) -> int:
         from .engine import buildcheck as bc
         code = load_set(args.code).code
         c = bc.run(con, code, args.fmt, args.cutoff, [load_set(x).code for x in args.prior_sets], args.drafts,
-                   connections=args.connections or "", splash_all=True if args.splash_all else None)
+                   connections=args.connections or "", splash_all=True if args.splash_all else None,
+                   deck_model_sets=[load_set(s).code for s in args.deck_model_sets])
         text = bc.format_check(code, args.fmt, args.cutoff, c)
         if args.csv and c.per_draft is not None:
             c.per_draft.to_csv(args.csv, index=False)

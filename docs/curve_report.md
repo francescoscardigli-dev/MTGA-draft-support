@@ -114,3 +114,58 @@ Proposta (da approvare): un valutatore del mazzo **per set** quando il set ha ab
 quello comune altrimenti. Va verificato senza dati futuri su TRK: stima fino al 2026-11-24, poi previsione e
 build-check sui draft successivi. Nessun cambiamento per FRA, che continua a usare il valutatore comune.
 Facoltativo: aggiungere la variabile "creature di costo <= 2".
+
+## Valutatore del mazzo per set: verifiche (2026-12-22)
+
+Su richiesta dell'utente ("procedi col valutatore per set"). Tutti i modelli sono stimati con i dati TRK fino al
+2026-11-24 e verificati sui mazzi e draft successivi. Il "comune" e' stimato su FRA+HOB+MSH+TRK fino al taglio.
+Varianti: solo TRK; "curva" (comune, con i soli coefficienti n_le2, n_ge5, short2 presi da TRK); "media"
+(meta' TRK e meta' comune, per tutti i coefficienti).
+
+**Previsione della win rate dei mazzi** (Brier per partita, differenza dal comune x 1e-5, IC 95%; negativo =
+meglio):
+
+| | Premier (13.010 mazzi) | Pick Two (8.498 mazzi) |
+|---|---|---|
+| solo TRK | -7,4 [-14,4; -0,1] | 0,0 [-13,6; +12,9] |
+| media | **-6,1 [-9,6; -2,3]** | -3,8 [-10,4; +3,3] |
+| curva | -3,4 [-9,6; +1,7] | +2,4 [-6,5; +12,5] |
+
+Residuo per carta a costo >= 5 nei mazzi di verifica (punti): Premier comune -0,35, solo TRK -0,01, media -0,18.
+
+**Costruttore** sui pool finali di 300 giocatori forti (build-check): nostra build e mazzo reale (forti).
+
+| Premier | carte >= 5 | creature <= 2 | terre | stesse terre | stessi colori | magie in comune |
+|---|---|---|---|---|---|---|
+| giocatori forti | 4,18 | 5,31 | 16,77 | | | |
+| comune | 4,75 | 5,28 | 16,84 | 73% | 77% | 84,3% |
+| solo TRK | 2,65 | 5,63 | 16,50 | 56% | 80% | 83,8% |
+| curva | 2,80 | 5,59 | 16,54 | 59% | 82% | 84% |
+| **media** | **3,79** | 5,45 | 16,71 | 70% | 79% | **85%** |
+
+| Pick Two | carte >= 5 | creature <= 2 | terre | stesse terre | stessi colori | splash |
+|---|---|---|---|---|---|---|
+| giocatori forti | 4,26 | 5,22 | 16,84 | | | 37% |
+| comune | 4,66 | 4,58 | 16,93 | 77% | 68% | 20% |
+| solo TRK | 3,50 | 5,20 | 16,71 | 70% | 72% | 5% |
+| curva | 3,42 | 5,25 | 16,66 | 65% | 69% | 20% |
+| media | 4,14 | 4,93 | 16,86 | 75% | 70% | 12% |
+
+Il test sui risultati del build-check (win rate reale meno prevista) non distingue le varianti: gli intervalli
+sono di +-1,4/2,9 punti e le previsioni cambiano con il modello.
+
+**Scelta:** in Premier la **media** prevede meglio del comune, con differenza significativa. Avvicina la curva a
+quella dei forti (3,8 carte a costo >= 5 contro 4,75 prima e 4,2 dei forti) e ha la quota piu' alta di magie in
+comune con loro. Il solo TRK corregge troppo e porta spesso a 16 terre. Il codice ha il peso del set
+(`set_weight`, default 0,5) in `priors/<fmt>_deck_<SET>.yaml`; c'e' solo `premier_deck_TRK.yaml`.
+
+**Pick Two:** non ancora applicato. La previsione non e' significativamente migliore e gli splash calano (dal 20%
+al 12%, contro il 37% dei forti): da decidere con l'utente.
+
+Esempio, pool del 2026-12-19 (TRK Premier): prima BR con 7 carte a costo >= 5 (3 Silicate Surveyor). Ora BR con
+4 (2 Cha'DIch Investigator, Genesis Effect, Death Is Irrelevant), 17 terre, 5 carte da 1. Entrano Relentless
+Drednok, Captain Michael Burnham e La'An; escono i 3 Silicate Surveyor.
+
+Non cambiano, per costruzione: FRA, HOB, MSH, EOE e OM1 non hanno un valutatore del set, quindi backtest FRA,
+strato di imitazione e campione fisso restano identici. **Non ancora verificato:** l'effetto sui pick TRK (al pick
+la proiezione del mazzo usa lo stesso valutatore).

@@ -45,6 +45,12 @@ class BuildCheck:
     per_draft: pd.DataFrame | None = None     # revisione, punto 5: una riga per draft (per i confronti appaiati)
 
 
+def extra_books(con, sets, fmt: str, prior) -> dict[str, CardBook]:
+    """Qualita' delle carte degli altri set da unire al valutatore del mazzo (set chiusi: tutti i dati)."""
+    from .book import load_book
+    return {s: load_book(con, s, fmt, prior=prior, half_life=prior.half_life) for s in sets}
+
+
 def _norm(s) -> str:
     s = s if isinstance(s, str) else ""      # NaN nei game data = nessun colore
     return "".join(c for c in "WUBRG" if c in s)
@@ -86,7 +92,13 @@ def check_builds(model: DeckModel, book: CardBook, set_code: str, fmt: str, sinc
             overlap=np.mean([c.name in real_spells for c in b.spells]), same_lands=b.n_lands == real_lands,
             gap=b.score - real_score, regret=actual - b.expected_wr, games=row["games"],
             our_splash=bool(b.splash), real_splash=bool(_norm(row["splash"])),
-            our3=len(our_main) >= 3, real3=len(real_main) >= 3))
+            our3=len(our_main) >= 3, real3=len(real_main) >= 3,
+            # curva (docs/curve_report.md): carte a costo >= 5 e creature di costo <= 2, nostra build e mazzo reale
+            our_ge5=sum(c.mv >= 5 for c in b.spells), real_ge5=F["n_ge5"],
+            our_cle2=sum(c.is_creature and c.mv <= 2 for c in b.spells),
+            real_cle2=int(sum(k for n, k in real_counts.items()
+                              if k > 0 and book.get(n) and book.get(n).is_creature and book.get(n).mv <= 2)),
+            our_lands=b.n_lands, real_lands=real_lands))
     df = pd.DataFrame(rows)
 
     def grp(mask):
@@ -105,8 +117,12 @@ def check_builds(model: DeckModel, book: CardBook, set_code: str, fmt: str, sinc
 
 
 def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_drafts: int = 300,
-        log=print, connections: str = "", dependency=None, copies=None, splash_all: bool | None = None) -> BuildCheck:
-    """``connections``: "" (nessuna), "coppia", "payoff" o "entrambe" (Fase 11, stimate fino al taglio)."""
+        log=print, connections: str = "", dependency=None, copies=None, splash_all: bool | None = None,
+        deck_model_sets: list[str] = ()) -> BuildCheck:
+    """``connections``: "" (nessuna), "coppia", "payoff" o "entrambe" (Fase 11, stimate fino al taglio).
+
+    ``deck_model_sets``: altri set da unire al valutatore del mazzo (come il modello comune del tool); senza,
+    il valutatore e' quello del solo set (come ``fit-deck-model --for-set``)."""
     from datetime import date, timedelta
 
     from ..stats.prior import fit, load_prior, tables_for
@@ -117,9 +133,10 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
     prior = fit(tables_for(con, prior_sets, fmt), fmt)
     prior.half_life = saved.half_life if saved else None
     book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life)
-    model = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
+    model = fit_deck_model(con, {set_code: book, **extra_books(con, deck_model_sets, fmt, prior)}, fmt, as_of=cutoff)
     since = (date.fromisoformat(cutoff) + timedelta(days=1)).isoformat()
-    log(f"modelli fino al {cutoff}; verifica sui draft dal {since}")
+    log(f"modelli fino al {cutoff}; verifica sui draft dal {since}; valutatore del mazzo su "
+        + "+".join(model.train_sets))
     load_format(fmt)
     cx = None
     if connections:
@@ -129,6 +146,14 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
         cx = ConnectionsRuntime(conn, book, connections in ("coppia", "entrambe"), connections in ("payoff", "entrambe"))
     return check_builds(model, book, set_code, fmt, since, n_drafts, connections=cx, dependency=dependency, copies=copies,
                         splash_all=splash_all)
+
+
+def _curve_lines(df: pd.DataFrame | None) -> list[str]:
+    if df is None or not len(df) or "our_ge5" not in df:
+        return []
+    return [f"curva, nostra build / mazzo reale: carte a costo >= 5 {df['our_ge5'].mean():.2f} / "
+            f"{df['real_ge5'].mean():.2f}; creature di costo <= 2 {df['our_cle2'].mean():.2f} / "
+            f"{df['real_cle2'].mean():.2f}; terre {df['our_lands'].mean():.2f} / {df['real_lands'].mean():.2f}"]
 
 
 def format_check(set_code: str, fmt: str, cutoff: str, c: BuildCheck) -> str:
@@ -141,6 +166,7 @@ def format_check(set_code: str, fmt: str, cutoff: str, c: BuildCheck) -> str:
         f"splash: nostro {c.our_splash_rate:.0%}, reale {c.real_splash_rate:.0%}; tre colori principali: "
         f"nostro {c.our_three_color_rate:.0%}, reale {c.real_three_color_rate:.0%}",
         f"punteggio nostra build - mazzo reale: {c.gap_mean * 100:+.2f} punti (a favore della nostra per costruzione)",
+        *_curve_lines(c.per_draft),
         "",
         "Test sui risultati: win rate reale (al netto del giocatore) - win rate prevista per la nostra build",
         f"  stessi colori della nostra build: {rs[0] * 100:+.2f} +- {rs[1] * 100:.2f} punti (n {rs[2]})",
