@@ -19,7 +19,7 @@ archivio delle note e storia dei draft dell'utente `docs/storia.md`.
 - `main` e' il canale di aggiornamento dell'utente: solo via PR che l'utente unisce (spesso da iPhone). Per farle
   arrivare: alzare `version` in `update.json` (con `date` e `notes`). Branch di lavoro: quello della sessione.
 
-## Stato (2026-12-09): `main` = versione 5 (PR della versione 6 aperta); aggiornamento 2 -> 3 riuscito su Windows
+## Stato (2026-12-23): `main` = versione 6 (PR della versione 7 aperta); aggiornamento 2 -> 3 riuscito su Windows
 
 - **Pick**: valore atteso sul mazzo finale proiettato (qualita' bayesiane da GIH WR con prior ATA/ALSA; per TRK,
   ora anche con game data, senza decadimento), wheel, flusso dei colori per colore e coppia, segnali.
@@ -27,7 +27,7 @@ archivio delle note e storia dei draft dell'utente `docs/storia.md`.
   pick del set** (Fase 22c: preferenza per carta + affinita' con il pool, vettori da 12, numpy, stimato da Prepara su
   max 20.000 draft, `data/affinity/<SET>_<fmt>.npz`; coefficienti `priors/<fmt>_imitation_affinity.yaml`; per
   spegnerlo togliere quei due yaml). Rete di sicurezza sui colori decisi; terre base in fondo.
-- **Costruttore di mazzi**: fixing, splash, drop a due, interazione, morso/lotta (+0,13 per creatura), penalita'
+- **Costruttore di mazzi** (valutatore del set se c'e', media con il comune; versione 7): fixing, splash, drop a due, interazione, morso/lotta (+0,13 per creatura), penalita'
   copie leggendarie; alternative quasi equivalenti sotto i mazzi.
 - **UI** (FastAPI, `Avvia draft.bat`): pagina completa + pannello compatto sempre in primo piano. Colori nei
   consigli: verde = forti e motore d'accordo; arancio = forti, blu = prima del motore (mostrata sempre). Riga "dai
@@ -56,9 +56,11 @@ archivio delle note e storia dei draft dell'utente `docs/storia.md`.
    strato di imitazione ristimato con TRK (FRA+EOE+TRK / FRA+OM1+TRK, taglio TRK 2026-11-24); valutatore del
    mazzo ristimato su FRA+HOB+MSH+TRK. Campione fisso invariato (entro 0,2 punti). Restano: `connections TRK`,
    confronto col bilancio TRK dell'utente (circa 2-6 contro attese 62-67%), splash Pick Two della Fase 19.
-5. **Valutatore del mazzo per set** (2026-12-22, branch della sessione, non ancora su `main`): `priors/premier_deck_TRK.yaml`,
-   coefficienti = 0,5 TRK + 0,5 comune (`set_weight`); verifiche in `docs/curve_report.md` (curva TRK troppo alta
-   segnalata dall'utente). Da fare: backtest dei pick TRK; decidere Pick Two (gli splash calano); poi versione 7.
+5. **Valutatore del mazzo per set** (versione 7, 2026-12-23): `priors/premier_deck_TRK.yaml`, coefficienti =
+   0,5 TRK + 0,5 comune (`set_weight`), **solo nel costruttore del mazzo finale** (`enginecli.builder_model`); al
+   pick peggiorava (top-1 -2,25 punti). Verifiche in `docs/curve_report.md`. Da decidere: Pick Two TRK (gli splash
+   calano dal 20% al 12%). Da ristimare (`fit-deck-model --format premier --sets TRK --for-set`) se 17Lands
+   ripubblica TRK.
 6. Costruttore: tra le "quasi equivalenti" compaiono scambi con delta positivo (ricerca locale non ottimale).
 7. Proposte in attesa: creature presto nel valutatore (l'utente ha perso con UB lento contro aggro); consiglio sul
    mulligan dai game data; database del client Arena su Windows. Idea dell'utente: Contender/Qualifier non sono nei
@@ -89,7 +91,7 @@ archivio delle note e storia dei draft dell'utente `docs/storia.md`.
 
 ```bash
 pip install -e .[dev,ui]
-python -m pytest                                   # 205 test
+python -m pytest                                   # 207 test
 python -m draftbot add-set TRK && python -m draftbot update-data TRK
 python -m draftbot ui                              # oppure recommend / review --log FILE / history
 python -m draftbot fit-affinity TRK --format pick_two [--force]

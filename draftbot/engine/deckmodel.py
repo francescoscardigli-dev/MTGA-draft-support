@@ -108,6 +108,8 @@ def set_deck_model_path(fmt: str, set_code: str) -> Path:
 # Con il solo set (peso 1) il costruttore TRK correggeva troppo la curva (2,7 carte a costo >= 5 contro 4,2 dei
 # giocatori forti); con 0,5 si avvicina ai forti e prevede meglio del comune (docs/curve_report.md).
 SET_MODEL_FIELDS = ("train_sets", "n_decks", "as_of", "fitted_at", "notes")
+# Si usa solo nel costruttore del mazzo finale (enginecli.builder_model): al pick abbassava l'accordo top-1 del
+# motore con i forti TRK di 2,3 punti [-2,7; -1,8].
 SET_WEIGHT_DEFAULT = 0.5
 
 

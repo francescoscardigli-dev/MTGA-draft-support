@@ -178,3 +178,15 @@ def test_valutatore_per_set(tmp_path, monkeypatch):
     # set senza valutatore proprio, o nessun set: modello comune
     assert dm.load_deck_model("premier", set_code="AAA").coef["n_ge5"] == 0.0015
     assert dm.load_deck_model("premier").coef["n_ge5"] == 0.0015
+
+
+def test_valutatore_del_set_solo_nel_costruttore(monkeypatch):
+    # al pick il motore usa il valutatore comune; il costruttore quello del set (se c'e')
+    from types import SimpleNamespace
+    from draftbot import enginecli
+    from draftbot.engine import deckmodel as dm
+    common = object()
+    proj = SimpleNamespace(model=common)
+    monkeypatch.setattr(enginecli, "load_deck_model", lambda fmt, set_code=None: "set" if set_code == "BBB" else None)
+    assert enginecli.builder_model(proj, "BBB", "premier") == "set"
+    assert enginecli.builder_model(proj, "AAA", "premier") is common

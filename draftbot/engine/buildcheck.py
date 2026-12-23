@@ -51,6 +51,26 @@ def extra_books(con, sets, fmt: str, prior) -> dict[str, CardBook]:
     return {s: load_book(con, s, fmt, prior=prior, half_life=prior.half_life) for s in sets}
 
 
+def check_deck_model(con, set_code: str, book: CardBook, fmt: str, cutoff: str, deck_model_sets=(), prior=None,
+                     set_weight: float | None = None) -> DeckModel:
+    """Valutatore del mazzo per le verifiche, stimato fino al taglio. Senza ``deck_model_sets``: solo il set.
+    Con ``deck_model_sets``: comune (set + altri). Con anche ``set_weight``: media come nel tool
+    (``set_weight`` x solo set + resto x comune, vedi deckmodel.load_deck_model)."""
+    from .deckmodel import fit_deck_model
+    own = fit_deck_model(con, {set_code: book}, fmt, as_of=cutoff)
+    if not deck_model_sets:
+        return own
+    com = fit_deck_model(con, {set_code: book, **extra_books(con, deck_model_sets, fmt, prior)}, fmt, as_of=cutoff)
+    if set_weight is None:
+        return com
+    w = set_weight
+    com.coef = {k: w * own.coef.get(k, 0.0) + (1 - w) * com.coef.get(k, 0.0) for k in set(com.coef) | set(own.coef)}
+    com.intercept = w * own.intercept + (1 - w) * com.intercept
+    com.control_coef = w * own.control_coef + (1 - w) * com.control_coef
+    com.notes = list(com.notes) + [f"coefficienti: {w:g} x {set_code} + {1 - w:g} x comune"]
+    return com
+
+
 def _norm(s) -> str:
     s = s if isinstance(s, str) else ""      # NaN nei game data = nessun colore
     return "".join(c for c in "WUBRG" if c in s)
@@ -118,7 +138,7 @@ def check_builds(model: DeckModel, book: CardBook, set_code: str, fmt: str, sinc
 
 def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_sets: list[str], n_drafts: int = 300,
         log=print, connections: str = "", dependency=None, copies=None, splash_all: bool | None = None,
-        deck_model_sets: list[str] = ()) -> BuildCheck:
+        deck_model_sets: list[str] = (), set_weight: float | None = None) -> BuildCheck:
     """``connections``: "" (nessuna), "coppia", "payoff" o "entrambe" (Fase 11, stimate fino al taglio).
 
     ``deck_model_sets``: altri set da unire al valutatore del mazzo (come il modello comune del tool); senza,
@@ -133,10 +153,10 @@ def run(con: sqlite3.Connection, set_code: str, fmt: str, cutoff: str, prior_set
     prior = fit(tables_for(con, prior_sets, fmt), fmt)
     prior.half_life = saved.half_life if saved else None
     book = load_book(con, set_code, fmt, prior=prior, as_of=cutoff, half_life=prior.half_life)
-    model = fit_deck_model(con, {set_code: book, **extra_books(con, deck_model_sets, fmt, prior)}, fmt, as_of=cutoff)
+    model = check_deck_model(con, set_code, book, fmt, cutoff, deck_model_sets, prior, set_weight)
     since = (date.fromisoformat(cutoff) + timedelta(days=1)).isoformat()
     log(f"modelli fino al {cutoff}; verifica sui draft dal {since}; valutatore del mazzo su "
-        + "+".join(model.train_sets))
+        + "+".join(model.train_sets) + (f" (peso del set {set_weight:g})" if set_weight is not None and deck_model_sets else ""))
     load_format(fmt)
     cx = None
     if connections:

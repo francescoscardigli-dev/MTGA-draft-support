@@ -52,6 +52,8 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bc.add_argument("--cutoff", required=True)
     bc.add_argument("--deck-model-sets", nargs="*", default=[],
                     help="altri set da unire al valutatore del mazzo (confronto con il modello comune)")
+    bc.add_argument("--set-weight", type=float,
+                    help="con --deck-model-sets: media tra il valutatore del set (peso) e quello comune, come nel tool")
     bc.add_argument("--prior-sets", nargs="+", required=True)
     bc.add_argument("--drafts", type=int, default=300)
     bc.add_argument("--connections", choices=["coppia", "payoff", "entrambe"],
@@ -150,6 +152,8 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
     bt.add_argument("--cutoff", required=True, help="ultimo giorno dei dati usati per stimare (AAAA-MM-GG)")
     bt.add_argument("--deck-model-sets", nargs="*", default=[],
                     help="altri set da unire al valutatore del mazzo (confronto con il modello comune)")
+    bt.add_argument("--set-weight", type=float,
+                    help="con --deck-model-sets: media tra il valutatore del set (peso) e quello comune, come nel tool")
     bt.add_argument("--prior-sets", nargs="+", required=True)
     bt.add_argument("--drafts", type=int, default=300, help="draft di verifica")
     bt.add_argument("--fit-drafts", type=int, default=1500, help="draft per stimare lambda")
@@ -172,9 +176,15 @@ def add_parsers(sub: argparse._SubParsersAction) -> None:
 CONNECTIONS_DEFAULT = True   # Fase 11: qualita' per coppia nel punteggio; payoff/enabler solo come informazione
 
 
+def builder_model(proj: Projector, code: str, fmt: str):
+    """Valutatore del costruttore del mazzo finale: quello del set se c'e' (``priors/<fmt>_deck_<SET>.yaml``,
+    media con il comune), altrimenti quello dei pick. Solo nel costruttore: al pick peggiora l'accordo con i forti."""
+    return load_deck_model(fmt, set_code=code) or proj.model
+
+
 def _projector(con, code: str, fmt: str, synergy: bool = False, connections: bool | None = None) -> Projector:
     prior = load_prior(fmt)
-    model = load_deck_model(fmt, set_code=code)
+    model = load_deck_model(fmt)   # al pick il valutatore comune (con quello del set peggiora: docs/curve_report.md)
     if model is None:
         raise SystemExit(f"Modello del mazzo assente: esegui python -m draftbot fit-deck-model --format {fmt} --sets ...")
     pool_with = [(f2, load_prior(f2)) for f2 in format_for(fmt, code).quality_also_from
@@ -286,7 +296,7 @@ def run(args: argparse.Namespace) -> int:
                    n_drafts=args.drafts, n_fit_drafts=args.fit_drafts, connections=args.connections,
                    interaction=args.interaction, draftfit=args.draftfit,
                    quality_pool=args.quality_pool, copies=args.copies, skip_days=args.skip_days,
-                   deck_model_sets=[load_set(s).code for s in args.deck_model_sets])
+                   deck_model_sets=[load_set(s).code for s in args.deck_model_sets], set_weight=args.set_weight)
         text = bt.format_result(r)
         if args.csv:
             bt.write_per_draft(args.csv, r)
@@ -463,7 +473,7 @@ def run(args: argparse.Namespace) -> int:
         code = load_set(args.code).code
         c = bc.run(con, code, args.fmt, args.cutoff, [load_set(x).code for x in args.prior_sets], args.drafts,
                    connections=args.connections or "", splash_all=True if args.splash_all else None,
-                   deck_model_sets=[load_set(s).code for s in args.deck_model_sets])
+                   deck_model_sets=[load_set(s).code for s in args.deck_model_sets], set_weight=args.set_weight)
         text = bc.format_check(code, args.fmt, args.cutoff, c)
         if args.csv and c.per_draft is not None:
             c.per_draft.to_csv(args.csv, index=False)
@@ -486,7 +496,7 @@ def run(args: argparse.Namespace) -> int:
             print(f"Dal log: pool del draft {where}")
         else:
             pool = _resolve(proj.book, [x.strip() for x in args.pool.split(";") if x.strip()])
-        builds = Builder(proj.book, proj.model, proj.synergy, connections=proj.connections,
+        builds = Builder(proj.book, builder_model(proj, code, args.fmt), proj.synergy, connections=proj.connections,
                          dependency=load_dependency(), copies=load_copies(args.fmt)).best_builds(pool, k=args.k)
         if not builds:
             print("Nessuna build possibile: servono almeno 22 carte giocabili in 2-3 colori.")
