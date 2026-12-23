@@ -88,10 +88,11 @@ def load_engine(con, set_code: str, fmt: str) -> Engine:
     from .engine.build import Builder
     from .engine.dependency import load_dependency
     from .engine.copies import load_copies
-    from .enginecli import _projector
+    from .enginecli import _projector, builder_model
     from .engine.extras import load_extras, signal_baseline
     proj = _projector(con, set_code, fmt)
-    eng = Engine(set_code, fmt, proj, Builder(proj.book, proj.model, proj.synergy, connections=proj.connections,
+    eng = Engine(set_code, fmt, proj, Builder(proj.book, builder_model(proj, set_code, fmt), proj.synergy,
+                                                     connections=proj.connections,
                                                      dependency=load_dependency(), copies=load_copies(fmt)),
                  db.arena_names(con, set_code))
     import statistics

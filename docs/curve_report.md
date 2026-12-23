@@ -84,3 +84,104 @@ a due perde quindi circa 1,5 punti rispetto a uno con 6. Il termine "nessuna car
 Da chiedere all'utente: la lista del mazzo RB, per vedere quanti drop a due aveva.
 
 Dati: 17Lands (https://www.17lands.com), licenza CC BY 4.0.
+
+---
+
+# Aggiornamento 2026-12-22: TRK (curva troppo alta secondo l'utente)
+
+Richiesta dell'utente: la selezione dei mazzi e' buona ma la curva e' troppo alta. Nei primi turni subisce molti
+danni, perche' a volte non ha carte da 1 o 2 mana da giocare.
+
+Dati: game data TRK. Premier: 45.332 mazzi, 194.362 partite. Pick Two: 23.900 mazzi, 72.485 partite. Il metodo
+e' quello del paragrafo 1: win rate al netto di qualita', archetipo, giocatore, terre, splash e fixing.
+Valori in punti, con intervallo al 95%.
+
+**Creature di costo <= 2 (TRK Premier):** <=2: -1,50 +-0,97; 3: -0,58 +-0,71; 4: -0,20 +-0,55; 5: +0,06 +-0,50;
+6: +0,22 +-0,54; 7: +0,60 +-0,68; >=8: +0,55 +-0,70. In regressione: **+0,26 +-0,06 per creatura economica**.
+Nella stessa regressione: carte a costo >= 5 **-0,28 +-0,06 l'una**; magie di costo 2 non creature circa -0,12.
+In Pick Two TRK la direzione e' la stessa ma piu' debole: costo >= 5 -0,19 +-0,12, creature <= 2 +0,10 +-0,13.
+
+**TRK e' l'opposto di FRA:** in FRA le carte costose rendevano di piu'. Il valutatore attuale e' stimato su
+FRA+HOB+MSH+TRK insieme e da' **+0,15** punti per carta a costo >= 5. Stimato solo su TRK da' **-0,27** in Premier
+(Pick Two: da +0,17 a -0,17).
+
+Effetto sul pool del draft del 2026-12-19:
+- valutatore comune: BR con 7 carte a costo >= 5 (3 Silicate Surveyor);
+- valutatore solo TRK: BR con 4 carte a costo >= 5. Escono i 3 Silicate Surveyor ed entrano Relentless Drednok,
+  Captain Michael Burnham, Class-F Shuttlecraft e La'An. Le creature a 1-2 mana passano da 7 a 8.
+
+Proposta (da approvare): un valutatore del mazzo **per set** quando il set ha abbastanza game data (TRK sì), e
+quello comune altrimenti. Va verificato senza dati futuri su TRK: stima fino al 2026-11-24, poi previsione e
+build-check sui draft successivi. Nessun cambiamento per FRA, che continua a usare il valutatore comune.
+Facoltativo: aggiungere la variabile "creature di costo <= 2".
+
+## Valutatore del mazzo per set: verifiche (2026-12-22)
+
+Su richiesta dell'utente ("procedi col valutatore per set"). Tutti i modelli sono stimati con i dati TRK fino al
+2026-11-24 e verificati sui mazzi e draft successivi. Il "comune" e' stimato su FRA+HOB+MSH+TRK fino al taglio.
+Varianti: solo TRK; "curva" (comune, con i soli coefficienti n_le2, n_ge5, short2 presi da TRK); "media"
+(meta' TRK e meta' comune, per tutti i coefficienti).
+
+**Previsione della win rate dei mazzi** (Brier per partita, differenza dal comune x 1e-5, IC 95%; negativo =
+meglio):
+
+| | Premier (13.010 mazzi) | Pick Two (8.498 mazzi) |
+|---|---|---|
+| solo TRK | -7,4 [-14,4; -0,1] | 0,0 [-13,6; +12,9] |
+| media | **-6,1 [-9,6; -2,3]** | -3,8 [-10,4; +3,3] |
+| curva | -3,4 [-9,6; +1,7] | +2,4 [-6,5; +12,5] |
+
+Residuo per carta a costo >= 5 nei mazzi di verifica (punti): Premier comune -0,35, solo TRK -0,01, media -0,18.
+
+**Costruttore** sui pool finali di 300 giocatori forti (build-check): nostra build e mazzo reale (forti).
+
+| Premier | carte >= 5 | creature <= 2 | terre | stesse terre | stessi colori | magie in comune |
+|---|---|---|---|---|---|---|
+| giocatori forti | 4,18 | 5,31 | 16,77 | | | |
+| comune | 4,75 | 5,28 | 16,84 | 73% | 77% | 84,3% |
+| solo TRK | 2,65 | 5,63 | 16,50 | 56% | 80% | 83,8% |
+| curva | 2,80 | 5,59 | 16,54 | 59% | 82% | 84% |
+| **media** | **3,79** | 5,45 | 16,71 | 70% | 79% | **85%** |
+
+| Pick Two | carte >= 5 | creature <= 2 | terre | stesse terre | stessi colori | splash |
+|---|---|---|---|---|---|---|
+| giocatori forti | 4,26 | 5,22 | 16,84 | | | 37% |
+| comune | 4,66 | 4,58 | 16,93 | 77% | 68% | 20% |
+| solo TRK | 3,50 | 5,20 | 16,71 | 70% | 72% | 5% |
+| curva | 3,42 | 5,25 | 16,66 | 65% | 69% | 20% |
+| media | 4,14 | 4,93 | 16,86 | 75% | 70% | 12% |
+
+Il test sui risultati del build-check (win rate reale meno prevista) non distingue le varianti: gli intervalli
+sono di +-1,4/2,9 punti e le previsioni cambiano con il modello.
+
+**Scelta:** in Premier la **media** prevede meglio del comune, con differenza significativa. Avvicina la curva a
+quella dei forti (3,8 carte a costo >= 5 contro 4,75 prima e 4,2 dei forti) e ha la quota piu' alta di magie in
+comune con loro. Il solo TRK corregge troppo e porta spesso a 16 terre. Il codice ha il peso del set
+(`set_weight`, default 0,5) in `priors/<fmt>_deck_<SET>.yaml`; c'e' solo `premier_deck_TRK.yaml`.
+
+**Pick Two:** non ancora applicato. La previsione non e' significativamente migliore e gli splash calano (dal 20%
+al 12%, contro il 37% dei forti): da decidere con l'utente.
+
+Esempio, pool del 2026-12-19 (TRK Premier): prima BR con 7 carte a costo >= 5 (3 Silicate Surveyor). Ora BR con
+4 (2 Cha'DIch Investigator, Genesis Effect, Death Is Irrelevant), 17 terre, 5 carte da 1. Entrano Relentless
+Drednok, Captain Michael Burnham e La'An; escono i 3 Silicate Surveyor.
+
+Non cambiano, per costruzione: FRA, HOB, MSH, EOE e OM1 non hanno un valutatore del set, quindi backtest FRA,
+strato di imitazione e campione fisso restano identici. **Non ancora verificato:** l'effetto sui pick TRK (al pick
+la proiezione del mazzo usa lo stesso valutatore). -> Verificato sotto.
+
+## Effetto sui pick e scelta finale (2026-12-23)
+
+Backtest TRK Premier (taglio 2026-11-24, 300 draft di giocatori forti, 12.600 pick), motore con il valutatore
+comune e con la media: top-1 **49,4% -> 47,1%**, differenza appaiata **-2,25 punti [-2,67; -1,84]**,
+soprattutto a inizio busta (42% -> 38%). Top-3 invariato (78,3% / 78,5%). Al pick il valutatore TRK sottovaluta
+le carte costose che i forti prendono presto (e poi ne giocano circa 4).
+
+**Scelta:** il valutatore del set si usa **solo nel costruttore del mazzo finale** (`enginecli.builder_model`:
+pagina, pannello, revisione, storico, `build`). I pick usano il valutatore comune. Revisione del draft del
+2026-12-19 con e senza il file: pick identici (86% top-1, 93% top-3, 0,03 punti), cambia solo la build. Il
+backtest FRA, lo strato di imitazione e il campione fisso restano identici per costruzione. Il build-check sopra
+misura proprio il costruttore. Versione 7.
+
+Non fatto: il `sample-check` TRK (manca il campione `samples/TRK_premier.json.gz`); non serve, perche' i pick
+non cambiano.
